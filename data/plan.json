@@ -1,0 +1,22 @@
+{
+  "examDate": "2027-01-13T08:00:00+01:00",
+  "days": [
+    {"day": 1, "date": "2026-12-28", "label": "Hétfő", "phase": 1, "focus": "E1 + G1", "tasks": ["E1: Információbiztonság, hozzáférés-szabályozás", "G1: Felhőalapok, IaaS/PaaS/SaaS, SLA, költségek", "Aldine javaslatok átnézése + E1/G1 Anki kártyák"]},
+    {"day": 2, "date": "2026-12-29", "label": "Kedd", "phase": 1, "focus": "E2 + G2", "tasks": ["E2: Hitelesítés, MAPE-K, szabványok (+ DÁP/NIS2/NIST)", "G2: Felhő megvalósítás, virtualizáció, DR, biztonság", "E1/G1 gyors felidézés + E2/G2 kártyák"]},
+    {"day": 3, "date": "2026-12-30", "label": "Szerda", "phase": 1, "focus": "E3 + G7", "tasks": ["E3: Regresszió, regularizáció, NN, backprop", "G7: MI-könyvtárak, kernel futtatók (+ pandas 3.0 / LiteRT)", "E3 képletek papírra fejből + G7 Pipeline/Keras vázlat"]},
+    {"day": 4, "date": "2026-12-31", "label": "Csütörtök", "phase": 1, "focus": "E4 + G3", "tasks": ["E4: Diagnosztika, SVM, klaszter, anomália, ajánló, Map-Reduce", "G3: Adatvizualizáció alapjai (+ kloropléth vs. kartogram)", "E4 tanulási görbék + G3 diagramválasztás"]},
+    {"day": 5, "date": "2027-01-01", "label": "Péntek", "phase": 1, "focus": "G4 + E5 (1/2)", "tasks": ["G4: Nagy adat viz., EDA, dashboard, storytelling", "E5 (1/2): Feltétel nélküli/feltételes szélsőérték, KKT, gradiens", "Korábbi red kártyák rövid átfutása"]},
+    {"day": 6, "date": "2027-01-02", "label": "Szombat", "phase": 1, "focus": "E5 (2/2) + G5 (1/2)", "tasks": ["E5 (2/2): Newton, trust region, BFGS, CG, LS, sztochasztikus", "G5 (1/2): Adatvédelem fejlődése, személyes adat, GDPR alapelvek", "E5 összehasonlító mátrix + G5 jogalapok"]},
+    {"day": 7, "date": "2027-01-03", "label": "Vasárnap", "phase": 1, "focus": "E6 (1/2) + G5 (2/2)", "tasks": ["E6 (1/2): Többdim. minta, normális eloszlás, PCA, FA", "G5 (2/2): Jogok, incidens, hatóság, Btk. 219. §, ePrivacy", "G5/G6 túlzó ügyszámok szűrése alap vs. kiegészítőre"]},
+    {"day": 8, "date": "2027-01-04", "label": "Hétfő", "phase": 1, "focus": "E6 (2/2) + G6 🎯", "tasks": ["E6 (2/2): CCA, ML/Bayes/LDA/QDA/kNN, MDS", "G6: Etika, Infotv., EUB-esetjog, Big Data, IoT", "ÚJ ANKI-KÁRTYÁK VÉGE! Innentől csak ismétlés"]},
+    {"day": 9, "date": "2027-01-05", "label": "Kedd", "phase": 2, "focus": "Red #1–#2 + E1↔E2 / G1↔G2", "tasks": ["2 leggyengébb tétel mélyítése", "E1↔E2 és G1↔G2 átfedések tisztázása", "2 db 10+10 perces vak próbafelelet"]},
+    {"day": 10, "date": "2027-01-06", "label": "Szerda", "phase": 2, "focus": "E3↔E4↔E5 keresztkérdések", "tasks": ["Gradiens, konvexitás, regularizáció, SVM duális", "Összehasonlító mátrixok + képletpróba papírra"]},
+    {"day": 11, "date": "2027-01-07", "label": "Csütörtök", "phase": 2, "focus": "E6 + G3↔G4", "tasks": ["PCA vs. FA vs. CCA vs. MDS", "Vizualizációs választási csapdák", "2 db próbafelelet + progress frissítés"]},
+    {"day": 12, "date": "2027-01-08", "label": "Péntek", "phase": 2, "focus": "G5↔G6 + G7", "tasks": ["Jogszabályi számok, határidők, EUB-ítéletek villámkvíz", "G7 futtatórétegek és könyvtár-összehasonlítás"]},
+    {"day": 13, "date": "2027-01-09", "label": "Szombat", "phase": 2, "focus": "Gyenge 2E + 2G", "tasks": ["Maradék red/amber tételek célzott javítása", "1 E + 1 G szimulált tételhúzás társaddal"]},
+    {"day": 14, "date": "2027-01-10", "label": "Vasárnap", "phase": 3, "focus": "Főpróba #1", "tasks": ["2× vak tételhúzás időméréssel és rubrikával", "Hibalista + utolsó pontosítások"]},
+    {"day": 15, "date": "2027-01-11", "label": "Hétfő", "phase": 3, "focus": "Főpróba #2 + Cram", "tasks": ["Teljes főpróba #2 (1 E + 1 G)", "Anki Filtered Deck (reschedule nélkül, csak nehéz/lejárt)"]},
+    {"day": 16, "date": "2027-01-12", "label": "Kedd", "phase": 3, "focus": "Könnyű kalibráció", "tasks": ["1 oldalas összefoglalók, képlet- és jogszabály-lista", "0 új levezetés! Korai pihenés."]},
+    {"day": 17, "date": "2027-01-13", "label": "Szerda 8:00", "phase": 3, "focus": "🎓 ZÁRÓVIZSGA", "tasks": ["Reggel max. 15 perc nyugodt vázlat-átfutás", "Sok sikert!"]}
+  ]
+}

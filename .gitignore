@@ -1,0 +1,15 @@
+# Helyi / privát fájlok (nem kerülnek publikus GitHub repóba)
+sources/
+*.pdf
+progress.json
+AUDIT_ES_ESZKOZOK.md
+pages/
+dist/
+_site/
+study-hub/index.html
+study-hub/AT_MSc_ZV_2026.apkg
+scripts/publish_pages.py
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

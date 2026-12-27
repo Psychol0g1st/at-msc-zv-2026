@@ -1,0 +1,78 @@
+name: Build and Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install genanki
+        run: pip install --no-cache-dir genanki
+
+      - name: Validate JSON files and check for secrets
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for p in sorted(pathlib.Path("data").glob("*.json")):
+              raw = p.read_text(encoding="utf-8")
+              if "aldn_" in raw:
+                  raise SystemExit(f"Potential secret detected in {p}")
+              json.loads(raw)
+              print(f"OK JSON: {p}")
+          PY
+
+      - name: Build Anki .apkg and static study hub
+        run: |
+          python3 scripts/build_anki.py --out-dir _site
+          python3 scripts/build_site.py --out-dir _site
+
+      - name: Validate generated inline JavaScript
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("_site/index.html").read_text(encoding="utf-8")
+          m = re.search(r"<script>\s*(.*)\s*</script>\s*</body>", html, re.S)
+          assert m, "inline script not found"
+          pathlib.Path("/tmp/hub_check.js").write_text(m.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/hub_check.js
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

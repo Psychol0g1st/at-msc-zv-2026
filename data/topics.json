@@ -1,0 +1,1152 @@
+{
+  "schemaVersion": 1,
+  "examName": "AT MSc (2023) Záróvizsga",
+  "examDate": "2027-01-13T08:00:00+01:00",
+  "updatedAt": "2026-12-27T23:45:00+01:00",
+  "topics": [
+    {
+      "id": "E1",
+      "part": "Elméleti",
+      "number": 1,
+      "shortTitle": "Információbiztonság és hozzáférés-szabályozás",
+      "title": "Az információ biztonság alapfogalmai (CIA hármas); A kiberbiztonság eszközei, céljai, kártékony programok, támadási technológiák; Hozzáférés-szabályozás (DAC, MAC, RBAC, ABAC, CBAC); Hozzáférés-szabályozás elosztott rendszerekben",
+      "plannedDay": "2026-12-28",
+      "lineStart": 72,
+      "lineEnd": 278,
+      "approxWords": 3059,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "E1.1",
+          "title": "Az információbiztonság alapfogalmai, a CIA hármas",
+          "lineStart": 75,
+          "lineEnd": 121,
+          "approxWords": 578,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E1.2",
+          "title": "A kiberbiztonság céljai és eszközei",
+          "lineStart": 122,
+          "lineEnd": 137,
+          "approxWords": 352,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E1.3",
+          "title": "Kártékony programok",
+          "lineStart": 138,
+          "lineEnd": 158,
+          "approxWords": 234,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E1.4",
+          "title": "Támadási technológiák",
+          "lineStart": 159,
+          "lineEnd": 176,
+          "approxWords": 319,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E1.5",
+          "title": "Hozzáférés-szabályozás",
+          "lineStart": 177,
+          "lineEnd": 206,
+          "approxWords": 341,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E1.6",
+          "title": "Hozzáférés-szabályozás elosztott rendszerekben",
+          "lineStart": 207,
+          "lineEnd": 278,
+          "approxWords": 1211,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "part": "Elméleti",
+      "number": 2,
+      "shortTitle": "Hitelesítés, MAPE-K, szabványok",
+      "title": "Hitelesítés, felhasználó hitelesítés; Hitelesítés elosztott rendszerekben; Nyomonkövethetőség; Biztonságos üzemeltetés és incidenskezelés; Monitor Analyze Plan Execute-Knowledge (MAPE-K); Rendeletek, szabványok",
+      "plannedDay": "2026-12-29",
+      "lineStart": 279,
+      "lineEnd": 460,
+      "approxWords": 3675,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "E2.1",
+          "title": "A hitelesítés alapfogalmai",
+          "lineStart": 282,
+          "lineEnd": 290,
+          "approxWords": 178,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.2",
+          "title": "Felhasználói hitelesítés",
+          "lineStart": 291,
+          "lineEnd": 301,
+          "approxWords": 425,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.3",
+          "title": "Kriptográfiai alapok a hitelesítéshez",
+          "lineStart": 302,
+          "lineEnd": 317,
+          "approxWords": 364,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.4",
+          "title": "Hitelesítés elosztott rendszerekben",
+          "lineStart": 318,
+          "lineEnd": 333,
+          "approxWords": 378,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.5",
+          "title": "Nyomonkövethetőség",
+          "lineStart": 334,
+          "lineEnd": 345,
+          "approxWords": 387,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.6",
+          "title": "Biztonságos üzemeltetés és incidenskezelés",
+          "lineStart": 346,
+          "lineEnd": 361,
+          "approxWords": 360,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.7",
+          "title": "Monitor Analyze Plan Execute -- Knowledge (MAPE-K)",
+          "lineStart": 362,
+          "lineEnd": 398,
+          "approxWords": 493,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E2.8",
+          "title": "Rendeletek, szabványok",
+          "lineStart": 399,
+          "lineEnd": 460,
+          "approxWords": 1071,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "part": "Elméleti",
+      "number": 3,
+      "shortTitle": "Regresszió, regularizáció, neurális hálók",
+      "title": "Felügyelt- és nem felügyelt tanulás; Egy és többváltozós lineáris regresszió; Gradiens csökkenési eljárás; Sztochasztikus és mini-batch gradiens csökkentés; Leírók normálása; Polinomiális regresszió; Normál egyenlet; Logisztikus regresszió; Két- és többosztályos osztályozás; Regularizáció (alul- és túltanulás); Regularizált lineáris és logisztikus regresszió; Neurális hálók; Backpropagation algoritmus; Numerikus gradiensellenőrzés",
+      "plannedDay": "2026-12-30",
+      "lineStart": 461,
+      "lineEnd": 659,
+      "approxWords": 3115,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "E3.1",
+          "title": "Felügyelt és nem felügyelt tanulás",
+          "lineStart": 466,
+          "lineEnd": 473,
+          "approxWords": 210,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.2",
+          "title": "Egy- és többváltozós lineáris regresszió",
+          "lineStart": 474,
+          "lineEnd": 482,
+          "approxWords": 106,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.3",
+          "title": "Gradiens csökkenési eljárás",
+          "lineStart": 483,
+          "lineEnd": 493,
+          "approxWords": 252,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.4",
+          "title": "Leírók normálása és polinomiális regresszió",
+          "lineStart": 494,
+          "lineEnd": 499,
+          "approxWords": 171,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.5",
+          "title": "Normál egyenlet",
+          "lineStart": 500,
+          "lineEnd": 518,
+          "approxWords": 120,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.6",
+          "title": "Logisztikus regresszió; két- és többosztályos osztályozás",
+          "lineStart": 519,
+          "lineEnd": 532,
+          "approxWords": 390,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.7",
+          "title": "Regularizáció: alul- és túltanulás",
+          "lineStart": 533,
+          "lineEnd": 549,
+          "approxWords": 434,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.8",
+          "title": "Neurális hálók",
+          "lineStart": 550,
+          "lineEnd": 592,
+          "approxWords": 466,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E3.9",
+          "title": "Backpropagation és numerikus gradiensellenőrzés",
+          "lineStart": 593,
+          "lineEnd": 659,
+          "approxWords": 877,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "part": "Elméleti",
+      "number": 4,
+      "shortTitle": "Diagnosztika, SVM, klaszter, ajánló, Map-Reduce",
+      "title": "Tanító/Teszt/Validációs adatfelbontás; Tanítási diagnosztika; Tanulási görbék (tanító adathalmaz mérete); Hibamérés és kiegyenlítetlen osztályok; Támasztóvektor-gépek és magfüggvények alkalmazása; Klaszterezés; Klaszterek számának meghatározása; Dimenziócsökkentés; Anomáliadetektálás (normális eloszlás); Ajánlórendszerek; Tartalom alapú ajánlás; Kollaboratív szűrés; Map-Reduce és párhuzamosítás",
+      "plannedDay": "2026-12-31",
+      "lineStart": 660,
+      "lineEnd": 862,
+      "approxWords": 3248,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "E4.1",
+          "title": "Tanító, validációs és teszthalmaz",
+          "lineStart": 663,
+          "lineEnd": 670,
+          "approxWords": 185,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.2",
+          "title": "Tanítási diagnosztika (torzítás és variancia)",
+          "lineStart": 671,
+          "lineEnd": 678,
+          "approxWords": 123,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.3",
+          "title": "Tanulási görbék",
+          "lineStart": 679,
+          "lineEnd": 707,
+          "approxWords": 142,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.4",
+          "title": "Hibamérés és kiegyensúlyozatlan osztályok",
+          "lineStart": 708,
+          "lineEnd": 733,
+          "approxWords": 251,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.5",
+          "title": "Támasztóvektor-gépek és magfüggvények",
+          "lineStart": 734,
+          "lineEnd": 747,
+          "approxWords": 385,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.6",
+          "title": "Klaszterezés és a klaszterek száma",
+          "lineStart": 748,
+          "lineEnd": 765,
+          "approxWords": 462,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.7",
+          "title": "Dimenziócsökkentés",
+          "lineStart": 766,
+          "lineEnd": 777,
+          "approxWords": 295,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.8",
+          "title": "Anomáliadetektálás (normális eloszlás)",
+          "lineStart": 778,
+          "lineEnd": 789,
+          "approxWords": 191,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.9",
+          "title": "Ajánlórendszerek",
+          "lineStart": 790,
+          "lineEnd": 804,
+          "approxWords": 338,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E4.10",
+          "title": "Map-Reduce és párhuzamosítás",
+          "lineStart": 805,
+          "lineEnd": 862,
+          "approxWords": 841,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "part": "Elméleti",
+      "number": 5,
+      "shortTitle": "Optimalizálási módszerek",
+      "title": "Többváltozós függvények feltétel nélküli és feltételes szélsőértéke. Gradiens módszerek, megbízhatósági tartomány, Newton-módszer, kvázi Newton-módszerek, konjugált gradiens módszer, legkisebb négyzetek módszere, sztochasztikus optimalizálás",
+      "plannedDay": "2027-01-01",
+      "lineStart": 863,
+      "lineEnd": 1258,
+      "approxWords": 4840,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "E5.1",
+          "title": "Feltétel nélküli szélsőérték",
+          "lineStart": 868,
+          "lineEnd": 894,
+          "approxWords": 416,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.2",
+          "title": "Feltételes szélsőérték",
+          "lineStart": 895,
+          "lineEnd": 954,
+          "approxWords": 541,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.3",
+          "title": "Gradiens módszerek (vonalmenti keresés)",
+          "lineStart": 955,
+          "lineEnd": 992,
+          "approxWords": 569,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.4",
+          "title": "Newton-módszer",
+          "lineStart": 993,
+          "lineEnd": 1012,
+          "approxWords": 250,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.5",
+          "title": "Megbízhatósági tartomány módszere",
+          "lineStart": 1013,
+          "lineEnd": 1054,
+          "approxWords": 406,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.6",
+          "title": "Kvázi-Newton-módszerek",
+          "lineStart": 1055,
+          "lineEnd": 1066,
+          "approxWords": 274,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.7",
+          "title": "Konjugált gradiens módszer",
+          "lineStart": 1067,
+          "lineEnd": 1108,
+          "approxWords": 437,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.8",
+          "title": "Legkisebb négyzetek módszere",
+          "lineStart": 1109,
+          "lineEnd": 1131,
+          "approxWords": 359,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E5.9",
+          "title": "Sztochasztikus optimalizálás",
+          "lineStart": 1132,
+          "lineEnd": 1258,
+          "approxWords": 1526,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "part": "Elméleti",
+      "number": 6,
+      "shortTitle": "Többdimenziós statisztika (PCA/FA/CCA/MDS)",
+      "title": "Többdimenziós minta és jellemzői, többdimenziós normális eloszlás. Főkomponens-analízis. Faktoranalízis. Kanonikus korrelációanalízis. Osztályozási módszerek (maximum likelihood és Bayes osztályozás, lineáris- és kvadratikus diszkriminálás, legközelebbi társ módszer). Többdimenziós skálázás",
+      "plannedDay": "2027-01-03",
+      "lineStart": 1259,
+      "lineEnd": 1568,
+      "approxWords": 3730,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "E6.1",
+          "title": "Többdimenziós momentumok, többdimenziós minta és jellemzői",
+          "lineStart": 1264,
+          "lineEnd": 1296,
+          "approxWords": 322,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E6.2",
+          "title": "Többdimenziós normális eloszlás",
+          "lineStart": 1297,
+          "lineEnd": 1326,
+          "approxWords": 257,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E6.3",
+          "title": "Főkomponens-analízis (PCA)",
+          "lineStart": 1327,
+          "lineEnd": 1360,
+          "approxWords": 452,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E6.4",
+          "title": "Faktoranalízis",
+          "lineStart": 1361,
+          "lineEnd": 1404,
+          "approxWords": 591,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E6.5",
+          "title": "Kanonikus korrelációanalízis (CCA)",
+          "lineStart": 1405,
+          "lineEnd": 1433,
+          "approxWords": 238,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E6.6",
+          "title": "Osztályozási módszerek",
+          "lineStart": 1434,
+          "lineEnd": 1496,
+          "approxWords": 761,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "E6.7",
+          "title": "Többdimenziós skálázás (MDS)",
+          "lineStart": 1497,
+          "lineEnd": 1568,
+          "approxWords": 1048,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "part": "Gyakorlati",
+      "number": 1,
+      "shortTitle": "Felhőalapok, IaaS/PaaS/SaaS, SLA, költségek",
+      "title": "A felhőinfrastruktúra leírása; Az IaaS, PaaS és SaaS megkülönböztetése; Felhőalapú számítástechnika típusai közötti különbségek bemutatása (nyilvános, privát, helyhez kötött, hibrid); A felhőkörnyezet megbízhatóságának, rendelkezésre állásának, skálázhatóságának ismertetése; A felhős alkalmazások és rendszerek költségeinek bemutatása, elemzése; A felhős környezetben a rendelkezésre állási mérőszámok ismertetése",
+      "plannedDay": "2026-12-28",
+      "lineStart": 1574,
+      "lineEnd": 1718,
+      "approxWords": 2322,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G1.1",
+          "title": "A felhő fogalma és jellemzői",
+          "lineStart": 1577,
+          "lineEnd": 1583,
+          "approxWords": 106,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G1.2",
+          "title": "A felhőinfrastruktúra felépítése",
+          "lineStart": 1584,
+          "lineEnd": 1595,
+          "approxWords": 352,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G1.3",
+          "title": "Szolgáltatási modellek: IaaS, PaaS, SaaS",
+          "lineStart": 1596,
+          "lineEnd": 1618,
+          "approxWords": 283,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G1.4",
+          "title": "Telepítési modellek",
+          "lineStart": 1619,
+          "lineEnd": 1627,
+          "approxWords": 159,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G1.5",
+          "title": "Megbízhatóság, rendelkezésre állás, skálázhatóság",
+          "lineStart": 1628,
+          "lineEnd": 1637,
+          "approxWords": 205,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G1.6",
+          "title": "Rendelkezésre állási és SLA-mérőszámok",
+          "lineStart": 1638,
+          "lineEnd": 1664,
+          "approxWords": 343,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G1.7",
+          "title": "A felhős rendszerek költségei",
+          "lineStart": 1665,
+          "lineEnd": 1718,
+          "approxWords": 830,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "part": "Gyakorlati",
+      "number": 2,
+      "shortTitle": "Felhő megvalósítás, virtualizáció, DR, biztonság",
+      "title": "A nyilvános, a privát és a hibrid felhőalapú alkalmazások megvalósítása közötti különbségek áttekintése; Virtuális környezet létrehozása (virtuális gépek, virtuális hálózat, adattárolás); A működési költségek kezelése; A lehetséges kockázatok és katasztrófaforgatókönyvek azonosítása; Helyszíni és külső biztonsági mentési stratégia kialakítása; A felhőalapú rendszerek felügyelete; A felhőbiztonság kezelése",
+      "plannedDay": "2026-12-29",
+      "lineStart": 1719,
+      "lineEnd": 1865,
+      "approxWords": 2152,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G2.1",
+          "title": "Megvalósítás nyilvános, privát és hibrid felhőben",
+          "lineStart": 1722,
+          "lineEnd": 1729,
+          "approxWords": 216,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G2.2",
+          "title": "Virtuális környezet létrehozása",
+          "lineStart": 1730,
+          "lineEnd": 1745,
+          "approxWords": 223,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G2.3",
+          "title": "A működési költségek kezelése",
+          "lineStart": 1746,
+          "lineEnd": 1760,
+          "approxWords": 104,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G2.4",
+          "title": "Kockázatok és katasztrófaforgatókönyvek",
+          "lineStart": 1761,
+          "lineEnd": 1788,
+          "approxWords": 409,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G2.5",
+          "title": "Helyszíni és külső biztonsági mentési stratégia",
+          "lineStart": 1789,
+          "lineEnd": 1798,
+          "approxWords": 278,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G2.6",
+          "title": "A felhőalapú rendszerek felügyelete",
+          "lineStart": 1799,
+          "lineEnd": 1807,
+          "approxWords": 151,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G2.7",
+          "title": "A felhőbiztonság kezelése",
+          "lineStart": 1808,
+          "lineEnd": 1865,
+          "approxWords": 725,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "part": "Gyakorlati",
+      "number": 3,
+      "shortTitle": "Adatvizualizáció alapjai",
+      "title": "Az adatvizualizáció alapvető fogalmai, kialakulásának története, a vizuális érzékelés szerepe; Adatabsztrakció, adattípusok, az adatok előkészítése a vizualizációhoz; Feladatok és célok, feladatabsztrakció; A vizualizáció tervezési folyamata; Kategorikus, numerikus, ordinális, időben változó és geográfiai adatok megjelenítési lehetőségei; Fák, gráfok és hálózatok vizualizációja; Interakció, skálázhatóság, animáció, színek",
+      "plannedDay": "2026-12-31",
+      "lineStart": 1866,
+      "lineEnd": 2049,
+      "approxWords": 1971,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G3.1",
+          "title": "Alapfogalmak, történet, vizuális érzékelés",
+          "lineStart": 1869,
+          "lineEnd": 1894,
+          "approxWords": 206,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G3.2",
+          "title": "Adatabsztrakció, adattípusok, előkészítés",
+          "lineStart": 1895,
+          "lineEnd": 1909,
+          "approxWords": 223,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G3.3",
+          "title": "Feladatabsztrakció",
+          "lineStart": 1910,
+          "lineEnd": 1921,
+          "approxWords": 88,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G3.4",
+          "title": "A vizualizáció tervezési folyamata",
+          "lineStart": 1922,
+          "lineEnd": 1950,
+          "approxWords": 421,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G3.5",
+          "title": "Megjelenítés adattípusonként",
+          "lineStart": 1951,
+          "lineEnd": 1964,
+          "approxWords": 111,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G3.6",
+          "title": "Fák, gráfok és hálózatok vizualizációja",
+          "lineStart": 1965,
+          "lineEnd": 1980,
+          "approxWords": 137,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G3.7",
+          "title": "Interakció, skálázhatóság, animáció, színek",
+          "lineStart": 1981,
+          "lineEnd": 2049,
+          "approxWords": 740,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "part": "Gyakorlati",
+      "number": 4,
+      "shortTitle": "Nagy adat viz., dim.csökk., EDA, dashboard",
+      "title": "Nagy mennyiségű adat megjelenítési lehetőségei; Dimenziócsökkentési technikák; A vizualizáció fontossága a feltáró adatelemzésben; Dashboard készítése; Storytelling; Az adatvizualizációt segítő korszerű függvénykönyvtárak és szoftverek",
+      "plannedDay": "2027-01-01",
+      "lineStart": 2050,
+      "lineEnd": 2195,
+      "approxWords": 1750,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G4.1",
+          "title": "Nagy mennyiségű adat megjelenítése",
+          "lineStart": 2053,
+          "lineEnd": 2065,
+          "approxWords": 154,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G4.2",
+          "title": "Dimenziócsökkentési technikák",
+          "lineStart": 2066,
+          "lineEnd": 2092,
+          "approxWords": 412,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G4.3",
+          "title": "A vizualizáció a feltáró adatelemzésben",
+          "lineStart": 2093,
+          "lineEnd": 2106,
+          "approxWords": 212,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G4.4",
+          "title": "Dashboard készítése",
+          "lineStart": 2107,
+          "lineEnd": 2124,
+          "approxWords": 142,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G4.5",
+          "title": "Storytelling",
+          "lineStart": 2125,
+          "lineEnd": 2140,
+          "approxWords": 233,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G4.6",
+          "title": "Korszerű függvénykönyvtárak és szoftverek",
+          "lineStart": 2141,
+          "lineEnd": 2195,
+          "approxWords": 573,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "part": "Gyakorlati",
+      "number": 5,
+      "shortTitle": "Adatvédelem, GDPR, ePrivacy",
+      "title": "Az adatvédelem elmélete és fejlődése az európai jogi kultúrában; A személyes adatok köre; Adatkezelők és adatfeldolgozók; A GDPR alapelvei; Az adatalany jogai; Adatvédelmi incidens, jelentési kötelezettség, vizsgálat, a nemzeti adatvédelmi hatóságok szerepe; A személyes adatok védelméhez fűződő jog megsértésének jogkövetkezményei; ePrivacy az Európai Unióban",
+      "plannedDay": "2027-01-02",
+      "lineStart": 2196,
+      "lineEnd": 2500,
+      "approxWords": 7304,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G5.1",
+          "title": "Az adatvédelem elmélete és fejlődése",
+          "lineStart": 2201,
+          "lineEnd": 2259,
+          "approxWords": 1000,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.2",
+          "title": "A személyes adatok köre",
+          "lineStart": 2260,
+          "lineEnd": 2281,
+          "approxWords": 770,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.3",
+          "title": "Adatkezelők és adatfeldolgozók",
+          "lineStart": 2282,
+          "lineEnd": 2314,
+          "approxWords": 867,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.4",
+          "title": "A GDPR alapelvei és jogalapjai",
+          "lineStart": 2315,
+          "lineEnd": 2348,
+          "approxWords": 671,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.5",
+          "title": "Az érintett (adatalany) jogai",
+          "lineStart": 2349,
+          "lineEnd": 2371,
+          "approxWords": 812,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.6",
+          "title": "Adatvédelmi incidens, bejelentés, vizsgálat, a hatóságok szerepe",
+          "lineStart": 2372,
+          "lineEnd": 2401,
+          "approxWords": 836,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.7",
+          "title": "A személyes adatok védelméhez fűződő jog megsértésének jogkövetkezményei",
+          "lineStart": 2402,
+          "lineEnd": 2420,
+          "approxWords": 659,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G5.8",
+          "title": "ePrivacy az Európai Unióban",
+          "lineStart": 2421,
+          "lineEnd": 2500,
+          "approxWords": 1579,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "part": "Gyakorlati",
+      "number": 6,
+      "shortTitle": "Etika, Infotv., EUB, Big Data, IoT",
+      "title": "Az etikai kódexek szerepe az adatvédelemben; Az információszabadság és a közérdekű adatok nyilvánossága; Az EUB adatvédelemhez kapcsolódó esetjoga; Az adatvédelem és az etika összefüggései; Big Data: etikai és jogi kérdések; IoT: etikai és jogi kérdések",
+      "plannedDay": "2027-01-04",
+      "lineStart": 2501,
+      "lineEnd": 2735,
+      "approxWords": 4768,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G6.1",
+          "title": "Az etikai kódexek szerepe az adatvédelemben",
+          "lineStart": 2504,
+          "lineEnd": 2543,
+          "approxWords": 651,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G6.2",
+          "title": "Az információszabadság és a közérdekű adatok nyilvánossága",
+          "lineStart": 2544,
+          "lineEnd": 2566,
+          "approxWords": 717,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G6.3",
+          "title": "Az EUB adatvédelemhez kapcsolódó esetjoga",
+          "lineStart": 2567,
+          "lineEnd": 2607,
+          "approxWords": 948,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G6.4",
+          "title": "Az adatvédelem és az etika összefüggései",
+          "lineStart": 2608,
+          "lineEnd": 2634,
+          "approxWords": 570,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G6.5",
+          "title": "Big Data: etikai és jogi kérdések",
+          "lineStart": 2635,
+          "lineEnd": 2663,
+          "approxWords": 599,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G6.6",
+          "title": "IoT: etikai és jogi kérdések",
+          "lineStart": 2664,
+          "lineEnd": 2735,
+          "approxWords": 1247,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    },
+    {
+      "id": "G7",
+      "part": "Gyakorlati",
+      "number": 7,
+      "shortTitle": "MI-könyvtárak és kernel futtatókörnyezetek",
+      "title": "Mesterséges intelligencia (MI) programozásához kapcsolódó függvénykönyvtárak; Kernel szintű futtató és fordító környezetek; Elterjedtebb függvénykönyvtárak, eszközök (scikit-learn, NumPy, SciPy, pandas, Jupyter, Matplotlib, Dataflow, Keras, TensorFlow)",
+      "plannedDay": "2026-12-30",
+      "lineStart": 2736,
+      "lineEnd": 2918,
+      "approxWords": 2021,
+      "status": "unseen",
+      "confidence": 0,
+      "recallAttempts": 0,
+      "oralScore": null,
+      "lastReviewed": null,
+      "nextDue": null,
+      "notes": "",
+      "subtopics": [
+        {
+          "id": "G7.1",
+          "title": "Az MI-programozás ökoszisztémája",
+          "lineStart": 2739,
+          "lineEnd": 2778,
+          "approxWords": 329,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.2",
+          "title": "Kernel szintű futtató és fordító környezetek",
+          "lineStart": 2779,
+          "lineEnd": 2815,
+          "approxWords": 538,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.3",
+          "title": "NumPy és SciPy",
+          "lineStart": 2816,
+          "lineEnd": 2828,
+          "approxWords": 158,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.4",
+          "title": "pandas, Matplotlib, Jupyter",
+          "lineStart": 2829,
+          "lineEnd": 2845,
+          "approxWords": 202,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.5",
+          "title": "scikit-learn",
+          "lineStart": 2846,
+          "lineEnd": 2854,
+          "approxWords": 103,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.6",
+          "title": "TensorFlow és Keras",
+          "lineStart": 2855,
+          "lineEnd": 2874,
+          "approxWords": 135,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.7",
+          "title": "Dataflow",
+          "lineStart": 2875,
+          "lineEnd": 2882,
+          "approxWords": 107,
+          "status": "unseen",
+          "lastReviewed": null
+        },
+        {
+          "id": "G7.8",
+          "title": "Tipikus munkafolyamat",
+          "lineStart": 2883,
+          "lineEnd": 2918,
+          "approxWords": 424,
+          "status": "unseen",
+          "lastReviewed": null
+        }
+      ]
+    }
+  ],
+  "cardStates": {},
+  "history": []
+}

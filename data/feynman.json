@@ -1,0 +1,181 @@
+{
+  "E1": {
+    "checklist": [
+      "CIA hármas (bizalmasság, sértetlenség, rendelkezésre állás) + bővítések (hitelesség, letagadhatatlanság, elszámoltathatóság).",
+      "Kockázat = valószínűség × hatás (koncepcionális modell), fenyegetés vs. sebezhetőség vs. vagyon.",
+      "Kártékony programok (vírus, féreg, trójai, ransomware + kettős zsarolás, rootkit, spyware) és fő támadások (phishing, DoS/DDoS, SQLi, XSS típusok, CSRF, buffer overflow).",
+      "DAC / MAC (BLP vs. Biba) / RBAC / ABAC / CBAC különbségei és gyengeségei.",
+      "Elosztott hozzáférés-szabályozás: Kerberos jegyek (AS vs. TGS), SAML, OAuth 2.0 (scope, PKCE), OIDC, SOP/CORS."
+    ],
+    "traps": [
+      "Miért nem véd az offline mentés önmagában modern zsarolóvírus ellen? (Kettős/hármas zsarolás: adatszivárgás!)",
+      "Mi a BLP fő gyengesége integritás szempontjából? (Vakírás felfelé: no write up nem akadályozza a szemét beírását!)",
+      "Melyik a mai státusza a Java SecurityManager-nek? (Java 17 deprecated, Java 24 véglegesen letiltva.)"
+    ]
+  },
+  "E2": {
+    "checklist": [
+      "3(+2) hitelesítési faktor + jelszótárolás (sózott, lassú hash: Argon2/bcrypt) + MFA/TOTP vs. HOTP vs. FIDO2/WebAuthn.",
+      "Elosztott hitelesítés: Kerberos menete, JWT (JWS vs. JWE, RS256 vs. HS256 csapda), OAuth 2.0 + PKCE + OIDC, magyar KAÜ/DÁP.",
+      "Nyomonkövethetőség (audit, syslog over TLS, hash-lánc lehorgonyzása) + incidenskezelés (NIST 4 fázis vs. SANS 6 lépés, base-rate fallacy).",
+      "MAPE-K kör (Monitor, Analyze, Plan, Execute + Knowledge) és szerepe a SOC/SIEM/SOAR rendszerekben.",
+      "Szabványok/rendeletek: GDPR (32/33/34. cikk!), NIS2 (Kiberbiztonsági tv. — alapvető vs. fontos!), DORA, CRA, ISO 27001/27002:2022."
+    ],
+    "traps": [
+      "Mi a GDPR 34. cikk határideje? (Indokolatlan késedelem nélkül — a 72 óra a hatósági bejelentés, 33. cikk!)",
+      "Él-e még az e-személyi eSign funkciója? (2024. szept. 1-től nem igényelhető, 2026. aug. 31-én megszűnt → DÁP eAláírás; QSCD.)",
+      "Mi a különbség a NIS2 alapvető és fontos szervezeti bírságplafonja között? (10M EUR/2% vs. 7M EUR/1,4%.)"
+    ]
+  },
+  "E3": {
+    "checklist": [
+      "Felügyelt vs. nem felügyelt tanulás; lineáris regresszió költségfüggvénye és konvexitási feltétele (teljes oszloprangú X!).",
+      "Batch / SGD / mini-batch gradiens csökkenés + leírók normálása (min–max vs. standardizálás) vs. normál egyenlet kompromisszuma.",
+      "Logisztikus regresszió, log-veszteség, OvA vs. softmax + kategorikus kereszt-entrópia (ne keverd a multi-label szigmoid CE-vel!).",
+      "Alul- és túltanulás, L2 (ridge) vs. L1 (lasso) vs. Elastic Net — bias (θ₀) miért nem regularizált?",
+      "Neurális hálók, backpropagation dimenzióhelyes képlete (bias-elem elhagyása!) és numerikus gradiensellenőrzés (O(ε²))."
+    ],
+    "traps": [
+      "Miért baj, ha a backpropnál a ReLU/tanh deriválttal való szorzás előtt nem dobod el a bias-sort/elemet?",
+      "Mikor van egyetlen globális minimuma a lineáris regresszió MSE költségének? (Csak ha X teljes oszloprangú!)",
+      "Miben különbözik a softmax kimenet a K független szigmoid kimenettől?"
+    ]
+  },
+  "E4": {
+    "checklist": [
+      "Train / Validation / Test felbontás szerepei (miért nem hangolunk teszthalmazon?), K-fold CV.",
+      "Bias–variance diagnosztika és tanulási görbék (mikor segít több adat, mikor több jellemző / kisebb λ?).",
+      "Kiegyenlítetlen osztályok: konfúziós mátrix, precision, recall, F1, PR-AUC vs. ROC-AUC.",
+      "SVM lágy margó (ξᵢ ≥ 0), hinge loss (cost₀/cost₁), duális feladat és kerneltrükk (Mercer-feltétel, RBF γ).",
+      "K-means (könyök, sziluett), PCA röviden, anomáliadetektálás (Gauss, mikor nem elég), ajánlók (content vs. CF), Map-Reduce (Amdahl-korlát)."
+    ],
+    "traps": [
+      "Miért nem jó az accuracy 99,5%-ban negatív osztálynál?",
+      "Hogyan indoklod az SVM duális alakjából, hogy nem kell expliciten kiszámolni φ(x)-et?",
+      "Mit kezel az átlagra normálás a kollaboratív szűrésnél: az új felhasználót vagy az új terméket?"
+    ]
+  },
+  "E5": {
+    "checklist": [
+      "Feltétel nélküli (FONC/SONC/SOSC, Sylvester-korlát) és feltételes szélsőérték (Lagrange, KKT, LICQ, komplementaritás).",
+      "Vonalmenti keresés (Armijo, Wolfe, erős Wolfe), gradiens módszer konvergenciája (κ = L/μ), Momentum/RMSProp/Adam.",
+      "Newton-módszer (lokális négyzetes, affin invariancia, indefinit Hesse gond) vs. Trust Region (dogleg esetszétválasztás!).",
+      "Kvázi-Newton (BFGS szelőegyenlet, L-BFGS) és Konjugált gradiens (lineáris SPD + nemlineáris FR/PR).",
+      "Legkisebb négyzetek (Gauss–Newton, Levenberg–Marquardt) és sztochasztikus optimalizálás (Robbins–Monro, simulated annealing)."
+    ],
+    "traps": [
+      "Miért nem elég a nemnegatív bal felső sarokaldetermináns a pozitív szemidefinitséghez? (Ellenpélda: diag(0, -1)!)",
+      "Powell doglegben mi a lépés, ha ||p^U|| ≥ Δₖ? (Skálázott Cauchy-pont: -(Δₖ/||g||)g.)",
+      "Mi a konjugált gradiens valódi lépésköltsége sűrű vs. ritka mátrixnál?"
+    ]
+  },
+  "E6": {
+    "checklist": [
+      "Többdimenziós minta (X̄, Sₙ, R), Mahalanobis-távolság (d² vs. d!), többdimenziós normális sűrűség, feltételes eloszlás, Hotelling T².",
+      "PCA (spektrálfelbontás, varianciaarány, scree/Kaiser 1960) vs. Faktoranalízis (Σ = ΛΛᵀ + Ψ, szabadsági fok, Varimax, Heywood).",
+      "Kanonikus korrelációanalízis (CCA): R mátrix, Σₓₓ/Σᵧᵧ ≻ 0 feltétel, λⱼ=0 degenerált eset.",
+      "Osztályozás: ML vs. Bayes, ECM, LDA (közös Σ → lineáris határ) vs. QDA (különböző Σₖ → kvadratikus), k-NN (döntetlen).",
+      "Többdimenziós skálázás (Torgerson klasszikus MDS, PCA-dualitás, nemmetrikus Stress-1)."
+    ],
+    "traps": [
+      "Mi a különbség a PCA (1/m vs. 1/(n-1)) kovarianciamátrix osztójában — változnak-e a főirányok?",
+      "Mikor esik egybe az LDA döntési határa a logisztikus regresszióéval, és mi Efron kb. 70%-os hatékonysági eredménye?",
+      "Miért lehet degenerált a CCA korrelációszámítás, ha r ≠ s?"
+    ]
+  },
+  "G1": {
+    "checklist": [
+      "NIST 5 alapjellemző, felhőrétegek (fizikai, virtualizáció, vezérlősík, objektum/blokk/fájltár).",
+      "IaaS vs. PaaS vs. SaaS (megosztott felelősségi modell + konkrét példák mindháromból).",
+      "Telepítési modellek: nyilvános, privát, helyhez kötött (on-prem), hibrid (+ közösségi).",
+      "Megbízhatóság, rendelkezésre állás (A = MTTF/(MTTF+MTTR) vs. elterjedt MTBF-alak!), vertikális vs. horizontális skálázhatóság.",
+      "SLA kilencesek (éves ÉS havi kiesés!), MTTR/RTO/RPO, költségmodellek (CapEx vs. OpEx, on-demand/reserved/spot/egress)."
+    ],
+    "traps": [
+      "Mennyi a 99,9%-os rendelkezésre állás megengedett havi kiesése? (~43,8 perc/hó; éves: 8,76 óra.)",
+      "Miért pontatlan szigorúan a MTBF/(MTBF+MTTR) képlet? (MTBF = MTTF + MTTR!)",
+      "Melyik a tipikus rejtett felhős költség? (Egress / kimenő adatforgalom, kihasználatlan erőforrások.)"
+    ]
+  },
+  "G2": {
+    "checklist": [
+      "Nyilvános / privát / hibrid megvalósítás különbségei (hálózat, lock-in, költség, szabályozási megfelelés).",
+      "Virtuális környezet: VM/konténer/serverless, VPC/VNet (public/private subnet, IGW, NAT, Security Group vs. állapotmentes NACL!).",
+      "Működési költségek kezelése (FinOps: rightsizing, auto-scaling, címkézés, budget/alerts, reserved/spot).",
+      "Kockázatok és katasztrófaforgatókönyvek (DR stratégiák: backup&restore → pilot light → warm standby → multi-site active-active, RTO/RPO).",
+      "3-2-1(-1-0) backup stratégia, megfigyelhetőség (logs, metrics, traces), felhőbiztonság (IAM, KMS, CSPM, NIS2/2024. évi LXIX. tv.)."
+    ],
+    "traps": [
+      "Mi a különbség az AWS Security Group és a Network ACL között? (SG: állapottartó, példányszint; NACL: állapotmentes, alhálózatszint!)",
+      "Mit jelent a 3-2-1 backup szabály?"
+    ]
+  },
+  "G3": {
+    "checklist": [
+      "Történeti mérföldkövek (Playfair, Snow, Nightingale, Minard, Tukey, Tufte, Cleveland–McGill, Shneiderman-mantra).",
+      "Preattentív feldolgozás, Gestalt-elvek, Stevens hatványtörvénye (β < 1 területre/térfogatra).",
+      "Adatabsztrakció (tidy data, adattípusok: nominális/ordinális/kvantitatív) + feladatabsztrakció (Munzner: analyze/search/query).",
+      "Tervezési folyamat (4 szintű Munzner nested model) és vizuális csatornák pontossági rangsora.",
+      "Diagramválasztás adattípusonként (kloropléth ≠ kartogram!), fák/gráfok (node-link vs. treemap vs. szomszédsági mátrix), színskálák és skálázhatóság."
+    ],
+    "traps": [
+      "Mi a különbség a choropleth (kloropléth) és a cartogram (kartogram) között?",
+      "Miért nem szabad abszolút esetszámot ábrázolni kloropléth térképen? (Népsűrűség-torzítás → arányszám kell!)",
+      "Melyik színskála való kvantitatív vs. előjeles eltérés vs. kategória adathoz? (Szekvenciális / divergens / kategorikus; viridis > jet.)"
+    ]
+  },
+  "G4": {
+    "checklist": [
+      "Nagy adat vizualizáció: overplotting elleni eszközök (aggregáció, hexbin, minta, alfa, WebGL, Datashader).",
+      "Dimenziócsökkentés vizualizációhoz: PCA vs. t-SNE vs. UMAP (lokális vs. globális szerkezet, perplexity/n_neighbors, nem-lineáris).",
+      "EDA szerepe: Anscombe kvartett (x̄=9, ȳ=7.5, r≈0.816), dobozdiagram (1,5·IQR), korreláció vs. okság.",
+      "Dashboard tervezés (stratégiai/taktikai/operatív, F/Z elrendezés, vizuális hierarchia, KPI + kontextus).",
+      "Storytelling (Knaflic: kontextus → megfelelő ábra → zajcsökkentés → fókusz → cselekvés) + modern eszközök (Matplotlib/Seaborn/Plotly/Altair/Bokeh/D3/BI)."
+    ],
+    "traps": [
+      "Miért veszélyes a t-SNE klaszterek közti távolságát vagy méretét értelmezni?",
+      "Miért nem használható közvetlenül új adatra (`transform()`) a scikit-learn TSNE?"
+    ]
+  },
+  "G5": {
+    "checklist": [
+      "Európai adatvédelem fejlődése (1970 Hessen, 1981 Egyezmény, 1995/46/EK, 2016 GDPR — alkalmazandó 2018. máj. 25.).",
+      "Személyes adat, álnevesítés vs. anonimizálás (EDPS v. SRB C-413/23 P kontextus), különleges és bűnügyi adatok.",
+      "Adatkezelő vs. közös adatkezelő vs. adatfeldolgozó (28. cikk szerződés), DPO, nemzetközi adattovábbítás (SCC, DPF).",
+      "GDPR 7 alapelv (5. cikk) + 6 jogalap (6. cikk) + érintetti jogok (12–22. cikk, 1 hónapos határidő).",
+      "Incidenskezelés (33. cikk 72 óra vs. 34. cikk!), NAIH szerepe, bírságok (83(4) vs. (5)), Btk. 219. §, ePrivacy + 2025–2026 digitális omnibusz."
+    ],
+    "traps": [
+      "Mi a Btk. 219. § pontos címe és büntetési tétele hivatalos személyként? (Személyes adattal visszaélés; alapeset 1 év, különleges/bűnügyi 2 év, hivatalos személy/közmegbízatás 3 év!)",
+      "Mely cikkek esnek a 10M/2% és melyek a 20M/4% bírságsávba?",
+      "Mi lett az ePrivacy-rendelettel 2025-ben, és hol tart a digitális omnibusz?"
+    ]
+  },
+  "G6": {
+    "checklist": [
+      "Etikai kódexek szerepe (soft law, önszabályozás, GDPR 40. cikk magatartási kódexek, tanúsítás 42. cikk).",
+      "Információszabadság és közérdekű adatok (Infotv. 2011. évi CXII. tv., 15+15 nap, döntés-előkészítő 10 év, közpénz vs. üzleti titok).",
+      "Fő EUB-ítéletek (Google Spain, Schrems I & II, Lindqvist, Breyer, Fashion ID, Meta/Bundeskartellamt, stb.).",
+      "Jog vs. etika (miért nem elég a puszta GDPR-megfelelőség — adatminimalizálás vs. fairness/magyarázhatóság).",
+      "Big Data (5V vs. GDPR alapelvek, AI Act + (EU) 2026/1744) és IoT (Data Act, RED, CRA, PLD (EU) 2024/2853 — alkalmazandó 2026. dec. 9.!)."
+    ],
+    "traps": [
+      "Hány nap a közérdekű adatigénylés határideje (és hányszor hosszabbítható)? (15 nap + max. 15 nap.)",
+      "Miért különleges a 2026. december 9-i dátum IoT-eszközöknél? (Új termékfelelősségi irányelv, (EU) 2024/2853 alkalmazandó!)"
+    ]
+  },
+  "G7": {
+    "checklist": [
+      "MI ökoszisztéma rétegei: hardver → CUDA/ROCm/XLA → C++/C kernel → Python API → ML/DL keretrendszer → MLOps/notebook.",
+      "A „kernel” 3 jelentése: OS kernel, GPU/compute kernel (CUDA/Triton), Jupyter kernel.",
+      "Fordító-/futtatókörnyezetek: Numba, Cython, XLA, TorchInductor, ONNX Runtime, TensorRT, LiteRT.",
+      "Kulcskönyvtárak: NumPy, SciPy, pandas (3.0 CoW + str!), Matplotlib (fig/ax OOP), Jupyter, scikit-learn (Pipeline/adatszivárgás ellen!), TF, Keras 3, Dataflow/Beam.",
+      "Tipikus end-to-end munkafolyamat adatelőkészítéstől telepítésig."
+    ],
+    "traps": [
+      "Mi a két legnagyobb újdonság a pandas 3.0-ban (2026. jan.)? (Kötelező Copy-on-Write + default str dtype PyArrow háttérrel.)",
+      "Mi a különbség a scikit-learn fit_transform(X_train) és transform(X_test) között? (Adatszivárgás elkerülése!)",
+      "Melyik backendeket támogatja a Keras 3? (TensorFlow, JAX, PyTorch + OpenVINO inferenciára.)"
+    ]
+  }
+}

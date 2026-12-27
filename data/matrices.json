@@ -1,0 +1,98 @@
+{
+  "matrices": [
+    {
+      "id": "access-control",
+      "title": "Hozzáférés-szabályozási modellek (E1)",
+      "topics": ["E1"],
+      "columns": ["Modell", "Ki dönt / alapja", "Dinamikus?", "Fő erősség", "Fő gyengeség / példa"],
+      "rows": [
+        ["DAC", "Adattulajdonos (ACL / képességlista)", "Nem", "Rugalmas, egyszerű", "Trójai faló továbbadhatja a jogot (Linux rwx)"],
+        ["MAC", "Rendszerszabályzat, címkék (szint + kategória)", "Nem", "Központi, kikerülhetetlen (BLP/Biba)", "Merev, adminisztrációs teher (SELinux, katonai)"],
+        ["RBAC", "Szerepkör (felhasználó → szerep → jog)", "Részben", "Skálázható vállalati modell, SoD", "Szerepkör-robbanás finom feltételeknél"],
+        ["ABAC", "Attribútumok (alany, erőforrás, művelet, környezet)", "Igen", "Nagyon finomszemcsés, környezetérzékeny", "Szabályzat-karbantartás és tesztelés bonyolult (XACML)"],
+        ["CBAC", "Kód eredete/aláírója (vagy kontextus / capability)", "Részben", "Confused deputy védelem, elszigetelés", "Java SecurityManager (Java 24-ben letiltva) / .NET CAS már történeti"]
+      ]
+    },
+    {
+      "id": "auth-protocols",
+      "title": "Elosztott hitelesítési és autorizációs protokollok (E1/E2)",
+      "topics": ["E1", "E2"],
+      "columns": ["Protokoll", "Fő cél", "Kriptográfia / Formátum", "Tipikus használat"],
+      "rows": [
+        ["Kerberos", "SSO + kölcsönös hitelesítés", "Szimmetrikus (KDC: AS + TGS jegyek)", "Vállalati belső hálózat (Active Directory)"],
+        ["SAML 2.0", "Federált hitelesítés (SSO)", "XML, digitális aláírás (IdP → SP)", "Egyetemi/vállalati webes SSO (eduroam/eduID)"],
+        ["OAuth 2.0", "Delegált jogosultságkezelés (autorizáció)", "Bearer/JWT access token (+ PKCE)", "API-hozzáférés („Bejelentkezés Google-lel” engedélyezése)"],
+        ["OIDC", "Hitelesítés OAuth 2.0 felett", "JWT ID token (JWS/JWE)", "Modern web/mobil bejelentkezés"]
+      ]
+    },
+    {
+      "id": "dim-reduction-stats",
+      "title": "PCA vs. Faktoranalízis vs. CCA vs. MDS (E6 / G4)",
+      "topics": ["E6", "G4"],
+      "columns": ["Módszer", "Célfüggvény / kérdés", "Bemenet", "Skálainvariáns?", "Kulcsfeltevés / korlát"],
+      "rows": [
+        ["PCA", "Max. megőrzött összvariancia (ortogonális irányok)", "1 adatmátrix X", "Nem (R-ből számítva igen)", "Lineáris, zajmodellt nem különít el; felügyeletlen"],
+        ["FA", "Kovariancia magyarázata látens közös faktorokkal", "1 adatmátrix X", "Igen (tipikusan R-ből)", "Σ = ΛΛᵀ + Ψ; forgatható (Varimax); Heywood-eset"],
+        ["CCA", "Két változócsoport közti max. korreláció", "2 változócsoport (X, Y)", "Igen", "Lineáris; Σₓₓ, Σᵧᵧ ≻ 0 szükséges"],
+        ["MDS", "Távolságok/hasonlóságok megőrzése alacsony dim.-ben", "Távolságmátrix D", "Függ a metrikától", "Klasszikus (Torgerson) Euklideszre ≈ PCA; nemmetrikus: Stress-1"]
+      ]
+    },
+    {
+      "id": "cloud-models",
+      "title": "IaaS vs. PaaS vs. SaaS – megosztott felelősség (G1)",
+      "topics": ["G1"],
+      "columns": ["Réteg", "Helyszíni (On-prem)", "IaaS", "PaaS", "SaaS"],
+      "rows": [
+        ["Adatok & hozzáférés", "Ügyfél", "Ügyfél", "Ügyfél", "Ügyfél"],
+        ["Alkalmazás & futtatóközeg", "Ügyfél", "Ügyfél", "Ügyfél (alkalmazás) / Szolg. (runtime)", "Szolgáltató"],
+        ["Operációs rendszer", "Ügyfél", "Ügyfél", "Szolgáltató", "Szolgáltató"],
+        ["Virtualizáció / szerver / tár / hálózat", "Ügyfél", "Szolgáltató", "Szolgáltató", "Szolgáltató"],
+        ["Példa", "Saját adatközpont", "AWS EC2, Azure VM", "App Engine, Heroku, Azure App Service", "Gmail, M365, Google Workspace"]
+      ]
+    },
+    {
+      "id": "gdpr-fines",
+      "title": "GDPR bírságsávok és főbb határidők (E2 / G5)",
+      "topics": ["E2", "G5"],
+      "columns": ["Kategória / kötelezettség", "Cikk", "Limit / határidő", "Megjegyzés"],
+      "rows": [
+        ["Alacsonyabb bírságsáv", "83. cikk (4)", "10M EUR vagy 2% globális árbevétel", "Pl. 8. (gyermek), 25. (privacy by design), 32. (biztonság), 33. (incidensbejelentés)"],
+        ["Magasabb bírságsáv", "83. cikk (5)–(6)", "20M EUR vagy 4% globális árbevétel", "Pl. 5–7. (alapelvek, jogalap), 9. (különleges), 12–22. (jogok), 44–49. (harmadik ország)"],
+        ["Adatvédelmi incidens – hatóság", "33. cikk", "Indokolatlan késedelem nélkül, max. 72 óra", "Ha kockázattal jár a jogokra/szabadságokra"],
+        ["Adatvédelmi incidens – érintett", "34. cikk", "Indokolatlan késedelem nélkül (NEM 72 óra!)", "Csak ha valószínűsíthetően MAGAS kockázatú"],
+        ["Érintetti kérelem válaszidő", "12. cikk (3)", "1 hónap (+2 hónap összetettségnél)", "Tájékoztatni kell a hosszabbításról"],
+        ["NIS2 (Kiberbiztonsági tv.)", "EU 2022/2555", "24 óra / 72 óra / 1 hónap", "Alapvető: 10M EUR / 2%; fontos: 7M EUR / 1,4%"]
+      ]
+    },
+    {
+      "id": "optim-methods",
+      "title": "Optimalizálási módszerek összehasonlítása (E5)",
+      "topics": ["E5"],
+      "columns": ["Módszer", "Szükséges info", "Konvergencia (sima)", "Lépésköltség", "Mikor jó?"],
+      "rows": [
+        ["Gradiens módszer", "∇f", "Lineáris (rossz κ-nál lassú)", "O(n) + 1 ∇f", "Nagy dimenzió, olcsó gradiens"],
+        ["Newton-módszer", "∇f, ∇²f", "Lokálisan négyzetes", "O(n³) (lineáris r. megoldás)", "Kis-közepes n, jó indulópont"],
+        ["Kvázi-Newton (BFGS / L-BFGS)", "∇f (+ múltbeli s, y)", "Szuperlineáris", "O(n²) / O(mn)", "Közepes–nagy sima feladatok"],
+        ["Konjugált gradiens (CG)", "∇f (ill. Av)", "Kvadratikusra ≤ n lépés", "O(n) + 1 Av szorzat", "Nagy, ritka SPD rendszerek"],
+        ["Trust Region (pl. dogleg)", "∇f, ∇²f vagy közelítés", "Globálisan robusztus", "Alfeladat / O(n³)", "Indefinit Hesse, nemkonvex"],
+        ["SGD / Adam", "Zajos mini-batch ∇f", "Sztochasztikus (csökkenő η)", "O(b·d)", "Mély tanulás, óriási adathalmaz"]
+      ]
+    },
+    {
+      "id": "ai-libs",
+      "title": "MI programozási ökoszisztéma (G7)",
+      "topics": ["G7"],
+      "columns": ["Eszköz / könyvtár", "Fő szerep", "Adatszerkezet / paradigma", "Kulcsjellemző (2026)"],
+      "rows": [
+        ["NumPy", "Vektorizált numerikus számítás", "ndarray (homogén C-memória)", "Broadcasting, BLAS/LAPACK háttér"],
+        ["SciPy", "Tudományos algoritmusok", "NumPy-ra épül", "Optimalizálás, lineáris algebra, stat., integrálás"],
+        ["pandas", "Táblázatos adatfeldolgozás", "Series / DataFrame", "pandas 3.0 (2026): kötelező CoW, default str (PyArrow)"],
+        ["Matplotlib", "Alapvizualizáció", "OOP (fig, ax) + pyplot", "Kiadványminőségű statikus + bővíthető"],
+        ["scikit-learn", "Klasszikus gépi tanulás", "Estimator / Transformer / Pipeline", "Egységes fit/predict/transform API"],
+        ["TensorFlow / LiteRT", "Mély tanulás + deployment", "Számítási gráf, tf.data", "SavedModel, Serving, LiteRT (volt TF Lite), TF.js"],
+        ["Keras 3", "Magas szintű DL API", "Sequential / Functional / Subclass", "Multi-backend: TF, JAX, PyTorch (+ OpenVINO inferencia)"],
+        ["Dataflow / Beam", "Skálázható adatfolyam-feldolgozás", "Batch + streaming DAG", "Egységes API (Google Cloud Dataflow = menedzselt Beam)"]
+      ]
+    }
+  ]
+}
