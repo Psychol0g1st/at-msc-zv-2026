@@ -19,7 +19,8 @@ Közös felkészülési repó a Debreceni Egyetem Informatikai Kar Adattudomány
 | Játékok | Hét kísérlet (küszöb, lépéshossz, túltanulás, K-közép, PCA, hozzáférés, rendelkezésre állás), 30 válogató és 22 sorrendjáték |
 | Felelet | Tételhúzás, vázlat, felelet, bizottsági kérdések, értékelés |
 | Pomodoro | 25 vagy 50 perces kör szünettel, minden oldalról látszik. Számolja a napi köröket |
-| Összehasonlítás, Fogalomtár, Ütemterv | Eltakarható táblázatok, kereshető fogalmak, napi terv |
+| Fogalomtár | Kereshető fogalmak és 473 rövidítés teljes névvel, magyar jelentéssel és rövid magyarázattal |
+| Összehasonlítás, Ütemterv | Eltakarható táblázatok, napi terv |
 
 A haladás a böngészőben marad. Másik gépre a Beállítások oldalon lehet átvinni fájlban.
 
@@ -56,6 +57,7 @@ A szkript a végén kiírja, melyik altétel szövege változott. Ezek leckéjé
 
 - `data/lessons/`: leckék tételenként, YAML-ben. Az írás szabályai: `data/lessons/AUTHORING.md`
 - `data/cards/`: kártyák tételenként, YAML-ben
+- `data/abbreviations.yaml`: a rövidítések szótára. Ebből készül a szövegben rámutatásra (telefonon koppintásra) nyíló buborék is
 - `data/games/`: a válogató és a sorrendjátékok kérdései. A kísérletek kódja: `web/src/games/`
 - `data/*.json`: tételek, ütemterv, összehasonlító táblázatok, feleletlisták
 - `web/`: az oldal forrása (React, Tailwind, Lucide)

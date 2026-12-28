@@ -375,7 +375,7 @@ cards:
   front: |-
     Mi a CapEx és az OpEx a felhős döntésnél?
   back: |-
-    **CapEx:** előzetes beruházás (saját hardver). **OpEx:** folyamatos, használatarányos működési költség (felhő).
+    **CapEx:** előzetes beruházás (saját hardver). **OpEx:** folyamatos működési költség, ilyen a felhő használatarányos díja.
   explain: |-
     A két megoldást a teljes birtoklási költséggel (TCO) lehet összevetni, amelyben az energia, a személyzet és az átállás is benne van.
 - id: g1-032

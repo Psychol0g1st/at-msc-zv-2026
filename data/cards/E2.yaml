@@ -61,7 +61,7 @@ cards:
   back: |-
     **Nincs kötelező időszakos csere** (csak kompromittálódáskor), **a hossz fontosabb a bonyolultságnál**, a kiszivárgott jelszavakat **tiltólistával** kell szűrni, és engedni kell a jelszókezelőt.
   explain: |-
-    A kényszerű csere és a bonyolultsági szabályok kiszámítható, gyenge mintákat szülnek. A SP 800-63B-4 (2025. július 31.) a tudásalapú biztonsági kérdéseket (KBA) kifejezetten tiltja.
+    A kényszerű csere és a bonyolultsági szabályok kiszámítható, gyenge mintákat szülnek. A SP 800-63B-4 (2025. július 31.) a tudásalapú biztonsági kérdéseket (KBA) nem sorolja a hitelesítők közé, és jelszóválasztáskor kifejezetten tiltja.
 - id: e2-011
   sub: E2.2
   type: why

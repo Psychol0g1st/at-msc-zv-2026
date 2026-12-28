@@ -14,6 +14,29 @@ const SELF: { grade: SelfGrade; label: string }[] = [
   { grade: 3, label: "Ment" },
 ];
 
+/** A lecke rövidítései kiírva: érintőképernyőn és billentyűzettel is olvasható. */
+function Abbreviations({ ids }: { ids: number[] }) {
+  return (
+    <section className="mt-10 border-t border-line pt-6">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="font-serif text-lg font-semibold">Rövidítések ebben a leckében</h3>
+        <a href={href("fogalmak/roviditesek")} className="text-sm font-semibold text-accent hover:underline">Mind a {content.abbr.length} rövidítés</a>
+      </div>
+      <dl className="gap-x-12 text-sm md:columns-2">
+        {ids.map((i) => {
+          const a = content.abbr[i];
+          return (
+            <div key={i} className="grid break-inside-avoid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 py-1">
+              <dt className="font-semibold"><abbr data-ab={i}>{a.term}</abbr></dt>
+              <dd>{a.full}{a.hu && <span className="text-muted">, {a.hu}</span>}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+  );
+}
+
 function Reveal({ label, children, onOpen }: { label: string; children: ReactNode; onOpen?: () => void }) {
   const [open, set] = useState(false);
   if (open) return <>{children}</>;
@@ -21,12 +44,13 @@ function Reveal({ label, children, onOpen }: { label: string; children: ReactNod
 }
 
 function Pretest({ lesson }: { lesson: Lesson }) {
+  const [open, setOpen] = useState(false);
   return (
     <aside className="mt-6 max-w-[72ch] rounded-lg bg-sunken px-5 py-4">
       <h2 className="font-semibold">Mielőtt elolvasod, tippelj</h2>
-      <Rich html={lesson.pretest.q} className="mt-1" />
+      <Rich quiet={!open} html={lesson.pretest.q} className="mt-1" />
       <div className="mt-3">
-        <Reveal label="Megvan a tippem"><Rich html={lesson.pretest.a} className="border-l-2 border-accent pl-4" /></Reveal>
+        <Reveal label="Megvan a tippem" onOpen={() => setOpen(true)}><Rich html={lesson.pretest.a} className="border-l-2 border-accent pl-4" /></Reveal>
       </div>
     </aside>
   );
@@ -57,11 +81,12 @@ const Official = ({ html }: { html: string }) => <Rich html={html} className="fo
 
 /** Felidézés: előbb elmondod, utána pontonként összeveted. */
 function Recall({ lesson, said, setSaid }: { lesson: Lesson; said: Set<number>; setSaid: (s: Set<number>) => void }) {
+  const [open, setOpen] = useState(false);
   return (
     <Section title="Mondd el hangosan" aside="Könyv nélkül, egy-két percben">
-      <p className="max-w-[68ch] text-lg"><Rich inline html={lesson.question} /></p>
+      <p className="max-w-[68ch] text-lg"><Rich inline quiet={!open} html={lesson.question} /></p>
       <div className="mt-4">
-        <Reveal label="Elmondtam, összevetem">
+        <Reveal label="Elmondtam, összevetem" onOpen={() => setOpen(true)}>
           <p className="mb-3 text-sm text-muted">Pipáld ki, amit te is mondtál. A bizottság ezeket a mondatokat várja.</p>
           <ul className="max-w-[72ch]">
             {lesson.sayIt.map((x, i) => {
@@ -85,7 +110,7 @@ function Recall({ lesson, said, setSaid }: { lesson: Lesson; said: Set<number>; 
 function QuizItem({ quiz, n, given, onAnswer }: { quiz: Quiz; n: number; given: boolean | undefined; onAnswer: (ok: boolean) => void }) {
   const [pick, setPick] = useState<number | null>(null);
   return (
-    <fieldset className="max-w-[72ch]">
+    <fieldset data-quiet={pick === null ? "" : undefined} className="max-w-[72ch]">
       <legend className="font-semibold">{n}. <Rich inline html={quiz.q} /></legend>
       <div className="mt-3 grid gap-2">
         {quiz.options.map((o, i) => {
@@ -107,14 +132,15 @@ function QuizItem({ quiz, n, given, onAnswer }: { quiz: Quiz; n: number; given: 
 }
 
 function OpenQuestion({ q, grade, onGrade }: { q: Question; grade?: SelfGrade; onGrade: (g: SelfGrade) => void }) {
+  const [open, setOpen] = useState(false);
   return (
     <li className="border-b border-line py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <p className="max-w-[65ch] font-semibold"><Rich inline html={q.q} /></p>
+        <p className="max-w-[65ch] font-semibold"><Rich inline quiet={!open} html={q.q} /></p>
         <span className="text-sm text-muted">{LEVEL_LABEL[q.level]}</span>
       </div>
       <div className="mt-3">
-        <Reveal label="Válasz megnézése">
+        <Reveal label="Válasz megnézése" onOpen={() => setOpen(true)}>
           <Rich html={q.a} className="max-w-[68ch] border-l-2 border-accent pl-4" />
           <div role="group" aria-label="Hogy ment?" className="mt-3 flex flex-wrap gap-2">
             {SELF.map((s) => (
@@ -169,9 +195,9 @@ export function LessonPage({ id }: { id: string }) {
     <Page wide>
       <header>
         <p className="text-sm text-muted">
-          <a href={href(`tetel/${topic.id}`)} className="font-semibold hover:text-accent">{topic.id} {topic.shortTitle}</a>
+          <a href={href(`tetel/${topic.id}`)} className="font-semibold hover:text-accent">{topic.id} <Rich inline html={topic.shortTitleH} /></a>
         </p>
-        <h1 className="mt-1 max-w-[30ch] font-serif text-2xl font-semibold leading-tight sm:text-3xl">{sub.id} {sub.title}</h1>
+        <h1 className="mt-1 max-w-[30ch] font-serif text-2xl font-semibold leading-tight sm:text-3xl">{sub.id} <Rich inline html={sub.titleH} /></h1>
         {lesson && <Rich inline html={lesson.question} className="mt-3 block max-w-[60ch] text-lg text-muted" />}
         <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
           <span className="inline-flex items-center gap-1.5"><StatusIcon status={st.status} size={16} /> {STATUS[st.status].label}</span>
@@ -200,6 +226,7 @@ export function LessonPage({ id }: { id: string }) {
             )}
             {source && view === "source" && <div className="max-w-[72ch]"><Official html={source} /></div>}
           </div>
+          {sub.abbr.length > 0 && <Abbreviations ids={sub.abbr} />}
         </>
       ) : (
         <div className="mt-6 flex max-w-[72ch] flex-wrap items-center justify-between gap-3 rounded-lg bg-sunken px-5 py-4">

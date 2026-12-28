@@ -26,7 +26,7 @@ subtopics:
 
       **Privát felhő** (private cloud): saját vagy bérelt hardveren te futtatsz felhőplatformot, például OpenStacket, VMware vSphere-t, Proxmoxot vagy saját Kubernetes-fürtöt. Te döntöd el, hol van az adat, és mindent testre szabhatsz. Cserébe a kapacitást előre meg kell tervezned és beszerezned, a frissítés és a hibaelhárítás pedig a te embereid dolga. Ezért választja gyakran bank, egészségügy vagy közigazgatás.
 
-      A különbséget négy szempont mentén érdemes elmondani: **kontroll** (privátban teljes), **biztonság és megfelelés** (privátban magad szabályozod, nyilvánosban megosztod a szolgáltatóval), **költségszerkezet** (nyilvánosban OpEx, azaz használatarányos működési kiadás, privátban jellemzően CapEx, azaz előre fizetett beruházás) és **skálázhatóság** (nyilvánosban azonnali és szinte korlátlan, privátban a saját vas a határ).
+      A különbséget négy szempont mentén érdemes elmondani: **kontroll** (privátban teljes), **biztonság és megfelelés** (privátban magad szabályozod, nyilvánosban megosztod a szolgáltatóval), **költségszerkezet** (nyilvánosban OpEx, azaz folyamatos működési kiadás, itt használat szerint, privátban jellemzően CapEx, azaz előre fizetett beruházás) és **skálázhatóság** (nyilvánosban azonnali és szinte korlátlan, privátban a saját vas a határ).
 
       **Hibrid felhő**: a kettőt összekötöd, és a két előnyt egyesíted, bonyolultabb üzemeltetés árán. Itt ezeket kell megoldanod:
 
@@ -55,7 +55,7 @@ subtopics:
       - { term: "Hibrid felhő", meaning: "Privát vagy helyszíni és nyilvános környezet összekötve, adat- és alkalmazáskapcsolattal." }
       - { term: "Menedzselt szolgáltatás", meaning: "Kész szolgáltatás, amelyet a szolgáltató frissít és üzemeltet helyetted." }
       - { term: "Szolgáltatófüggőség (vendor lock-in)", meaning: "Az egyedi szolgáltatások miatt az átköltözés drága vagy nehéz." }
-      - { term: "CapEx / OpEx", meaning: "Előre fizetett beruházás, illetve folyamatos, használatarányos működési kiadás." }
+      - { term: "CapEx / OpEx", meaning: "Előre fizetett beruházás, illetve folyamatos működési kiadás. A felhő díja jellemzően használatarányos." }
     say_it:
       - |-
         A nyilvános és a privát megvalósítás a kontrollban, a biztonságban, a költségszerkezetben és a skálázhatóságban különbözik.

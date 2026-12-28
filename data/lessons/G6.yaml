@@ -526,7 +526,7 @@ subtopics:
       Az uniós **adatstratégia** szabályai:
 
       - **Adatkormányzási rendelet** (2022/868, 2023 szeptemberétől): védett közszféra-adatok újrahasznosítása, semleges adatközvetítők, adataltruizmus.
-      - **Adatrendelet** (Data Act, 2023/2854, 2025. szeptember 12-től): hozzáférés az eszközök adataihoz, tisztességtelen céges feltételek tilalma, adatátadás az államnak rendkívüli szükséghelyzetben, könnyebb felhőváltás.
+      - **Adatrendelet** (Data Act, 2023/2854, 2025. szeptember 12-től): hozzáférés az eszközök adataihoz, tisztességtelen céges feltételek tilalma, adatátadás az államnak rendkívüli igény esetén, könnyebb felhőváltás.
       - **MI-rendelet** (AI Act, 2024/1689), kockázat szerint: **tiltott** (például társadalmi pontozás, érzelemfelismerés munkahelyen és oktatásban; 2025. február 2-tól), **magas kockázatú** (hitelbírálat, toborzás: kockázatkezelés, dokumentáció, emberi felügyelet), **átláthatósági** (chatbot, deepfake jelölése), **minimális**. Általános célú modellekre 2025 augusztusától vannak kötelezettségek; bírság legfeljebb 35 millió euró vagy a forgalom 7%-a. A 2026-os **digitális omnibusz** (2026/1744) elhalasztotta a magas kockázatú szabályokat (III. melléklet: 2027. december 2.; termékbe épített: 2028. augusztus 2.), és új 4a. cikkel engedi a különleges adatok szigorú garanciás kezelését torzítás felderítésére.
       - **DSA** (platformok kockázatértékelése; tilos a kiskorúaknak szóló és a különleges adatokra épülő profilalapú hirdetés), **DMA** (a kapuőr csak hozzájárulással kapcsolhatja össze az adatokat), Európai Egészségügyi Adattér.
     example:

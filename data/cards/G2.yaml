@@ -10,7 +10,7 @@ cards:
   front: |-
     Miben különbözik a nyilvános és a privát felhő költségszerkezete és skálázhatósága?
   back: |-
-    **Nyilvános:** használatarányos (**OpEx**), azonnal és szinte korlátlanul bővíthető.
+    **Nyilvános:** működési költség (**OpEx**), használat szerint fizeted, azonnal és szinte korlátlanul bővíthető.
     **Privát:** jellemzően előre fizetett beruházás (**CapEx**), a kapacitást a saját hardver korlátozza.
   explain: |-
     Nyilvános felhőben a szolgáltató vette meg előre a vasat, te a használatot fizeted. Privátban a csúcsterhelésre neked kell megvenned a kapacitást.

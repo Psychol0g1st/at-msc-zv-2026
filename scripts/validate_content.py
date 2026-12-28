@@ -5,6 +5,7 @@ Használat:
     python3 scripts/validate_content.py          # minden tétel
     python3 scripts/validate_content.py E4 G1    # csak ezek
     python3 scripts/validate_content.py --games  # csak a játékok
+    python3 scripts/validate_content.py --abbr [fájl]  # csak a rövidítések (alapból data/abbreviations.yaml)
 Kilépési kód: 1, ha van ERROR. A képletellenőrzéshez kell: (cd web && npm ci)
 """
 from __future__ import annotations
@@ -281,7 +282,49 @@ process.stdin.on('data', d => s += d).on('end', () => {
         err(where, f"KaTeX: {msg[:160]}")
 
 
+def abbreviations(path=ROOT / "data/abbreviations.yaml"):
+    """Rövidítések: kötelező mezők, hossz, és hogy egy alak egy helyen csak egyet jelentsen."""
+    items = load(path) or []
+    cards = {c["id"] for t in TOPICS for c in (load(ROOT / f"data/cards/{t}.yaml") or {}).get("cards", [])}
+    places = set(TOPICS) | ALL_SUBS | cards
+    used: dict[str, list] = {}
+    for x in items:
+        w = f"abbr {x.get('term')!r}"
+        if extra := set(x) - {"term", "forms", "full", "hu", "note", "in"}:
+            err(w, f"ismeretlen mező: {sorted(extra)}")
+        for k in ("term", "full", "note"):
+            text(w + "." + k, x.get(k))
+        text(w + ".hu", x.get("hu"), optional=True)
+        for k in ("term", "full", "hu", "note"):
+            if re.search(r"\\\(|\*\*|`|\s$", str(x.get(k) or "")):
+                err(w, f"{k}: csak sima szöveg lehet (képlet, félkövér, kód nélkül)")
+        note = str(x.get("note") or "")
+        if not 6 <= words(note) <= 45:
+            err(w, f"note {words(note)} szó (6-45)")
+        if not note.endswith((".", "?", ")", "”")):
+            err(w, "note nem mondattal végződik")
+        for i in x.get("in") or []:
+            if i not in places:
+                err(w, f"in: nincs ilyen hely: {i}")
+        for f in x.get("forms") or [x.get("term")]:
+            used.setdefault(str(f), []).append(x)
+    for f, xs in used.items():
+        if len(xs) > 1:
+            if sum(not x.get("in") for x in xs) > 1:
+                err(f"abbr {f!r}", "több jelentés, de egynél többnél hiányzik az in")
+            where = [i for x in xs for i in x.get("in") or []]
+            if len(where) != len(set(where)):
+                err(f"abbr {f!r}", "két jelentés ugyanarra a helyre mutat")
+    return len(items)
+
+
 def main():
+    if "--abbr" in sys.argv:
+        paths = [pathlib.Path(a) for a in sys.argv[2:]] or [ROOT / "data/abbreviations.yaml"]
+        n = sum(abbreviations(p.resolve()) for p in paths)
+        print("\n".join(warns + errors))
+        print(f"{n} rövidítés: {len(errors)} hiba, {len(warns)} figyelmeztetés")
+        sys.exit(bool(errors))
     only_games = "--games" in sys.argv
     ids = [] if only_games else sys.argv[1:] or list(TOPICS)
     seen: set[str] = set()
@@ -290,10 +333,13 @@ def main():
         lesson(t)
         total += cards(t, seen)
     g = games() if only_games or len(ids) == len(TOPICS) else None
+    n_abbr = abbreviations() if not only_games and len(ids) == len(TOPICS) else 0
     check_math()
     print("\n".join(warns + errors))
     if g:
         print(f"\nJátékok: {g['sort']} válogató ({g['items']} elem), {g['order']} sorrend")
+    if n_abbr:
+        print(f"\nRövidítések: {n_abbr}")
     print(
         f"\n{len(ids)} tétel, {total} kártya, {len(formulas)} képlet: "
         f"{len(errors)} hiba, {len(warns)} figyelmeztetés"

@@ -1,7 +1,7 @@
 import { memo, useEffect, useState, type ReactNode } from "react";
 import katex from "katex";
 import { CircleAlert, CircleCheck, CircleDashed, CircleDot, type LucideIcon } from "lucide-react";
-import { subById, type Topic } from "./lib/content";
+import { content, subById, type Topic } from "./lib/content";
 import { href } from "./lib/router";
 import { topicState, type State, type Status } from "./lib/state";
 import { cx } from "./lib/util";
@@ -20,10 +20,19 @@ function withMath(html: string) {
   cache.set(html, out);
   return out;
 }
-export const Rich = memo(function Rich({ html, className, inline }: { html: string; className?: string; inline?: boolean }) {
+/** quiet: a rövidítések magyarázata addig nem jelenik meg, amíg a válasz rejtve van. */
+export const Rich = memo(function Rich({ html, className, inline, quiet }: { html: string; className?: string; inline?: boolean; quiet?: boolean }) {
   const inner = { __html: withMath(html) };
-  return inline ? <span className={className} dangerouslySetInnerHTML={inner} /> : <div className={cx("prose", className)} dangerouslySetInnerHTML={inner} />;
+  const q = quiet ? "" : undefined;
+  return inline ? <span data-quiet={q} className={className} dangerouslySetInnerHTML={inner} /> : <div data-quiet={q} className={cx("prose", className)} dangerouslySetInnerHTML={inner} />;
 });
+
+/** Egyetlen rövidítés a felület saját szövegében; at: melyik altétel jelentése kell. */
+export function Abbr({ t, at }: { t: string; at: string }) {
+  const same = content.abbr.flatMap((a, i) => (a.term === t ? [{ i, in: a.in }] : []));
+  const hit = same.find((a) => a.in?.some((x) => at === x || at.startsWith(`${x}.`))) ?? same.find((a) => !a.in);
+  return hit ? <abbr data-ab={hit.i}>{t}</abbr> : <>{t}</>;
+}
 
 /* ---------- Státusz ---------- */
 

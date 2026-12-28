@@ -488,7 +488,7 @@ subtopics:
       - { term: "C paraméter", meaning: "A margósértés ára: nagy C szigorú illeszkedés, kis C széles margó." }
       - { term: "Hinge-veszteség", meaning: "Két egyenes szakaszból álló büntetés: a jó oldalon elég messze nulla, onnan lineárisan nő." }
       - { term: "Magfüggvény (kernel)", meaning: "Hasonlósági függvény, amely egy magasabb dimenziós tér belső szorzatát adja." }
-      - { term: "Gauss-kernel (RBF)", meaning: "Távolsággal exponenciálisan csökkenő hasonlóság; szélességét a szigma-négyzet adja." }
+      - { term: "Gauss-kernel (RBF)", meaning: "A távolság négyzetével exponenciálisan csökkenő hasonlóság; szélességét a szigma-négyzet adja." }
     say_it:
       - |-
         Az SVM a két osztályt maximális margójú hipersíkkal választja el, amelyet csak a támasztóvektorok határoznak meg.

@@ -1,0 +1,1880 @@
+# Rövidítések szótára. Ebből készül a buborék, a leckék rövidítéslistája és a Fogalomtár.
+# term: ahogy a szövegben áll; forms: minden írásmód, ha több van; full: teljes név az eredeti nyelven;
+# hu: magyar jelentés; note: egy-két mondat; in: tétel, altétel vagy kártya, ha a betűszó többet is jelenthet.
+# Ellenőrzés: python3 scripts/validate_content.py --abbr
+- term: 2D
+  full: Two-Dimensional
+  hu: kétdimenziós
+  note: Két kiterjedés, vagyis egy sík vagy egy sorokból és oszlopokból álló tábla. Ennyi dimenzió még közvetlenül lerajzolható, ezért szeretjük vizualizációnál.
+- term: 3D
+  full: Three-Dimensional
+  hu: háromdimenziós
+  note: Térbeli, három tengelyű megjelenítés. Diagramon általában kerülendő, mert a perspektíva torzítja az arányokat, és nehezebb leolvasni az értékeket.
+- term: 5V
+  full: Volume, Velocity, Variety, Veracity, Value
+  hu: mennyiség, sebesség, változatosság, megbízhatóság, érték
+  note: A Big Data öt jellemzőjének angol kezdőbetűi. A megbízhatóság itt azt jelenti, hogy az adatok minősége bizonytalan lehet.
+- term: 802.1X
+  full: IEEE 802.1X Port-Based Network Access Control
+  hu: portalapú hálózati hozzáférés-vezérlés
+  note: Vezetékes vagy Wi-Fi-hálózaton csak sikeres hitelesítés után engedi át az eszköz forgalmát, például eduroam esetén. A háttérben jellemzően RADIUS-szerver dönt.
+- term: AAA
+  full: Authentication, Authorization and Accounting
+  hu: hitelesítés, jogosultságkezelés és naplózás
+  note: A hozzáférés-védelem három egymásra épülő feladata. Előbb kiderül, ki vagy, aztán mit tehetsz, végül a rendszer feljegyzi, mit csináltál.
+- term: AAL
+  full: Authentication Assurance Level
+  hu: hitelesítési biztonsági szint
+  note: A NIST skálája arra, mennyire erős maga a bejelentkezés. A személyazonosság igazolásának alaposságát külön szint, az IAL méri.
+- term: AB
+  full: Alkotmánybíróság
+  note: A magyar testület, amely a jogszabályok alkotmányosságát vizsgálja. Az adatvédelemben a 15/1991. határozata a mérföldkő, amely kimondta az információs önrendelkezés jogát.
+- term: ABAC
+  full: Attribute-Based Access Control
+  hu: attribútumalapú hozzáférés-szabályozás
+  note: A döntés az alany, az objektum, a művelet és a környezet tulajdonságaira írt szabályokból születik. Finomabb, mint az RBAC, de nehezebb átlátni.
+- term: ABE
+  full: Attribute-Based Encryption
+  hu: attribútumalapú titkosítás
+  note: A hozzáférést maga a kriptográfia kényszeríti ki, attribútumok és szabályok alapján. Két fő változata a CP-ABE és a KP-ABE.
+- term: ACL
+  full: Access Control List
+  hu: hozzáférési lista
+  note: Az objektum mellett tárolva sorolja fel, ki mit tehet vele. A hozzáférési mátrix egy oszlopa, míg a képességlista a mátrix egy sora az alanynál.
+- term: ACL
+  full: Access Control List
+  hu: hálózati hozzáférési lista
+  note: AWS-ben az alhálózat határán szűri a csomagokat. Állapotmentes, ezért a válasz irányát is engedélyezned kell, a biztonsági csoportnál viszont nem.
+  in: [G2, G2.2]
+- term: ACM
+  full: Association for Computing Machinery
+  hu: számítástechnikai szakmai egyesület
+  note: Nemzetközi informatikai egyesület. A 2018-as etikai kódexe a közjót, a károkozás elkerülését, a méltányosságot és a magánszféra tiszteletét várja el a szakemberektől.
+- term: AdaGrad
+  full: Adaptive Gradient Algorithm
+  hu: adaptív gradiens módszer
+  note: Koordinátánként a korábbi négyzetes gradiensek összegének gyökével osztja a lépést. Hátránya, hogy az összeg csak nő, így a lépés idővel elfogy.
+- term: Adam
+  full: Adaptive Moment Estimation
+  hu: adaptív momentumbecslés
+  note: A momentumot és az RMSProp koordinátánkénti skálázását egyesíti torzításkorrekcióval. Neurális hálók tanításánál nagyon elterjedt optimalizáló.
+- term: AES
+  full: Advanced Encryption Standard
+  hu: fejlett titkosítási szabvány
+  note: Elterjedt szimmetrikus titkosító algoritmus, ugyanaz a kulcs zár és nyit. Gyors, de a kulcsot biztonságosan el kell juttatni a másik félhez.
+- term: AI
+  full: Artificial Intelligence
+  hu: mesterséges intelligencia
+  note: Magyarul MI a rövidítése. Angol nevekben találkozol vele, például az AI Act az uniós MI-rendelet.
+- term: AiTM
+  full: Adversary-in-the-Middle
+  hu: közbeékelődéses támadás
+  note: A támadó közéd és a valódi oldal közé áll, és valós időben továbbítja a jelszót és az egyszer használatos kódot. A FIDO2 véd ellene.
+- term: ALTAI
+  full: Assessment List for Trustworthy Artificial Intelligence
+  hu: a megbízható mesterséges intelligencia értékelőlistája
+  note: Önértékelő kérdéssor 2020-ból, amellyel egy szervezet ellenőrizheti, hogy a rendszere teljesíti-e a megbízható MI követelményeit. Nem jogszabály.
+- term: AMD
+  full: Advanced Micro Devices
+  hu: processzorokat és videokártyákat gyártó cég
+  note: Az NVIDIA egyik fő versenytársa a videokártyák piacán. A gépi tanulásos számításokat a ROCm platformja és a HIP felülete szolgálja ki.
+- term: AOL
+  full: America Online
+  note: Amerikai internetszolgáltató, a rövidítés a korábbi teljes nevéből maradt meg. A 2006-ban közzétett keresési naplója alapján az anonimnak hitt felhasználók közül egyeseket azonosítani lehetett.
+- term: AOT
+  full: Ahead-of-Time
+  hu: előre, futtatás előtti fordítás
+  note: A kódot még a futtatás előtt gépi vagy optimalizált kóddá alakítja. Nincs futás közbeni fordítási költség, ezért főleg telepítésnél hasznos, szemben a JIT-tel.
+- term: API
+  full: Application Programming Interface
+  hu: alkalmazásprogramozási felület
+  note: Megszabja, hogyan hívhatja meg egy program egy másik program vagy szolgáltatás funkcióit. A belső megvalósítást a hívónak nem kell ismernie.
+- term: APT
+  full: Advanced Persistent Threat
+  hu: fejlett, célzott, tartós támadás
+  note: Kiszemelt célpont ellen irányuló támadás, amelyben a támadó sokáig rejtve marad a rendszerben.
+- term: ARM
+  full: Azure Resource Manager
+  hu: az Azure erőforrás-kezelő rétege
+  note: Sablonjaival vagy a Bicep nyelvvel kódból hozhatod létre az Azure erőforrásait, hasonlóan az AWS CloudFormation szolgáltatásához.
+- term: ARP
+  full: Address Resolution Protocol
+  hu: címfeloldási protokoll
+  note: A helyi hálózaton az IP-címhez tartozó hardvercímet deríti ki. Hamis ARP-válaszokkal a támadó a két fél közé ékelődhet.
+- term: AS
+  full: Authentication Server
+  hu: hitelesítő szerver
+  note: A Kerberos KDC egyik része. Bejelentkezéskor ez ad a kliensnek jegymegadó jegyet (TGT) és munkamenetkulcsot.
+- term: ASA
+  full: American Statistical Association
+  hu: Amerikai Statisztikai Társaság
+  note: Az amerikai statisztikusok szakmai szervezete. Saját etikai irányelveket ad ki, ezért a szakmai kódexek példái között szerepel.
+- term: ASIC
+  full: Application-Specific Integrated Circuit
+  hu: alkalmazásspecifikus integrált áramkör
+  note: Egyetlen feladatkörre tervezett chip, amely azt nagyon hatékonyan végzi, de kevésbé rugalmas, mint a CPU vagy a GPU. Ilyen a Google TPU-ja.
+- term: ASLR
+  full: Address Space Layout Randomization
+  hu: a memóriacímek véletlenszerű kiosztása
+  note: Puffertúlcsordulás elleni védelem. A támadó nehezebben találja el a címet, ahová a program futását irányítaná.
+- term: ATT&CK
+  full: Adversarial Tactics, Techniques, and Common Knowledge
+  hu: a támadói taktikák és technikák tudásbázisa
+  note: A MITRE nyilvános gyűjteménye arról, hogyan dolgoznak a támadók. Közös nyelvet ad a fenyegetések leírásához és az észlelési hiányok felméréséhez.
+- term: AUC
+  full: Area Under the Curve
+  hu: görbe alatti terület
+  note: Általában a ROC-görbére értik. Annak valószínűsége, hogy a modell egy véletlen pozitív példát magasabbra pontoz egy véletlen negatívnál.
+- term: AVDH
+  full: Azonosításra Visszavezetett Dokumentumhitelesítés
+  note: Ügyfélkapus azonosításra épülő állami dokumentumhitelesítő szolgáltatás. Gazdálkodó szervezetek számára 2025. október 31-én megszűnt.
+- term: Avtv.
+  full: A személyes adatok védelméről és a közérdekű adatok nyilvánosságáról szóló törvény
+  note: Az 1992. évi LXIII. törvény, amely egyszerre szabályozta az adatvédelmet és az információszabadságot. 2011-ben az Infotv. váltotta fel.
+- term: AVX
+  full: Advanced Vector Extensions
+  hu: fejlett vektoros utasításkészlet-bővítés
+  note: Az x86-os processzorok SIMD utasításkészlete. Egyetlen utasítással egyszerre több számon végez műveletet, ezt használják ki a numerikus könyvtárak.
+- term: AWS
+  full: Amazon Web Services
+  hu: az Amazon felhőszolgáltatása
+  note: Nagy nyilvános felhőszolgáltató, az Azure és a Google Cloud versenytársa. Többek között virtuális gépet, tárolót és menedzselt adatbázist lehet bérelni tőle.
+- term: B2B
+  full: Business-to-Business
+  hu: vállalkozások közötti kapcsolat
+  note: Cég és cég közötti ügylet vagy szerződés. Az adatrendelet az ilyen viszonyban tiltja az adatokra vonatkozó tisztességtelen, egyoldalúan rákényszerített feltételeket.
+- term: B2G
+  full: Business-to-Government
+  hu: vállalkozás és állam közötti kapcsolat
+  note: Itt azt jelenti, hogy a cég állami szerveknek ad át adatot. Az adatrendelet ezt rendkívüli igény esetén teszi kötelezővé, például szükséghelyzetre való reagáláskor.
+- term: BALE
+  full: Biztonságos Aláírás-Létrehozó Eszköz
+  note: Régi magyar elnevezés az aláíró eszközre, például a chipes e-személyire. Az eIDAS mai fogalma a minősített elektronikus aláírás-létrehozó eszköz, röviden QSCD.
+- term: BCP
+  full: Business Continuity Plan
+  hu: üzletmenet-folytonossági terv
+  note: Azt írja le, hogyan működik tovább a szervezet egy súlyos zavar alatt. Párja, a DRP az informatikai rendszerek helyreállítására összpontosít.
+- term: BCR
+  full: Binding Corporate Rules
+  hu: kötelező erejű vállalati szabályok
+  note: Egy vállalatcsoporton belüli, hatóság által jóváhagyott szabályzat. Garanciát ad arra, hogy a csoport tagjai harmadik országba is jogszerűen továbbíthassanak személyes adatot.
+- term: BERT
+  full: Bidirectional Encoder Representations from Transformers
+  hu: transzformerekből származó kétirányú enkóderreprezentációk
+  note: A Google előtanított nyelvi modellje, amely egy szó környezetét mindkét irányból figyelembe veszi. Főleg szövegértési feladatokra hangolják tovább.
+- term: BF16
+  full: Brain Floating Point (16-bit)
+  hu: 16 bites lebegőpontos számformátum (bfloat16)
+  note: Értéktartománya közel azonos a 32 bites számokéval, pontossága viszont kisebb. Vegyes pontosságú tanításnál gyorsít és memóriát takarít meg.
+- term: BFGS
+  full: Broyden–Fletcher–Goldfarb–Shanno algorithm
+  hu: Broyden–Fletcher–Goldfarb–Shanno-módszer
+  note: Kvázi-Newton-módszer, amely csak gradiensekből építi fel a Hesse-mátrix inverzének közelítését. Szuperlineárisan konvergál, és nem kér második deriváltat.
+- term: BGP
+  full: Border Gateway Protocol
+  hu: határátjáró-protokoll
+  note: Az internet nagy, önálló hálózatai ezzel egyeztetik, merre menjen a forgalom. Az útvonaladatok változása támadás jele is lehet.
+- term: BI
+  full: Business Intelligence
+  hu: üzleti intelligencia
+  note: Az üzleti adatok összegyűjtése, elemzése és megjelenítése a döntések támogatására. A BI-eszközökben, például a Power BI-ban, kevés kódolással készíthetsz dashboardot.
+- term: BIA
+  full: Business Impact Analysis
+  hu: üzleti hatáselemzés
+  note: Rendszerenként megállapítja, mennyire kritikus a kiesése, és ehhez rendeli az RTO és az RPO célértéket. Erre épül a helyreállítási stratégia kiválasztása.
+- term: BIC
+  full: Bayesian Information Criterion
+  hu: bayesi információs kritérium
+  note: Modellek összevetésére való, az illeszkedést jutalmazza, a sok paramétert bünteti. Gauss-keverékmodellnél a klaszterszám megválasztásában segít.
+- term: BLAS
+  full: Basic Linear Algebra Subprograms
+  hu: lineáris algebrai alaprutinok
+  note: Szabványos felület vektor- és mátrixműveletekre, például mátrixszorzásra. Hardverre hangolt megvalósításai miatt gyorsak a NumPy és társai.
+- term: BLP
+  full: Bell–LaPadula
+  hu: Bell–LaPadula-modell
+  note: A bizalmasságot védő kötelező hozzáférési modell. Nem olvashatsz magasabb szintű adatot, és nem írhatsz alacsonyabb szintre.
+- term: Btk.
+  full: Büntető Törvénykönyv
+  note: A 2012. évi C. törvény, amely a bűncselekményeket és büntetéseket szabályozza. A 219. § a személyes adattal visszaélés, a 220. § a közérdekű adattal visszaélés.
+- term: BVerfG
+  full: Bundesverfassungsgericht
+  hu: német Szövetségi Alkotmánybíróság
+  note: Az 1983-as népszámlálási ítéletében mondta ki az információs önrendelkezés jogát, amelyre az európai adatvédelmi gondolkodás épít.
+- term: C&C
+  full: Command and Control
+  hu: irányítás és vezérlés
+  note: A C&C szerverről a támadó távolról utasítja a botnet fertőzött gépeit, például túlterheléses támadásra vagy spamküldésre.
+- term: C-ITS
+  full: Cooperative Intelligent Transport Systems
+  hu: kooperatív intelligens közlekedési rendszerek
+  note: A járművek és az útmenti eszközök egymásnak küldenek üzeneteket a biztonságosabb közlekedésért. Adatvédelmi gondja, hogy a sugárzott helyadatokból követhető a vezető.
+- term: CA
+  full: Certificate Authority
+  hu: tanúsító hatóság
+  note: Aláírásával igazolja, hogy egy nyilvános kulcs egy adott személyhez, géphez vagy weboldalhoz tartozik. A bizalmi lánc a gyökértanúsítványától indul.
+- term: CaaS
+  full: Container as a Service
+  hu: konténer mint szolgáltatás
+  note: A szolgáltató adja a konténerek futtatásának és vezénylésének környezetét, te a konténerképeket hozod. A virtuális gép bérléséhez képest kevesebbet kell üzemeltetned.
+- term: CAM
+  full: Cooperative Awareness Message
+  hu: kooperatív helyzettudatosító üzenet
+  note: A jármű rendszeresen kiküldött üzenete a helyzetéről, sebességéről és irányáról. Összekapcsolva nyomon követhetővé teszi a vezetőt, ezért személyes adat.
+- term: CAN
+  full: Card Access Number
+  hu: kártyahozzáférési szám
+  note: A chipes igazolványra nyomtatott szám, amellyel megnyitható a chip olvasása. Nem azonos a PIN-kóddal, amely az azonosításhoz kell.
+- term: CapEx
+  full: Capital Expenditure
+  hu: beruházási költség
+  note: Előre kifizetett kiadás, például saját szerver vagy épület megvétele. A felhő használatarányos díja ezzel szemben működési költség, vagyis OpEx.
+- term: CAS
+  full: Code Access Security
+  hu: kódalapú hozzáférés-védelem
+  note: A .NET keretrendszer kódalapú jogosultsági megoldása volt. A .NET Core-ban már nem élt, a .NET 5 óta elavultnak számít.
+- term: CatBoost
+  full: Categorical Boosting
+  hu: kategorikus változókat kezelő boosting
+  note: Gradient boosting könyvtár táblázatos adatra. A kategorikus jellemzőket külön előzetes kódolás nélkül is kezeli, ez a fő különlegessége.
+- term: CBAC
+  full: Code-Based Access Control
+  hu: kódalapú hozzáférés-szabályozás
+  note: A jogot a futó kód kapja az eredete vagy aláírója alapján, nem a felhasználó. A rövidítést kontextusalapú és képességalapú értelemben is használják.
+- term: CCA
+  full: Canonical Correlation Analysis
+  hu: kanonikus korrelációanalízis
+  note: Két változócsoport olyan lineáris kombinációit keresi, amelyek a legerősebben korrelálnak egymással. A PCA ezzel szemben egyetlen csoport varianciáját maximalizálja.
+- term: CCPA
+  full: California Consumer Privacy Act
+  hu: kaliforniai fogyasztói adatvédelmi törvény
+  note: Kalifornia állami törvénye. Jó példa arra, hogy az USA-ban nincs a GDPR-hoz hasonló átfogó szövetségi szabály, hanem ágazati és állami törvények vannak.
+- term: CDN
+  full: Content Delivery Network
+  hu: tartalomelosztó hálózat
+  note: A statikus tartalmat, például képeket, a felhasználóhoz közeli szervereken gyorsítótárazza. Így kisebb a késleltetés, és tehermentesül a forrásszerver.
+- term: CE
+  full: Cross-Entropy
+  hu: kereszt-entrópia
+  note: 'Osztályozási veszteségfüggvény, a helyes osztályra adott valószínűség negatív logaritmusa: minél kisebb ez a valószínűség, annál nagyobb a büntetés. A softmax kimenet szokásos párja.'
+- term: CER
+  full: Critical Entities Resilience
+  hu: kritikus szervezetek rezilienciája
+  note: Uniós irányelv arról, hogyan maradjanak működőképesek a társadalom számára nélkülözhetetlen szervezetek. A NIS2 ezzel szemben a kiberbiztonságra összpontosít.
+- term: CERT
+  full: Computer Emergency Response Team
+  hu: számítógépes vészhelyzeti reagáló csoport
+  note: Biztonsági incidenseket kezelő és riasztásokat kiadó szakértői csapat. A gyakorlatban ugyanazt jelenti, mint a CSIRT.
+- term: CF
+  full: Collaborative Filtering
+  hu: kollaboratív szűrés
+  note: Ajánlási módszer, amely sok felhasználó értékeléseiből tanul. A tartalomalapú ajánlással szemben nem kell hozzá ismerni a termékek tulajdonságait.
+- term: CG
+  full: Conjugate Gradient
+  hu: konjugált gradiens
+  note: Nagy, ritka, szimmetrikus pozitív definit egyenletrendszerek iteratív megoldója. Pontos aritmetikában legfeljebb annyi lépés kell neki, ahány ismeretlen van.
+- term: CIA
+  full: Confidentiality, Integrity, Availability
+  hu: bizalmasság, sértetlenség, rendelkezésre állás
+  note: Az információbiztonság három alapcélja, a CIA hármas. A támadásokat és a védelmi eszközöket aszerint érdemes megnézni, melyiket érintik.
+- term: CIELAB
+  full: Commission Internationale de l'Éclairage L*a*b*
+  hu: a Nemzetközi Világítástechnikai Bizottság L*a*b* színtere
+  note: Az érzékeléshez igazított színtér, amelyben az egyenlő számbeli lépés nagyjából egyenlő látható különbséget ad. Az L* a világosság, az a* és b* a színezet.
+- term: CISPE
+  full: Cloud Infrastructure Services Providers in Europe
+  hu: európai felhőinfrastruktúra-szolgáltatók szövetsége
+  note: A szövetség GDPR szerinti magatartási kódexet készített a felhőinfrastruktúra-szolgáltatóknak, amelyet 2021-ben hagytak jóvá.
+- term: CNIL
+  full: Commission nationale de l'informatique et des libertés
+  hu: francia adatvédelmi hatóság
+  note: A Google v. CNIL ügyben az EU Bírósága kimondta, hogy a találatok eltávolítása főszabályként az EU tagállamaira terjed ki, nem az egész világra.
+- term: COMPAS
+  full: Correctional Offender Management Profiling for Alternative Sanctions
+  hu: amerikai visszaesési kockázatbecslő szoftver
+  note: Bírósági döntéseket segítő eszköz, az algoritmikus torzítás ismert példája. A fekete vádlottakat gyakrabban sorolta tévesen a nagy kockázatúak közé.
+- term: COPPA
+  full: Children's Online Privacy Protection Act
+  hu: a gyermekek online adatvédelméről szóló amerikai törvény
+  note: Amerikai ágazati szabály a gyermekek adatainak internetes gyűjtésére. Az USA szétaprózott adatvédelmi szabályozásának egyik példája.
+- term: CORS
+  full: Cross-Origin Resource Sharing
+  hu: eredetek közötti erőforrás-megosztás
+  note: A Same-Origin Policy ellenőrzött kivétele. A szerver adja meg, mely idegen eredetek szkriptjei olvashatják a válaszait.
+- term: CoW
+  full: Copy-on-Write
+  hu: íráskor történő másolás
+  note: A pandas 3.0-ban kötelező viselkedés. A táblából kivett rész módosításkor másolatként viselkedik, így az eredeti adat nem változik meg észrevétlenül.
+- term: CP
+  full: Ciphertext Policy
+  hu: a titkosított üzenetbe épített szabály
+  note: A CP-ABE nevében azt jelzi, hogy a hozzáférési szabályt a titkosított üzenet hordozza, az attribútumokat pedig a felhasználó kulcsa.
+- term: CP-ABE
+  full: Ciphertext-Policy Attribute-Based Encryption
+  hu: attribútumalapú titkosítás szabállyal a titkosított üzenetben
+  note: A titkosító előírja, milyen attribútumok kellenek a visszafejtéshez. A felhasználó kulcsa az attribútumait hordozza.
+- term: CPU
+  full: Central Processing Unit
+  hu: központi feldolgozóegység (processzor)
+  note: A számítógép általános célú végrehajtó egysége, kevés, de erős maggal. Sok egyforma párhuzamos számításban a GPU jóval gyorsabb nála.
+- term: CPython
+  full: C Python
+  hu: a Python C nyelven írt alapmegvalósítása
+  note: A leggyakrabban használt Python-értelmező, amely bájtkódra fordít és azt hajtja végre. Alapváltozatában a GIL korlátozza a többszálú futást.
+- term: CRA
+  full: Cyber Resilience Act
+  hu: kiberreziliencia-rendelet
+  note: Uniós rendelet, amely kötelező biztonsági követelményeket ír elő a digitális elemet tartalmazó termékekre. A terméket célozza, nem a szervezet működését.
+- term: CRL
+  full: Certificate Revocation List
+  hu: visszavonási lista
+  note: A lejárat előtt érvénytelenített tanúsítványok aláírt listája. Az OCSP ezzel szemben egyetlen tanúsítvány állapotát kérdezi le online.
+- term: CRM
+  full: Customer Relationship Management
+  hu: ügyfélkapcsolat-kezelés
+  note: Az ügyfelek adatait, megkereséseit és az értékesítést tartja nyilván az ilyen rendszer. Felhőben gyakran SaaS formában használják, ilyen például a Salesforce.
+- term: CSA
+  full: Cloud Security Alliance
+  hu: felhőbiztonsági szövetség
+  note: A felhőbiztonság jó gyakorlataival foglalkozó szakmai szervezet. Cloud Controls Matrix nevű kontrollgyűjteményére a megfelelés igazolásakor lehet hivatkozni.
+- term: CSF
+  full: Cybersecurity Framework
+  hu: kiberbiztonsági keretrendszer
+  note: A NIST keretrendszere, amely a 2.0 változatban hat funkcióba rendezi a teendőket, az irányítástól a helyreállításig. Nem tanúsítható szabvány.
+- term: CSIRT
+  full: Computer Security Incident Response Team
+  hu: számítógépes biztonsági incidenskezelő csoport
+  note: A biztonsági incidenseket elemző, elhárító és utókövető csapat. A SOC folyamatosan figyel, a CSIRT a tényleges incidenst kezeli.
+- term: CSP
+  full: Content Security Policy
+  hu: tartalombiztonsági szabályzat
+  note: A weboldal megadja vele a böngészőnek, honnan futhat szkript. A kimeneti kódolás mellett az XSS elleni védelem eszköze.
+- term: CSPM
+  full: Cloud Security Posture Management
+  hu: felhőbiztonsági állapot felügyelete
+  note: Folyamatosan és automatikusan ellenőrzi, eltérnek-e a beállítások az elvárttól, például nyilvános-e egy tároló. A SIEM ezzel szemben az eseményeket elemzi.
+- term: CSRF
+  full: Cross-Site Request Forgery
+  hu: oldalak közötti kéréshamisítás
+  note: Idegen oldal küldet kérést a bejelentkezett munkameneteddel. Ellene CSRF-token véd, amelyet az idegen oldal nem ismer.
+- term: CSV
+  full: Comma-Separated Values
+  hu: vesszővel tagolt értékek
+  note: Egyszerű szöveges táblázatformátum, soronként egy rekorddal. Szinte minden eszköz beolvassa, de az oszlopok adattípusát nem tárolja.
+- term: CTI
+  full: Cyber Threat Intelligence
+  hu: fenyegetés-felderítés
+  note: Rendszerezett tudás a támadókról, módszereikről és árulkodó nyomaikról. A védekezés ebből tanul, mit keressen.
+- term: cuBLAS
+  full: CUDA Basic Linear Algebra Subprograms
+  hu: lineáris algebrai alaprutinok CUDA-ra
+  note: Az NVIDIA könyvtára, amely a vektor- és mátrixműveleteket videokártyán gyorsítja. A CPU-s BLAS könyvtárak GPU-s megfelelője.
+- term: CUDA
+  full: Compute Unified Device Architecture
+  hu: egységes számítási eszközarchitektúra
+  note: Az NVIDIA párhuzamos programozási platformja, amellyel a videokártya általános számításra használható. A rövidítést a gyártó ma már inkább névként kezeli.
+- term: cuDNN
+  full: CUDA Deep Neural Network library
+  hu: mély neurális hálós könyvtár CUDA-ra
+  note: Az NVIDIA kész, optimalizált GPU-kerneleket ad benne például konvolúcióhoz. A mélytanulási keretrendszerek a háttérben ezt hívják.
+- term: CVE
+  full: Common Vulnerabilities and Exposures
+  hu: ismert sebezhetőségek és kitettségek jegyzéke
+  note: Minden nyilvántartott sebezhetőség egyedi azonosítót kap benne. A súlyosságot a CVSS, a hiba típusát a CWE adja meg.
+- term: CVSS
+  full: Common Vulnerability Scoring System
+  hu: egységes sebezhetőség-pontozási rendszer
+  note: A sebezhetőség súlyosságát 0 és 10 közötti pontszámmal fejezi ki, például a támadási vektor és a hatás alapján. Segít rangsorolni a javításokat.
+- term: CWE
+  full: Common Weakness Enumeration
+  hu: gyengeségtípusok jegyzéke
+  note: A hibák fajtáit osztályozza, ilyen az SQL injection vagy a puffertúlcsordulás. Egy konkrét termék konkrét hibáját a CVE azonosítja.
+- term: CyBOK
+  full: The Cyber Security Body of Knowledge
+  hu: kiberbiztonsági tudástár
+  note: A kiberbiztonság területeit összefoglaló, rendszerező gyűjtemény. A biztonsági műveleteket a MAPE-K ciklussal írja le.
+- term: DAC
+  full: Discretionary Access Control
+  hu: diszkrecionális hozzáférés-szabályozás
+  note: A jogokról az objektum tulajdonosa dönt, és tovább is adhatja őket. Az adat útját nem követi, ezért a trójai programok kijátszhatják.
+- term: DAG
+  full: Directed Acyclic Graph
+  hu: irányított körmentes gráf
+  note: Az élek irányítottak, és sehonnan sem lehet körbejutni ugyanoda. Adatfeldolgozó folyamatok lépéseinek és függőségeinek leírására használják.
+- term: DBaaS
+  full: Database as a Service
+  hu: adatbázis mint szolgáltatás
+  note: Menedzselt adatbázist kapsz, amelynek telepítését és frissítését a szolgáltató végzi. Az adatok és a hozzáférési jogok kezelése a te feladatod marad.
+- term: DBSCAN
+  full: Density-Based Spatial Clustering of Applications with Noise
+  hu: zajos adatok sűrűségalapú klaszterezése
+  note: A sűrűn lakott területeket tekinti klaszternek, a ritka pontokat zajnak jelöli. A k-meansszel szemben nem kell előre megadni a klaszterek számát.
+- term: DDoS
+  full: Distributed Denial of Service
+  hu: elosztott szolgáltatásmegtagadás
+  note: Sok gép, gyakran egy botnet egyszerre terheli túl a célpontot, hogy a jogosultak ne érjék el a szolgáltatást.
+- term: DEP
+  full: Data Execution Prevention
+  hu: adatvégrehajtás-megelőzés
+  note: Az adatok tárolására szolgáló memóriaterület nem futtatható, így a puffertúlcsordulással bejuttatott kód nehezebben indítható el.
+- term: DFP
+  full: Davidon–Fletcher–Powell formula
+  hu: Davidon–Fletcher–Powell-formula
+  note: Kvázi-Newton frissítő képlet, a BFGS duális párja. A gradiensek változásából javítja a görbület közelítését.
+- term: DL
+  full: Deep Learning
+  hu: mélytanulás
+  note: A gépi tanulás sok rétegű neurális hálókra építő ága. Főleg képre, szövegre és hangra erős, és rendszerint GPU-t meg sok adatot igényel.
+- term: DMA
+  full: Digital Markets Act
+  hu: digitális piacokról szóló rendelet
+  note: A nagy, kapuőrnek minősülő platformokra ró külön kötelezettségeket. Például csak hozzájárulással kapcsolhatják össze a különböző szolgáltatásaikból származó személyes adatokat.
+- term: DMZ
+  full: Demilitarized Zone
+  hu: demilitarizált zóna
+  note: Külön hálózatrész a kívülről elérhető szervereknek, hogy a feltörésük ne adjon közvetlen utat a belső hálózatba.
+- term: DNS
+  full: Domain Name System
+  hu: tartománynévrendszer
+  note: A neveket, például egy weboldal címét, IP-címekre fordítja. A lekérések megfigyelése vagy meghamisítása biztonsági szempontból is fontos.
+  in: [E1, E2.7, G1, G2]
+- term: DNS
+  full: Dezoxiribonukleinsav
+  note: Az örökítőanyag, amely testi biometrikus jellemzőként személyazonosításra használható. A belőle nyert adat különösen érzékeny, mert nem cserélhető le.
+  in: [E2.2, G5.1]
+- term: DORA
+  full: Digital Operational Resilience Act
+  hu: digitális működési rezilienciáról szóló rendelet
+  note: Uniós rendelet a pénzügyi szektornak arról, hogyan maradjon működőképes informatikai zavarok és támadások esetén is.
+- term: DoS
+  full: Denial of Service
+  hu: szolgáltatásmegtagadás
+  note: Olyan támadás, amely miatt a jogosultak nem érik el a szolgáltatást, például túlterheléssel. A rendelkezésre állást sérti.
+- term: DPA
+  full: Data Processing Agreement
+  hu: adatfeldolgozói szerződés
+  note: Az adatkezelő és az adatfeldolgozó kötelező írásbeli megállapodása. A rövidítést máshol az adatvédelmi hatóságra is használják, itt a szerződést jelenti.
+- term: DPF
+  full: Data Privacy Framework
+  hu: EU–USA adatvédelmi keret
+  note: A 2023-ban elfogadott megfelelőségi határozat alapja. Csak a keretben tanúsított amerikai cégek felé lehet rá hivatkozva személyes adatot továbbítani.
+- term: DPIA
+  full: Data Protection Impact Assessment
+  hu: adatvédelmi hatásvizsgálat
+  note: Az adatkezelés előtt készül, ha az valószínűleg magas kockázatú. Ha a kockázat az intézkedések után is magas marad, egyeztetni kell a hatósággal.
+- term: DPO
+  full: Data Protection Officer
+  hu: adatvédelmi tisztviselő
+  note: Független tanácsadó és ellenőr, lehet belső munkatárs vagy külső megbízott, és ő tartja a kapcsolatot a hatósággal. Közhatalmi szervnél kötelező, máshol bizonyos nagymértékű adatkezeléseknél.
+- term: DR
+  full: Disaster Recovery
+  hu: katasztrófa-helyreállítás
+  note: Súlyos kiesés után előre megtervezett eljárással állítja vissza a működést, az RTO és az RPO határain belül. Stratégiái költségben és gyorsaságban különböznek.
+- term: DRP
+  full: Disaster Recovery Plan
+  hu: katasztrófa-helyreállítási terv
+  note: Azt rögzíti, hogyan állítod vissza az informatikai rendszereket és az adatokat egy súlyos kiesés után. A tágabb üzletmenetről a BCP szól.
+- term: DSA
+  full: Digital Services Act
+  hu: digitális szolgáltatásokról szóló rendelet
+  note: Az online platformok felelősségét szabályozza. Kockázatértékelést ír elő a nagyoknak, és tiltja a kiskorúaknak szóló profilalapú hirdetést.
+- term: DSD
+  full: Dynamic Separation of Duty
+  hu: dinamikus feladatszétválasztás
+  note: Az RBAC-ban megadható megszorítás. Ugyanaz az ember megkaphat két összeférhetetlen szerepkört, de egy munkamenetben nem aktiválhatja őket egyszerre.
+- term: DÁP
+  full: Digitális Állampolgárság Program
+  note: A magyar állam mobilalkalmazása és programja az elektronikus ügyintézéshez. Azonosíthatod vele magad, és magáncélra ingyenesen alá is írhatsz vele.
+- term: Dáptv.
+  full: 2023. évi CIII. törvény a digitális államról és a digitális szolgáltatások nyújtásának egyes szabályairól
+  note: A magyar elektronikus ügyintézés és azonosítás alaptörvénye. 2024. szeptember 1-jén váltotta fel az Eüsztv.-t.
+- term: EAL
+  full: Evaluation Assurance Level
+  hu: értékelési garanciaszint
+  note: A Common Criteria szerinti termékértékelés szintje. Azt mutatja, mennyire alaposan vizsgálták a terméket, nem azt, hogy feltörhetetlen.
+- term: EBS
+  full: Amazon Elastic Block Store
+  hu: rugalmas blokktároló
+  note: Virtuális lemez, amelyet egy EC2 géphez csatolsz, például az operációs rendszernek vagy adatbázisnak. Az S3 ezzel szemben objektumtár.
+- term: EC2
+  full: Amazon Elastic Compute Cloud
+  hu: rugalmas számítási felhő
+  note: Az AWS bérelhető virtuális gépei, az IaaS tipikus példája. Az operációs rendszertől felfelé minden az ügyfél feladata.
+- term: ECC
+  full: Elliptic Curve Cryptography
+  hu: elliptikus görbéken alapuló kriptográfia
+  note: Aszimmetrikus eljárások családja kulcscserére és aláírásra. Az RSA-hoz képest jóval rövidebb kulccsal ad hasonló erősséget.
+- term: ECDSA
+  full: Elliptic Curve Digital Signature Algorithm
+  hu: elliptikus görbés digitális aláírási algoritmus
+  note: Nyilvános kulcsú aláírás, amely az RSA-nál rövidebb kulccsal ad hasonló erősséget. JWT-k aláírására is használják.
+- term: ECharts
+  full: Enterprise Charts
+  hu: vállalati diagramok
+  note: Apache-projektként fejlesztett JavaScript könyvtár kész interaktív diagramtípusokkal, a D3.js-nél kevesebb kódot kér. A hosszabb alak a régi elnevezés, ma nem használják.
+- term: ECM
+  full: Expected Cost of Misclassification
+  hu: a téves besorolás várható költsége
+  note: Akkor ezt minimalizáljuk osztályozásnál, ha a kétféle tévedés nem egyformán drága. A költségek mellett az osztályok előzetes valószínűségét is figyelembe veszi.
+- term: EDA
+  full: Exploratory Data Analysis
+  hu: feltáró adatelemzés
+  note: Ábrákkal és összefoglaló számokkal ismered meg az adatot, előre rögzített hipotézis nélkül. Tukey nevéhez fűződik, párja a megerősítő elemzés.
+- term: EDPB
+  full: European Data Protection Board
+  hu: Európai Adatvédelmi Testület
+  note: A tagállami hatóságok vezetőiből és az európai adatvédelmi biztosból áll. Iránymutatásokat ad ki, és hatóságok közötti vitában kötelező döntést hozhat.
+- term: EDPS
+  full: European Data Protection Supervisor
+  hu: európai adatvédelmi biztos
+  note: Az uniós intézmények adatkezelését felügyeli. Ne keverd a Testülettel (EDPB), amely a tagállami hatóságok közös fóruma.
+- term: EDR
+  full: Endpoint Detection and Response
+  hu: végponti észlelés és reagálás
+  note: A munkaállomásokon és szervereken figyeli a gyanús viselkedést, adatot gyűjt róla, és segít beavatkozni.
+- term: eduGAIN
+  full: Education Global Authentication Infrastructure
+  hu: nemzetközi oktatási hitelesítési infrastruktúra
+  note: Az oktatási és kutatási azonosítási föderációkat köti össze, így intézményi fiókkal más országok szolgáltatásaiba is beléphetsz.
+- term: eduroam
+  full: Education Roaming
+  hu: oktatási barangolás
+  note: Nemzetközi Wi-Fi-szolgáltatás egyetemeknek és kutatóhelyeknek. A saját intézményi fiókoddal léphetsz be más intézmény hálózatára is.
+- term: EER
+  full: Equal Error Rate
+  hu: egyenlő hibaarány
+  note: Az a pont, ahol a biometrikus rendszer téves elfogadási és téves elutasítási aránya megegyezik. Minél kisebb, annál jobb a rendszer.
+- term: eID
+  full: Electronic Identification
+  hu: elektronikus azonosítás
+  note: A chipes e-személyi funkciója, amellyel PIN-kóddal online is igazolhatod a személyazonosságodat. Nem azonos az aláíró funkcióval.
+- term: eIDAS
+  full: Electronic Identification, Authentication and Trust Services
+  hu: elektronikus azonosítás és bizalmi szolgáltatások
+  note: Uniós rendelet az elektronikus azonosításról, aláírásról, bélyegzőről és időbélyegről. A második változata hozta az uniós személyazonosság-tárcát.
+- term: EJEB
+  full: Emberi Jogok Európai Bírósága
+  note: Strasbourgi bíróság, az Európa Tanács rendszerében az emberi jogi egyezmény alapján ítél. Nem tévesztendő össze az EU luxembourgi bíróságával.
+- term: EJEE
+  full: Emberi Jogok Európai Egyezménye
+  note: Az Európa Tanács 1950-es egyezménye. A 8. cikke a magán- és családi életet, a 10. cikke a véleménynyilvánítás szabadságát védi.
+- term: EK
+  full: Európai Közösség
+  note: Az Európai Unió 2009-ben lépett a helyébe. A Lisszaboni Szerződés előtti irányelvek és rendeletek számában látod, például a 95/46/EK adatvédelmi irányelvnél.
+- term: Ekertv.
+  full: Az elektronikus kereskedelmi szolgáltatások, valamint az információs társadalommal összefüggő szolgáltatások egyes kérdéseiről szóló törvény
+  note: Az online szolgáltatásokra vonatkozó magyar törvény. Az ePrivacy-irányelv hazai átültetésében is szerepe van az elektronikus hírközlési törvény mellett.
+- term: ELK
+  full: Elasticsearch, Logstash, Kibana
+  hu: naplóelemző eszközcsomag
+  note: A naplók gyűjtésére, keresésére és megjelenítésére használt eszközök. A Prometheus ezzel szemben elsősorban időben mért metrikákat gyűjt.
+- term: EM
+  full: Expectation–Maximization
+  hu: várhatóérték-maximalizálás
+  note: Rejtett változós modellek paramétereit becslő iteratív eljárás. Gauss-keveréknél felváltva számolja a pontok tagsági valószínűségét, majd frissíti az eloszlásokat.
+- term: EN
+  full: European Standard
+  hu: európai szabvány
+  note: Az elismert európai szabványügyi szervezetek (CEN, CENELEC, ETSI) által elfogadott szabványok jelölése. Ilyen például a fogyasztói IoT-eszközökre vonatkozó ETSI EN 303 645.
+- term: ENISA
+  full: European Union Agency for Cybersecurity
+  hu: az Európai Unió Kiberbiztonsági Ügynöksége
+  note: A tagállamokat és uniós szerveket segíti, és részt vesz a kiberbiztonsági tanúsítási rendszerekben. A betűszó a régebbi angol nevéből maradt meg.
+- term: ENSZ
+  full: Egyesült Nemzetek Szervezete
+  note: Világszervezet. Az 1948-as Emberi Jogok Egyetemes Nyilatkozata a 12. cikkében már védi a magánéletet.
+- term: EO
+  full: Executive Order
+  hu: elnöki rendelet
+  note: Az amerikai elnök végrehajtási utasítása. Az EO 12333 a hírszerzési megfigyelés egyik alapja, ezért került elő a Schrems II ügyben.
+- term: eSIGN
+  forms: [eSIGN, eSign]
+  full: Electronic Signature
+  hu: elektronikus aláírás
+  note: A magyar e-személyi korábbi aláíró funkciója. Új igénylése 2024. szeptember 1-jén megszűnt, a szolgáltatást 2026. augusztus 31-ével kivezették.
+- term: eSZIG
+  full: elektronikus személyazonosító igazolvány
+  note: A chipes magyar személyi igazolvány rövid neve. Úti okmányként és elektronikus azonosításra is használható.
+- term: ET
+  full: Európa Tanács
+  note: Az EU-tól független európai szervezet, amely az emberi jogokat védi. Az 1981-es 108. egyezménye az első kötelező nemzetközi adatvédelmi egyezmény.
+- term: ETSI
+  full: European Telecommunications Standards Institute
+  hu: Európai Távközlési Szabványügyi Intézet
+  note: Távközlési és informatikai szabványokat ad ki. Tőle származik a fogyasztói IoT-eszközök kiberbiztonsági alapkövetelménye is.
+- term: EU
+  full: Európai Unió
+  note: Európai államok gazdasági és politikai közössége. Rendeletei közvetlenül alkalmazandók a tagállamokban, az irányelveit viszont át kell ültetni a nemzeti jogba.
+- term: EUB
+  full: Európai Unió Bírósága
+  note: Luxembourgi bíróság, amely az uniós jogot kötelező erővel értelmezi, gyakran tagállami bíróságok kérdésére. Uniós jogszabályt érvényteleníthet is.
+- term: EUDI
+  full: European Digital Identity
+  hu: európai digitális személyazonosság
+  note: Az eIDAS 2 tárcája, amelyet minden tagállamnak biztosítania kell. Segítségével telefonról igazolhatod magad és adataidat az Unióban.
+- term: EUDPR
+  full: European Union Data Protection Regulation
+  hu: az uniós intézmények adatvédelmi rendelete
+  note: Az (EU) 2018/1725 rendelet nem hivatalos rövid neve. Az uniós intézmények adatkezelésére vonatkozik, a felügyelője az európai adatvédelmi biztos.
+- term: EUMSZ
+  full: Az Európai Unió működéséről szóló szerződés
+  note: Az EU egyik alapszerződése. A 16. cikke ad jogalapot az adatvédelmi jogalkotáshoz, a 267. cikke az előzetes döntéshozatalt szabályozza.
+- term: EUR
+  full: Euro
+  hu: euró
+  note: Az euróövezet közös pénzének hivatalos kódja. Az uniós bírságplafonokat ebben adják meg.
+- term: Eüsztv.
+  full: 2015. évi CCXXII. törvény az elektronikus ügyintézés és a bizalmi szolgáltatások általános szabályairól
+  note: A korábbi magyar törvény az elektronikus ügyintézésről. 2024. szeptember 1-jén a Dáptv. váltotta fel.
+- term: F1
+  full: F1 Score
+  hu: F1-mérték
+  note: A precizitás és a felidézés harmonikus átlaga, ezért csak akkor nagy, ha mindkettő az. A valódi negatívok nem szerepelnek benne.
+- term: FA
+  full: Factor Analysis
+  hu: faktoranalízis
+  note: A megfigyelt változók korrelációit kevés rejtett faktorral magyarázza. A PCA-val ellentétben statisztikai modellt feltételez, saját hibataggal.
+- term: FaaS
+  full: Function as a Service
+  hu: függvény mint szolgáltatás
+  note: Csak függvényt írsz, amelyet egy esemény indít, a szervert és a skálázást a szolgáltató kezeli. A serverless modell tipikus formája.
+- term: FAR
+  full: False Acceptance Rate
+  hu: téves elfogadási arány
+  note: Azt mutatja, milyen arányban enged be a biometrikus rendszer jogosulatlan személyt. A küszöb szigorításával csökken, miközben az FRR nő.
+- term: FFT
+  full: Fast Fourier Transform
+  hu: gyors Fourier-transzformáció
+  note: Hatékony algoritmus, amely egy jelet frekvenciaösszetevőire bont. Jelfeldolgozásban alapeszköz, a SciPy kész függvényt ad rá.
+- term: FIDO2
+  full: Fast IDentity Online 2
+  hu: gyors online azonosítás, második nemzedék
+  note: Jelszó helyetti, weboldalhoz kötött kulcspáros belépés szabványcsaládja. Az adathalászatnak ellenáll, mert a hamis oldalon a kulcs nem működik.
+- term: FinOps
+  full: Finance + DevOps
+  hu: felhőköltség-kezelés
+  note: Szóösszevonásból származó név. A pénzügyi és műszaki emberek közösen, folyamatosan követik és csökkentik a felhő költségeit.
+- term: FISA
+  full: Foreign Intelligence Surveillance Act
+  hu: a külföldi hírszerzési megfigyelésről szóló amerikai törvény
+  note: A 702. szakasza a külföldön lévő nem amerikaiak elektronikus megfigyelését engedi. Ez volt az egyik fő oka, hogy az EU Bírósága érvénytelenítette a Privacy Shield keretet.
+- term: FN
+  full: False Negative
+  hu: téves negatív
+  note: Ténylegesen pozitív eset, amelyet a rendszer negatívnak ítélt, például észrevétlen támadás vagy betegnek nem jelzett beteg.
+- term: FONC
+  full: First-Order Necessary Condition
+  hu: elsőrendű szükséges feltétel
+  note: Sima függvény korlát nélküli lokális minimumában a gradiens nulla. Ez még nem elég a minimumhoz, mert maximum és nyeregpont is teljesíti.
+- term: FP
+  full: False Positive
+  hu: téves pozitív
+  note: A modell pozitívnak mondta, pedig valójában negatív, ez a téves riasztás. Növekedése rontja a precizitást.
+- term: FP16
+  full: 16-bit Floating Point
+  hu: 16 bites lebegőpontos számábrázolás
+  note: Feleannyi helyet foglal, mint a 32 bites, ezért megfelelő hardveren gyorsítja a tanítást. Szűkebb értéktartománya miatt könnyebben túlcsordul, mint a BF16.
+- term: FPGA
+  full: Field-Programmable Gate Array
+  hu: felhasználás helyén programozható kaputömb
+  note: Átprogramozható áramkör, amelynek a logikáját a gyártás után is átalakíthatod. Az ASIC rugalmasabb rokona, gyorsítóként is használják.
+- term: FR
+  full: Fletcher–Reeves method
+  hu: Fletcher–Reeves-módszer
+  note: A konjugált gradiens nemlineáris változata, ahol az új irány súlya a gradiensnormák négyzetének hányadosa. A Polak–Ribière-változat a gyakorlatban robusztusabb nála.
+- term: FRR
+  full: False Rejection Rate
+  hu: téves elutasítási arány
+  note: Azt mutatja, milyen arányban utasítja el a biometrikus rendszer a jogosult felhasználót. A küszöb szigorításával nő, miközben a FAR csökken.
+- term: GB
+  full: Gigabyte
+  hu: gigabájt
+  note: A memória és a tárhely méretének egysége, nagyjából egymilliárd bájt. A felhős tárolás díját jellemzően GB és hónap alapján számolják.
+- term: GDP
+  full: Gross Domestic Product
+  hu: bruttó hazai termék
+  note: Egy ország területén adott idő alatt előállított végső javak és szolgáltatások értéke. Az országokat összehasonlító ábrák gyakori mennyiségi változója.
+- term: GDPR
+  full: General Data Protection Regulation
+  hu: általános adatvédelmi rendelet
+  note: Az (EU) 2016/679 rendelet, 2018. május 25-től alkalmazandó. Közvetlenül hat minden tagállamban, és bizonyos esetekben EU-n kívüli szervezetekre is.
+- term: GIL
+  full: Global Interpreter Lock
+  hu: globális értelmező-zár
+  note: Az alap CPython zárja, amely miatt egyszerre csak egy szál futtat Python-kódot. Ezért a nehéz számítás lefordított C- vagy CUDA-kódban fut.
+- term: GMM
+  full: Gaussian Mixture Model
+  hu: Gauss-keverékmodell
+  note: Az adatot több normális eloszlás keverékének tekinti. A k-meansszel szemben valószínűségi hozzárendelést ad, és ellipszis alakú klasztereket is kezel.
+- term: GN
+  full: Gauss–Newton method
+  hu: Gauss–Newton-módszer
+  note: Nemlineáris legkisebb négyzetekhez való. A Hesse-mátrixot a Jacobi-mátrixból közelíti, így nem kell második derivált.
+- term: GPS
+  full: Global Positioning System
+  hu: globális helymeghatározó rendszer
+  note: Műholdas helymeghatározás. A belőle származó helyadat személyes adat lehet, mert elárulhatja, hol lakik, dolgozik és jár valaki.
+- term: GPT
+  full: Generative Pre-trained Transformer
+  hu: generatív, előtanított transzformer
+  note: Szöveget a következő elem jóslásával előállító nyelvimodell-család. A BERT-tel szemben elsősorban szöveg létrehozására való.
+- term: GPU
+  full: Graphics Processing Unit
+  hu: grafikus processzor
+  note: Több ezer egyszerű magja ugyanazt a műveletet sok adaton egyszerre végzi. Ezért gyorsítja a mátrixszámításokat, a mélytanulást és a megjelenítést.
+- term: HCL
+  full: Hue-Chroma-Luminance
+  hu: árnyalat, króma (színdússág), világosság
+  note: Árnyalattal, krómával és világossággal ad meg egy színt, és a CIELAB-hoz hasonlóan érzékelésben egyenletes. Adatábrák színskáláihoz jól használható.
+- term: HDFS
+  full: Hadoop Distributed File System
+  hu: Hadoop elosztott fájlrendszer
+  note: A nagy fájlokat blokkokra bontva, több gépen többszörözve tárolja. Így a számítás az adathoz vihető, és egy gép kiesése sem okoz adatvesztést.
+- term: HIP
+  full: Heterogeneous-computing Interface for Portability
+  hu: hordozhatóságot szolgáló heterogén számítási felület
+  note: Az AMD programozási felülete a ROCm platformon, a CUDA-hoz nagyon hasonló. Segítségével a GPU-s kód könnyebben átvihető AMD kártyára.
+- term: HIPAA
+  full: Health Insurance Portability and Accountability Act
+  hu: az egészségbiztosítás hordozhatóságáról és elszámoltathatóságáról szóló amerikai törvény
+  note: Az egészségügyi adatok védelmét is szabályozza az USA-ban. Csak erre az ágazatra vonatkozik, ellentétben az átfogó uniós rendelettel.
+- term: HLEG
+  full: High-Level Expert Group
+  hu: magas szintű szakértői csoport
+  note: Itt az Európai Bizottság mesterséges intelligenciával foglalkozó szakértői testülete, amely 2019-ben kiadta a megbízható MI etikai iránymutatását.
+- term: HMAC
+  full: Keyed-Hash Message Authentication Code
+  hu: kulcsos hashalapú üzenethitelesítő kód
+  note: Hash-függvényből és közös titkos kulcsból számolt ellenőrző érték. Sértetlenséget és hitelességet ad, letagadhatatlanságot viszont nem.
+- term: HOTP
+  full: HMAC-based One-Time Password
+  hu: HMAC-alapú egyszer használatos jelszó
+  note: A közös titokból és egy növekvő számlálóból számol kódot. A TOTP ettől abban tér el, hogy a számláló helyett az időt használja.
+- term: HR
+  full: Human Resources
+  hu: emberi erőforrások (személyügy)
+  note: A munkaerővel foglalkozó terület vagy osztály, például felvétel, szabadság és bérek. Érzékeny személyes adatokat kezel, ezért a hozzáférést szűkíteni kell.
+- term: HS256
+  full: HMAC using SHA-256
+  hu: HMAC SHA-256 hash-függvénnyel
+  note: Közös titkos kulcsos JWT-aláírási algoritmus. Aki ellenőrizni tudja a tokent, az készíteni is tud, ellentétben az RS256-tal.
+- term: HSL
+  full: Hue, Saturation, Lightness
+  hu: árnyalat, telítettség, világosság
+  note: Az RGB színeit az ember számára érthetőbb módon írja le. Érzékelésben nem egyenletes, ebben különbözik a CIELAB és a HCL modelltől.
+- term: HSM
+  full: Hardware Security Module
+  hu: hardveres biztonsági modul
+  note: Kulcsok biztonságos őrzésére és használatára szolgáló célhardver. A KMS ehhez képest kulcskezelő szolgáltatás, amely maga is támaszkodhat ilyen eszközre.
+- term: HSV
+  full: Hue, Saturation, Value
+  hu: árnyalat, telítettség, érték
+  note: A HSL rokona, színválasztókban gyakori, a harmadik összetevője a HSL világosságától eltérő „érték” (value). Érzékelésben ez sem egyenletes.
+- term: HTTP
+  full: Hypertext Transfer Protocol
+  hu: hiperszöveg-átviteli protokoll
+  note: A web alapvető kérés-válasz protokollja. Az objektumtárak API-ja is erre épül, és egy ilyen kérés serverless függvényt is elindíthat.
+- term: HTTPS
+  full: Hypertext Transfer Protocol Secure
+  hu: biztonságos hiperszöveg-átviteli protokoll
+  note: A HTTP titkosított változata, a továbbítás közben véd a lehallgatás és módosítás ellen. A programba küldött rosszindulatú bemenet ellen nem.
+- term: I/O
+  full: Input/Output
+  hu: bemenet és kimenet
+  note: Az adatok be- és kivitele, például lemez, hálózat vagy billentyűzet felé. Az operációs rendszer magja kezeli, és gyakran szűk keresztmetszet.
+- term: IaaS
+  full: Infrastructure as a Service
+  hu: infrastruktúra mint szolgáltatás
+  note: Virtuális gépet, tárolót és hálózatot bérelsz, az operációs rendszertől felfelé te kezelsz mindent. A legtöbb kontrollt és teendőt adó modell.
+- term: IaC
+  full: Infrastructure as Code
+  hu: infrastruktúra mint kód
+  note: Az infrastruktúrát fájlokban írod le, például Terraformmal. Így a környezet bármikor ugyanúgy felépíthető, a változás verziókövethető, és kevesebb a kézi hiba.
+- term: IAL
+  full: Identity Assurance Level
+  hu: identitásigazolási biztonsági szint
+  note: A NIST skálája arra, mennyire alaposan igazolták regisztrációkor a személyazonosságot. A bejelentkezés erősségét külön szint, az AAL méri.
+- term: IAM
+  full: Identity and Access Management
+  hu: identitás- és hozzáférés-kezelés
+  note: Azt szabályozza, ki léphet be és mit tehet. A felhőben a legkisebb jogosultság elve, a szerepkörök és az MFA a fő eszközei.
+- term: IBM
+  full: International Business Machines
+  hu: amerikai informatikai vállalat
+  note: Az autonóm, önszabályozó számítástechnika modellje tőle származik, ebből ismert a MAPE-K ciklus.
+- term: ID
+  full: Identity
+  hu: személyazonosság, azonosító
+  note: Az ID token aláírt igazolás arról, ki jelentkezett be. Az access token ezzel szemben azt fejezi ki, mit tehet az alkalmazás.
+  in: [E1, E2]
+- term: IDE
+  full: Integrated Development Environment
+  hu: integrált fejlesztői környezet
+  note: Egy helyen adja a kódszerkesztőt, a futtatást és a hibakeresőt. A Jupyterrel szemben inkább nagyobb, több fájlból álló programok írására kényelmes.
+- term: IdP
+  full: Identity Provider
+  hu: identitásszolgáltató
+  note: Az a fél, amely hitelesíti a felhasználót, és aláírt állítást ad róla. A szolgáltató (SP) ebben megbízva engedi be.
+- term: IDPS
+  full: Intrusion Detection and Prevention System
+  hu: behatolásészlelő és -megelőző rendszer
+  note: A forgalom útjában ülve nemcsak riaszt, hanem blokkol is. Az egyszerű IDS ezzel szemben csak észlel és jelez.
+- term: IDS
+  full: Intrusion Detection System
+  hu: behatolásészlelő rendszer
+  note: Figyeli a hálózatot vagy a gépet, és riaszt a gyanús eseményekre. Az IPS-sel ellentétben nem blokkol.
+- term: IEC
+  full: International Electrotechnical Commission
+  hu: Nemzetközi Elektrotechnikai Bizottság
+  note: Elektrotechnikai szabványokat ad ki. Az informatikai szabványok jó részét az ISO szervezettel közösen jegyzi, ilyen az ISO/IEC 27001.
+- term: IEEE
+  full: Institute of Electrical and Electronics Engineers
+  hu: Villamos- és Elektronikai Mérnökök Intézete
+  note: Nemzetközi mérnöki szervezet, amely szabványokat és etikai kódexet ad ki. A 7000-es szabványcsaládja az értékalapú, etikus rendszertervezéssel foglalkozik.
+- term: IGW
+  full: Internet Gateway
+  hu: internetátjáró
+  note: A virtuális hálózatot köti össze az internettel. Attól lesz egy alhálózat nyilvános, hogy az útválasztó táblája ezen keresztül irányítja a forgalmat.
+- term: IKT
+  full: információs és kommunikációs technológia
+  note: Az informatikai és távközlési eszközök, szolgáltatások gyűjtőneve. A Menlo-jelentés az erre irányuló kutatás etikai elveit fogalmazta meg.
+- term: Infotv.
+  full: Az információs önrendelkezési jogról és az információszabadságról szóló törvény
+  note: A 2011. évi CXII. törvény. Egyszerre szabályozza a személyes adatok védelmét és a közérdekű adatok nyilvánosságát, a felügyeletet a NAIH látja el.
+- term: INT8
+  full: 8-bit Integer
+  hu: 8 bites egész szám
+  note: Kvantálásnál a modell lebegőpontos súlyait ilyen egészekre alakítják. A modell kisebb és gyorsabb lesz, a pontosság kissé romolhat.
+- term: IoC
+  full: Indicator of Compromise
+  hu: kompromittálódási jel
+  note: Feltörésre utaló nyom, például rosszindulatú IP-cím, tartománynév vagy fájllenyomat. Az észlelő rendszerek ezeket keresik.
+- term: IoT
+  full: Internet of Things
+  hu: dolgok internete
+  note: Érzékelővel és hálózati kapcsolattal ellátott eszközök, például okosóra vagy okosmérő. Fő gondja a láthatatlan adatgyűjtés, a gyenge biztonság és a tisztázatlan felelősség.
+- term: IP
+  full: Internet Protocol
+  hu: internetprotokoll
+  note: A hálózati csomagok címzését és továbbítását végzi. Az IP-cím azonosítja a gépet a hálózaton, és adatvédelmi szempontból személyes adat lehet.
+- term: IPFIX
+  full: IP Flow Information Export
+  hu: IP-adatfolyam-információk exportja
+  note: Szabvány a hálózati forgalom összesített adatainak továbbítására, vagyis arról, ki kivel és mennyit kommunikált. A csomagok tartalmát nem viszi.
+- term: IPS
+  full: Intrusion Prevention System
+  hu: behatolásmegelőző rendszer
+  note: Az IDS-hez hasonlóan észleli a támadást, de a gyanús forgalmat le is tudja állítani.
+- term: IPython
+  full: Interactive Python
+  hu: interaktív Python
+  note: Kényelmes interaktív Python-környezet parancstörténettel és varázsparancsokkal. A Jupyter Python-kernele erre épül.
+- term: IQR
+  full: Interquartile Range
+  hu: interkvartilis terjedelem
+  note: A felső és az alsó kvartilis különbsége, vagyis a középső adatfél szélessége. A dobozdiagramon az 1,5 IQR szabály jelöli ki a kiugró értékeket.
+- term: ISAC
+  full: Information Sharing and Analysis Center
+  hu: információmegosztó és -elemző központ
+  note: Jellemzően egy ágazat szereplői osztják meg benne a fenyegetésekről szóló riasztásokat és a jó gyakorlatokat.
+- term: ISI
+  full: International Statistical Institute
+  hu: Nemzetközi Statisztikai Intézet
+  note: A statisztikusok nemzetközi szakmai szervezete. Szakmai etikai nyilatkozata a jogszabályokat kiegészítő irányelvek egyik példája.
+- term: ISMS
+  full: Information Security Management System
+  hu: információbiztonsági irányítási rendszer
+  note: A szervezet szabályainak, felelősségeinek és folyamatainak összessége az információk védelmére. Az ISO/IEC 27001 szerint tanúsítható.
+- term: ISO
+  full: International Organization for Standardization
+  hu: Nemzetközi Szabványügyi Szervezet
+  note: Nemzetközi szabványokat ad ki, például a 27000-es információbiztonsági családot. A rövid név nem az angol kezdőbetűkből áll össze.
+- term: IT
+  full: Information Technology
+  hu: informatika
+  note: A számítógépes rendszerek, hálózatok és szoftverek területe, illetve egy szervezetnél az ezekért felelős részleg.
+- term: JAX
+  full: JAX (a névnek nincs hivatalos feloldása)
+  hu: a Google tömbszámító könyvtára
+  note: NumPy-szerű felülethez ad automatikus deriválást és XLA-fordítást. A Keras 3 egyik választható háttere.
+- term: JEP
+  full: JDK Enhancement Proposal
+  hu: JDK-fejlesztési javaslat
+  note: A Java platform változtatásait leíró, számozott javaslat. A SecurityManager kivezetését a JEP 411 és a JEP 486 rögzíti.
+- term: JIT
+  full: Just-In-Time
+  hu: futás közbeni fordítás
+  note: A kódot az első végrehajtáskor fordítja le, amikor már ismeri a bemenet típusát és alakját. Az első hívás lassabb, a későbbiek gyorsak.
+- term: JSON
+  full: JavaScript Object Notation
+  hu: JavaScript-objektumjelölés
+  note: Egyszerű szöveges adatformátum kulcs–érték párokkal és listákkal. A webes szolgáltatások és a JWT is ezt használják.
+- term: JWE
+  full: JSON Web Encryption
+  hu: titkosított JSON webes adatcsomag
+  note: Akkor kell, ha a token tartalmát csak a címzett olvashatja. Az aláírt változat, a JWS tartalma ezzel szemben nyilvánosan olvasható.
+- term: JWS
+  full: JSON Web Signature
+  hu: aláírt JSON webes adatcsomag
+  note: A tartalmat aláírás vagy HMAC védi a módosítás ellen, de nem rejti el. A szokásos JWT ilyen formájú.
+- term: JWT
+  full: JSON Web Token
+  hu: JSON-alapú webes token
+  note: Kompakt, állításokat hordozó token fejléccel, tartalommal és aláírással. Aláírt formában a tartalma olvasható, ezért titkot ne tegyél bele.
+- term: k-NN
+  forms: [k-NN, kNN]
+  full: k-Nearest Neighbours
+  hu: k-legközelebbi társ
+  note: Az új pontot a k legközelebbi tanulópont leggyakoribb osztályába sorolja. Felügyelt módszer, ne keverd a címkék nélkül csoportosító k-meansszel.
+- term: KAÜ
+  full: Központi Azonosítási Ügynök
+  note: A magyar állami online szolgáltatások közös bejelentkezési kapuja. Mögötte Ügyfélkapu+, e-személyi vagy DÁP alkalmazás használható.
+- term: KBA
+  full: Knowledge-Based Authentication
+  hu: tudásalapú hitelesítés biztonsági kérdésekkel
+  note: Előre megadott vagy személyes tényekre kérdez rá, a válaszok pedig gyakran kitalálhatók. A NIST SP 800-63B-4 nem sorolja a hitelesítők közé, jelszóválasztáskor pedig tiltja az ilyen kérdéseket.
+- term: KD
+  full: k-dimensional
+  hu: k-dimenziós
+  note: A KD-fa a teret a tengelyek mentén vágja egyre kisebb részekre. Gyorsítja a legközelebbi szomszédok keresését, főleg kevés dimenzióban.
+- term: KDC
+  full: Key Distribution Center
+  hu: kulcsszétosztó központ
+  note: A Kerberos központi, megbízható szereplője, részei az AS és a TGS. Egyetlen hibapont, a feltörése pedig minden fiókot veszélyeztet.
+- term: KDE
+  full: Kernel Density Estimation
+  hu: magfüggvényes sűrűségbecslés
+  note: Minden adatpont köré egy sima magfüggvényt tesz, és ezeket összegzi. Folytonos sűrűséggörbét vagy kontúrábrát ad a hisztogram lépcsői helyett.
+- term: KKT
+  full: Karush–Kuhn–Tucker conditions
+  hu: Karush–Kuhn–Tucker-feltételek
+  note: A korlátos optimalizálás elsőrendű szükséges feltételei alkalmas regularitás, például LICQ mellett. Konvex feladatnál elégségesek is.
+- term: KL
+  full: Kullback-Leibler
+  hu: Kullback-Leibler (divergencia)
+  note: A KL-divergencia azt méri, mennyire tér el egy valószínűség-eloszlás egy másiktól, és nem szimmetrikus. A t-SNE ezt minimalizálja.
+- term: KMS
+  full: Key Management Service
+  hu: kulcskezelő szolgáltatás
+  note: A titkosításhoz használt kulcsokat hozza létre, tárolja és felügyeli. A jelszavak és tokenek ezzel szemben titoktárolóba valók.
+- term: KP
+  full: Key Policy
+  hu: a kulcsba épített szabály
+  note: A KP-ABE nevében azt jelzi, hogy a hozzáférési szabályt a felhasználó kulcsa hordozza, az attribútumokat pedig a titkosított üzenet.
+- term: KP-ABE
+  full: Key-Policy Attribute-Based Encryption
+  hu: attribútumalapú titkosítás szabállyal a kulcsban
+  note: A felhasználó kulcsában lévő szabály dönti el, mely attribútumokkal megjelölt titkosított üzeneteket tudja visszafejteni.
+- term: KPI
+  full: Key Performance Indicator
+  hu: kulcsfontosságú teljesítménymutató
+  note: Olyan mérőszám, amely megmutatja, hogyan áll a szervezet egy fontos célhoz képest. Dashboardon viszonyítással, például célértékkel együtt érdemes mutatni.
+- term: KVM
+  full: Kernel-based Virtual Machine
+  hu: rendszermagba épített virtualizáció
+  note: A Linux rendszermag részeként futtat virtuális gépeket. Rendszerint az 1-es típusú, közvetlenül a hardveren futó hipervizorok közé sorolják.
+- term: L-BFGS
+  full: Limited-memory Broyden–Fletcher–Goldfarb–Shanno
+  hu: korlátozott memóriájú BFGS
+  note: A teljes mátrix helyett csak az utolsó néhány vektorpárt tárolja. Ezért sokváltozós feladatoknál is használható, ahol a BFGS már nem fér a memóriába.
+- term: LAPACK
+  full: Linear Algebra Package
+  hu: lineáris algebrai programcsomag
+  note: A BLAS-ra épülve összetettebb feladatokat old meg, például egyenletrendszereket, sajátértékeket és mátrixfelbontásokat.
+- term: LDA
+  full: Linear Discriminant Analysis
+  hu: lineáris diszkriminanciaanalízis
+  note: Felügyelt módszer az osztályok szétválasztására, közös kovarianciát feltételezve lineáris határt ad. A PCA-val szemben a címkéket is felhasználja.
+- term: LICQ
+  full: Linear Independence Constraint Qualification
+  hu: lineáris függetlenségi regularitási feltétel
+  note: Azt követeli, hogy az aktív korlátok gradiensei lineárisan függetlenek legyenek. Ha teljesül, a lokális megoldáshoz léteznek egyértelmű KKT-multiplikátorok.
+- term: LightGBM
+  full: Light Gradient Boosting Machine
+  hu: könnyűsúlyú gradient boosting gép
+  note: A Microsoft gradient boosting könyvtára táblázatos adatra. Gyors és memóriatakarékos, ezért nagy adathalmazon is jó választás.
+- term: LiteRT
+  full: Lite Runtime
+  hu: karcsú futtatókörnyezet
+  note: A TensorFlow Lite új neve 2024 szeptemberétől, a Google AI Edge része. Mobil és beágyazott eszközön futtatja a modellt, jóslásra való.
+- term: LLVM
+  full: Low Level Virtual Machine
+  hu: alacsony szintű virtuális gép
+  note: Fordítók építésére szolgáló eszközkészlet, erre épül például a Numba. A betűszó az eredeti név, ma a projekt nem rövidítésként használja.
+- term: LM
+  full: Levenberg–Marquardt method
+  hu: Levenberg–Marquardt-módszer
+  note: A Gauss–Newton megbízhatósági tartományos változata nemlineáris legkisebb négyzetekre. A Gauss–Newton-lépés és a negatív gradiens irányú rövid lépés között mozog.
+- term: LS
+  full: Least Squares
+  hu: legkisebb négyzetek
+  note: A modell paramétereit úgy választja, hogy a maradékok négyzetösszege a lehető legkisebb legyen. A regresszió alapvető illesztési elve.
+- term: M365
+  full: Microsoft 365
+  hu: a Microsoft előfizetéses irodai csomagja
+  note: Levelezést, dokumentumszerkesztést és együttműködést ad SaaS formában. A benne tárolt adatok mentéséért és a hozzáférésekért az ügyfél felel.
+- term: MAC
+  full: Mandatory Access Control
+  hu: kötelező hozzáférés-szabályozás
+  note: Központi szabályzat dönt biztonsági címkék alapján, és ezt a felhasználó nem írhatja felül. Erős, de merev.
+  in: [E1, E1.5]
+- term: MAC
+  full: Message Authentication Code
+  hu: üzenethitelesítő kód
+  note: Közös titkos kulccsal számolt ellenőrző érték, amely az üzenet forrását és sértetlenségét igazolja. Letagadhatatlanságot nem ad.
+  in: [E1.1, E2, E2.1, E2.3]
+- term: MAE
+  full: Mean Absolute Error
+  hu: átlagos abszolút eltérés
+  note: Regressziós mérőszám, a hibák abszolút értékének átlaga. A kiugró hibákra kevésbé érzékeny, mint az MSE és az RMSE.
+- term: MAPE
+  forms: [MAPE, MAPE-K]
+  full: Monitor, Analyze, Plan, Execute, Knowledge
+  hu: megfigyelés, elemzés, tervezés, végrehajtás, tudásbázis
+  note: Önszabályozó rendszerek visszacsatolt köre. A négy lépés közös tudásbázisra támaszkodik, a biztonsági üzemeltetés is leírható vele.
+- term: MB
+  full: Megabyte
+  hu: megabájt
+  note: Adatmennyiség mértékegysége, tízes alapon egymillió bájt. A másodpercenkénti változata az adatátvitel sebességét adja meg.
+- term: MDS
+  full: Multidimensional Scaling
+  hu: többdimenziós skálázás
+  note: Páronkénti távolságokból vagy különbözőségekből keres pontkoordinátákat kevés dimenzióban. A PCA-val szemben nem kell hozzá az eredeti adattábla.
+- term: MALE
+  full: minősített elektronikus aláírást létrehozó eszköz
+  note: Az eIDAS QSCD fogalmának magyar megfelelője. Az aláíró kulcs az eszközben marad, ezért lehet vele minősített aláírást készíteni.
+- term: MFA
+  full: Multi-Factor Authentication
+  hu: többfaktoros hitelesítés
+  note: Legalább két különböző típusú bizonyíték kell a belépéshez, például jelszó és telefon. Két jelszó nem számít annak, mert mindkettő tudás.
+- term: MI
+  full: mesterséges intelligencia
+  note: Olyan rendszerek, amelyek emberi gondolkodást igénylő feladatokat oldanak meg. Az EU az MI-rendeletben kockázati szintek szerint szabályozza őket.
+- term: MISP
+  full: Malware Information Sharing Platform
+  hu: kártevőinformáció-megosztó platform
+  note: Nyílt forráskódú rendszer a fenyegetési adatok gyűjtésére és megosztására. A feloldás az eredeti név, ma egyszerűen MISP a neve.
+- term: MITM
+  full: Man-in-the-Middle
+  hu: közbeékelődéses támadás
+  note: A támadó két kommunikáló fél közé áll, és olvassa vagy módosítja a forgalmukat, például ARP- vagy DNS-hamisítással.
+- term: MKL
+  full: Math Kernel Library
+  hu: matematikai rutinkönyvtár
+  note: Az Intel processzorokra optimalizált numerikus könyvtára, mai neve oneMKL. BLAS és LAPACK rutinokat ad, az OpenBLAS alternatívája.
+- term: ML
+  full: Machine Learning
+  hu: gépi tanulás
+  note: A program a mintákat adatból tanulja meg, nem kézzel írt szabályokat követ. Ide tartozik a klasszikus modellezés és a mélytanulás is.
+- term: ML
+  full: Maximum Likelihood
+  hu: legnagyobb valószínűség (maximum likelihood)
+  note: Azt a paramétert vagy osztályt választja, amely mellett a megfigyelt adat a legvalószínűbb. A Bayes-döntéssel szemben nem számol az előzetes valószínűségekkel.
+  in: [E6, E6.6, e6-027]
+- term: MLaaS
+  full: Machine Learning as a Service
+  hu: gépi tanulás mint szolgáltatás
+  note: Kész felhős eszközöket ad modellek tanításához, telepítéséhez vagy használatához, saját infrastruktúra üzemeltetése nélkül. Ilyen például a SageMaker vagy az Azure ML.
+- term: MLflow
+  full: MLflow (a névnek nincs hivatalos feloldása)
+  hu: gépi tanulási munkafolyamat-kezelő
+  note: Nyílt forráskódú MLOps-eszköz, amely követi a kísérletek paramétereit és mérőszámait, valamint kezeli a modellverziókat.
+- term: MLIR
+  full: Multi-Level Intermediate Representation
+  hu: többszintű köztes reprezentáció
+  note: Az LLVM projekt fordítóépítő keretrendszere. Több absztrakciós szinten írja le a programot, ezért jól illik a gépi tanulási fordítókhoz.
+- term: MLlib
+  full: Machine Learning Library
+  hu: gépi tanulási könyvtár
+  note: Az Apache Spark beépített gépi tanulási könyvtára. Elosztott adatokon futtat tanuló algoritmusokat.
+- term: MLOps
+  full: Machine Learning Operations
+  hu: gépi tanulási rendszerek üzemeltetése
+  note: A modellek verziózásának, telepítésének, automatizálásának és felügyeletének gyakorlata. Azért kell, mert az éles adat eltávolodhat a tanítóadattól.
+- term: MNB
+  full: Magyar Nemzeti Bank
+  note: A magyar jegybank, amely a pénzügyi szektor felügyeletét is ellátja.
+- term: MRZ
+  full: Machine Readable Zone
+  hu: géppel olvasható zóna
+  note: Az okmány alján vagy hátoldalán lévő, gépi beolvasásra szánt karaktersorok. Adataikból a chip olvasásához szükséges kulcs is előállítható.
+- term: ms
+  full: millisecond
+  hu: ezredmásodperc
+  note: A másodperc ezredrésze. A preattentív jellemzőket a szem nagyjából 250 ms alatt, keresgélés nélkül észreveszi.
+- term: MSE
+  full: Mean Squared Error
+  hu: átlagos négyzetes hiba
+  note: A regresszió szokásos vesztesége és mérőszáma. A négyzetre emelés miatt a nagy hibákat aránytalanul erősen bünteti.
+- term: MTBF
+  full: Mean Time Between Failures
+  hu: hibák közötti átlagos idő
+  note: Megbízhatósági mérőszám, minél nagyobb, annál jobb. Szigorúan az MTTF és az MTTR összege, mert egy hibától a következő hibáig tart.
+- term: MTSO
+  full: Mean Time to Switchover
+  hu: átlagos átkapcsolási idő
+  note: Azt méri, mennyi idő alatt veszi át a munkát a tartalék. A rezilienciát leíró mérőszámok közé tartozik.
+- term: MTSR
+  full: Mean Time to System Recovery
+  hu: átlagos rendszer-helyreállítási idő
+  note: Azt méri, mennyi idő alatt áll helyre a teljes rendszer. Az MTSO ezzel szemben csak a tartalékra való átkapcsolás idejét nézi.
+- term: MTTD
+  full: Mean Time to Detect
+  hu: átlagos észlelési idő
+  note: A hiba bekövetkezése és észrevétele között átlagosan eltelt idő. Jobb felügyelettel csökkenthető, és ezzel rövidül a teljes kiesés is.
+- term: MTTF
+  full: Mean Time to Failure
+  hu: átlagos idő a meghibásodásig
+  note: A nem javítható elemek mérőszáma. A rendelkezésre állás képletében a javítható rendszer átlagos működő szakaszát jelöli.
+- term: MTTR
+  full: Mean Time to Repair
+  hu: átlagos helyreállítási idő
+  note: Minél kisebb, annál jobb, mert ugyanannyi hiba mellett kevesebb a kiesés. Automatikus failoverrel és gyorsabb észleléssel rövidíthető.
+- term: NACL
+  full: Network Access Control List
+  hu: hálózati hozzáférési lista
+  note: AWS-ben alhálózatszintű, állapotmentes szűrő engedő és tiltó szabályokkal. A biztonsági csoport ezzel szemben a gépnél szűr és állapottartó.
+- term: NAIH
+  full: Nemzeti Adatvédelmi és Információszabadság Hatóság
+  note: A magyar független felügyeleti hatóság az adatvédelem és az információszabadság területén. Ide kell bejelenteni az adatvédelmi incidenst.
+- term: NAS
+  full: Network-Attached Storage
+  hu: hálózati tárolóegység
+  note: Hálózaton elérhető fájltároló, amelyet több gép használ. A SAN ezzel szemben blokkszintű hozzáférést ad egy külön tárolóhálózaton.
+- term: NAT
+  full: Network Address Translation
+  hu: hálózati címfordítás
+  note: A felhős NAT-átjáró a privát gépeknek ad kimenő kapcsolatot, például frissítéshez. Kívülről nem lehet rajta keresztül kapcsolatot kezdeményezni.
+- term: NBSZ
+  full: Nemzetbiztonsági Szakszolgálat
+  note: Magyar nemzetbiztonsági szolgálat. Ezen belül működik a kiberbiztonsági incidenseket fogadó NKI.
+- term: NER
+  full: Named Entity Recognition
+  hu: névelem-felismerés
+  note: Szövegben megtalálja és típus szerint besorolja a neveket, például személyt, szervezetet vagy helyet. A spaCy kész eszközt ad rá.
+- term: NFS
+  full: Network File System
+  hu: hálózati fájlrendszer
+  note: Megosztott mappát tesz elérhetővé több gép számára a hálózaton, főleg Linux és Unix környezetben. Windows alatt inkább az SMB szokásos.
+- term: NIS
+  full: Network and Information Security
+  hu: hálózati és információs rendszerek biztonsága
+  note: A 2016-os első uniós kiberbiztonsági irányelv rövid neve. A helyébe a tágabb hatályú, szigorúbb NIS2 lépett.
+- term: NIS2
+  full: Network and Information Security 2
+  hu: hálózati és információs rendszerek biztonságáról szóló második irányelv
+  note: Az alapvető és fontos szervezetektől kockázatkezelést és határidős incidensjelentést követel. Magyarországon a 2024. évi LXIX. törvény ülteti át.
+- term: NIST
+  full: National Institute of Standards and Technology
+  hu: Amerikai Nemzeti Szabványügyi és Technológiai Intézet
+  note: Széles körben követett informatikai és biztonsági útmutatókat ad ki, például a CSF keretrendszert és az SP kiadványsorozatot.
+- term: NKI
+  full: Nemzeti Kiberbiztonsági Intézet
+  note: A Nemzetbiztonsági Szakszolgálaton belüli intézet, ide kell jelenteni a kiberbiztonsági incidenseket. Korábbi neve Nemzeti Kibervédelmi Intézet.
+- term: NLP
+  full: Natural Language Processing
+  hu: természetesnyelv-feldolgozás
+  note: Az emberi nyelvű szöveg és beszéd gépi elemzése és előállítása. Eszközei például az NLTK, a spaCy és a Hugging Face Transformers.
+- term: NLTK
+  full: Natural Language Toolkit
+  hu: természetesnyelv-feldolgozó eszköztár
+  note: Régi, főleg oktatásban és kutatásban használt Python-könyvtár tokenizálásra, szótövezésre és szófaji címkézésre. Éles rendszerbe inkább a spaCy való.
+- term: NN
+  full: Neural Network
+  hu: neurális háló
+  note: Rétegekbe rendezett mesterséges neuronokból álló modell, amelynek súlyait tanítjuk. A gradienst a backpropagation számolja ki.
+- term: NN
+  full: Nearest Neighbour
+  hu: legközelebbi társ
+  note: Az előtte álló k-val együtt a legközelebbi társak módszerét jelöli, amely a közeli tanulópontok alapján dönt. Nem neurális hálót jelent.
+  in: [E3.6, E6.6, G4.2, G7.5]
+- term: NoSQL
+  full: Not only SQL
+  hu: nem csak SQL
+  note: A nem relációs adatbázisok gyűjtőneve, például kulcs-érték, dokumentum- vagy gráfadatbázisoké. A feloldás bevett szóhasználat, nem hivatalos szabvány.
+- term: NPU
+  full: Neural Processing Unit
+  hu: neurális feldolgozóegység
+  note: Neurális hálók műveleteire tervezett, energiatakarékos gyorsító, főleg mobil és beágyazott eszközökben. Elsősorban jóslásra használják.
+- term: NSA
+  full: National Security Agency
+  hu: amerikai Nemzetbiztonsági Ügynökség
+  note: Az USA elektronikus hírszerző szervezete. A tömeges megfigyelési programjai a Snowden-ügyben kerültek nyilvánosságra, és a Schrems-ügyek hátterét adták.
+- term: NSG
+  full: Network Security Group
+  hu: hálózati biztonsági csoport
+  note: Az Azure hálózati szűrőszabályainak csoportja. Alhálózatra és hálózati kártyára is rárakható, és az AWS hálózati ACL-jével ellentétben állapottartó.
+- term: NTP
+  full: Network Time Protocol
+  hu: hálózati időszinkronizáló protokoll
+  note: Összehangolja a gépek óráit. Enélkül a különböző rendszerek naplóiból nem lehet megbízható idővonalat építeni.
+- term: NumPy
+  full: Numerical Python
+  hu: numerikus Python
+  note: A Python alapvető tömbkönyvtára N-dimenziós, egytípusú tömbökkel és vektorizált műveletekkel. Erre épül a SciPy, a pandas és a scikit-learn.
+- term: OAuth
+  full: Open Authorization
+  hu: nyílt jogosultság-delegálás
+  note: Jelszó átadása nélkül enged korlátozott hozzáférést egy alkalmazásnak, hitelesítést nem ad. A név feloldása elterjedt, de a szabvány nem bontja ki.
+- term: OCSP
+  full: Online Certificate Status Protocol
+  hu: online tanúsítványállapot-lekérdező protokoll
+  note: Megmondja, hogy egy adott tanúsítványt visszavontak-e. Nem kell hozzá a teljes visszavonási listát (CRL) letölteni.
+- term: OECD
+  full: Organisation for Economic Co-operation and Development
+  hu: Gazdasági Együttműködési és Fejlesztési Szervezet
+  note: Az 1980-as adatvédelmi irányelvei és a 2019-es MI-elvei nemzetközi mércék, de ajánlások, nem kötelező jogszabályok.
+- term: OIDC
+  full: OpenID Connect
+  hu: OAuth 2.0-ra épülő hitelesítési réteg
+  note: Aláírt ID tokennel igazolja az alkalmazásnak, ki a felhasználó. Az OAuth önmagában csak hozzáférést ad át.
+- term: OLAP
+  full: Online Analytical Processing
+  hu: online analitikus feldolgozás
+  note: Sok dimenzió szerinti gyors összesítés elemzéshez, gyakran adatkockákkal. A napi tranzakciókat kezelő rendszerek elemzési célú párja.
+- term: oneAPI
+  full: oneAPI
+  hu: egységes programozási felület
+  note: Az Intel által kezdeményezett, több gyártó hardverére szánt programozási modell és könyvtárcsalád, a SYCL nyelvre épül. A neve márkanév.
+- term: oneDNN
+  full: oneAPI Deep Neural Network Library
+  hu: mély neurális hálós könyvtár a oneAPI keretében
+  note: Optimalizált neurális hálós műveleteket ad, főleg processzorra. Nagyjából azt a szerepet tölti be CPU-n, mint a cuDNN az NVIDIA videokártyáján.
+- term: ONNX
+  full: Open Neural Network Exchange
+  hu: nyílt neurális hálózati csereformátum
+  note: Keretrendszer-független modellformátum, amellyel a modell átvihető más eszközbe. Futtatni például az ONNX Runtime tudja.
+- term: OOP
+  full: Object-Oriented Programming
+  hu: objektumorientált programozás
+  note: Az adatot és a rajta dolgozó műveleteket objektumokba szervezi. Matplotlibben ez a stílus, amikor a fig és ax objektumok metódusait hívod.
+- term: OpenBLAS
+  full: Open Basic Linear Algebra Subprograms
+  hu: nyílt lineáris algebrai alaprutinok
+  note: A BLAS nyílt forráskódú, processzorra hangolt megvalósítása. A NumPy gyakran ezt vagy az Intel MKL könyvtárát használja a háttérben.
+- term: OpenCL
+  full: Open Computing Language
+  hu: nyílt számítási nyelv
+  note: Nyílt szabvány párhuzamos programozásra, amely több gyártó processzorán és videokártyáján is fut. A CUDA ezzel szemben csak NVIDIA hardveren működik.
+- term: OpenCV
+  full: Open Source Computer Vision Library
+  hu: nyílt forráskódú számítógépeslátás-könyvtár
+  note: Képek és videók feldolgozására való, például szűrőkkel, arc- és objektumfelismeréssel, kamerakalibrációval, akár valós időben.
+- term: OpenVINO
+  full: Open Visual Inference and Neural network Optimization
+  hu: nyílt vizuális következtetés és neurálisháló-optimalizálás
+  note: Az Intel eszközkészlete a betanított modellek gyorsított futtatására. A Keras 3 háttereként csak jóslásra használható, tanításra nem.
+- term: OpEx
+  full: Operating Expenditure
+  hu: működési költség
+  note: Folyamatosan felmerülő működési kiadás, ilyen a nyilvános felhő használatarányos díja is. Az előre kifizetett beruházás ezzel szemben a CapEx.
+- term: OS
+  full: Operating System
+  hu: operációs rendszer
+  note: A hardver erőforrásait kezelő alapszoftver. IaaS esetén a frissítése az ügyfél dolga, PaaS és SaaS esetén a szolgáltatóé.
+- term: OTT
+  full: Over-the-top
+  hu: interneten keresztül, a hálózatüzemeltető szolgáltatásától függetlenül nyújtott szolgáltatás
+  note: Ilyen például a WhatsApp vagy a Messenger. Az Európai Elektronikus Hírközlési Kódex óta az ePrivacy szabályai az ilyen üzenetküldőkre is vonatkoznak.
+- term: OvA
+  full: One-vs-All
+  hu: egy a többi ellen
+  note: Több osztályt bináris osztályozókra bont, osztályonként egyet tanít a többiekkel szemben. A softmax ezzel szemben egyetlen közös eloszlást ad.
+- term: PaaS
+  full: Platform as a Service
+  hu: platform mint szolgáltatás
+  note: Kész futtatókörnyezetet kapsz, te csak az alkalmazást és az adatokat kezeled. Az operációs rendszer frissítése a szolgáltató dolga.
+- term: PAP
+  full: Policy Administration Point
+  hu: szabályzatkezelő pont
+  note: Az XACML architektúra eleme, itt készítik és karbantartják azokat a szabályokat, amelyek alapján a PDP dönt.
+- term: PCA
+  full: Principal Component Analysis
+  hu: főkomponens-analízis
+  note: Az adatot egymásra merőleges, csökkenő varianciájú irányokra vetíti, így kevesebb változó is megőrzi az információ zömét. Nem használ címkéket.
+- term: PCAP
+  full: Packet Capture
+  hu: csomagrögzítés
+  note: A hálózati forgalom csomagjainak teljes rögzítése és az ehhez használt fájlformátum. Részletes, de nagy tárhelyet igényel.
+- term: PCI DSS
+  full: Payment Card Industry Data Security Standard
+  hu: bankkártya-iparági adatbiztonsági szabvány
+  note: A kártyaadatokat tároló, feldolgozó vagy továbbító szervezetek követelményei. A kártyatársaságok iparági szabálya, nem jogszabály.
+- term: PDCA
+  full: Plan-Do-Check-Act
+  hu: tervezés, végrehajtás, ellenőrzés, beavatkozás
+  note: Folyamatos fejlesztési ciklus, amellyel az ISO/IEC 27001 szerinti irányítási rendszer működik és javul.
+- term: PDF
+  full: Portable Document Format
+  hu: hordozható dokumentumformátum
+  note: Eszköztől függetlenül azonos megjelenést ad. Ábrát vektorosan is tárolhat, ezért nyomtatásra és publikációba jól használható.
+- term: PDP
+  full: Policy Decision Point
+  hu: szabályzati döntési pont
+  note: A szabályok és az attribútumok alapján eldönti, engedélyezhető-e a kérés. A döntést a PEP hajtja végre.
+- term: PEP
+  full: Policy Enforcement Point
+  hu: szabályzat-kikényszerítő pont
+  note: Elkapja a hozzáférési kérést, döntést kér a PDP-től, majd a válasz szerint engedi vagy tiltja a műveletet.
+- term: PET
+  full: Privacy-Enhancing Technologies
+  hu: adatvédelmet erősítő technológiák
+  note: Olyan megoldások, amelyek kevesebb nyers személyes adattal is engedik a számítást, például differenciális adatvédelem, föderált tanulás vagy homomorf titkosítás.
+- term: PIL
+  full: Python Imaging Library
+  hu: Python képkezelő könyvtár
+  note: Régi képfeldolgozó könyvtár, amelynek karbantartott utódja a Pillow. Alapműveletekre való, például megnyitásra, átméretezésre és forgatásra.
+- term: PIN
+  full: Personal Identification Number
+  hu: személyes azonosító szám
+  note: Rövid, titkos számkód, tudásalapú faktor. Kártyával vagy eszközzel együtt használva kétfaktoros hitelesítést ad.
+- term: PIP
+  full: Policy Information Point
+  hu: szabályzati információs pont
+  note: A döntéshez hiányzó attribútumokat adja a PDP-nek, például a felhasználó osztályát vagy szolgálati beosztását.
+- term: PKCE
+  full: Proof Key for Code Exchange
+  hu: kulcsbizonyítás a kód beváltásához
+  note: Az OAuth kiegészítése, amely az authorization code-ot az azt kérő klienshez köti. Az elfogott kód így nem váltható tokenre.
+- term: PKI
+  full: Public Key Infrastructure
+  hu: nyilvános kulcsú infrastruktúra
+  note: Tanúsító hatóságok, tanúsítványok és szabályok rendszere. Ebből tudható, hogy egy nyilvános kulcs valóban kihez tartozik.
+- term: PLD
+  full: Product Liability Directive
+  hu: termékfelelősségi irányelv
+  note: Az új, (EU) 2024/2853 irányelv 2026. december 9-től a szoftvert is terméknek tekinti, így a hiányzó biztonsági frissítés termékhiba lehet.
+- term: PNG
+  full: Portable Network Graphics
+  hu: hordozható hálózati grafika
+  note: Veszteségmentes tömörítésű, képpontokból álló képformátum. Nagyításkor életlen lesz, szemben a vektoros SVG formátummal.
+- term: PostgreSQL
+  full: POSTGRES + Structured Query Language
+  hu: a POSTGRES utódja SQL-képességgel
+  note: Nyílt forráskódú relációs adatbázis-kezelő, alapértelmezésben az 5432-es porton érhető el. A neve a korábbi POSTGRES rendszerre és az SQL nyelvre utal.
+- term: PR
+  full: Polak–Ribière method
+  hu: Polak–Ribière-módszer
+  note: A konjugált gradiens nemlineáris változata, a gradiens megváltozását is felhasználja az új irányhoz. Gyakorlatban robusztusabb, mint a Fletcher–Reeves.
+- term: PR+
+  full: Polak–Ribière Plus method
+  hu: Polak–Ribière-plusz változat
+  note: A Polak–Ribière-képlet módosítása, amely negatív béta esetén nullát vesz. Ilyenkor a módszer egyszerű gradienslépéssel indul újra.
+- term: PR-AUC
+  full: Area Under the Precision-Recall Curve
+  hu: a precizitás–felidézés görbe alatti terület
+  note: Nagyon ritka pozitív osztálynál beszédesebb a ROC-AUC-nál, mert a rengeteg valódi negatív nem szépíti meg az eredményt.
+- term: Ptk.
+  full: Polgári Törvénykönyv
+  note: A magánjogi viszonyok magyar törvénye. A személyiségi jog megsértéséért, például adatvédelmi jogsértésnél, ez alapján követelhető sérelemdíj.
+- term: PyArrow
+  full: Python Apache Arrow
+  hu: az Apache Arrow Python-felülete
+  note: Az oszlopos memóriaformátumú Arrow elérését adja Pythonból. A pandas 3.0 szövegtípusa erre támaszkodik, ha telepítve van.
+- term: PyPy
+  full: Python in Python
+  hu: Pythonban írt Python-megvalósítás
+  note: A CPython alternatívája beépített JIT-fordítóval, ezért a tiszta Python-ciklusokat gyakran gyorsabban futtatja. A hosszabb alak csak a név eredetét magyarázza.
+- term: Q1–Q4
+  forms: [Q1, Q2, Q3, Q4]
+  full: first to fourth quarter
+  hu: első, második, harmadik, negyedik negyedév
+  note: Az év negyedévei, a Q3 például július, augusztus és szeptember. Üzleti ábrákon ez a szokásos időbontás.
+- term: QDA
+  full: Quadratic Discriminant Analysis
+  hu: kvadratikus diszkriminanciaanalízis
+  note: Osztályonként külön kovarianciamátrixot becsül, ezért görbült döntési határt ad. Az LDA-nál rugalmasabb, de több adatot igényel.
+- term: QGIS
+  full: Quantum Geographic Information System
+  hu: Quantum földrajzi információs rendszer
+  note: Nyílt forráskódú térinformatikai program térképek készítésére és térbeli adatok elemzésére. A Quantum előtag a régi névből maradt, ma QGIS a hivatalos név.
+- term: QR
+  full: QR Decomposition
+  hu: QR-felbontás
+  note: A mátrixot ortogonális és felső háromszögmátrix szorzatára bontja. Legkisebb négyzeteknél stabilabb a normálegyenlet közvetlen megoldásánál.
+- term: QR
+  full: Quick Response
+  hu: gyors válasz (QR-kód)
+  note: Telefonkamerával beolvasható, négyzetes pontmintájú kód. Gyakran egy weboldalra, például részletes adatkezelési tájékoztatóra vezet.
+  in: [G6]
+- term: QSCD
+  full: Qualified Signature Creation Device
+  hu: minősített elektronikus aláírás-létrehozó eszköz
+  note: Tanúsított eszköz, amely a minősített aláírás titkos kulcsát védi. Ilyen eszközként működött az e-személyi chipje is az aláíró funkciónál.
+- term: RADIUS
+  full: Remote Authentication Dial-In User Service
+  hu: távoli hitelesítési szolgáltatás
+  note: Központi szerveren végzi a hálózatra csatlakozók hitelesítését, jogosultságkezelését és naplózását. A neve a betárcsázós korszakból maradt.
+- term: RBAC
+  full: Role-Based Access Control
+  hu: szerepköralapú hozzáférés-szabályozás
+  note: A jogok szerepkörökhöz tartoznak, a felhasználó a szerepkört kapja meg. Könnyen kezelhető, de fenyeget a szerepkör-robbanás.
+- term: RBF
+  full: Radial Basis Function
+  hu: radiális bázisfüggvény
+  note: Csak a középponttól mért távolságtól függő függvény. Az SVM Gauss-kernelje ilyen, a hasonlóság a távolság négyzetével exponenciálisan csökken.
+- term: RDD
+  full: Resilient Distributed Dataset
+  hu: hibatűrő elosztott adathalmaz
+  note: Az Apache Spark alapvető adatszerkezete, amely több gépre osztva, memóriában is tartható. Az elveszett részeket a Spark újra ki tudja számolni.
+- term: RED
+  full: Radio Equipment Directive
+  hu: rádióberendezési irányelv
+  note: A vezeték nélküli eszközök uniós szabálya. A hozzá kapcsolódó kiberbiztonsági követelmények 2025. augusztus 1-től sok IoT-eszközre vonatkoznak.
+- term: ReLU
+  full: Rectified Linear Unit
+  hu: egyenirányított lineáris egység
+  note: Aktivációs függvény, amely a negatív bemenetre nullát, a pozitívra magát a bemenetet adja. A rejtett rétegek szokásos alapértelmezése.
+- term: RFE
+  full: Recursive Feature Elimination
+  hu: rekurzív jellemzőelhagyás
+  note: Burkoló jellemzőkiválasztó módszer, amely modellt tanít, majd ismételten elhagyja a legkevésbé fontos jellemzőt. Pontos lehet, de drága.
+- term: RGB
+  full: Red, Green, Blue
+  hu: vörös, zöld, kék
+  note: A képernyő három alapszínéből keveri a színeket. Érzékelésben nem egyenletes, ezért adatskálák tervezéséhez a CIELAB vagy a HCL jobb.
+- term: RMSE
+  full: Root Mean Squared Error
+  hu: az átlagos négyzetes hiba gyöke
+  note: Az MSE négyzetgyöke, ezért a célváltozóval azonos mértékegységű. A regressziós modell vagy az ajánlórendszer jóslatainak tipikus eltérését mutatja.
+- term: RMSProp
+  full: Root Mean Square Propagation
+  hu: négyzetes középpel skálázott gradiens módszer
+  note: Az AdaGrad javítása, a négyzetes gradiensek összege helyett csúszó átlagukkal skáláz. Emiatt a lépés nem fogy el.
+- term: ROC
+  full: Receiver Operating Characteristic
+  hu: vevő működési jelleggörbe
+  note: A görbe a felidézést ábrázolja a téves pozitív arány függvényében, miközben a döntési küszöböt végigtoljuk. Modellek összevetésére használjuk.
+- term: ROC-AUC
+  full: Area Under the Receiver Operating Characteristic Curve
+  hu: a ROC-görbe alatti terület
+  note: A modell rangsorolási képességét méri, 0,5 a véletlen találgatás, 1 a tökéletes. Ritka pozitív osztálynál a PR-AUC informatívabb.
+- term: ROCm
+  full: Radeon Open Compute platform
+  hu: az AMD nyílt számítási platformja
+  note: Az AMD videokártyás számításokra való szoftverkészlete, a CUDA versenytársa. A betűszó az eredeti név, ma a gyártó névként használja.
+- term: RPO
+  full: Recovery Point Objective
+  hu: megengedett legnagyobb adatvesztés
+  note: Időben mérve adja meg, milyen régi lehet a legutolsó visszaállítható állapot. A mentés gyakoriságát szabja meg, míg a leállás idejét az RTO korlátozza.
+- term: RS256
+  full: RSASSA-PKCS1-v1_5 using SHA-256
+  hu: RSA-aláírás SHA-256 lenyomattal
+  note: Aszimmetrikus JWT-aláírási algoritmus. A titkos kulccsal csak a kiállító ír alá, a nyilvánossal bárki ellenőrizhet.
+- term: RSA
+  full: Rivest, Shamir, Adleman
+  hu: Rivest, Shamir és Adleman algoritmusa
+  note: Aszimmetrikus, nyilvános kulcsú algoritmus, a három feltaláló nevéről. Titkosításra, kulcscserére és digitális aláírásra használható.
+- term: RTO
+  full: Recovery Time Objective
+  hu: megengedett legnagyobb helyreállítási idő
+  note: Azt korlátozza, mennyi ideig állhat a szolgáltatás a leállástól a helyreállításig. Az RPO ezzel szemben az elveszíthető adatmennyiségre vonatkozik.
+- term: S3
+  full: Amazon Simple Storage Service
+  hu: egyszerű tárolási szolgáltatás
+  note: Az AWS objektumtára, HTTP API-n elérhető, gyakorlatilag korlátlan mérettel. Az EBS ezzel szemben egy géphez csatolt virtuális lemez.
+- term: SaaS
+  full: Software as a Service
+  hu: szoftver mint szolgáltatás
+  note: Kész alkalmazást használsz, például levelezést böngészőből. Az adatokért, a felhasználókért és a hozzáférésekért itt is az ügyfél felel.
+- term: SAML
+  full: Security Assertion Markup Language
+  hu: biztonsági állítások jelölőnyelve
+  note: XML-alapú szabvány webes egyszeri bejelentkezéshez. Az identitásszolgáltató aláírt állítást küld a felhasználóról a szolgáltatónak.
+- term: SAN
+  full: Storage Area Network
+  hu: tárolóhálózat
+  note: Külön nagy sebességű hálózat, amely blokkszintű tárolót ad a szervereknek. A NAS ezzel szemben fájlokat oszt meg a hálózaton.
+- term: SANS
+  full: SysAdmin, Audit, Network, Security
+  hu: rendszergazda, audit, hálózat, biztonság
+  note: Amerikai biztonsági képző intézet. Hatlépéses incidenskezelési folyamata a NIST beosztásánál finomabb bontású.
+- term: SCC
+  full: Standard Contractual Clauses
+  hu: általános adatvédelmi kikötések
+  note: A Bizottság által elfogadott szerződésminta harmadik országba továbbításhoz. A Schrems II óta mellé a célország jogát is vizsgálni kell.
+- term: SCHUFA
+  full: Schutzgemeinschaft für allgemeine Kreditsicherung
+  hu: német hitelinformációs cég
+  note: A róla elnevezett 2023-as ítélet szerint már a hitelpontszám kiszámítása is automatizált döntés lehet, ha a hitelező döntésében meghatározó.
+- term: SciPy
+  full: Scientific Python
+  hu: tudományos Python
+  note: A NumPy-ra épülő algoritmusgyűjtemény, például optimalizálásra, integrálásra, statisztikára, ritka mátrixokra és jelfeldolgozásra.
+- term: SDK
+  full: Software Development Kit
+  hu: szoftverfejlesztő készlet
+  note: Az alkalmazásba beépíthető fejlesztői csomag. A beépített hirdetési vagy elemző SDK adatot gyűjthet, ezért a sütikhez hasonló hozzájárulási szabály vonatkozhat rá.
+- term: SDN
+  full: Software-Defined Networking
+  hu: szoftveresen definiált hálózat
+  note: A hálózat vezérlése elválik a továbbító eszközöktől, és szoftverből programozható. Emiatt hozhatsz létre virtuális hálózatot a felhőben percek alatt.
+- term: SELinux
+  full: Security-Enhanced Linux
+  hu: megerősített biztonságú Linux
+  note: A Linux biztonsági kiegészítése, amely címkékre írt központi szabályzattal valósít meg kötelező hozzáférés-szabályozást.
+- term: SG
+  full: Security Group
+  hu: biztonsági csoport
+  note: AWS-ben példányszintű, állapottartó tűzfal, csak engedő szabályokkal. A beengedett kérés válaszát külön szabály nélkül is kiengedi.
+- term: SGD
+  full: Stochastic Gradient Descent
+  hu: sztochasztikus gradiens módszer
+  note: Minden lépést egyetlen véletlen példa gradiense alapján tesz meg. A teljes adatos módszernél olcsóbb lépésenként, de zajosabb.
+- term: SHA-256
+  full: Secure Hash Algorithm, 256 bit
+  hu: biztonságos hash-algoritmus 256 bites lenyomattal
+  note: Tetszőleges adatból rögzített hosszúságú lenyomatot képez. Sértetlenség-ellenőrzésre jó, jelszótárolásra önmagában túl gyors.
+- term: SIEM
+  full: Security Information and Event Management
+  hu: biztonsági információ- és eseménykezelés
+  note: Központban gyűjti a naplókat és riasztásokat, egységesíti és összekapcsolja őket. A beavatkozás automatizálása a SOAR dolga.
+- term: SIM
+  full: Subscriber Identity Module
+  hu: előfizető-azonosító modul
+  note: A mobiltelefon előfizetői kártyája. SIM-cserénél a támadó a saját kártyájára irányíttatja a számodat, és megkapja az SMS-kódokat.
+- term: SIMD
+  full: Single Instruction, Multiple Data
+  hu: egy utasítás, több adat
+  note: Egyetlen utasítás egyszerre több adatelemen hajtódik végre. A processzorok vektorutasításai, például az AVX, ezt az elvet valósítják meg.
+- term: SIMT
+  full: Single Instruction, Multiple Threads
+  hu: egy utasítás, több szál
+  note: A videokártyák végrehajtási modellje, amelyben sok szál ugyanazt az utasítást végzi más-más adaton. A SIMD elvét szálakra alkalmazza.
+- term: SLA
+  full: Service Level Agreement
+  hu: szolgáltatásiszint-megállapodás
+  note: A szolgáltató és az ügyfél szerződése a garantált szintről, a mérés módjáról és a szankcióról. Az SLO ezzel szemben jellemzően belső célérték.
+- term: SLI
+  full: Service Level Indicator
+  hu: szolgáltatási mutató
+  note: A ténylegesen mért érték, például a sikeres kérések aránya. Ezt veted össze az SLO-ban kitűzött céllal.
+- term: SLO
+  full: Service Level Objective
+  hu: szolgáltatási célérték
+  note: A vállalt, jellemzően belső cél, például a sikeres kérések kívánt aránya. A 100% és e cél közötti rész a hibakeret.
+- term: SMB
+  full: Server Message Block
+  hu: hálózati fájlmegosztási protokoll
+  note: Fájlok és nyomtatók hálózati megosztására szolgál, főleg Windows környezetben. Linux és Unix alatt a hasonló feladatra gyakori az NFS.
+- term: SMOTE
+  full: Synthetic Minority Over-sampling Technique
+  hu: szintetikus kisebbségi túlmintavételezés
+  note: A ritka osztály meglévő pontjai közé új, mesterséges példákat készít. Kiegyensúlyozatlan adatnál segíti a tanítást.
+- term: SMS
+  full: Short Message Service
+  hu: rövidüzenet-szolgáltatás
+  note: Mobilhálózaton küldött szöveges üzenet. Egyszer használatos kód küldésére gyenge megoldás, mert elterelhető vagy lehallgatható.
+- term: SOAR
+  full: Security Orchestration, Automation and Response
+  hu: biztonsági műveletek összehangolása, automatizálása és reagálás
+  note: Forgatókönyvek alapján automatikusan hajt végre válaszlépéseket, például fiókot zárol vagy tűzfalszabályt vesz fel.
+- term: SOC
+  full: Security Operations Center
+  hu: biztonsági műveleti központ
+  note: Folyamatosan figyeli a rendszereket és kezeli a riasztásokat. A tényleges incidensek elhárítását a CSIRT végzi.
+- term: SOC 2
+  full: System and Organization Controls 2
+  hu: szolgáltatószervezetek kontrolljainak vizsgálata
+  note: Független könyvvizsgálói jelentés a szolgáltató kontrolljairól, például a biztonságról és a rendelkezésre állásról. A saját rendszered megfelelését nem igazolja.
+- term: SoD
+  full: Separation of Duties
+  hu: feladatszétválasztás
+  note: Az összeférhetetlen feladatokat külön emberek végzik, hogy egy személy egyedül ne tudjon visszaélni. RBAC-ban statikus és dinamikus formája van.
+- term: SONC
+  full: Second-Order Necessary Condition
+  hu: másodrendű szükséges feltétel
+  note: Korlát nélküli lokális minimumban a gradiens nulla, a Hesse-mátrix pedig pozitív szemidefinit. Önmagában még nem garantálja a minimumot.
+- term: SOP
+  full: Same-Origin Policy
+  hu: azonos eredet szabálya
+  note: A böngészőben egy szkript csak a saját originje, vagyis azonos protokoll, hoszt és port adatait érheti el.
+- term: SOSC
+  full: Second-Order Sufficient Condition
+  hu: másodrendű elégséges feltétel
+  note: Ha a gradiens nulla és a Hesse-mátrix pozitív definit, a pont biztosan szigorú lokális minimum. Erősebb feltétel a szükségesnél.
+- term: SP
+  full: Special Publication
+  hu: külön kiadvány
+  note: A NIST útmutatóinak sorozatjele. Az utána álló szám azonosítja a témát, például a digitális identitást vagy az incidenskezelést.
+  in: [E2, G1]
+- term: SP
+  full: Service Provider
+  hu: szolgáltató
+  note: Az a fél, amelynek a szolgáltatását el akarod érni. A hitelesítést az identitásszolgáltatóra bízza, és annak aláírt állítását ellenőrzi.
+  in: [E1, E2.4]
+- term: SPD
+  full: Symmetric Positive Definite
+  hu: szimmetrikus pozitív definit
+  note: Olyan szimmetrikus mátrix, amelynek minden sajátértéke pozitív. A lineáris konjugált gradiens módszer ilyen mátrixot kíván.
+- term: SQL
+  full: Structured Query Language
+  hu: strukturált lekérdezőnyelv
+  note: A relációs adatbázisok lekérdező és adatkezelő nyelve. Biztonsági szempontból az SQL injection miatt fontos.
+- term: SQLi
+  full: SQL injection
+  hu: SQL-befecskendezés
+  note: A beírt szöveg a lekérdezés részévé válik, és parancsként fut le. Ellene paraméterezett lekérdezés véd.
+- term: SQP
+  full: Sequential Quadratic Programming
+  hu: szekvenciális kvadratikus programozás
+  note: Korlátos nemlineáris feladatot egymás utáni kvadratikus részfeladatokkal old meg. A büntetőfüggvényes és a belső pontos módszerek alternatívája.
+- term: SR1
+  full: Symmetric Rank-One
+  hu: szimmetrikus egyes rangú frissítés
+  note: Kvázi-Newton frissítés, amely a BFGS-sel szemben nem feltétlenül tartja meg a pozitív definitséget. Ezért megbízhatósági tartománnyal használják.
+- term: SRB
+  full: Single Resolution Board
+  hu: Egységes Szanálási Testület
+  note: A bajba jutott bankok rendezéséért felelős uniós szerv. Az EDPS kontra SRB ítélet szerint az álnevesített adat azonosíthatóságát annak szemszögéből kell nézni, akinél az adat van.
+- term: SRE
+  full: Site Reliability Engineering
+  hu: üzemeltetésmérnöki gyakorlat
+  note: A Google-től ismert megközelítés, amely mérnöki módszerekkel tartja fenn a megbízhatóságot. Innen ered a felügyelet négy aranyjele.
+- term: SSD
+  full: Static Separation of Duty
+  hu: statikus feladatszétválasztás
+  note: Az RBAC korlátja, amely szerint ugyanaz az ember nem kaphatja meg mindkét összeférhetetlen szerepkört.
+- term: SSH
+  full: Secure Shell
+  hu: titkosított távoli bejelentkezés
+  note: Titkosított kapcsolaton ad parancssori hozzáférést egy távoli géphez, gyakran kulcspárral. A rendszergazdai elérést nem ajánlott az internet felől nyitva hagyni.
+- term: SSO
+  full: Single Sign-On
+  hu: egyszeri bejelentkezés
+  note: Egyszer jelentkezel be, utána több szolgáltatást is elérsz újabb jelszóbeírás nélkül. Megvalósítja például a Kerberos és a SAML.
+- term: STIX
+  full: Structured Threat Information Expression
+  hu: strukturált fenyegetésleírási formátum
+  note: Géppel feldolgozható formában írja le a fenyegetéseket és a támadási jeleket. A továbbításukra a TAXII protokoll szolgál.
+- term: SVD
+  full: Singular Value Decomposition
+  hu: szinguláris felbontás
+  note: Bármely mátrixot két ortogonális és egy nemnegatív diagonális mátrix szorzatára bont. PCA-nál és rangdefektusos legkisebb négyzeteknél is használjuk.
+- term: SVG
+  full: Scalable Vector Graphics
+  hu: skálázható vektorgrafika
+  note: Szöveges, vektoros képformátum, amely nagyításkor is éles marad. A böngészőben elemenként módosítható, erre épít a D3.js.
+- term: SVM
+  full: Support Vector Machine
+  hu: támasztóvektor-gép
+  note: Felügyelt osztályozó, amely a legnagyobb margójú elválasztó hipersíkot keresi. A logisztikus regresszióval ellentétben alapesetben nem valószínűséget ad, hanem osztálycímkét.
+- term: SVRG
+  full: Stochastic Variance Reduced Gradient
+  hu: szórásnégyzet-csökkentett sztochasztikus gradiens
+  note: Az SGD zaját időnként kiszámolt teljes gradiens segítségével csökkenti. Nagy adathalmazon a sima SGD-nél gyorsabban konvergálhat.
+- term: SYCL
+  full: System-wide Compute Language
+  hu: rendszerszintű számítási nyelv
+  note: A Khronos nyílt szabványa, amellyel C++ kód futtatható különféle gyorsítókon. A betűszó az eredeti név, ma a SYCL önálló névnek számít.
+- term: SYN
+  full: synchronize
+  hu: szinkronizálás
+  note: A TCP-kapcsolatfelvételt indító jelző. SYN floodnál a támadó sok kapcsolatot elkezd, de egyiket sem fejezi be.
+- term: SZTFH
+  full: Szabályozott Tevékenységek Felügyeleti Hatósága
+  note: Magyar szabályozó szerv, amely a kiberbiztonsági törvény szerinti felügyeletet is ellátja. Egyes ágazatokban más hatóság felügyel.
+- term: t-SNE
+  forms: [t-SNE, TSNE]
+  full: t-distributed Stochastic Neighbor Embedding
+  hu: t-eloszlású sztochasztikus szomszédbeágyazás
+  note: Nemlineáris ábrázoló módszer, amely a helyi szomszédságot őrzi meg jól. A foltok mérete és egymástól mért távolsága nem értelmezhető.
+- term: TAJ
+  full: Társadalombiztosítási Azonosító Jel
+  note: A magyar társadalombiztosításban használt ágazati azonosító, TAJ-számként ismert. Az egységes személyi szám helyett ilyen, célhoz kötött azonosítókat vezettek be.
+- term: TAXII
+  full: Trusted Automated Exchange of Intelligence Information
+  hu: fenyegetési információk megbízható, automatizált cseréje
+  note: Protokoll a fenyegetés-felderítési adatok HTTPS feletti cseréjére. A tartalom leírására jellemzően a STIX formátumot használja.
+- term: TB
+  full: terabyte
+  hu: terabájt
+  note: Nagyjából ezer gigabájtnyi adat. Ekkora méret már nem fér el egy átlagos gép memóriájában, ezért elosztott feldolgozásra lehet szükség.
+- term: TCO
+  full: Total Cost of Ownership
+  hu: teljes birtoklási költség
+  note: A vételár mellett az üzemeltetés, az áram, a licenc, az emberek és az átállás költségét is tartalmazza. Így vethető össze tisztességesen a saját és a felhős megoldás.
+- term: TCP
+  full: Transmission Control Protocol
+  hu: átvitelvezérlő protokoll
+  note: Kapcsolatalapú, megbízható adatátvitelt ad az interneten. A kapcsolatfelvétel félbehagyását használja ki a SYN flood.
+- term: TEE
+  full: Trusted Execution Environment
+  hu: megbízható végrehajtási környezet
+  note: A processzor elkülönített, védett része, ahol az adat feldolgozás közben is rejtve marad a gép többi szoftvere elől.
+- term: TensorRT
+  full: Tensor Runtime
+  hu: tenzoros futtatókörnyezet
+  note: Az NVIDIA eszköze, amely a betanított modellt előre optimalizálja és videokártyán gyorsítja a jóslást. A név feloldása nem hivatalos.
+- term: TF
+  full: TensorFlow
+  hu: a Google gépi tanulási platformja
+  note: Tenzorokkal dolgozó, automatikusan deriváló, nyílt forráskódú keretrendszer. Magas szintű felülete a Keras, gráffá fordítva XLA-val gyorsítható.
+- term: tf.data
+  full: TensorFlow Data API
+  hu: a TensorFlow adatbetöltő felülete
+  note: Adatfolyamot épít, amely betölti, átalakítja és kötegekben adagolja a tanítóadatot. Így a gyorsító kevesebbet vár az adatra.
+- term: TF.js
+  full: TensorFlow.js
+  hu: a TensorFlow JavaScript-változata
+  note: Modellek futtatására és tanítására való böngészőben vagy Node.js alatt. Mobil és beágyazott eszközre inkább a LiteRT szolgál.
+- term: TFLite
+  full: TensorFlow Lite
+  hu: a TensorFlow karcsúsított futtatója
+  note: Mobil és beágyazott eszközön futtatja az átalakított modellt. 2024 szeptemberétől LiteRT a neve.
+- term: TFX
+  full: TensorFlow Extended
+  hu: kibővített TensorFlow
+  note: Éles gépi tanulási folyamatok építésére való platform az adatellenőrzéstől a kiszolgálásig. Az adatátalakítás a háttérben Apache Beam felett futhat.
+- term: TGS
+  full: Ticket-Granting Server
+  hu: jegymegadó szerver
+  note: A Kerberos KDC része, amely a jegymegadó jegy (TGT) alapján szolgáltatásjegyet ad egy adott szerverhez.
+- term: TGT
+  full: Ticket-Granting Ticket
+  hu: jegymegadó jegy
+  note: Az AS adja bejelentkezéskor, és lejáratáig szolgáltatásjegyek kérhetők vele. Ha ellopják, a támadó a nevedben léphet fel.
+- term: TIA
+  full: Transfer Impact Assessment
+  hu: adattovábbítási hatásvizsgálat
+  note: Azt méri fel, hogy a célország joga mellett elég-e a szerződéses garancia. A DPIA ezzel szemben magát az adatkezelés kockázatát vizsgálja.
+- term: TLS
+  full: Transport Layer Security
+  hu: szállítási rétegbeli biztonság
+  note: Titkosított és hitelesített csatornát ad, ezen alapul a https. A kulcscsere aszimmetrikus, az adatok titkosítása szimmetrikus.
+- term: TN
+  full: True Negative
+  hu: valódi negatív
+  note: A modell negatívnak mondta, és tényleg negatív. Sem a precizitásban, sem a felidézésben nem szerepel.
+- term: TOM
+  full: Technical and Organisational Measures
+  hu: technikai és szervezési intézkedések
+  note: A biztonságot szolgáló megoldások, például titkosítás, jogosultságkezelés vagy oktatás. A bírság mértékénél is figyelembe veszik, mennyit tett az adatkezelő.
+- term: TOTP
+  full: Time-based One-Time Password
+  hu: időalapú egyszer használatos jelszó
+  note: A közös titokból és az aktuális időből számol rövid ideig érvényes kódot. Valós idejű adathalász oldal ellen nem véd.
+- term: TP
+  full: True Positive
+  hu: valódi pozitív
+  note: A modell pozitívnak mondta, és tényleg pozitív. A precizitás és a felidézés számlálója is ez.
+- term: TPM
+  full: Trusted Platform Module
+  hu: megbízható platformmodul
+  note: Biztonsági chip a gépben, amely kriptográfiai kulcsokat véd, és segít ellenőrizni a rendszerindítás épségét.
+- term: TPR
+  full: True Positive Rate
+  hu: detektálási arány
+  note: Azt mutatja, a valódi pozitív esetek, például a támadások hány részét veszi észre a rendszer. Nem azonos a precizitással.
+- term: TPU
+  full: Tensor Processing Unit
+  hu: tenzorfeldolgozó egység
+  note: A Google mátrixszorzásra tervezett célchipje szisztolikus egységgel, amelyet XLA-n keresztül programozhatsz. A GPU ennél általánosabb célú.
+- term: TTP
+  full: Tactics, Techniques and Procedures
+  hu: taktikák, technikák és eljárások
+  note: A támadó viselkedésének leírása, vagyis mit akar elérni és hogyan csinálja. Nehezebben cserélhető le, mint egy IP-cím vagy fájllenyomat.
+- term: TVM
+  full: Tensor Virtual Machine
+  hu: tenzor virtuális gép
+  note: Nyílt forráskódú gépi tanulási fordító, amely a modelleket különféle hardverekre optimalizálja. A projekt ma Apache TVM néven, feloldás nélkül használja.
+- term: UMAP
+  full: Uniform Manifold Approximation and Projection
+  hu: egyenletes sokaságközelítés és -vetítés
+  note: Szomszédsági gráfra épülő nemlineáris dimenziócsökkentő. A t-SNE-nél gyorsabb, a globális szerkezetből többet tart meg, és új pontot is leképez.
+- term: UNESCO
+  full: United Nations Educational, Scientific and Cultural Organization
+  hu: az ENSZ Nevelésügyi, Tudományos és Kulturális Szervezete
+  note: A 2021-es ajánlása a mesterséges intelligencia etikájáról a nemzetközi irányelvek egyik fontos példája.
+- term: URL
+  full: Uniform Resource Locator
+  hu: egységes erőforrás-helymeghatározó
+  note: Egy webes erőforrás címe. Ami URL-biztos kódolású, az átalakítás nélkül beleírható ilyen címbe.
+- term: USA
+  full: United States of America
+  hu: Amerikai Egyesült Államok
+  note: Adatvédelme főleg ágazati törvényekre és az egyes államok saját jogszabályaira épül. Emiatt és a hírszerzési megfigyelés miatt az oda irányuló adattovábbítás visszatérő vitatéma.
+- term: USB
+  full: Universal Serial Bus
+  hu: univerzális soros busz
+  note: Eszközök csatlakoztatására szolgáló szabvány. Egy fertőzött pendrive kártevőt juttathat be, ezért csaliként is használják.
+- term: V2X
+  full: Vehicle-to-Everything
+  hu: jármű és környezete közötti kommunikáció
+  note: A jármű más járművekkel, útmenti eszközökkel és hálózatokkal cserél adatot. A sugárzott helyzetadatok miatt a vezető követhetővé válhat.
+- term: VAE
+  full: Variational Autoencoder
+  hu: variációs autoenkóder
+  note: Az autoenkóder olyan változata, amely a rejtett térben eloszlást tanul. Ezért új, a tanítóadathoz hasonló mintákat is tud előállítani.
+- term: vCPU
+  full: Virtual Central Processing Unit
+  hu: virtuális processzor
+  note: A virtuális gépnek kiosztott számítási egység, gyakran egy fizikai processzormag egyik szálának felel meg. A gép méretét a memóriával együtt ez adja.
+- term: VM
+  full: Virtual Machine
+  hu: virtuális gép
+  note: Hipervizoron futó, saját operációs rendszerrel rendelkező elszigetelt gép. A konténer ezzel szemben a gazda rendszermagját használja, ezért könnyebb.
+- term: VNet
+  full: Azure Virtual Network
+  hu: virtuális hálózat
+  note: Az Azure saját, logikailag elkülönített hálózata privát címtartománnyal és alhálózatokkal. Az AWS-ben ennek a VPC felel meg.
+- term: VPC
+  full: Virtual Private Cloud
+  hu: virtuális magánfelhő
+  note: A felhőn belüli saját, logikailag elkülönített hálózatod alhálózatokkal és útválasztással. Nem azonos a VPN-nel, amely titkosított alagút.
+- term: VPN
+  full: Virtual Private Network
+  hu: virtuális magánhálózat
+  note: Titkosított alagút egy nem megbízható hálózaton, például az interneten. Így köthető össze a telephely a felhővel, dedikált vonal nélkül.
+- term: VS
+  full: Visual Studio
+  hu: a Microsoft fejlesztői termékcsaládja
+  note: A VS Code a Microsoft ingyenes, bővíthető kódszerkesztője, amely Jupyter jegyzetfüzetet is kezel. Nem azonos a nagyobb Visual Studio fejlesztőkörnyezettel.
+- term: WAF
+  full: Web Application Firewall
+  hu: webalkalmazás-tűzfal
+  note: A webes kérések tartalmát is vizsgálja, nem csak a címet és a portot. Kiegészítő réteg, a hibás programkódot nem javítja ki.
+- term: WebAuthn
+  full: Web Authentication
+  hu: webes hitelesítés
+  note: A W3C szabványos böngészőfelülete a kulcspáros belépéshez. A FIDO2 része, ezen alapul a passkey használata a weboldalakon.
+- term: WebGL
+  full: Web Graphics Library
+  hu: webes grafikus könyvtár
+  note: A böngészőben a néző gépének videokártyájával rajzol, így sok pont is megjeleníthető. Az adatot viszont le kell küldeni a kliensre.
+- term: WORM
+  full: Write Once, Read Many
+  hu: egyszer írható, sokszor olvasható
+  note: A megadott megőrzési időn belül az adat nem törölhető és nem írható felül. Naplók védelmére és zsarolóvírus elleni mentésekhez használják.
+- term: WP29
+  full: Article 29 Working Party
+  hu: 29. cikk szerinti adatvédelmi munkacsoport
+  note: A tagállami adatvédelmi hatóságok tanácsadó testülete volt a GDPR előtt, a szerepét az EDPB vette át. Az anonimizálásról szóló véleményét ma is idézik.
+- term: X.509
+  full: ITU-T Recommendation X.509
+  hu: nyilvános kulcsú tanúsítványok szabványa
+  note: Megadja a tanúsítvány felépítését, például a tulajdonost, a nyilvános kulcsot, a kiállítót és az érvényességet. A TLS is ilyet használ.
+- term: XACML
+  full: eXtensible Access Control Markup Language
+  hu: bővíthető hozzáférés-szabályozási jelölőnyelv
+  note: Attribútumalapú hozzáférési szabályok és döntések leírására való szabvány. Szereplői a PEP, a PDP, a PAP és a PIP.
+- term: XGBoost
+  full: Extreme Gradient Boosting
+  hu: extrém gradient boosting
+  note: Elterjedt, regularizációt is használó boosting könyvtár, amely egymás hibáit javító fákat épít. Táblázatos adaton gyakran nagyon erős.
+- term: XLA
+  full: Accelerated Linear Algebra
+  hu: gyorsított lineáris algebra
+  note: Gráfszintű fordító, amely több műveletet kevesebb kernelbe von össze, így csökken az adatmozgatás. A TensorFlow és a JAX is használja.
+- term: XML
+  full: Extensible Markup Language
+  hu: bővíthető jelölőnyelv
+  note: Címkékkel tagolt szöveges adatformátum, a SAML állításai is ebben készülnek. A JSON-nál bőbeszédűbb.
+- term: XNOR
+  full: Exclusive NOR
+  hu: kizáró nem-vagy
+  note: Logikai művelet, amely akkor ad igazat, ha a két bemenet egyforma. Lineárisan nem szeparálható, ezért neurális hálóban rejtett réteg kell hozzá.
+- term: XSS
+  full: Cross-Site Scripting
+  hu: oldalak közötti szkriptelés
+  note: A támadó szkriptje az áldozat böngészőjében, a sebezhető oldal nevében fut. Ellene kimeneti kódolás és CSP véd.
