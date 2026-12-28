@@ -11,6 +11,7 @@ description: >-
 ## Források
 - Hivatalos tételsor: `AT MSc_tételsor_magyar_2023.pdf` (helyi, `.gitignore`-ban)
 - Kidolgozott forrás: `sources/aldine_main.tex` (helyi Aldine pillanatkép, `.gitignore`-ban) vagy élő Aldine MCP
+- Kérdésbank mintaválasszal: `data/lessons/<ID>.yaml` (`questions`, `say_it`, `pitfalls`)
 - Haladáskövetés: `progress.json` (helyi; minta: `data/topics.json`)
 
 ## Munkafolyamat

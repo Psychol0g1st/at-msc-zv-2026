@@ -1,11 +1,11 @@
 # Helyi / privát fájlok (nem kerülnek publikus GitHub repóba)
-sources/
+/sources/
 *.pdf
 progress.json
 AUDIT_ES_ESZKOZOK.md
-pages/
-dist/
-_site/
+/pages/
+/dist/
+/_site/
 study-hub/index.html
 study-hub/AT_MSc_ZV_2026.apkg
 scripts/publish_pages.py
@@ -13,3 +13,10 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# Aldine-ból generált szöveg (a main.tex nem publikus)
+/data/source/
+node_modules/
+/build/
+/web/src/generated/
+*.bak

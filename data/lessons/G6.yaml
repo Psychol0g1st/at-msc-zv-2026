@@ -1,0 +1,734 @@
+topic: G6
+big_picture: |-
+  A G6 tétel azt kérdezi: mi tartja kordában az adatok felhasználását ott, ahol a GDPR puszta betűje már nem elég, vagy más érdekbe ütközik? Először az **etikai kódexek** jönnek, amelyek a jogi minimum fölé tesznek mércét. Utána az **információszabadság**, az adatvédelem párja: az állam adatai legyenek nyilvánosak. Ezt követi az **Európai Unió Bíróságának** gyakorlata, amely megmondja, hogyan kell érteni a jogot konkrét ügyekben. A negyedik rész az **adatetika**: mit kellene tenni akkor is, ha valami legális. A végén két technológián próbálod ki mindezt: a **Big Data** és az **IoT** jogi és etikai kérdésein.
+oral_outline:
+  - min: 1.5
+    say: |-
+      **Etikai kódexek:** jog és etika különbsége, a kódex funkciói, GDPR-magatartási kódex (40–41. cikk) és tanúsítás (42–43. cikk), ACM, megbízható MI.
+  - min: 1.5
+    say: |-
+      **Információszabadság:** közérdekű és közérdekből nyilvános adat, közzététel és adatigénylés, 15 + 15 nap, korlátok, NAIH vagy per, ütközés az adatvédelemmel.
+  - min: 3
+    say: |-
+      **EUB-esetjog:** előzetes döntéshozatal, majd a fő ügyek: Google Spain, Schrems I és II, Breyer, közös adatkezelés (Fashion ID), SCHUFA, Planet49, Digital Rights Ireland.
+  - min: 1.5
+    say: |-
+      **Adatetika:** legális, de kifogásolható; Cambridge Analytica; algoritmikus torzítás és magyarázhatóság; válaszok: privacy by design, hatásvizsgálat, PET.
+  - min: 1.5
+    say: |-
+      **Big Data:** 5V, ütközés a célhoz kötöttséggel, adattakarékossággal és átláthatósággal, diszkrimináció, új uniós rendeletek (Data Act, MI-rendelet).
+  - min: 1
+    say: |-
+      **IoT:** láthatatlan adatgyűjtés, gyenge biztonság, tisztázatlan felelősség; GDPR, ePrivacy, CRA, Data Act, új termékfelelősségi irányelv.
+subtopics:
+  - id: G6.1
+    question: |-
+      Ha már ott a GDPR, minek még etikai kódex, és mikor lesz belőle jogilag is elismert eszköz?
+    minutes: 10
+    pretest:
+      q: |-
+        Egy cég mindent törvényesen csinál: van tájékoztatója és hozzájárulása. A szerencsejáték-függőknek mégis külön célzott kaszinóhirdetést küld. Mi állíthatja meg?
+      a: |-
+        A puszta formai megfelelés kevés hozzá. Itt a szakma vagy a cég saját erkölcsi szabályai segítenek, amelyek azt is nézik, mire és kinek az ártalmára használják az adatot.
+    plain: |-
+      Az informatikus naponta dönt olyan kérdésekben, amelyekre a törvény nem ad pontos választ. Ilyen helyzetre való az **etikai kódex** (code of ethics): egy szakma vagy szervezet leírja benne a tagjaitól elvárt elveket és viselkedést. A kódex a jogszabályt nem váltja ki, hanem kiegészíti. A **jog** azt mondja meg, mit *kell* tenned, különben jogi szankció jön. Az **etika** azt, mit *kellene* tenned. Ez főleg ott számít, ahol a jog lemarad a technika mögött, például az MI-nél.
+
+      Mire jó? **Bizalmat épít** (az emberek szívesebben adnak adatot annak, aki vállalja az átláthatóságot), **segít dönteni** a szürke zónákban, rögzíti a **szakmai felelősséget**, és **önszabályozásként** előkészítheti a későbbi törvényt. A jognál többet kér: a folyamat legyen érthető, az eredmény ne diszkrimináljon, és kérdezd meg, hogy bár gyűjthetnéd az adatot, kell-e.
+
+      A gyenge pontja a végrehajtás. Szakmai testület vagy etikai bizottság őrzi, a büntetés jellemzően fegyelmi (például kizárás). Ha a vállalás csak díszlet, az az **ethics washing**.
+
+      A GDPR ebből jogi eszközt is csinál: ez a **magatartási kódex** (40–41. cikk), idegen szóval társszabályozás, mert a szakma írja, a hatóság hagyja jóvá. Egy ágazat szövetsége leírja, hogyan alkalmazzák a rendeletet náluk. Országos kódexet a felügyeleti hatóság hagy jóvá. Több tagállamra kiterjedőnél előbb az Európai Adatvédelmi Testület (EDPB) ad véleményt, uniós szintű érvényhez pedig a Bizottság végrehajtási aktusa kell. A magánszektorban **akkreditált ellenőrző szerv** figyeli a betartást, és a szabályszegőt felfüggesztheti vagy kizárhatja. A kódex nem lehet enyhébb a GDPR-nál, viszont segít igazolni a megfelelést, bírságnál figyelembe veszik, és harmadik országba továbbításnál garancia lehet. Rokona a **tanúsítás** (42–43. cikk): pecsét arról, hogy egy adatkezelés megfelel, például az Europrivacy.
+
+      **Szakmai kódexek:** az ACM (informatikai egyesület) kódexe 2018-ból (közjó, ne okozz kárt, becsületesség, méltányosság, szellemi munka tisztelete, magánszféra, titoktartás), az IEEE kódexe és 7000-es szabványcsaládja, statisztikusi irányelvek (ISI, ASA). A kutatásetikában a Belmont-jelentés (1979): személyek tisztelete (tájékozott beleegyezés), jótékonyság (minél kisebb ártalom), igazságosság. A Menlo-jelentés (2012) ezt informatikai kutatásra viszi át, a Helsinki Nyilatkozat az orvosi kutatásé. A GDPR kutatáshoz garanciák mellett könnyítést ad (89. cikk).
+
+      Az MI-re az uniós szakértői csoport 2019-ben azt mondta: a megbízható MI **jogszerű, etikus és robusztus** (hibák és támadások esetén is megbízhatóan működik). Négy etikai elvet (az emberi autonómia tisztelete, a károkozás megelőzése, méltányosság, megmagyarázhatóság) és hét követelményt adott: emberi felügyelet; biztonság és robusztusság; magánélet és adatkormányzás; átláthatóság; méltányosság; társadalmi és környezeti jólét; elszámoltathatóság. Erre épül az MI-rendelet. Nemzetközi párjai az OECD MI-elvek (2019), az UNESCO ajánlása (2021) és az Európa Tanács MI-keretegyezménye (2024), az első jogilag kötelező nemzetközi MI-egyezmény.
+    example:
+      title: |-
+        Egy felhőszolgáltató és a három mérce
+      body: |-
+        Képzelj el egy magyar felhőszolgáltatót, amely ügyfeleinek adatait tárolja.
+
+        1. **Törvény:** a GDPR szerint megfelelő biztonságot kell nyújtania (32. cikk). Ha nem teszi, bírságot kaphat.
+        2. **Magatartási kódex:** csatlakozik egy jóváhagyott felhős kódexhez (ilyen az EU Cloud Code of Conduct és a CISPE, 2021). A kódex konkrét, ágazatra szabott vállalásokat tartalmaz. Az ellenőrző szerv figyeli, és ha a cég megszegi, kizárhatja. Egy ügyfélnek vagy a hatóságnak ezzel könnyebb megmutatni, hogy rendben van.
+        3. **Etika:** az egyik ügyfél azt kéri, hogy segítsenek profilozni a fizetési gondokkal küzdő felhasználókat drága gyorskölcsönökhöz. Lehet, hogy papíron van jogalap. A szakmai kódex viszont azt kérdezi: okoz-e kárt, méltányos-e? A mérnök itt jelezhet, és a cég visszautasíthatja a feladatot.
+
+        A három szint egymásra épül: a törvény a kötelező minimum, a kódex kézzelfoghatóvá teszi, az etika pedig a célt is megvizsgálja.
+    terms:
+      - term: "Etikai kódex"
+        meaning: "Egy szakma vagy szervezet erkölcsi elveit és viselkedési normáit rögzítő dokumentum."
+      - term: "Magatartási kódex (40–41. cikk)"
+        meaning: "Ágazati szabálycsomag a GDPR alkalmazására, hatósági jóváhagyással és ellenőrző szervvel."
+      - term: "Tanúsítás (42–43. cikk)"
+        meaning: "Adatvédelmi tanúsítvány, bélyegző vagy jelölés a megfelelés igazolására."
+      - term: "Társszabályozás"
+        meaning: "A szakma írja a szabályt, a hatóság hagyja jóvá, és jogilag is számít."
+      - term: "Ethics washing"
+        meaning: "Látszólagos, semmire nem kötelező etikai vállalás a jó hírnév kedvéért."
+      - term: "Megbízható MI"
+        meaning: "Az uniós szakértői csoport mércéje: az MI legyen jogszerű, etikus és robusztus."
+    say_it:
+      - |-
+        Az etikai kódex nem helyettesíti a jogszabályt, hanem kiegészíti: a jog a kötelező minimum, a kódex azt mondja meg, mit kellene tenni.
+      - |-
+        Az etikai kódex végrehajtása szakmai testületek vagy etikai bizottságok feladata, a szankció jellemzően fegyelmi, nem jogi.
+      - |-
+        A GDPR 40. cikke szerinti magatartási kódex jóváhagyott, a magánszektorban akkreditált szerv által ellenőrzött ágazati szabálycsomag, amely a megfelelés igazolásának eszköze és a bírságnál figyelembe vehető.
+      - |-
+        A megbízható MI a 2019-es uniós iránymutatás szerint jogszerű, etikus és robusztus; az iránymutatás hét követelményt fogalmaz meg vele szemben, az emberi felügyelettől az elszámoltathatóságig.
+    pitfalls:
+      - wrong: |-
+          Az etikai kódex és a GDPR 40. cikke szerinti magatartási kódex ugyanaz.
+        right: |-
+          Az általános etikai kódex önkéntes szakmai norma. A magatartási kódex a GDPR-ban szabályozott eljárással jóváhagyott, ellenőrzött eszköz, jogi következményekkel.
+      - wrong: |-
+          Aki kódexhez csatlakozott, annak egyes GDPR-kötelezettségek nem kötelezők.
+        right: |-
+          A kódex nem lehet enyhébb a rendeletnél. Csak pontosítja, hogyan kell alkalmazni, és segít bizonyítani a megfelelést.
+    questions:
+      - level: 1
+        q: |-
+          Mi a különbség a jog és az etikai kódex között?
+        a: |-
+          A jog kötelező minimumot ír elő, megszegése jogi szankcióval jár. Az etikai kódex azt írja le, mit kellene tenni, a legjobb gyakorlatot, akkor is, ha törvény nem követeli meg. A végrehajtása jellemzően fegyelmi, például kizárás egy szakmai szervezetből.
+      - level: 2
+        q: |-
+          Mit nyer egy cég azzal, ha csatlakozik egy GDPR szerinti magatartási kódexhez?
+        a: |-
+          Ágazatra szabott, egyértelmű szabályokat kap. A csatlakozás segít igazolni a megfelelést, a bírság kiszabásánál figyelembe veszik, és kötelező erejű vállalással garancia lehet harmadik országba történő adattovábbításnál. Cserébe az ellenőrző szerv felfüggesztheti vagy kizárhatja, ha megszegi.
+      - level: 3
+        q: |-
+          A céged kiad egy szép „etikus MI” nyilatkozatot. Honnan tudod, hogy ez nem csak ethics washing?
+        a: |-
+          Megnézem, van-e mögötte számonkérhetőség. Lefordították-e az elveket konkrét munkamódszerekre (például kötelező torzításvizsgálat kiadás előtt), van-e etikai bizottság, amely meg is állíthat egy projektet, és van-e következménye a megszegésnek. Ha egyik sincs, a nyilatkozat csak kommunikáció.
+    quiz:
+      - q: |-
+          Ki felügyeli a magánszektorban egy GDPR szerinti magatartási kódex betartását?
+        options:
+          - |-
+            Minden esetben közvetlenül az Európai Bizottság.
+          - |-
+            Akkreditált ellenőrző szerv.
+          - |-
+            A cég saját etikai bizottsága.
+          - |-
+            Az Európai Unió Bírósága.
+        correct: 1
+        why: |-
+          A 41. cikk akkreditált ellenőrző szervről szól, amely felfüggeszthet és ki is zárhat. A belső etikai bizottság az általános etikai kódexeknél jellemző. A Bizottság csak az uniós érvényességnél kap szerepet, végrehajtási aktussal.
+      - q: |-
+          Melyik állítás igaz a magatartási kódexre?
+        options:
+          - |-
+            Enyhébb szabályt is adhat, mint a GDPR, ha az ágazat indokolja.
+          - |-
+            Csatlakozás után a cég nem bírságolható.
+          - |-
+            Segít igazolni a megfelelést, de a GDPR-t nem írja felül.
+        correct: 2
+        why: |-
+          A kódex pontosít és bizonyítékként szolgál. A rendeletnél enyhébb nem lehet, és bírság ettől még kiszabható, legfeljebb a csatlakozást figyelembe veszik.
+    related: [G5.4, E2.8, G6.4]
+  - id: G6.2
+    question: |-
+      Hogyan tudhatja meg egy állampolgár, mire költi a közpénzt az állam, és hol áll meg ez a jog?
+    minutes: 11
+    pretest:
+      q: |-
+        Meg akarod tudni, mennyibe került a városodban az új térburkolat, és mennyi a polgármester fizetése. Kiadhatják mindkettőt, holott a fizetés személyes adat?
+      a: |-
+        Igen, mindkettőt. A szerződés közpénzről szól, a polgármester javadalmazása pedig a közfeladattal összefüggő személyes adat, amelyet törvény közérdekből nyilvánossá tesz. A magánéletére ez nem terjed ki.
+    plain: |-
+      Az adatvédelem a te adataidat védi, például az állammal szemben. Az **információszabadság** fordítva működik: az állam adatait tárja fel előtted. Ezért hívják az adatvédelem ikertestvérének: átlátszó állam, átláthatatlan polgár. Magyarországon mindkettőt az **Infotv.** (2011. évi CXII. törvény) szabályozza, és a **NAIH** felügyeli. A cél az átláthatóság, az elszámoltathatóság, a tájékozott részvétel a közügyekben és a korrupció visszaszorítása. Alapja az Alaptörvény VI. cikke és 39. cikke: aki közpénzzel gazdálkodik, a nyilvánosság előtt számol el.
+
+      Két adatfajtát különböztess meg:
+
+      - **Közérdekű adat:** közfeladatot ellátó szerv kezelésében lévő, a tevékenységével összefüggő, **nem személyes** adat (költségvetés, szerződés, statisztika). Főszabályként nyilvános.
+      - **Közérdekből nyilvános adat:** nem tartozik az előbbibe, de törvény közérdekből nyilvánossá teszi. Tipikusan személyes adat: a vezető neve, beosztása, javadalmazása.
+
+      Kétféle úton jutsz hozzá. **Proaktív közzététel:** a szerv kérés nélkül kiteszi a honlapjára a közzétételi listák adatait (szervezet, működés, gazdálkodás). **Adatigénylés:** *bárki*, *indokolás nélkül* kérhet adatot, szóban, írásban vagy elektronikusan. A szerv legfeljebb **15 napon belül** teljesít; nagy vagy aránytalan munkát igénylő kérésnél **egyszer 15 nappal** hosszabbíthat, erről az első 15 napban szólnia kell. Főszabályként ingyenes, de a másolat, a kézbesítés és aránytalan munka esetén a munkadíj kérhető, előre közölt összegben. A titkos részeket **kitakarja**, a többit kiadja. Ha megtagadja az adatot, 15 napon belül, indokolva és a jogorvoslatot is megjelölve értesít.
+
+      **Korlátok:** minősített adat; törvényben meghatározott érdekek (például bűnüldözés); **döntés-előkészítő adat**, amely a keletkezésétől tíz évig főszabályként nem nyilvános (a döntés meghozatala után már csak külön okból tagadható meg, például ha a kiadás a szerv törvényes működését veszélyeztetné); üzleti titok (a közpénz felhasználását viszont nem takarhatja el); személyes adat.
+
+      **Jogorvoslat:** megtagadás vagy hallgatás esetén fordulhatsz a NAIH-hoz (vizsgálat, felszólítás, ajánlás), vagy 30 napon belül pert indíthatsz. A NAIH beavatkozhat a peredbe, és ha a szerv nem teljesíti a felszólítását, maga is bírósághoz fordulhat. A bíróság soron kívül jár el, és az **adatkezelőnek** kell bizonyítania, hogy jogszerűen tagadta meg. A hozzáférés jogellenes akadályozása bűncselekmény is lehet (Btk. 220. §).
+
+      **Ütközés az adatvédelemmel:** a közszereplő közfeladattal kapcsolatos adata nyilvános, a magánélete nem. A GDPR 86. cikke engedi, hogy a tagállami törvény szerint hivatalos iratokból személyes adatot adjanak ki. Az EU Bírósága szerint az átláthatóság sem korlátlan. Érvénytelennek mondta ki azt a szabályt, amely válogatás nélkül közzétetette az agrártámogatást kapó magánszemélyek adatait (*Schecke*, 2010), és azt is, amely bárki számára megnyitotta a tényleges tulajdonosi nyilvántartást (*Luxembourg Business Registers*, 2022). Uniós szinten az intézmények irataihoz a Charta 42. cikke, az EUMSZ 15. cikke és az 1049/2001/EK rendelet ad hozzáférést (15 munkanap).
+
+      **Nemzetközi háttér:** a strasbourgi bíróság szerint az információhoz hozzáférés a véleménynyilvánítás szabadságának (EJEE 10. cikk) része lehet, ha a közügyek vitájához nélkülözhetetlen (*Magyar Helsinki Bizottság v. Magyarország*, 2016). Ide tartozik még a tromsø-i egyezmény a hivatalos dokumentumokról, a nyílt adatokról szóló irányelv (2019/1024) és a környezeti információkra az Aarhusi Egyezmény.
+    example:
+      title: |-
+        Adatigénylés a naptár szerint
+      body: |-
+        2026. március 1-jén e-mailben kéred a polgármesteri hivataltól a közvilágítási szerződést és a mellékleteit. Nem kell megmondanod, miért.
+
+        - Az alaphatáridő 15 nap: **március 16.** (március 1 + 15 nap).
+        - A hivatal szerint több száz oldalról van szó. Március 16-ig megírja, hogy egyszer 15 nappal hosszabbít: az új határidő **március 31.**
+        - Március 31-én megkapod a szerződést. A vállalkozó egyik műszaki megoldása üzleti titokként ki van takarva, az **ár viszont nincs**, mert közpénzről van szó.
+        - Ha ehelyett nem akarnák kiadni, a megtagadást 15 napon belül, azaz **március 16-ig** kell közölniük, indokolva és a jogorvoslatot megjelölve. Ha aznap közlik, 30 napod van perelni: **április 15-ig**. Nem neked kell bizonyítanod, hogy jár az adat, hanem a hivatalnak, hogy jogszerűen tagadta meg.
+    terms:
+      - term: "Közérdekű adat"
+        meaning: "Közfeladatot ellátó szerv tevékenységére vonatkozó, nem személyes adat; főszabályként nyilvános."
+      - term: "Közérdekből nyilvános adat"
+        meaning: "Jellemzően személyes adat, amelynek nyilvánosságát törvény közérdekből elrendeli."
+      - term: "Proaktív közzététel"
+        meaning: "A szerv kérés nélkül teszi közzé a törvényben meghatározott adatokat a honlapján."
+      - term: "Adatigénylés"
+        meaning: "Bárki indokolás nélkül kérhet közérdekű adatot."
+      - term: "Döntés-előkészítő adat"
+        meaning: "Egy döntést megalapozó adat; keletkezésétől tíz évig főszabályként nem nyilvános."
+      - term: "NAIH"
+        meaning: "A független magyar hatóság, amely az adatvédelmet és az információszabadságot is felügyeli."
+    say_it:
+      - |-
+        Közérdekű adat a közfeladatot ellátó szerv kezelésében lévő, a tevékenységére vonatkozó vagy közfeladatával összefüggésben keletkezett, személyes adatnak nem minősülő információ.
+      - |-
+        Közérdekből nyilvános adat az a közérdekű adat fogalma alá nem tartozó adat, amelynek nyilvánosságát törvény közérdekből elrendeli.
+      - |-
+        Közérdekű adatot bárki, indokolás nélkül igényelhet, a teljesítés határideje legfeljebb 15 nap, amely egyszer 15 nappal meghosszabbítható.
+      - |-
+        Megtagadás esetén NAIH-vizsgálat vagy 30 napon belül per indítható, a bíróság soron kívül jár el, és a megtagadás jogszerűségét az adatkezelőnek kell bizonyítania.
+    pitfalls:
+      - wrong: |-
+          A közérdekből nyilvános adat a közérdekű adat egyik fajtája.
+        right: |-
+          A törvény szerint a közérdekű adat fogalma alá nem tartozó adat. Tipikusan személyes adat, amelyet törvény tesz nyilvánossá.
+      - wrong: |-
+          Az üzleti titok mindig elég a megtagadáshoz.
+        right: |-
+          Az üzleti titok nem korlátozhatja a közpénzek felhasználására vonatkozó adatok megismerését.
+    questions:
+      - level: 1
+        q: |-
+          Milyen határidővel és feltételekkel kell teljesíteni egy közérdekű adatigénylést?
+        a: |-
+          A lehető legrövidebb időn belül, de legfeljebb 15 napon belül. Terjedelmes vagy aránytalan munkát igénylő kérésnél egyszer 15 nappal hosszabbítható, erről 15 napon belül értesíteni kell. Indokolást nem lehet kérni, és főszabályként ingyenes.
+      - level: 2
+        q: |-
+          Miért mondják, hogy az információszabadság és az adatvédelem ikertestvérek, és hol ütköznek?
+        a: |-
+          Mindkettő a polgár helyzetét erősíti a hatalommal szemben: az egyik a magánszféráját védi, a másik az állam működését teszi átláthatóvá. Magyarországon ugyanaz a törvény és hatóság kezeli őket. Ütközés ott van, ahol a közfeladathoz személy kapcsolódik: a közfeladattal összefüggő adat nyilvános, a magánéleti nem, és mérlegelni kell.
+      - level: 3
+        q: |-
+          Egy minisztérium azt mondja: a támogatott magánszemélyek teljes listáját összeggel és lakcímmel kitesszük, hiszen ez közpénz. Mit válaszolsz?
+        a: |-
+          A közpénz átláthatósága fontos cél, de az arányosságot itt is vizsgálni kell. Az EU Bírósága a Schecke-ügyben érvénytelennek mondta az agrártámogatásban részesülő természetes személyek automatikus, differenciálatlan közzétételét. Meg kell nézni, mely adat szükséges az ellenőrzéshez, lehet-e összeg vagy időtartam szerint különbséget tenni, és a lakcím jó eséllyel felesleges.
+    quiz:
+      - q: |-
+          Ki kérhet közérdekű adatot Magyarországon?
+        options:
+          - |-
+            Csak magyar állampolgár, indokolással.
+          - |-
+            Csak az, akinek jogi érdeke fűződik hozzá.
+          - |-
+            Bárki, indokolás nélkül.
+        correct: 2
+        why: |-
+          Az adatigénylés joga mindenkit megillet, állampolgárságtól függetlenül, és nem kell okot mondani. A jogi érdek követelménye más eljárásokra jellemző, az információszabadságra nem.
+      - q: |-
+          A bíróságon kinek kell bizonyítania, ha a szerv megtagadta az adatot?
+        options:
+          - |-
+            Az adatkezelő szervnek, hogy jogszerűen tagadta meg.
+          - |-
+            Az igénylőnek, hogy az adat nyilvános.
+          - |-
+            A NAIH-nak, hogy az adat közérdekű.
+        correct: 0
+        why: |-
+          A bizonyítási teher az adatkezelőé. Az igénylő nem látja az iratot, ezért tőle nem várható el a bizonyítás. A bizonyítás nem a NAIH feladata.
+    related: [G5.1, G5.2, G6.3]
+  - id: G6.3
+    question: |-
+      Ki mondja meg, mit jelent a GDPR egy konkrét vitában, és melyek azok az ítéletek, amelyeket ismerned kell?
+    minutes: 15
+    pretest:
+      q: |-
+        Ha beírod a neved egy keresőbe, és egy sok éve rendezett tartozásodról szóló hirdetés jön elő, szerinted ki felel azért, hogy ez megjelenik: az újság, ahol megjelent, vagy a kereső is?
+      a: |-
+        A kereső is. Az EU Bírósága szerint a kereső üzemeltetője maga is adatkezelő, ezért tőle is kérhető a találat eltávolítása, miközben a forrásoldal fennmaradhat.
+    plain: |-
+      A GDPR szövege általános, a viták konkrétak. Az **Európai Unió Bírósága** (Luxembourg) mondja meg, mit jelent. Leggyakrabban **előzetes döntéshozatali eljárásban** (EUMSZ 267. cikk): egy tagállami bíróság megkérdezi, hogyan értse az uniós jogot. Érvényteleníthet uniós aktusokat is, és dönt kötelezettségszegési ügyekben. Ítélete minden tagállami bíróságot és hatóságot köt. Ne keverd a strasbourgi Emberi Jogok Európai Bíróságával.
+
+      Minden fő ügyet négy lépésben mondj el: mi történt, mi volt a kérdés, mit döntöttek, miért számít.
+
+      **Google Spain** (2014). *Eset:* egy spanyol férfi nevére keresve egy régi, rendezett tartozása miatti árverés hirdetése jött elő. *Kérdés:* adatkezelő-e a kereső? *Döntés:* igen, az elavult vagy irreleváns találat törlése kérhető, a nyilvánosság érdekével mérlegelve. *Miért számít:* **elfeledtetéshez való jog**, és az uniós jog eléri a globális cégeket.
+
+      **Schrems I** (2015). *Eset:* Max Schrems osztrák jogász panaszt tett, mert a Facebook az USA-ba viszi az adatait, ahol tömeges megfigyelés folyik. *Kérdés:* elég védelmet ad-e a **Safe Harbour** határozat? *Döntés:* nem, érvénytelen. *Miért számít:* a harmadik országban lényegében azonos védelem kell.
+
+      **Schrems II** (2020). *Eset:* Schrems tovább vitatta a Facebook adattovábbítását, amikor már az utódkeret és a szerződéses kikötések voltak a terítéken. *Kérdés:* jó-e a **Privacy Shield** és az **SCC** (általános adatvédelmi kikötés)? *Döntés:* a Privacy Shield érvénytelen, az SCC maradhat, de a célország jogát esetenként vizsgálni kell, szükség esetén kiegészítő védelemmel. *Miért számít:* egy aláírt szerződés kevés lehet. A mai keret az EU–USA adatvédelmi keret (2023), amelyet a Törvényszék 2025-ben helyben hagyott (*Latombe*), fellebbezés alatt.
+
+      **Breyer** (2016). *Eset:* német szövetségi honlapok tárolták a látogatók IP-címét. *Kérdés:* személyes adat-e a változó IP-cím? *Döntés:* igen, ha az üzemeltetőnek van jogszerű eszköze emberhez kötni. *Miért számít:* az online azonosítókra tágult a fogalom.
+
+      **SCHUFA** (2023). *Eset:* egy hitelminősítő gépi pontszáma miatt valaki nem kapott hitelt. *Kérdés:* automatizált döntés-e már a pontszám? *Döntés:* igen, ha a hitelezőnél döntő szerepet játszik (22. cikk). *Miért számít:* a pontszámot adó cég nem bújhat az mögé, hogy a hitelről más dönt.
+
+      **Fashion ID** (2019). *Eset:* egy webáruház beépítette a „Tetszik” gombot. *Kérdés:* felel-e az így gyűjtött adatokért? *Döntés:* a gyűjtésben és továbbításban a Facebookkal **közös adatkezelő**. *Miért számít:* a beépített külső elemért a weboldal is felel.
+
+      **Digital Rights Ireland** (2014). *Eset:* egy ír jogvédő szervezet támadta a távközlési adatok kötelező megőrzését. *Kérdés:* arányos-e az erről szóló irányelv? *Döntés:* nem, érvénytelen. *Miért számít:* uniós jogszabály is elbukhat az alapjogokon.
+
+      **Planet49** (2019). *Eset:* egy online nyereményjáték előre bejelölt süti-négyzetet használt. *Kérdés:* hozzájárulás-e ez? *Döntés:* nem, aktív cselekvés kell. *Miért számít:* a hallgatás és az alapbeállítás nem beleegyezés.
+
+      **Kiegészítő ügyek, ha rákérdeznek:**
+
+      - *Lindqvist* (2003): weboldalra feltett személyes adat adatkezelés.
+      - *Nowak* (2017): a vizsgaválasz és a javító megjegyzése a vizsgázó személyes adata.
+      - *EDPS v. SRB* (2025): az álnevesített adat azonosíthatóságát annál nézik, akinél van.
+      - *Wirtschaftsakademie*, *Jehovan todistajat* (2018): rajongói oldal üzemeltetője, illetve vallási közösség is közös adatkezelő.
+      - *Google v. CNIL* (2019): a törlés az EU-ra terjed ki, nem világszerte; *GC és társai* (2019): különleges adatnál a keresőre is érvényes a 9. cikk tilalma.
+      - *Österreichische Post* (2023, két ügy): megismerhetők a konkrét címzettek; nem vagyoni kárnál a kárt bizonyítani kell, de nincs bagatellhatár. *FT* (2023): az első másolat ingyenes.
+      - *Tele2* (2016), *La Quadrature du Net* (2020): a válogatás nélküli adatmegőrzés tilos, szűk kivételekkel. *Deutsche Wohnen* (2023): bírság csak vétkes jogsértésért.
+      - *Meta v. Bundeskartellamt* (2023): a versenyhatóság is vizsgálhat GDPR-megfelelést.
+      - Magyar ügyek: *Bizottság v. Magyarország* (2014, sérült a hatóság függetlensége), *Digi* (2022, túl hosszú tárolás a tesztadatbázisban), *Budapesti Elektromos Művek* (2023, panasz és per párhuzamosan).
+    example:
+      title: |-
+        Egy magyar webáruház átvilágítása ítéletekkel
+      body: |-
+        Egy webáruház jogásza öt dolgot talál.
+
+        | Mit csinál a bolt? | Melyik ítélet? | Mi következik? |
+        |---|---|---|
+        | Változó IP-címeket naplóz | Breyer | személyes adat lehet, kell jogalap, például jogos érdek arányossági teszttel |
+        | „Tetszik” gomb a termékoldalon | Fashion ID | a gyűjtésért és továbbításért a bolt is felel |
+        | Előre bejelölt süti-négyzet | Planet49 | nem érvényes hozzájárulás |
+        | Vevőadat amerikai felhőbe SCC-vel | Schrems II | meg kell vizsgálni az amerikai jogot, kellhet titkosítás; ha a szolgáltató a DPF-ben tanúsított, arra is lehet alapozni |
+        | Részletfizetést egy gépi pontszám dönt el | SCHUFA | ez automatizált döntés, a 22. cikk szabályai érvényesek |
+
+        A sorok mögött három kérdés ismétlődik: személyes adat-e, ki az adatkezelő, és mi jogosítja fel arra, amit tesz.
+    terms:
+      - term: "Előzetes döntéshozatal"
+        meaning: "A tagállami bíróság kérdésére az EU Bírósága kötelező erővel értelmezi az uniós jogot."
+      - term: "Elfeledtetéshez való jog"
+        meaning: "A rád vonatkozó elavult vagy irreleváns adatok, keresési találatok eltávolításának kérése; nem korlátlan."
+      - term: "Közös adatkezelő"
+        meaning: "Két vagy több szereplő együtt határozza meg egy adatkezelés célját és eszközeit."
+      - term: "Safe Harbour / Privacy Shield"
+        meaning: "Az EU–USA adattovábbítás két korábbi, a Bíróság által érvénytelenített keretrendszere."
+      - term: "SCC"
+        meaning: "A Bizottság által elfogadott általános adatvédelmi kikötések a harmadik országba továbbításhoz."
+      - term: "TIA"
+        meaning: "A célország jogának esetenkénti vizsgálata továbbítás előtt (transfer impact assessment)."
+    say_it:
+      - |-
+        A Google Spain ítélet (C-131/12, 2014) szerint a keresőmotor üzemeltetője adatkezelő, és az érintett kérheti a nevére vonatkozó elavult, pontatlan, irreleváns vagy túlzó találatok eltávolítását, a tájékozódáshoz való joggal mérlegelve.
+      - |-
+        A Schrems I (2015) a Safe Harbour, a Schrems II (2020) a Privacy Shield határozatot érvénytelenítette, utóbbi az SCC-ket érvényben hagyta, de esetenkénti vizsgálattal és kiegészítő intézkedésekkel.
+      - |-
+        A Breyer ítélet szerint a dinamikus IP-cím is személyes adat, ha az üzemeltetőnek van olyan jogszerű eszköze, amellyel ésszerűen személyhez tudja kötni.
+      - |-
+        A SCHUFA ítélet szerint ha az automatikusan számított hitelpontszám döntő a hitelező döntésében, maga a pontszámítás is 22. cikk szerinti automatizált döntés.
+      - |-
+        A Planet49 ítélet szerint a sütikhez aktív hozzájárulás kell, az előre bejelölt négyzet nem elegendő.
+    pitfalls:
+      - wrong: |-
+          Az elfeledtetéshez való jog alapján az eredeti cikket törölni kell az internetről.
+        right: |-
+          A Google Spain a keresőtalálatra vonatkozik. A forrásoldal maradhat, és a jog a nyilvánosság érdekével mérlegelendő.
+      - wrong: |-
+          A Schrems II az SCC-ket is érvénytelenítette.
+        right: |-
+          A Privacy Shield dőlt meg. Az SCC érvényes maradt, de az adatkezelőnek vizsgálnia kell a célország jogát, és ha kell, kiegészítő intézkedést alkalmaznia.
+      - wrong: |-
+          Az EU Bírósága és az Emberi Jogok Európai Bírósága ugyanaz.
+        right: |-
+          Az EUB Luxembourgban uniós jogot értelmez. Az EJEB Strasbourgban az Emberi Jogok Európai Egyezményét alkalmazza.
+    questions:
+      - level: 1
+        q: |-
+          Mondj el egy adatvédelmi ítéletet: tényállás, kérdés, döntés, jelentőség.
+        a: |-
+          Google Spain (2014): egy spanyol férfi neve alapján a Google egy régi, rendezett tartozás miatti árverési hirdetést hozott fel. A kérdés az volt, hogy a kereső adatkezelő-e, és kérhető-e a találat eltávolítása. A Bíróság mindkettőre igent mondott, mérlegeléssel. A jog bekerült a GDPR 17. cikkébe, és az ítélet kiterjesztette az uniós joghatóságot a globális technológiai cégekre.
+      - level: 2
+        q: |-
+          Miért dőlt meg a Safe Harbour és a Privacy Shield, és mi maradt utánuk?
+        a: |-
+          Mindkettőnél az volt a baj, hogy az USA nem adott lényegében azonos védelmet: a hatósági megfigyelés túl széles, és az uniós polgárnak nincs hatékony jogorvoslata. A Schrems II után az SCC használható maradt, de a célország jogának vizsgálatával és kiegészítő intézkedésekkel. 2023-ban jött az EU–USA adatvédelmi keret.
+      - level: 3
+        q: |-
+          Az analitikai rendszered csak álnevesített azonosítókat küld egy külső partnernek, akinek nincs kulcsa. Személyes adatot kap a partner?
+        a: |-
+          Nem feltétlenül. Az EDPS v. SRB ítélet (2025) szerint az azonosíthatóságot annak szemszögéből kell nézni, akinél az adat van: ha a partner ésszerű eszközzel nem tud újraazonosítani, neki lehet, hogy nem személyes adat. Nekem, a kulcs birtokosaként viszont az, és a tájékoztatási kötelezettségemet a gyűjtéskori saját helyzetemből kell megítélni, tehát a címzettről tájékoztatnom kell.
+    quiz:
+      - q: |-
+          Egy webáruház beépíti a Facebook „Tetszik” gombját. Mit mondott erről a Fashion ID ítélet?
+        options:
+          - |-
+            Csak a Facebook az adatkezelő, a bolt nem látja az adatot.
+          - |-
+            A bolt közös adatkezelő a gyűjtésben és a továbbításban.
+          - |-
+            A bolt felel a Facebook minden későbbi adatkezeléséért is.
+          - |-
+            A bolt csak adatfeldolgozója a Facebooknak.
+        correct: 1
+        why: |-
+          A bolt azzal, hogy beépíti a gombot, közreműködik a cél és az eszközök meghatározásában, ezért a gyűjtésnél és továbbításnál közös adatkezelő. A Facebook későbbi műveleteire ez a felelősség nem terjed ki.
+      - q: |-
+          Meddig terjed a Google v. CNIL (2019) szerint a találat eltávolítása főszabályként?
+        options:
+          - |-
+            Csak a kérelmező tagállamára.
+          - |-
+            A világ összes Google-oldalára.
+          - |-
+            Csak az érintett lakóhelyéről indított keresésekre.
+          - |-
+            Az EU összes tagállamára, de nem világszerte.
+        correct: 3
+        why: |-
+          Az uniós jog az egész Unióban egységesen véd, ezért egy tagállam kevés lenne. Világszintű törlési kötelezettséget viszont az uniós jog főszabályként nem ír elő.
+    related: [G5.2, G5.3, G5.5]
+  - id: G6.4
+    question: |-
+      Lehet-e valami teljesen legális, és mégis elfogadhatatlan, és mit teszünk ilyenkor az adatokkal?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy hitelbíráló modell nem kapja meg a kérelmező etnikai származását. Lehet-e így is diszkriminatív?
+      a: |-
+        Igen. Más adatok, például az irányítószám, elárulhatják ugyanazt, és ha a múltbeli döntések igazságtalanok voltak, a modell azt tanulja meg.
+    plain: |-
+      Az **adatetika** az etikának az az ága, amely az adatok gyűjtésének, elemzésének és felhasználásának (az algoritmusokat is beleértve) erkölcsi kérdéseit vizsgálja. A jog azt kérdezi: van-e jogalap és tájékoztató? Az etika azt: mire akarod használni, és kinek árthat? Jogszerű lehet egy nagy hirdetési adatbázis, mégis elfogadhatatlan, ha szerencsejáték-függőket céloznak vele.
+
+      Ismert esetek:
+
+      - **Cambridge Analytica** (2018-ban derült ki): egy kvízalkalmazás a kitöltők és az ismerőseik adatait gyűjtötte be, mintegy 87 millió Facebook-felhasználóét, politikai célzásra.
+      - **Target** (2012): a vásárlásokból kikövetkeztették a terhességet, és ajánlatokat küldtek.
+      - **Netflix-verseny, AOL** (2006): „anonim” adatokból embereket azonosítottak. **Strava** (2018): futók GPS-nyomaiból katonai bázisok rajzolódtak ki.
+      - **Amazon** (2018): az önéletrajz-szűrő a múltból megtanulta a nők hátrányát. **COMPAS**: a fekete vádlottakat gyakrabban sorolta tévesen a nagy visszaesési kockázatúak közé. **Holland gyermekgondozási botrány**: a kettős állampolgárság kockázati tényező volt, tízezrek jártak rosszul.
+
+      A vezető gond az **algoritmikus torzítás** (bias): a modell a történelmi adatok előítéletét ismétli. A védett tulajdonság törlése nem segít, ha **proxy változó** (helyettesítő, például irányítószám) elárulja. Ráadásul a méltányosságnak több mérőszáma van, és eltérő alaparányoknál (amikor például az egyik csoportban többen fizetik vissza a hitelt) egyszerre nem teljesíthetők, tehát a „méltányos” meghatározása értékválasztás. A jog tájékoztatást kér, az etika **magyarázhatóságot** is: miért nem kapott hitelt valaki? Itt kapcsolódik a *Dun & Bradstreet* ítélet (2025): automatizált hitelminősítésnél érthető magyarázat jár, hogy a döntés megtámadható legyen; a puszta algoritmus átadása nem elég.
+
+      További nehézségek: a **hozzájárulás** gyenge (senki nem olvassa a tájékoztatót); az **újraazonosítás** könnyű (Sweeney: az amerikaiak kb. 87%-a egyedileg azonosítható irányítószám, nem és születési dátum alapján; mobil helyadatnál négy tér-idő pont a felhasználók 95%-át azonosítja); Zuboff **megfigyelési kapitalizmusról** beszél, ahol a viselkedésedből előrejelzést árulnak.
+
+      Az **elvek**: autonómia, jótékonyság, ártalmatlanság, igazságosság, magyarázhatóság (Floridi és Cowls), mellettük átláthatóság és elszámoltathatóság. Floridi és Taddeo szerint az adatetika három területe az **adatok**, az **algoritmusok** és a **gyakorlatok** (fejlesztők, szervezetek).
+
+      **Válaszok a gyakorlatban:**
+
+      - **Beépített adatvédelem** (privacy by design), Cavoukian hét elve: megelőző; alapértelmezésben véd; a tervezés része; nem kell érte funkciót feláldozni; teljes életciklusban biztonságos; látható és átlátható; a felhasználót tiszteli.
+      - **Hatásvizsgálatok:** DPIA (adatvédelmi), alapjogi (MI-rendelet, egyes magas kockázatú rendszerek alkalmazóinak), etikai.
+      - **PET** (adatvédelmet erősítő technológiák): k-anonimitás (mindenki legalább k−1 másikkal összetéveszthető), differenciális adatvédelem (kalibrált zaj; az \(\varepsilon\) „költségvetés” szabja meg, mennyi információ szivároghat), föderált tanulás (a modell megy az adathoz), homomorf titkosítás (számolás titkosított adaton), biztonságos többrésztvevős számítás, szintetikus adat, megbízható végrehajtási környezet (a processzor elkülönített, védett része).
+      - Etikai bizottság, átláthatósági jelentés, modell- és adatkártyák (rövid leírás arról, miből és mire készült a modell vagy az adatkészlet).
+    example:
+      title: |-
+        Miért nem lehet egyszerre minden szempontból méltányos a modell
+      body: |-
+        Két csoportból 1000–1000 ember kér hitelt. Az „A” csoportból 800, a „B” csoportból 500 fizetné vissza. Legyen a modell tökéletes: pontosan a visszafizetőket hagyja jóvá.
+
+        | | „A” | „B” |
+        |---|---|---|
+        | Jóváhagyás | 800 (80%) | 500 (50%) |
+        | Jó adósok, akiket jóváhagy | 100% | 100% |
+
+        A jó adósok egyforma eséllyel kapnak hitelt, de a jóváhagyási arány 80% és 50%: a **demográfiai paritás** (egyenlő jóváhagyási arány) sérül.
+
+        Erőltessük ki az egyenlő arányt, mindkettőben 650 jóváhagyással. Az „A” csoportban 150 jó adóst kell elutasítani, így a jóknak csak 650/800 ≈ 81%-a kap hitelt. A „B” csoportban 150 rossz adós is átmegy, a jóváhagyottaknak csak 500/650 ≈ 77%-a fizet vissza. Most a paritás teljesül, a többi mérce romlott el. Hogy melyik számít, azt embereknek kell eldönteniük.
+    terms:
+      - term: "Adatetika"
+        meaning: "Az adatok, algoritmusok és gyakorlatok erkölcsi vizsgálata."
+      - term: "Algoritmikus torzítás"
+        meaning: "A modell a tanítóadatok előítéleteit megtanulja, megismétli vagy felerősíti."
+      - term: "Proxy változó"
+        meaning: "Ártalmatlannak látszó adat, amely egy védett tulajdonságot árul el, például irányítószám."
+      - term: "Magyarázhatóság"
+        meaning: "A döntés okai az érintettnek érthetően elmondhatók."
+      - term: "Privacy by design"
+        meaning: "Az adatvédelmet a tervezéstől, alapértelmezetten, a teljes életciklusra beépítjük."
+      - term: "PET"
+        meaning: "Adatvédelmet erősítő technológiák, amelyek kevesebb nyers adattal is engedik a számítást."
+      - term: "Megfigyelési kapitalizmus"
+        meaning: "Üzleti modell: a viselkedési adatokból előrejelzéseket állítanak elő és értékesítenek."
+    say_it:
+      - |-
+        Az adatvédelem a jogi minimumot adja, az adatetika azt vizsgálja, mit kellene tenni, a célt és a szándékot is mérlegelve.
+      - |-
+        Az anonimizálás és a védett tulajdonság törlése nem véd meg a torzítástól, mert proxy változók és a történelmi minták átviszik a diszkriminációt.
+      - |-
+        A méltányosság mérőszámai eltérő alaparányok mellett egyszerre nem teljesíthetők, ezért a méltányosság meghatározása értékválasztás.
+      - |-
+        Cavoukian beépített adatvédelme proaktív, alapértelmezett, a tervezésbe ágyazott és a teljes életciklusra kiterjedő védelmet jelent.
+    pitfalls:
+      - wrong: |-
+          Ha anonimizáltuk az adatot, etikai gond nem lehet.
+        right: |-
+          Az anonim adaton tanult modell is diszkriminálhat, és az anonimnak hitt adat sokszor újraazonosítható.
+      - wrong: |-
+          Ha a modell nem látja a nemet vagy a származást, nem tehet különbséget.
+        right: |-
+          Proxy változók ugyanezt az információt hordozhatják, ezért a kimenetet csoportonként mérni kell.
+    questions:
+      - level: 1
+        q: |-
+          Mi az adatetika, és miben több az adatvédelmi jognál?
+        a: |-
+          Az adatok, algoritmusok és gyakorlatok erkölcsi vizsgálata. A jog a formális megfelelést és a minimumot nézi, az etika a célt, a szándékot, a méltányosságot és a társadalmi hatást is, ott is, ahol a törvény még hallgat.
+      - level: 2
+        q: |-
+          Mondj példát arra, hogy az adat birtoklása rendben lehet, a felhasználása mégis etikailag aggályos.
+        a: |-
+          Az Amazon önéletrajz-szűrője a korábbi felvételi adatokból tanult, és hátrányba hozta a nőket. Az adat megléte önmagában nem volt a fő gond, hanem az, hogy a múlt aránytalansága szabállyá vált. Ugyanígy a célzott hirdetés lehet jogszerű, mégis kizsákmányoló, ha függőkre irányul.
+      - level: 3
+        q: |-
+          Kórházi adatokból akartok modellt tanítani több intézménnyel, de a betegadat nem hagyhatja el a kórházat. Mit javasolsz?
+        a: |-
+          Föderált tanulást: minden kórház helyben tanítja a modellt, és csak a frissítéseket küldi el. A frissítésekből is kiszivároghat információ, ezért differenciális adatvédelmet vagy biztonságos többrésztvevős számítást teszek mellé. Előtte DPIA-t készítünk, és csoportonként mérjük a modell hibáit, mert a technikai védelem a torzítást nem oldja meg.
+    quiz:
+      - q: |-
+          Egy bank törli a modellből az etnikai származást, de az irányítószámot bent hagyja. Mi a fő kockázat?
+        options:
+          - |-
+            Az irányítószám helyettesítő változóként visszahozhatja a diszkriminációt.
+          - |-
+            A modell pontossága biztosan a véletlen szintjére esik vissza.
+          - |-
+            Az irányítószám különleges adat, ezért használata mindig tilos.
+        correct: 0
+        why: |-
+          Ha a lakóhely együtt jár az etnikummal, a modell közvetve ugyanazt használja. Az irányítószám önmagában nem különleges adat, a törlés pedig nem feltétlenül rontja nagyon a pontosságot.
+      - q: |-
+          Mit jelent a föderált tanulás?
+        options:
+          - |-
+            Minden adatot egy központba gyűjtenek, és titkosítva tárolnak.
+          - |-
+            A valódi adat helyett mesterségesen előállított adaton tanítanak.
+          - |-
+            A modell megy az adathoz, a nyers adat helyben marad.
+          - |-
+            Kalibrált zajt adnak a lekérdezések eredményéhez.
+        correct: 2
+        why: |-
+          A résztvevők helyben tanítanak, és csak modellfrissítéseket osztanak meg. A mesterséges adat a szintetikus adat, a kalibrált zaj pedig a differenciális adatvédelem.
+    related: [G6.1, G6.5, G5.4]
+  - id: G6.5
+    question: |-
+      Mi a baj a „gyűjtsünk mindent, majd kiderül, mire jó” szemlélettel, és milyen új uniós szabályok születtek?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy bolt a törzsvásárlói adatokat számlázásra gyűjtötte. Két év múlva rájön, hogy egészségi állapotot is tudna belőlük jósolni. Használhatja?
+      a: |-
+        Nem magától. Új célhoz meg kell vizsgálni, összeegyeztethető-e az eredetivel, és egészségi adatra külön szigorú szabályok vonatkoznak.
+    plain: |-
+      A **Big Data** olyan sok, gyorsan keletkező és sokféle adat, amelyet hagyományos eszközökkel nem lehet tárolni és elemezni. Az **5V**: volume (mennyiség), velocity (sebesség), variety (változatosság), veracity (megbízhatóság, bizonytalan minőség), value (érték).
+
+      A gond az, hogy a Big Data logikája szembemegy a GDPR alapelveivel.
+
+      - **Célhoz kötöttség** (adatot csak előre megadott célra): az elemzés később talál ki új célt. A további felhasználás összeegyeztethetőségét esetenként kell vizsgálni (6. cikk (4)), és sokszor nincs rá jogalap.
+      - **Adattakarékosság és korlátozott tárolhatóság:** ezekkel az a logika ütközik, hogy „a több adat jobb modellt ad”, ezért semmit sem törlünk.
+      - **Anonimizálás:** sok kiegészítő adat mellett az anonimnak hitt halmaz gyakran újraazonosítható, és akkor a GDPR mégis alkalmazandó.
+      - **Átláthatóság:** a sokszereplős feldolgozást nehéz elmagyarázni.
+      - **Profilalkotás:** a 22. cikk korlátozza a kizárólag automatizált, joghatással járó döntést, de a „fekete doboz” nehezen magyarázható. Nagymértékű profilalkotáshoz **DPIA** (adatvédelmi hatásvizsgálat) kell.
+      - **Következtetett adatok:** lájkokból szexuális irányultságot vagy politikai nézetet lehet kiolvasni. Wachter és Mittelstadt ezért a megalapozott következtetésekhez való jog kérdését veti fel.
+
+      Van könnyítés is: tudományos és statisztikai célra a 89. cikk kedvezőbb szabályokat ad, ha megvannak a garanciák (álnevesítés, adattakarékosság).
+
+      Az etikai oldal: a modell a múlt előítéleteit felerősítheti; a folyamatos figyelés befolyásolja a viselkedést (manipuláció, „nudge”, azaz terelgetés); korrelációt okságnak vehetnek; az adatgazdag cégeknél gyűlik a hatalom. **boyd és Crawford** (2012) szerint a nagyobb adat nem mindig jobb, a kontextusából kiszakított adat jelentést veszít, attól, hogy hozzáférhető, még nem etikus felhasználni, és aki nem fér hozzá, lemarad (új digitális szakadék). Richterich az egyenlőtlen hozzáférést és a „digitális pozitivizmust” (a számok vak elfogadását) bírálja.
+
+      Az uniós **adatstratégia** szabályai:
+
+      - **Adatkormányzási rendelet** (2022/868, 2023 szeptemberétől): védett közszféra-adatok újrahasznosítása, semleges adatközvetítők, adataltruizmus.
+      - **Adatrendelet** (Data Act, 2023/2854, 2025. szeptember 12-től): hozzáférés az eszközök adataihoz, tisztességtelen céges feltételek tilalma, adatátadás az államnak rendkívüli szükséghelyzetben, könnyebb felhőváltás.
+      - **MI-rendelet** (AI Act, 2024/1689), kockázat szerint: **tiltott** (például társadalmi pontozás, érzelemfelismerés munkahelyen és oktatásban; 2025. február 2-tól), **magas kockázatú** (hitelbírálat, toborzás: kockázatkezelés, dokumentáció, emberi felügyelet), **átláthatósági** (chatbot, deepfake jelölése), **minimális**. Általános célú modellekre 2025 augusztusától vannak kötelezettségek; bírság legfeljebb 35 millió euró vagy a forgalom 7%-a. A 2026-os **digitális omnibusz** (2026/1744) elhalasztotta a magas kockázatú szabályokat (III. melléklet: 2027. december 2.; termékbe épített: 2028. augusztus 2.), és új 4a. cikkel engedi a különleges adatok szigorú garanciás kezelését torzítás felderítésére.
+      - **DSA** (platformok kockázatértékelése; tilos a kiskorúaknak szóló és a különleges adatokra épülő profilalapú hirdetés), **DMA** (a kapuőr csak hozzájárulással kapcsolhatja össze az adatokat), Európai Egészségügyi Adattér.
+    example:
+      title: |-
+        Négy ötlet egy áruházláncnál az MI-rendelet szerint
+      body: |-
+        Egy lánc 2 millió törzsvásárló adataival dolgozik, és négy MI-ötlete van.
+
+        1. **Kamerás rendszer méri a pénztárosok hangulatát.** Érzelemfelismerés munkahelyen: **tiltott**, 2025. február 2. óta.
+        2. **Program rangsorolja az álláspályázatokat.** Toborzás: **magas kockázatú**. Kockázatkezelés, jó adatminőség, dokumentáció, emberi felügyelet kell. Az omnibusz szerint az ilyen, III. melléklet szerinti rendszerre ezek 2027. december 2-től alkalmazandók.
+        3. **Ügyfélszolgálati chatbot.** **Átláthatósági** kötelezettség: a vevőnek tudnia kell, hogy géppel beszél.
+        4. **Ajánló a boltban: „ehhez ez is illik”.** Jellemzően **minimális kockázatú**.
+
+        A GDPR mindegyikre külön érvényes. A 4. ötletnél is ellenőrizni kell: a törzsvásárlói adatot eredetileg erre gyűjtötték-e, és nem következtet-e a modell például terhességre.
+    terms:
+      - term: "5V"
+        meaning: "Volume, velocity, variety, veracity, value: a Big Data öt jellemzője."
+      - term: "Következtetett adat"
+        meaning: "Amit a modell a megadott adatokból kikövetkeztet, akár különleges adatot is."
+      - term: "DPIA"
+        meaning: "Adatvédelmi hatásvizsgálat magas kockázatú adatkezelés előtt, például nagymértékű profilalkotásnál."
+      - term: "Adataltruizmus"
+        meaning: "Adatok önkéntes, közérdekű megosztása."
+      - term: "MI-rendelet"
+        meaning: "Kockázat szerint szabályozza az MI-t: tiltott, magas, átláthatósági és minimális szint."
+      - term: "Kapuőr (DMA)"
+        meaning: "Nagy, piacot kapuként uraló platformszolgáltató, külön kötelezettségekkel."
+    say_it:
+      - |-
+        A Big Data elemzés jellemzően a célhoz kötöttség, az adattakarékosság, a korlátozott tárolhatóság és az átláthatóság elvével ütközik.
+      - |-
+        Az anonimizáltnak hitt nagy adathalmazok gyakran újraazonosíthatók, és ekkor a GDPR alkalmazandó rájuk.
+      - |-
+        Az MI-rendelet kockázatalapú: tiltott gyakorlatokat, magas kockázatú rendszereket, átláthatósági kötelezettségű és minimális kockázatú rendszereket különböztet meg.
+      - |-
+        A 2026/1744 digitális omnibusz a III. melléklet szerinti magas kockázatú rendszerek szabályait 2027. december 2-ára, a termékbe építettekét 2028. augusztus 2-ára halasztotta.
+    pitfalls:
+      - wrong: |-
+          Ha egyszer jogszerűen gyűjtöttük az adatot, bármilyen elemzésre felhasználható.
+        right: |-
+          Új célnál meg kell vizsgálni az összeegyeztethetőséget (6. cikk (4)), és szükség esetén új jogalap kell.
+      - wrong: |-
+          Az omnibusz az egész MI-rendeletet elhalasztotta.
+        right: |-
+          A magas kockázatú rendszerek szabályait halasztotta el. A tiltások 2025. február óta, az átláthatósági szabályok 2026. augusztus 2-tól alkalmazandók.
+    questions:
+      - level: 1
+        q: |-
+          Mi az 5V, és melyik GDPR-elvekkel ütközik a Big Data?
+        a: |-
+          Volume, velocity, variety, veracity, value. Ütközik a célhoz kötöttséggel, az adattakarékossággal, a korlátozott tárolhatósággal és az átláthatósággal, a profilalkotás pedig a 22. cikk korlátait is érinti.
+      - level: 2
+        q: |-
+          Milyen kockázati szinteket ismer az MI-rendelet? Mondj mindegyikre példát.
+        a: |-
+          Tiltott: társadalmi pontozás. Magas kockázatú: hitelbírálat vagy toborzás. Átláthatósági: chatbot, mélyhamisítvány jelölése. Minimális: minden egyéb, kis kockázatú alkalmazás, például egy egyszerű termékajánló.
+      - level: 3
+        q: |-
+          A marketing minden kattintást tíz évig meg akar őrizni, mert „egyszer még jól jöhet”. Mit mondasz?
+        a: |-
+          Ez ütközik a célhoz kötöttséggel, az adattakarékossággal és a korlátozott tárolhatósággal. Meg kell nevezni a célt és ahhoz szabni a mezőket és a megőrzési időt. Hosszabb távú elemzéshez összesített vagy álnevesített adatot javaslok, nagymértékű profilalkotásnál DPIA-t. Statisztikai célnál a 89. cikk könnyítést ad, de garanciák mellett.
+    quiz:
+      - q: |-
+          Melyik tartozik a tiltott MI-gyakorlatok közé?
+        options:
+          - |-
+            Hitelképességet becslő rendszer.
+          - |-
+            Ügyfélszolgálati chatbot.
+          - |-
+            Álláspályázatokat rangsoroló rendszer.
+          - |-
+            Érzelemfelismerés a munkahelyen.
+        correct: 3
+        why: |-
+          A munkahelyi és oktatási érzelemfelismerés tiltott. A hitelbírálat és a toborzás magas kockázatú, tehát szigorú feltételekkel megengedett, a chatbotra átláthatósági kötelezettség vonatkozik.
+      - q: |-
+          Mire ad új lehetőséget az omnibusz által beillesztett 4a. cikk?
+        options:
+          - |-
+            Különleges adatok szigorú garanciás kezelésére torzítás felderítéséhez és javításához.
+          - |-
+            Bármilyen személyes adat szabad felhasználására MI tanításához.
+          - |-
+            A biometrikus tömeges megfigyelés engedélyezésére.
+        correct: 0
+        why: |-
+          Torzítást csak akkor lehet mérni, ha tudjuk, ki melyik csoportba tartozik, ezért kell a különleges adat, szigorú feltételekkel. Általános szabad felhasználást nem ad.
+    related: [G5.4, G5.5, G6.4]
+  - id: G6.6
+    question: |-
+      Mi történik, ha a hűtő, az óra és az autó is adatot gyűjt, és ki felel, ha baj lesz?
+    minutes: 9
+    pretest:
+      q: |-
+        Egy robotporszívó feltérképezi a lakást. Mit árul el ez a térkép, és kihez kerülhet?
+      a: |-
+        Az alaprajzot, a szobák használatát, sőt az otthonlét idejét. A gyártóhoz, felhőszolgáltatóhoz vagy elemző partnerhez kerülhet, akiknek más a céljuk, mint a takarítás.
+    plain: |-
+      Az **IoT** (Internet of Things, dolgok internete) érzékelővel, szoftverrel és hálózati kapcsolattal ellátott fizikai eszközök hálózata: okosotthon, okosóra, összekapcsolt autó, okosváros, ipari gépek. Három nagy kérdése van: magánszféra, biztonság, felelősség.
+
+      **Magánszféra.** Az okosizzónak nincs képernyője, így hogyan adjon tájékoztatást, és kitől kérjen hozzájárulást, ha többen használják? Az eszköz a háttérben, észrevétlenül gyűjt, vendégekről és járókelőkről is. Gyakran többet, mint kell (egy okosmérlegnek nem kell GPS), és harmadik félnek továbbítja. A viselhető eszközből egészségi állapot, az okosmérőből otthonlét, az autóból útvonal következtethető ki. Az ePrivacy 5. cikk (3) az IoT-eszközre is érvényes: a rajta tárolt információhoz hozzáférni főszabályként hozzájárulással lehet.
+
+      **Biztonság és felelősség.** Sok kis, gyenge eszköz, gyári jelszóval, frissítés nélkül. Egyetlen eszközön át az egész otthoni hálózat elérhető. A **Mirai botnet** (2016) feltört kamerákból és routerekből indított hatalmas túlterheléses (DDoS) támadást. Kérdés, ki felel: a gyártó, a szoftverfejlesztő, az üzemeltető vagy a felhasználó? Önvezető autónál a felelősség a hardvergyártó, az adatszolgáltató, a szoftverfejlesztő és a karbantartó között oszlik meg.
+
+      **Példa a járművekre (V2X).** Az autók szórják a helyzetüket, sebességüket (CAM-üzenetek). Ezekből a vezető követhető, ezért személyes adat. Védelem: gyakran cserélt álnév-tanúsítvány. Az EDPB 01/2020 iránymutatása a járműben történő helyi feldolgozást, az adattakarékosságot és az anonimizálást ajánlja.
+
+      **Etika.** A legprivátabb terek rögzítése; prediktív profil (például okoskarkötő alapján drágább biztosítás); gyerekek (a „My Friend Cayla” babát Németország 2017-ben tiltott lehallgatóeszköznek minősítette); szolgáltatófüggés, javíthatóság, elektronikai hulladék.
+
+      **Jogi keret:**
+
+      - **GDPR** (beépített adatvédelem, DPIA) és **ePrivacy**.
+      - **Rádióberendezési irányelv** kiberbiztonsági szabályai (2022/30 rendelet, 2025. augusztus 1-től).
+      - **CRA** (kiberreziliencia-rendelet, 2024/2847): biztonságos alapbeállítás, frissítések a támogatási időben; az aktívan kihasznált sebezhetőségek és a súlyos incidensek bejelentése 2026. szeptember 11-től, teljes alkalmazás 2027. december 11-től.
+      - **Data Act:** hozzáférsz a saját eszközöd adataihoz, megoszthatod például független szervizzel.
+      - **Új termékfelelősségi irányelv** (2024/2853, 2026. december 9-től): a szoftver is termék, a hiányzó biztonsági frissítés hiba lehet.
+      - **MI-rendelet** az MI-alapú eszközökre, **NIS2** a kritikus szolgáltatókra, **ETSI EN 303 645** szabvány a fogyasztói IoT-re (nincs közös gyári jelszó, a sebezhetőség bejelenthető, a szoftver frissíthető, az adat törölhető).
+
+      **Jó gyakorlat:** védelem a tervezéstől, legszigorúbb alapbeállítás, helyi (peremhálózati) feldolgozás, rétegzett tájékoztatás (alkalmazás, QR-kód), visszavonható hozzájárulás, hosszú frissítéstámogatás, leírt felelősségi lánc.
+    example:
+      title: |-
+        Egy okoskarkötő útja a piacra
+      body: |-
+        Egy cég 2027 januárjában okoskarkötőt dob piacra pulzus- és alvásméréssel.
+
+        - **Adat:** a pulzus egészségi adat, azaz különleges. Jellemzően kifejezett hozzájárulás és DPIA kell. A nyers jelet érdemes a karkötőn vagy a telefonon feldolgozni, és a felhőbe csak a szükséges adatot küldeni.
+        - **Biztonság:** nincs közös gyári jelszó, van frissítés. A CRA szerint az aktívan kihasznált sebezhetőséget már 2026. szeptember 11. óta be kell jelenteni, a teljes követelmény 2027. december 11-től jön. A cég ezért már most úgy tervez.
+        - **Hozzáférés:** a 2026. szeptember 12. után forgalomba hozott terméket eleve úgy kell tervezni, hogy a felhasználó elérje a saját adatait (Data Act).
+        - **Kár:** ha egy elmaradt biztonsági frissítés miatt kár éri a felhasználót, a 2026. december 9. utáni szabályok szerint ez termékhiba lehet.
+        - **Etika:** ha egy biztosító a pulzusadat alapján drágít, az egyén nehezen tudja vitatni.
+    terms:
+      - term: "IoT"
+        meaning: "Érzékelővel és hálózati kapcsolattal ellátott fizikai eszközök, amelyek adatot gyűjtenek és cserélnek."
+      - term: "Végberendezés (ePrivacy)"
+        meaning: "A felhasználó eszköze; a rajta tárolt adathoz hozzáférni főszabályként hozzájárulással lehet."
+      - term: "DDoS"
+        meaning: "Sok gépről indított túlterheléses támadás, amely elérhetetlenné tesz egy szolgáltatást."
+      - term: "V2X / CAM-üzenet"
+        meaning: "Jármű és környezete közti kommunikáció; a CAM a helyzetet és sebességet sugározza."
+      - term: "CRA"
+        meaning: "Uniós rendelet: biztonsági követelmények minden digitális elemet tartalmazó termékre."
+      - term: "Peremhálózati feldolgozás"
+        meaning: "Az adat az eszközön vagy a közelében dolgozódik fel, nem a távoli felhőben."
+    say_it:
+      - |-
+        Az IoT fő adatvédelmi gondja a láthatatlan, folyamatos és sokszor túlzott adatgyűjtés, a nehézkes tájékoztatás és hozzájárulás, valamint az érzékeny következtetések.
+      - |-
+        A gyenge biztonság, például a gyári alapjelszó miatt egyetlen eszközön át az egész hálózat elérhetővé válhat; a Mirai botnet 2016-ban feltört eszközökből indított DDoS-támadásokat.
+      - |-
+        A kiberreziliencia-rendelet a digitális elemeket tartalmazó termékekre biztonságos alapbeállítást és frissítéseket ír elő, és teljes egészében 2027. december 11-től alkalmazandó.
+      - |-
+        Az új termékfelelősségi irányelv 2026. december 9-től a szoftvert is terméknek tekinti, a hiányzó biztonsági frissítés hibának minősülhet.
+    pitfalls:
+      - wrong: |-
+          Az IoT-eszköz adata csak technikai adat, nem személyes.
+        right: |-
+          Ha emberhez köthető (pulzus, helyadat, otthonlét, járműüzenet), személyes adat, és sokszor érzékeny következtetésekre ad módot.
+      - wrong: |-
+          Ha a vevő egyszer elfogadta a feltételeket, a vendégek adatai is rendben vannak.
+        right: |-
+          A hozzájárulás a megadóra vonatkozik. A jelen lévő, nem felhasználó emberekre ez nem terjed ki, ezért a gyűjtést korlátozni kell.
+    questions:
+      - level: 1
+        q: |-
+          Sorolj fel három IoT-specifikus adatvédelmi problémát.
+        a: |-
+          Nincs képernyő a tájékoztatásra és hozzájárulásra; a gyűjtés láthatatlan és folyamatos, idegenekről is; az eszközök túl sokat gyűjtenek és harmadik félnek küldik, amiből érzékeny következtetés vonható le.
+      - level: 2
+        q: |-
+          Miért nehéz az IoT-nél a felelősség?
+        a: |-
+          Egy rendszerben gyártó, szoftverfejlesztő, adatszolgáltató, üzemeltető és felhasználó is szerepel. Egy hiba bármelyiknél keletkezhet, és az autonóm rendszerekben kevés az emberi ellenőrzés. A termékfelelősségi irányelv a szoftvert is terméknek veszi, ami segít.
+      - level: 3
+        q: |-
+          Okosotthon-rendszert tervezel. Milyen döntéseket hozol az első héten a magánszféra védelmében?
+        a: |-
+          Helyben dolgozom fel a hangot és a képet, amennyit csak lehet. A mikrofon és a kamera alapból ki van kapcsolva, látható jelzéssel. Nincs közös gyári jelszó, van biztonsági frissítés. Csak a funkcióhoz szükséges adatot gyűjtöm, meghatározott megőrzési idővel, és DPIA-t készítek. A felhasználó törölheti és elviheti az adatait.
+    quiz:
+      - q: |-
+          Mit mutatott meg a Mirai botnet?
+        options:
+          - |-
+            A titkosított felhőtárhely is feltörhető.
+          - |-
+            Gyengén védett eszközökből nagy támadás szervezhető.
+          - |-
+            Az önvezető autók könnyen eltéríthetők.
+          - |-
+            A GDPR nem vonatkozik eszközökre.
+        correct: 1
+        why: |-
+          A Mirai feltört kamerákat és routereket fogott össze DDoS-támadásra, kihasználva a gyenge alapbeállításokat. A GDPR az IoT-eszközök személyes adataira is vonatkozik.
+      - q: |-
+          Mit ad a felhasználónak a Data Act egy okoseszköznél?
+        options:
+          - |-
+            Hozzáfér a saját eszköze adataihoz, és megoszthatja harmadik féllel.
+          - |-
+            Kártérítés jár minden adatgyűjtés után.
+          - |-
+            A gyártó nem gyűjthet semmilyen adatot.
+        correct: 0
+        why: |-
+          Az adatrendelet a használat során keletkezett adatokhoz ad hozzáférést és megosztási jogot, például független szerviznek. Nem tiltja a gyűjtést, és nem ad automatikus kártérítést.
+    related: [G5.8, E1.3, G6.5]

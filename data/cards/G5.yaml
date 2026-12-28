@@ -1,0 +1,483 @@
+topic: G5
+cards:
+- id: g5-007
+  sub: G5.1
+  type: def
+  tier: 1
+  difficulty: 1
+  tags: [elmelet]
+  front: |-
+    Mit jelent az információs önrendelkezési jog?
+  back: |-
+    Az egyénnek joga, hogy **alapvetően maga döntsön** személyes adatainak **feltárásáról és felhasználásáról**.
+  explain: |-
+    Forrása a német népszámlálási ítélet (1983) és Magyarországon az AB 15/1991. határozat. Dönteni csak az tud, aki ismeri a felhasználás célját, ezért következik belőle a célhoz kötöttség.
+- id: g5-008
+  sub: G5.1
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [charta]
+  front: |-
+    Mit véd az EU Alapjogi Chartájának 7. cikke, és mit a 8. cikke?
+  back: |-
+    **7. cikk:** a magán- és családi élet tiszteletben tartása. **8. cikk:** a személyes adatok védelme (tisztességes kezelés, meghatározott cél, jogalap, hozzáférés, helyesbítés, független hatósági ellenőrzés).
+  explain: |-
+    Az adatvédelem a magánszférából nőtt ki, de önálló alapjog lett. Nem abszolút: törvényben, szükséges és arányos mértékben korlátozható (52. cikk (1)).
+- id: g5-009
+  sub: G5.1
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [tortenet]
+  front: |-
+    Melyik volt az első jogilag kötelező nemzetközi adatvédelmi eszköz, és mikor született?
+  back: |-
+    Az **Európa Tanács 108. számú egyezménye (1981)**; modernizált változata a 108+ (2018).
+  explain: |-
+    Az OECD 1980-as irányelvei korábbiak, de nem kötelező ajánlások. A világ első adatvédelmi törvénye ennél is régebbi, Hessené (1970), az első nemzeti törvény Svédországé (1973).
+- id: g5-010
+  sub: G5.1
+  type: why
+  tier: 2
+  difficulty: 2
+  tags: [gdpr, tortenet]
+  front: |-
+    Miért váltotta rendelet a 95/46/EK adatvédelmi irányelvet?
+  back: |-
+    Az irányelvet át kellett ültetni, ami **eltérő tagállami szabályokhoz** vezetett; a rendelet közvetlenül alkalmazandó. Emellett a digitalizáció, a közösségi média és a big data miatt a szabályok **elavultak**.
+  explain: |-
+    A GDPR a területi hatályt is kiterjesztette, bevezette az elszámoltathatóságot és a forgalomarányos bírságot. 2018. május 25-től alkalmazandó.
+- id: g5-011
+  sub: G5.2
+  type: def
+  tier: 1
+  difficulty: 1
+  tags: [gdpr, 4-cikk]
+  front: |-
+    Mi a személyes adat fogalma a GDPR szerint?
+  back: |-
+    **Azonosított vagy azonosítható természetes személyre** (érintettre) vonatkozó **bármely információ**.
+  explain: |-
+    Négy elem: bármely információ (vélemény is), vonatkozás, azonosítottság vagy azonosíthatóság, élő természetes személy. Jogi személy adata nem személyes adat.
+- id: g5-012
+  sub: G5.2
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [anonim, alnevesites]
+  front: |-
+    Mi a jogi különbség az anonim és az álnevesített adat között?
+  back: |-
+    **Anonim:** az érintett már nem azonosítható, a **GDPR nem vonatkozik** rá. **Álnevesített:** külön őrzött kiegészítő információval visszaköthető, az adatkezelőnél **személyes adat marad**.
+  explain: |-
+    Az álnevesítés biztonsági intézkedés (32. cikk), csökkenti a kockázatot, de nem vesz ki a hatály alól. Az EUB szerint a címzettnek, aki nem tud észszerűen visszaazonosítani, nem feltétlenül személyes adat (EDPS kontra SRB, 2025).
+- id: g5-013
+  sub: G5.2
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [kulonleges-adat]
+  front: |-
+    Egy edzőterem ujjlenyomattal engedi be a tagokat. Milyen kategóriájú adatot kezel, és mi a főszabály?
+  back: |-
+    Egyedi azonosításra használt **biometrikus, tehát különleges adatot** (9. cikk); kezelése **főszabályként tilos**, csak a 9. cikk (2) valamelyik kivételével lehet.
+  explain: |-
+    Itt jellemzően kifejezett hozzájárulás jöhet szóba, valódi alternatívával (például kártya). Ezen felül a 6. cikk szerinti jogalap is kell.
+- id: g5-014
+  sub: G5.2
+  type: trap
+  tier: 2
+  difficulty: 3
+  tags: [anonim]
+  front: |-
+    Egy adathalmazból törölték a neveket. Melyik három kockázatot kell kizárni, hogy anonimnak mondhasd?
+  back: |-
+    **Kiemelhetőség** (singling out), **összekapcsolhatóság** (linkability) és **következtetés** (inference).
+  explain: |-
+    A 29. cikk szerinti munkacsoport 05/2014-es véleményéből. A név törlése nem elég: néhány hely és időpont is egyedivé tehet valakit, főleg más adatkészlettel összekapcsolva.
+- id: g5-015
+  sub: G5.2
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [teruleti-hataly]
+  front: |-
+    Egy amerikai fitneszapp EU-s iroda nélkül követi az EU-ban tartózkodó felhasználók viselkedését. Vonatkozik rá a GDPR? Melyik elv alapján?
+  back: |-
+    Igen, a **célzási elv** alapján (3. cikk): EU-ban tartózkodók viselkedésének megfigyelése (vagy nekik áru, szolgáltatás kínálása). Uniós **képviselőt** kell kijelölnie (27. cikk).
+  explain: |-
+    A másik alap a tevékenységi hely elve: EU-ban letelepedett adatkezelő vagy feldolgozó, bárhol végzi a feldolgozást. Az ingyenes szolgáltatás is számít.
+- id: g5-006
+  sub: G5.3
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags: [gdpr, 28-cikk]
+  front: |-
+    Mi a lényegi különbség az adatkezelő és az adatfeldolgozó között?
+  back: |-
+    **Adatkezelő:** meghatározza az adatkezelés **céljait és eszközeit**. **Adatfeldolgozó:** az adatkezelő **nevében**, utasítása szerint kezel adatot, saját célja nincs.
+  explain: |-
+    A tényleges döntéshozatal számít, nem a szerződés elnevezése. Az adatkezelő az elsődleges felelős, a feldolgozó a rá vonatkozó kötelezettségek és az utasítások megszegéséért felel.
+- id: g5-016
+  sub: G5.3
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [28-cikk]
+  front: |-
+    Egy felhős tagnyilvántartó szolgáltató a terem tagjainak adataiból saját reklámlistát kezd építeni. Minek minősül ebben?
+  back: |-
+    **Adatkezelőnek** (28. cikk (10)), mert maga határozta meg a célt. Viseli az adatkezelői felelősséget, és ha nincs jogalapja, jogsértő.
+  explain: |-
+    A feldolgozói szerep csak addig tart, amíg az adatkezelő utasítása szerint jár el.
+- id: g5-017
+  sub: G5.3
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [dpia]
+  front: |-
+    Mikor kell adatvédelmi hatásvizsgálatot (DPIA) végezni?
+  back: |-
+    Ha az adatkezelés, különösen új technológiával, **valószínűleg magas kockázattal** jár, a kezelés **megkezdése előtt** (35. cikk).
+  explain: |-
+    Példák: joghatással járó automatizált értékelés, különleges adatok nagymértékű kezelése, nyilvános helyek rendszeres megfigyelése. Ha a maradó kockázat magas, előzetes konzultáció kell a hatósággal (36. cikk).
+- id: g5-018
+  sub: G5.3
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [dpo]
+  front: |-
+    Mely esetekben kötelező adatvédelmi tisztviselőt (DPO) kijelölni?
+  back: |-
+    **Közhatalmi szervnél**, továbbá ha a fő tevékenység az érintettek **nagymértékű, rendszeres megfigyelése**, vagy **különleges, illetve bűnügyi adatok nagymértékű** kezelése.
+  explain: |-
+    A DPO független: feladatai tekintetében nem utasítható, emiatt nem bocsátható el, és a legfelső vezetésnek tartozik felelősséggel.
+- id: g5-019
+  sub: G5.3
+  type: why
+  tier: 2
+  difficulty: 2
+  tags: [tovabbitas]
+  front: |-
+    Miért nem elég a Schrems II ítélet óta egyszerűen aláírni az általános adatvédelmi kikötéseket (SCC) egy harmadik országba továbbításhoz?
+  back: |-
+    A szerződés nem köti a célország hatóságait. Ezért **adattovábbítási hatásvizsgálat (TIA)** kell, és szükség esetén **kiegészítő intézkedés** (például végpontok közötti titkosítás).
+  explain: |-
+    A cél, hogy a védelem szintje ne csökkenjen. Más utak: megfelelőségi határozat (45. cikk), BCR, kivételes esetben a 49. cikk eltérései.
+- id: g5-002
+  sub: G5.4
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [gdpr, 5-cikk]
+  front: |-
+    Mi a GDPR 5. cikkének hét alapelve?
+  back: |-
+    1. **Jogszerűség, tisztességes eljárás, átláthatóság**
+    2. **Célhoz kötöttség**
+    3. **Adattakarékosság**
+    4. **Pontosság**
+    5. **Korlátozott tárolhatóság**
+    6. **Integritás és bizalmasság**
+    7. **Elszámoltathatóság**
+  explain: |-
+    Az első hat az (1) bekezdésben van, az elszámoltathatóság a (2)-ben. Az 5. cikk megsértése a felső bírságsávba tartozik (20 millió euró vagy 4%).
+- id: g5-003
+  sub: G5.4
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [gdpr, 6-cikk]
+  front: |-
+    Mi a GDPR 6. cikke szerinti hat jogalap?
+  back: |-
+    1. **Hozzájárulás**
+    2. **Szerződés teljesítése**
+    3. **Jogi kötelezettség**
+    4. **Létfontosságú érdek**
+    5. **Közérdekű feladat, közhatalom**
+    6. **Jogos érdek**
+  explain: |-
+    Legalább egynek teljesülnie kell, és az adatkezelés megkezdése előtt kell meghatározni. A hozzájárulás csak egy a hat közül. Közhatalmi szerv a feladataihoz a jogos érdeket nem használhatja.
+- id: g5-020
+  sub: G5.4
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [hozzajarulas]
+  front: |-
+    Egy tagsági űrlapon a „hírlevelet kérek” négyzet előre be van jelölve, a tag nem módosítja. Érvényes a hozzájárulás? Miért?
+  back: |-
+    **Nem.** A hozzájárulás **egyértelmű, megerősítő cselekvést** kíván; az előre bejelölt négyzet, a hallgatás és az inaktivitás nem elég (Planet49).
+  explain: |-
+    További feltételek: önkéntes, konkrét, tájékozott; az adatkezelő bizonyítja, és ugyanolyan egyszerűen visszavonható, mint ahogy megadták.
+- id: g5-021
+  sub: G5.4
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [jogos-erdek]
+  front: |-
+    Milyen három lépésben vizsgálod, hogy a jogos érdek használható-e jogalapként?
+  back: |-
+    1. Van-e **jogszerű, valós, aktuális érdek**?
+    2. **Szükséges-e** hozzá a kezelés (nincs-e enyhébb mód)?
+    3. **Érdekmérlegelés:** nem írják-e felül az érintett érdekei, jogai, észszerű elvárásai?
+  explain: |-
+    Mindhárom feltételnek teljesülnie kell, és érdemes írásban rögzíteni, mert az elszámoltathatóság miatt a bizonyítás az adatkezelőé.
+- id: g5-022
+  sub: G5.4
+  type: trap
+  tier: 2
+  difficulty: 1
+  tags: [gyermek]
+  front: |-
+    Magyarországon hány éves kor alatt kell szülői hozzájárulás, ha egy online szolgáltatás hozzájárulás alapján kezeli egy gyerek adatait?
+  back: |-
+    **16 év alatt** (GDPR 8. cikk).
+  explain: |-
+    A tagállamok legfeljebb 13 évre szállíthatják le a határt, ezért sokan a 13-at mondják. Magyarország a 16 évet tartotta meg.
+- id: g5-023
+  sub: G5.5
+  type: law
+  tier: 1
+  difficulty: 1
+  tags: [erintetti-jogok]
+  front: |-
+    Mennyi idő alatt kell teljesíteni az érintett kérelmét, és mennyivel hosszabbítható?
+  back: |-
+    Indokolatlan késedelem nélkül, legfeljebb **1 hónap** alatt; **további 2 hónappal** hosszabbítható, erről **1 hónapon belül** tájékoztatni kell.
+  explain: |-
+    A hosszabbítást a bonyolultság vagy a kérelmek száma indokolhatja. A teljesítés főszabályként ingyenes.
+- id: g5-024
+  sub: G5.5
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags: [torles]
+  front: |-
+    Egy volt tag minden adata törlését kéri. Megtarthatja-e a terem a számláit?
+  back: |-
+    **Igen.** A törlés joga nem feltétlen: **jogi kötelezettség** (számlamegőrzés) miatt a számla megmarad (17. cikk kivételei).
+  explain: |-
+    További kivételek: véleménynyilvánítás szabadsága, közfeladat, népegészségügy, archiválás és kutatás, jogi igények. A már szükségtelen többi adatot törölni kell.
+- id: g5-025
+  sub: G5.5
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [tiltakozas]
+  front: |-
+    Mi a különbség a tiltakozás hatásában, ha jogos érdeken alapuló adatkezelés, illetve ha közvetlen üzletszerzés ellen tiltakozol?
+  back: |-
+    **Jogos érdeknél** az adatkezelő **kényszerítő erejű jogos okkal** (vagy jogi igény miatt) folytathatja. **Közvetlen üzletszerzésnél** a tiltakozás **feltétlen**, indokolni sem kell, a kezelés megszűnik.
+  explain: |-
+    Az első esetben mérlegelés van, az érintett a saját helyzetére hivatkozik. A marketingnél a törvény előre az érintett javára döntött.
+- id: g5-026
+  sub: G5.5
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [22-cikk]
+  front: |-
+    Egy rendszer emberi közreműködés nélkül utasít el egy hitelkérelmet. Ezt az teszi megengedetté, hogy az automatizált döntés a szerződéskötéshez szükséges. Milyen jogai maradnak a kérelmezőnek?
+  back: |-
+    **Emberi beavatkozást** kérhet, **kifejtheti álláspontját**, és **vitathatja** a döntést (22. cikk).
+  explain: |-
+    Főszabály a tilalom a kizárólag automatizált, joghatással vagy hasonlóan jelentős hatással járó döntésre. A kivételek: szerződés, jogszabály, kifejezett hozzájárulás.
+- id: g5-027
+  sub: G5.5
+  type: trap
+  tier: 2
+  difficulty: 2
+  tags: [adathordozhatosag]
+  front: |-
+    Milyen feltételek mellett jár az adathordozhatósághoz való jog?
+  back: |-
+    Az adatkezelés **hozzájáruláson vagy szerződésen** alapul, **és automatizált**. Az érintett **által rendelkezésre bocsátott** adatokra vonatkozik, géppel olvasható formában.
+  explain: |-
+    Jogos érdeken vagy jogi kötelezettségen alapuló kezelésnél nem jár. Ha technikailag megoldható, közvetlenül másik adatkezelőnek is továbbítható.
+- id: g5-028
+  sub: G5.6
+  type: law
+  tier: 1
+  difficulty: 1
+  tags: [incidens, 33-cikk]
+  front: |-
+    Mi a hatósági incidensbejelentés határideje, honnan számít, és mikor nem kell bejelenteni?
+  back: |-
+    Indokolatlan késedelem nélkül, lehetőleg **72 órán belül** a **tudomásszerzéstől**; nem kell, ha **valószínűsíthetően nincs kockázat** az érintettekre.
+  explain: |-
+    Magyarországon a NAIH-hoz kell. Késésnél indokolni kell, az adatok szakaszosan pótolhatók. A be nem jelentett incidenst is nyilván kell tartani.
+- id: g5-029
+  sub: G5.6
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [incidens, 34-cikk]
+  front: |-
+    Milyen kockázati szintnél kell az incidensről a hatóságnak, és milyennél az érintetteknek is szólni?
+  back: |-
+    **Hatóság:** mindig, kivéve, ha valószínűleg nincs kockázat. **Érintettek:** ha a kockázat **magas**, indokolatlan késedelem nélkül, közérthetően.
+  explain: |-
+    Az érintetti tájékoztatás célja, hogy az emberek védekezni tudjanak (például jelszót cseréljenek). A 72 órás határidő a hatósági bejelentésé.
+- id: g5-030
+  sub: G5.6
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [incidens]
+  front: |-
+    Ellopnak egy laptopot, amelyen erősen titkosított tagadatok vannak, mentés is van. Kell-e az érintetteket tájékoztatni?
+  back: |-
+    **Nem**, mert az adat az illetéktelen számára **értelmezhetetlen** (34. cikk (3)). Az incidenst ettől még **nyilván kell tartani**.
+  explain: |-
+    További kivételek: utólagos intézkedéssel a magas kockázat elhárult, vagy aránytalan erőfeszítés lenne (ekkor nyilvános közlemény kell).
+- id: g5-031
+  sub: G5.6
+  type: apply
+  tier: 2
+  difficulty: 1
+  tags: [incidens]
+  front: |-
+    A felhős adatfeldolgozó veszi észre, hogy illetéktelen fért hozzá a tagadatokhoz. Kinek és mikor kell jelentenie?
+  back: |-
+    Az **adatkezelőnek**, **indokolatlan késedelem nélkül**. A hatósági bejelentés az adatkezelő dolga.
+  explain: |-
+    A feldolgozónak nincs saját 72 órája a hatóság felé, az adatkezelő nevében dolgozik.
+- id: g5-032
+  sub: G5.6
+  type: def
+  tier: 2
+  difficulty: 2
+  tags: [hatosag, one-stop-shop]
+  front: |-
+    Határon átnyúló adatkezelésnél melyik hatóság jár el, és ki dönt, ha a hatóságok nem értenek egyet?
+  back: |-
+    A **fő tevékenységi hely** szerinti **fő felügyeleti hatóság** (egyablakos ügyintézés); vitában az **EDPB** hoz **kötelező döntést** (65. cikk).
+  explain: |-
+    Így a vállalkozás egy hatósággal tartja a kapcsolatot, a többi érintett hatóság pedig együttműködik vele.
+- id: g5-001
+  sub: G5.7
+  type: law
+  tier: 1
+  difficulty: 2
+  tags: [btk, '219', hu]
+  front: |-
+    Milyen címen szerepel a Btk. 219. §-a, és alapesetben mennyi a büntetési tétele?
+  back: |-
+    **Személyes adattal visszaélés**; alapesetben vétség, **1 évig** terjedő szabadságvesztés.
+  explain: |-
+    Az alapesethez a szabályok megszegése mellett jogtalan haszonszerzési cél vagy jelentős érdeksérelem kell: jogosulatlan vagy céltól eltérő kezelés, illetve a biztonsági intézkedés elmulasztása. A GDPR maga nem ír elő büntetőjogi szankciót.
+- id: g5-033
+  sub: G5.7
+  type: law
+  tier: 2
+  difficulty: 3
+  tags: [btk, '219', hu]
+  front: |-
+    Mikor emelkedik a Btk. 219. § szerinti büntetési tétel 2, illetve 3 évre?
+  back: |-
+    **2 év:** különleges vagy bűnügyi személyes adat. **3 év (bűntett):** hivatalos személyként, közmegbízatás felhasználásával, vagy bírósági eljárási cselekményről jogsértően készített kép- vagy hangfelvétellel.
+  explain: |-
+    A fokozatosság logikája: érzékenyebb adat vagy a bizalmi pozícióval való visszaélés súlyosabb. Alapeset: 1 év.
+- id: g5-004
+  sub: G5.7
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [gdpr, 83-cikk, birsag]
+  front: |-
+    Milyen jellegű jogsértések tartoznak a GDPR alsó, és milyenek a felső bírságsávjába?
+  back: |-
+    **Alsó:** szervezési, biztonsági kötelezettségek (8., 25–39. cikk: beépített védelem, szerződés, incidensbejelentés, DPIA, DPO). **Felső:** alapelvek, jogalap, hozzájárulás, különleges adat, érintetti jogok, harmadik országba továbbítás, hatósági utasítás megszegése.
+  explain: |-
+    Ökölszabály: ami magát az adatkezelés jogszerűségét és az ember jogait sérti, a felső sáv; ami a megfelelés megszervezését, az alsó. Figyelj: a gyermek hozzájárulásáról szóló 8. cikk az alsó sávban van.
+- id: g5-034
+  sub: G5.7
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [83-cikk, birsag]
+  front: |-
+    Egy vállalat világpiaci forgalma 800 millió euró. Jogalap nélkül kezel adatot. Mekkora a bírság felső határa?
+  back: |-
+    **32 millió euró:** felső sáv, \(\max(20\text{ millió},\ 0{,}04\cdot 800\text{ millió})\).
+  explain: |-
+    Vállalkozásnál a fix összeg és a forgalomarányos közül a magasabb a plafon. Az alsó sávban ugyanennél a cégnél a felső határ \(\max(10, 16) = 16\) millió euró.
+- id: g5-035
+  sub: G5.7
+  type: trap
+  tier: 2
+  difficulty: 2
+  tags: [karterites, 82-cikk]
+  front: |-
+    Jár-e kártérítés pusztán azért, mert az adatkezelő megsértette a GDPR-t?
+  back: |-
+    **Nem.** A **kárt bizonyítani kell** (vagyoni vagy nem vagyoni), de **nincs bagatellküszöb**.
+  explain: |-
+    Österreichische Post (C-300/21, 2023). A visszaéléstől való megalapozott félelem is lehet nem vagyoni kár. Magyarországon sérelemdíj is követelhető.
+- id: g5-005
+  sub: G5.8
+  type: update
+  tier: 2
+  difficulty: 2
+  tags: [eprivacy]
+  front: |-
+    Mi lett a 2017-es ePrivacy-rendeletjavaslattal, és mi hatályos ma?
+  back: |-
+    A Bizottság **2025-ben visszavonta**; továbbra is a **2002/58/EK irányelv** és nemzeti átültetései hatályosak.
+  explain: |-
+    A rendelet közvetlenül alkalmazandó lett volna, a GDPR-hoz igazított bírságokkal, de a tagállamok nem tudtak megegyezni.
+- id: g5-036
+  sub: G5.8
+  type: update
+  tier: 2
+  difficulty: 3
+  tags: [eprivacy, omnibus, '2026']
+  front: |-
+    Hol tart 2026 decemberében a „digitális omnibusz” a sütiszabályok ügyében?
+  back: |-
+    A Tanács **2026. október 21-én** elfogadta álláspontját (ST 14756/26); a **Parlamenté még hiányzik**, a jelenlegi szabályok **változatlanul hatályosak**.
+  explain: |-
+    A javaslat 2025 novemberi. A tanácsi szöveg a sütiszabályokat az ePrivacy-irányelvben hagyná, törölte a böngészős jelzésekről szóló 88b. cikket, és 6-ról 4 hónapra csökkentette azt az időt, amíg elutasítás után nem lehet újra hozzájárulást kérni.
+- id: g5-037
+  sub: G5.8
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [eprivacy, suti]
+  front: |-
+    Egy webáruház bevásárlókosár-sütit és hirdetési követőpixelt használ. Melyikhez kell előzetes hozzájárulás, és miért?
+  back: |-
+    A **pixelhez** kell; a kosár-süti **feltétlenül szükséges** a felhasználó által kért szolgáltatáshoz, ezért kivétel.
+  explain: |-
+    A szabály technológiasemleges (ePrivacy 5. cikk (3)): süti, pixel, eszközujjlenyomat, helyi tároló, SDK egyaránt ide tartozik.
+- id: g5-038
+  sub: G5.8
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [eprivacy, spam]
+  front: |-
+    Mi a „soft opt-in”?
+  back: |-
+    Korábbi vásárlónak, a vásárláskor jogszerűen megszerzett elérhetőségre küldhető reklám **saját, hasonló** termékről, ha a gyűjtéskor és **minden üzenetben ingyenes leiratkozás** van.
+  explain: |-
+    Kivétel a főszabály alól, amely szerint közvetlen üzletszerzési e-mailhez, SMS-hez, automata híváshoz előzetes hozzájárulás (opt-in) kell.
+- id: g5-039
+  sub: G5.8
+  type: why
+  tier: 2
+  difficulty: 2
+  tags: [eprivacy]
+  front: |-
+    Miért mondjuk, hogy az ePrivacy lex specialis a GDPR-hoz képest?
+  back: |-
+    **Különös szabály az elektronikus hírközlésre:** ahol ugyanazzal a céllal konkrét kötelezettséget ír elő, ott a GDPR nem ró további kötelezettséget (GDPR 95. cikk).
+  explain: |-
+    Az ePrivacy a személyes adatokon túl a közlések bizalmasságát és a jogi személy előfizetőket is védi. A hozzájárulás fogalmát viszont a GDPR-ból veszi.

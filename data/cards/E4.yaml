@@ -1,0 +1,581 @@
+topic: E4
+cards:
+  - id: e4-007
+    sub: E4.1
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [adatfelbontas]
+    front: |-
+      Mire való a tanító-, a validációs és a teszthalmaz?
+    back: |-
+      **Tanító:** a paraméterek (\(\theta\)) illesztése. **Validációs:** a modell és a hiperparaméterek kiválasztása. **Teszt:** az általánosítási hiba egyszeri becslése a végén. Tipikus arány 60/20/20%.
+    explain: |-
+      Amelyik adat alapján valamit eldöntöttél, azon a mért hiba már szebb a valóságnál. Ezért minden döntési szinthez külön adat kell.
+
+  - id: e4-008
+    sub: E4.1
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [adatfelbontas]
+    front: |-
+      Miért nem szabad a teszthalmaz alapján kiválasztani a modellt?
+    back: |-
+      Mert a teszthiba **optimistán torzított** lesz: a modellt éppen ehhez a mintához hangoltuk, így nem mutatja, mi várható új adaton.
+    explain: |-
+      Sok változat közül a legjobbat választva részben a véletlen szerencsét is díjazod. Ez a szerencse új adaton nem ismétlődik meg.
+
+  - id: e4-009
+    sub: E4.1
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [adatfelbontas, adatszivargas]
+    front: |-
+      A teljes adaton számolt átlaggal és szórással normálsz, majd felosztod tanító- és teszthalmazra. Mi a hiba?
+    back: |-
+      **Adatszivárgás:** a teszthalmaz információja bekerült a tanításba, a mért hiba hamisan optimista. Az előfeldolgozást **csak a tanítóhalmazon** szabad illeszteni.
+    explain: |-
+      Ugyanez érvényes a PCA-ra és a jellemzőkiválasztásra. Pipeline-nal a lépések automatikusan csak a tanítórészen illeszkednek.
+
+  - id: e4-010
+    sub: E4.1
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [keresztvalidacio]
+    front: |-
+      Betegenként több felvételed van. Hogyan bontod részekre az adatot a keresztvalidációhoz?
+    back: |-
+      **Csoportosan, betegenként:** egy beteg összes felvétele ugyanabba a részbe kerül. Osztályozásnál emellett rétegzett bontás kívánatos.
+    explain: |-
+      Ha ugyanaz a beteg a tanító- és a validációs részben is szerepel, a modell a beteget ismerheti fel a betegség helyett, és a becsült hiba túl kicsi lesz.
+    example: |-
+      Idősornál hasonló a gond, ott időrendben kell bontani: a múlton tanítasz, a későbbi adaton mérsz.
+
+  - id: e4-011
+    sub: E4.2
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [diagnosztika]
+    front: |-
+      Hogyan különbözteted meg a nagy torzítást a nagy varianciától a tanító- és a validációs hiba alapján?
+    back: |-
+      **Nagy torzítás:** \(J_{\mathrm{train}}\) nagy, \(J_{\mathrm{cv}} \approx J_{\mathrm{train}}\). **Nagy variancia:** \(J_{\mathrm{train}}\) kicsi, \(J_{\mathrm{cv}} \gg J_{\mathrm{train}}\).
+    explain: |-
+      A tanítóhiba azt mutatja, meg tudja-e tanulni a modell az adatot. A két hiba közti rés azt, hogy a tanultak átvihetők-e új adatra.
+
+  - id: e4-012
+    sub: E4.2
+    type: apply
+    tier: 1
+    difficulty: 2
+    tags: [diagnosztika]
+    front: |-
+      Tanítóhiba 1%, validációs hiba 14%. Mi a diagnózis, és mit próbálsz ki?
+    back: |-
+      **Nagy variancia** (túltanulás). Több tanítóadat, kevesebb jellemző vagy nagyobb \(\lambda\).
+    explain: |-
+      A modell a tanítóadatot szinte hibátlanul tudja, tehát elég hajlékony. A baj az, hogy a zajt is megtanulta, ezért vissza kell fogni vagy több adatot adni neki.
+
+  - id: e4-013
+    sub: E4.2
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [regularizacio]
+    front: |-
+      Miért okoz alultanulást a túl nagy regularizációs \(\lambda\)?
+    back: |-
+      A büntetés a súlyokat **közel nullára** nyomja, a modell ellaposodik, és nem tudja követni az adat mintázatát: nő a torzítás.
+    explain: |-
+      A költségfüggvény két célt mérlegel: illeszkedést és kis súlyokat. Nagy lambdánál a második elnyomja az elsőt, ezért a tanítóhiba is nő.
+
+  - id: e4-014
+    sub: E4.2
+    type: def
+    tier: 2
+    difficulty: 1
+    tags: [hibaelemzes]
+    front: |-
+      Mit jelent a hibaelemzés egy osztályozó fejlesztésében?
+    back: |-
+      A **rosszul osztályozott validációs minták kézi átnézése**, hogy kiderüljön, milyen jellemzők hiányoznak és melyik hibatípus gyakori.
+    explain: |-
+      A két hibaszám csak az irányt mutatja meg, a tennivalót a konkrét tévedések. A validációs halmazt nézzük, hogy a teszthalmaz érintetlen maradjon.
+
+  - id: e4-001
+    sub: E4.3
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [tanulasi-gorbe, diagnosztika]
+    front: |-
+      Hogyan néz ki a tanulási görbe nagy torzításnál, és hogyan nagy varianciánál?
+    back: |-
+      **Nagy torzítás:** a tanító- és a validációs hiba gyorsan, **magas** szinten összeér. **Nagy variancia:** alacsony tanítóhiba, magas validációs hiba, **nagy rés**, amely a minta növelésével szűkül.
+    explain: |-
+      Merev modell hamar megtanul mindent, amire képes, ezért laposodik el. A hajlékony modell kevés pontot bemagol, több pontot már nem tud, így a rés záródik.
+
+  - id: e4-015
+    sub: E4.3
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [tanulasi-gorbe]
+    front: |-
+      Miért nem segít a több tanítóadat egy alultanuló modellen?
+    back: |-
+      Mert a korlát a **modell képessége**, nem az adat: a tanító- és a validációs hiba már magas platón összeért. Összetettebb modell vagy több jellemző kell.
+    explain: |-
+      Egy egyenes ezer pontra is egyenes marad. Az illesztett paraméterek alig változnak az újabb mintáktól.
+
+  - id: e4-016
+    sub: E4.3
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [tanulasi-gorbe]
+    front: |-
+      Miért nő a tanítóhiba, ha növeljük a tanítóhalmaz méretét?
+    back: |-
+      Kevés pontra a modell szinte **pontosan ráilleszkedik**; sok zajos pontot viszont nem tud mind eltalálni, ezért az átlagos tanítóhiba emelkedik.
+    explain: |-
+      Ez nem romlás: közben a validációs hiba csökken, mert a modell a véletlen ingadozás helyett a valódi mintázatot követi.
+    example: |-
+      Három ponton egy parabola hibátlanul átmegy, háromszáz zajos ponton már nem.
+
+  - id: e4-021
+    sub: E4.3
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [tanulasi-gorbe]
+    front: |-
+      A validációs hiba még meredeken csökken, és nagy a rés a tanítóhibához képest. Mi a diagnózis, és mit teszel?
+    back: |-
+      **Nagy variancia**, ezért **több tanítóadatot gyűjtök**: a rés a tanítóhalmaz növelésével várhatóan tovább szűkül.
+    explain: |-
+      A görbék még nem laposodtak el, tehát az adat mennyisége a szűk keresztmetszet. Ha magas szinten már összeértek volna, a modellen kellene változtatni.
+
+  - id: e4-002
+    sub: E4.4
+    type: formula
+    tier: 1
+    difficulty: 1
+    tags: [precision, recall, f1]
+    front: |-
+      Mi a precizitás, a felidézés és az \(F_1\)-mérték képlete?
+    back: |-
+      \[P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}\]
+    explain: |-
+      A precizitás nevezője az, amit pozitívnak mondtunk, a felidézésé az, ami tényleg pozitív. Az F1 a kettő harmonikus átlaga, a TN egyikben sem szerepel.
+
+  - id: e4-017
+    sub: E4.4
+    type: trap
+    tier: 1
+    difficulty: 1
+    tags: [accuracy, kiegyensulyozatlan]
+    front: |-
+      A betegek aránya 0,5%, a modell pontossága 99,5%. Miért nem bizonyítja ez, hogy a modell jó?
+    back: |-
+      A **mindig negatívat** mondó modell is 99,5%-os, pedig a felidézése 0. Ritka pozitív osztálynál precizitás, felidézés és \(F_1\) kell.
+    explain: |-
+      A pontosságot szinte teljesen a gyakori osztály adja, ezért alig reagál arra, mi történik a ritka esetekkel.
+
+  - id: e4-018
+    sub: E4.4
+    type: apply
+    tier: 1
+    difficulty: 2
+    tags: [kuszob, precision, recall]
+    front: |-
+      Rákszűrő modellnél a kihagyott beteg a legdrágább hiba. Merre viszed a döntési küszöböt, és mi az ára?
+    back: |-
+      **Lejjebb** (0,5 alá): nő a felidézés, cserébe csökken a precizitás, vagyis több a téves riasztás.
+    explain: |-
+      Alacsonyabb küszöbnél kisebb valószínűségre is pozitívat mondunk. A téves riasztást egy második vizsgálat tisztázhatja, a kihagyott beteget senki nem keresi.
+
+  - id: e4-019
+    sub: E4.4
+    type: def
+    tier: 2
+    difficulty: 2
+    tags: [roc, auc]
+    front: |-
+      Milyen valószínűséget fejez ki a ROC-görbe alatti terület (AUC)?
+    back: |-
+      Annak a valószínűségét, hogy a modell egy **véletlen pozitívat magasabbra pontoz**, mint egy véletlen negatívat. 0,5 a véletlen találgatás, 1 a tökéletes.
+    explain: |-
+      A ROC-görbe a küszöb végigfuttatásával készül, ezért az AUC a rangsorolást méri, egyetlen küszöbtől függetlenül. Erősen kiegyensúlyozatlan adatnál a precizitás–felidézés görbe informatívabb.
+
+  - id: e4-020
+    sub: E4.4
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [f1]
+    front: |-
+      Miért harmonikus, és nem számtani átlag az \(F_1\)-mérték?
+    back: |-
+      A harmonikus átlag a **kisebbik értékhez húz**, ezért csak akkor nagy, ha a precizitás és a felidézés is nagy.
+    explain: |-
+      A mindig pozitívat mondó modell felidézése 1. Ha a precizitása 0,01, a számtani átlag kb. 0,5 lenne, az F1 viszont kb. 0,02.
+
+  - id: e4-022
+    sub: E4.5
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [svm, margo]
+    front: |-
+      Mik a támasztóvektorok egy SVM-ben, és mi a szerepük?
+    back: |-
+      A döntési határhoz **legközelebbi**, a margón (lágy margónál azon belül vagy rossz oldalon) lévő pontok. **Egyedül ezek határozzák meg** a hipersíkot.
+    explain: |-
+      A többi pont a jó oldalon, a margón kívül van, a duális súlya (\(\alpha_i\)) nulla, ezért elhagyásuk nem változtat a megoldáson. Az SVM a lehető legszélesebb sávot keresi, és ezt a sáv szélén álló pontok rögzítik.
+
+  - id: e4-023
+    sub: E4.5
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [svm, lagy-margo]
+    front: |-
+      Hogyan hat a lágy margós SVM-re a nagy, illetve a kis \(C\) érték?
+    back: |-
+      **Nagy C:** a hiba drága, keskenyebb margó, kis torzítás, **nagy variancia**. **Kis C:** széles margó, több sértés, **nagy torzítás**, kis variancia.
+    explain: |-
+      A C a lazító változók összegét súlyozza, vagyis úgy viselkedik, mint az 1/lambda a regularizációban.
+
+  - id: e4-024
+    sub: E4.5
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [svm, kernel]
+    front: |-
+      Mi a kerneltrükk lényege?
+    back: |-
+      Az algoritmus a pontokat csak belső szorzatként használja, ezt \(K(x,z)=\varphi(x)^T\varphi(z)\) helyettesíti. Így **magas dimenzióban lineáris**, az eredeti térben görbe határt kapunk, \(\varphi\) kiszámítása nélkül.
+    explain: |-
+      A K értékét közvetlenül az eredeti vektorokból számoljuk, ami olcsó akkor is, ha a jellemzőtér óriási vagy végtelen dimenziós.
+    example: |-
+      \(x=(1,2)\), \(z=(3,1)\): \((x^Tz)^2 = 25\), ugyanannyi, mint a háromdimenziós képek belső szorzata.
+
+  - id: e4-025
+    sub: E4.5
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [svm, rbf]
+    front: |-
+      A Gauss-kernelben hogyan hat a \(\sigma^2\) nagysága a döntési határra?
+    back: |-
+      **Nagy \(\sigma^2\):** simább határ, nagyobb torzítás. **Kis \(\sigma^2\):** kacskaringósabb határ, nagyobb variancia.
+    explain: |-
+      A hasonlóság \(\exp(-\|x-l\|^2/(2\sigma^2))\). Kis szigmánál csak a közvetlen szomszédság számít, ezért a modell a pontokat egyenként követi.
+
+  - id: e4-003
+    sub: E4.5
+    type: formula
+    tier: 2
+    difficulty: 3
+    tags: [svm, dual, kernel]
+    front: |-
+      Mi a lágy margós SVM duális alakja kernelfüggvénnyel?
+    back: |-
+      \[\max_\alpha \sum_i \alpha_i - \tfrac12\sum_{i,j}\alpha_i\alpha_j y^{(i)}y^{(j)} K(x^{(i)},x^{(j)})\]
+      feltételek: \(0\le\alpha_i\le C\), \(\sum_i \alpha_i y^{(i)}=0\).
+    explain: |-
+      A pontok csak a K értékeiben szerepelnek, ezért lehet a belső szorzatot bármely érvényes (Mercer-feltételt teljesítő) kernelre cserélni. A nem nulla alfájú pontok a támasztóvektorok. Kemény margónál az alfáknak nincs felső korlátjuk, csak \(\alpha_i\ge 0\).
+
+  - id: e4-004
+    sub: E4.6
+    type: def
+    tier: 1
+    difficulty: 2
+    tags: [kmeans, klaszterszam]
+    front: |-
+      Melyik két fő módszerrel becsülöd a klaszterek számát k-meansnél, és mit keresel bennük?
+    back: |-
+      **Könyökmódszer:** a klaszteren belüli négyzetösszeg görbéjén a törést, ahol a csökkenés lelassul. **Sziluett:** azt a \(K\)-t, amelynél az átlagos sziluett-együttható a legnagyobb.
+    explain: |-
+      A J a K növelésével csökken, ezért a minimuma semmit nem mond. Címke híján mindkettő csak heurisztika, a felhasználási cél is dönthet.
+
+  - id: e4-026
+    sub: E4.6
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [sziluett]
+    front: |-
+      Hogyan számolod egy pont sziluett-együtthatóját, és mit jelentenek a benne szereplő mennyiségek?
+    back: |-
+      \(s=\dfrac{b-a}{\max(a,b)}\in[-1,1]\). \(a\): átlagos távolság a **saját** klaszter pontjaitól, \(b\): átlagos távolság a **legközelebbi másik** klaszter pontjaitól.
+    explain: |-
+      Ha a jóval kisebb b-nél, az s 1-hez közelít. Ha nagyjából egyenlők, 0 körüli, ha a nagyobb, negatív.
+    example: |-
+      \(a=1{,}5\), \(b=6\): \(s = 4{,}5/6 = 0{,}75\).
+
+  - id: e4-027
+    sub: E4.6
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [kmeans]
+    front: |-
+      Miért futtatjuk a k-meanst többször, különböző véletlen kezdőpontokkal?
+    back: |-
+      Mert csak **lokális optimumba** konvergál, és az eredmény függ a kezdéstől. A legkisebb \(J\)-t adó futást tartjuk meg.
+    explain: |-
+      A hozzárendelés és az áthelyezés sem növeli J-t, ezért az eljárás megáll, de onnan ezekkel a lépésekkel nem tud kijutni egy jobb megoldás felé. A k-means++ jobb kezdőpontokat ad.
+
+  - id: e4-028
+    sub: E4.6
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [dbscan, kmeans]
+    front: |-
+      Miben tud többet a DBSCAN, mint a k-means, és mikor bajos?
+    back: |-
+      **Tetszőleges alakú** klasztert talál, a zajpontokat kiszűri, és nem kell megadni \(K\)-t. Gondot okoz a nagyon eltérő sűrűség, és érzékeny az \(\varepsilon\)-ra.
+    explain: |-
+      A DBSCAN sűrű tartományokat kapcsol össze magpontokon keresztül, nem középpontokhoz mér távolságot, ezért nem tételez fel gömb alakot.
+
+  - id: e4-029
+    sub: E4.7
+    type: def
+    tier: 1
+    difficulty: 2
+    tags: [pca]
+    front: |-
+      Milyen irányokat keres a PCA?
+    back: |-
+      Egymásra **merőleges**, csökkenő **varianciájú** irányokat; az első \(k\) által kifeszített altérre vetítve a **vetítési hiba** a legkisebb.
+    explain: |-
+      A teljes szóródás a megtartott és az elveszett részre bomlik, ezért a megtartott variancia maximalizálása ugyanaz, mint a vetítési hiba minimalizálása.
+
+  - id: e4-030
+    sub: E4.7
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [dimenziocsokkentes]
+    front: |-
+      Mi a különbség a jellemzőkiválasztás és a jellemzőkinyerés között?
+    back: |-
+      **Kiválasztás:** az eredeti jellemzők részhalmazát tartja meg (szűrő, burkoló, beágyazott). **Kinyerés:** új, összevont jellemzőket képez (PCA, LDA, autoenkóder).
+    explain: |-
+      A kiválasztott jellemzők jelentése megmarad. A kinyertek az eredetiek keverékei, ezért nehezebb őket értelmezni.
+    example: |-
+      A lasso kiválaszt, mert egyes súlyokat pontosan nullára húz. A PCA kinyer.
+
+  - id: e4-031
+    sub: E4.7
+    type: formula
+    tier: 2
+    difficulty: 2
+    tags: [pca]
+    front: |-
+      Hogyan választod meg PCA-nál a megtartott komponensek \(k\) számát?
+    back: |-
+      A legkisebb \(k\), amelyre \(\dfrac{\sum_{i=1}^k S_{ii}}{\sum_{i=1}^n S_{ii}} \ge 0{,}99\), vagyis a variancia legalább 99%-a megmarad.
+    explain: |-
+      A kovarianciamátrix SVD-jében az S átlóján a sajátértékek állnak, mindegyik az adott irányban mért variancia.
+    example: |-
+      Sajátértékek 4,5 és 0,5: egy komponens 90%-ot tart meg, tehát a 99%-hoz mindkettő kell.
+
+  - id: e4-032
+    sub: E4.7
+    type: trap
+    tier: 2
+    difficulty: 2
+    tags: [pca, regresszio]
+    front: |-
+      Miben tér el a PCA-val illesztett egyenes a lineáris regresszió egyenesétől?
+    back: |-
+      A PCA a pontok **merőleges** távolságát minimalizálja, és nincs célváltozója. A regresszió a célváltozó **függőleges** eltérését minimalizálja.
+    explain: |-
+      A regresszió jósolni akar egy kitüntetett változót, a PCA az összes változót egyformán kezeli, és csak tömören akarja leírni.
+
+  - id: e4-033
+    sub: E4.8
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [anomalia]
+    front: |-
+      Hogyan dönt a jellemzőnként Gauss-eloszlást használó anomáliadetektor?
+    back: |-
+      \(p(x)=\prod_{j} p(x_j;\mu_j,\sigma_j^2)\), és **anomália, ha \(p(x) \lt \varepsilon\)**. A \(\mu_j\), \(\sigma_j^2\) a normális tanítóadatból becsült átlag és szórásnégyzet.
+    explain: |-
+      A szorzat a függetlenség feltételezéséből jön. Ha bármelyik jellemző nagyon szokatlan, a megfelelő tényező és így az egész szorzat kicsi lesz.
+
+  - id: e4-034
+    sub: E4.8
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [anomalia]
+    front: |-
+      Mikor választasz anomáliadetektálást a felügyelt osztályozás helyett?
+    back: |-
+      Ha **kevés a pozitív példa**, vagy az anomáliák **sokfélék és újak** is lehetnek. Sok pozitív példánál a felügyelt osztályozás a jobb.
+    explain: |-
+      Az anomáliadetektor a normálisat tanulja meg, ezért olyan eltérést is jelezhet, amilyet még sosem látott. Az osztályozó a látott hibafajtákhoz igazodik.
+
+  - id: e4-035
+    sub: E4.8
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [anomalia, kiertekeles]
+    front: |-
+      Hogyan választod meg az anomáliadetektor \(\varepsilon\) küszöbét, és milyen mérőszámmal?
+    back: |-
+      A **validációs halmazon**, amelyben van néhány címkézett anomália, **precizitás, felidézés, \(F_1\)** alapján.
+    explain: |-
+      Az osztályok erősen kiegyensúlyozatlanok, ezért a pontosság semmit nem mondana. A teszthalmazt a végső becslésre tartjuk meg.
+
+  - id: e4-036
+    sub: E4.8
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [anomalia, tobbvaltozos]
+    front: |-
+      Miért vehet észre a többváltozós normális modell olyan anomáliát, amelyet a jellemzőnkénti nem?
+    back: |-
+      A **kovarianciamátrix** a jellemzők együttmozgását is leírja, így a szokatlan **kombináció** is kis sűrűséget kap. Ára: több számítás és \(m \gt n\).
+    explain: |-
+      A jellemzőnkénti modell diagonális kovarianciát feltételez, ezért csak azt látja, ha egy érték önmagában kilóg.
+    example: |-
+      Magas processzorterhelés alacsony hálózati forgalom mellett: külön-külön mindkettő elfogadható, együtt gyanús.
+
+  - id: e4-037
+    sub: E4.9
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [ajanlorendszer]
+    front: |-
+      Mire épít a tartalomalapú ajánlás, és mire a kollaboratív szűrés?
+    back: |-
+      **Tartalomalapú:** ismert termékjellemzőkre és a felhasználó saját értékeléseire. **Kollaboratív:** sok felhasználó értékeléseinek mintázatára, termékjellemzők nélkül.
+    explain: |-
+      Ezért a tartalomalapúnál az új termék nem gond, a kollaboratív viszont a jellemzőket sem igényli, és meglepőt is ajánlhat.
+
+  - id: e4-038
+    sub: E4.9
+    type: def
+    tier: 1
+    difficulty: 2
+    tags: [cf, matrixfaktorizacio]
+    front: |-
+      Mit tanul meg egyszerre a kollaboratív szűrés mátrixfaktorizációs változata?
+    back: |-
+      A **termékvektorokat** (\(x^{(i)}\)) és a **felhasználói paramétereket** (\(\theta^{(j)}\)), úgy, hogy \(Y\approx X\Theta^T\) az ismert értékeléseken, regularizálva.
+    explain: |-
+      Egy felhasználó és egy termék jóslata a két vektor belső szorzata, ezért az illesztés után a hiányzó cellák is kitölthetők.
+
+  - id: e4-005
+    sub: E4.9
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [cf, hideginditas]
+    front: |-
+      A kollaboratív szűrésben az átlagra normálás az új felhasználón vagy az új terméken segít?
+    back: |-
+      Az **új felhasználón**: \(\theta^{(j)}=0\), így a jóslata a termék átlagértékelése (\(\mu_i\)). Az új terméken nem segít, mert annak nincs átlaga.
+    explain: |-
+      Értékelés nélkül csak a regularizáció hat a felhasználó paramétereire, ezért nullák lesznek. Az átlag visszaadása nélkül minden jóslat 0 volna.
+
+  - id: e4-039
+    sub: E4.9
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [hibrid, hideginditas]
+    front: |-
+      Miért hibrid a legtöbb kereskedelmi ajánlórendszer?
+    back: |-
+      Mert a két módszer **ellensúlyozza egymás gyengeségeit**: a tartalomalapú kezeli az új terméket, a kollaboratív kevésbé beszűkült, meglepő ajánlásokat ad.
+    explain: |-
+      Megvalósítható súlyozott kombinációval, váltással (például új felhasználónál tartalomalapú) vagy tartalmi jellemzők beépítésével a faktorizációba.
+
+  - id: e4-006
+    sub: E4.10
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [mapreduce]
+    front: |-
+      Mi történik a MapReduce három fázisában?
+    back: |-
+      **Map:** az adatrészek párhuzamos feldolgozása köztes kulcs–érték párokká. **Shuffle/sort:** csoportosítás kulcs szerint. **Reduce:** összesítés kulcsonként.
+    explain: |-
+      A map és a reduce feladatai egymástól függetlenek, ezért oszthatók sok gépre. A shuffle-t, az elosztást és a hibák kezelését a keretrendszer végzi.
+    example: |-
+      Szószámlálás: a map (szó, 1) párokat ad, a reduce szavanként összeadja az egyeseket.
+
+  - id: e4-040
+    sub: E4.10
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [mapreduce, gradiens]
+    front: |-
+      Milyen tulajdonság miatt párhuzamosítható MapReduce-szal a batch gradiens csökkenés?
+    back: |-
+      A gradiens a tanítóminták feletti **összeg**: a gépek a saját részösszegüket számolják (map), egy központ összeadja és frissíti \(\theta\)-t (reduce).
+    explain: |-
+      Az összeadás sorrendje és csoportosítása nem változtat az eredményen, ezért a darabolás pontosan ugyanazt a lépést adja, mint egy gépen.
+    example: |-
+      Két gép részösszege −5 és −25, négy mintánál a gradiens \(-30/4 = -7{,}5\).
+
+  - id: e4-041
+    sub: E4.10
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [mapreduce, amdahl]
+    front: |-
+      Miért nem lesz \(N\) géppel pontosan \(N\)-szeres a gyorsulás?
+    back: |-
+      A **hálózati kommunikáció** (shuffle), a **soros részek** és a lassú gépekre várás miatt. Amdahl: \(S=\dfrac{1}{(1-p)+p/N}\), ahol \(p\) a párhuzamosítható hányad.
+    explain: |-
+      A soros rész ideje a gépek számával nem csökken, ezért a gyorsulás 1/(1−p) fölé nem mehet.
+    example: |-
+      \(p=0{,}95\), \(N=10\): \(S\approx 6{,}9\), a felső határ 20.
+
+  - id: e4-042
+    sub: E4.10
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [spark, hadoop]
+    front: |-
+      Miért alkalmasabb a Spark a Hadoop MapReduce-nál iteratív tanításhoz?
+    back: |-
+      A Spark a köztes eredményeket **memóriában** tartja; a Hadoop MapReduce minden lépés után **lemezre ír**, ami sok iterációnál nagyon lassú.
+    explain: |-
+      A gradiens csökkenés ugyanazt az adatot olvassa újra meg újra, ezért a memóriában tartása sok lemezműveletet spórol. A Spark MLlib gépi tanulási könyvtárat is ad.
+
+  - id: e4-043
+    sub: E4.10
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [melytanulas, parhuzamositas]
+    front: |-
+      Mi a különbség az adat- és a modellpárhuzamosítás között mélytanulásban?
+    back: |-
+      **Adat:** minden GPU-n a modell másolata, a mini-batch más-más részén, a gradienseket átlagolják. **Modell:** a túl nagy modell rétegei külön eszközökön vannak.
+    explain: |-
+      Az első a számítást gyorsítja, a második azt oldja meg, hogy a modell nem fér el egyetlen eszköz memóriájában.

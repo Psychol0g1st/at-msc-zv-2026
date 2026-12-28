@@ -1062,7 +1062,7 @@
       "title": "Mesterséges intelligencia (MI) programozásához kapcsolódó függvénykönyvtárak; Kernel szintű futtató és fordító környezetek; Elterjedtebb függvénykönyvtárak, eszközök (scikit-learn, NumPy, SciPy, pandas, Jupyter, Matplotlib, Dataflow, Keras, TensorFlow)",
       "plannedDay": "2026-12-30",
       "lineStart": 2736,
-      "lineEnd": 2918,
+      "lineEnd": 2917,
       "approxWords": 2021,
       "status": "unseen",
       "confidence": 0,
@@ -1139,7 +1139,7 @@
           "id": "G7.8",
           "title": "Tipikus munkafolyamat",
           "lineStart": 2883,
-          "lineEnd": 2918,
+          "lineEnd": 2917,
           "approxWords": 424,
           "status": "unseen",
           "lastReviewed": null

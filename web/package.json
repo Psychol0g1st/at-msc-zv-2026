@@ -1,0 +1,37 @@
+{
+  "name": "zv-tanulohub",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "data": "node build-data.mjs",
+    "dev": "npm run data && vite",
+    "check": "tsc --noEmit",
+    "build": "npm run data && npm run check && vite build --outDir ../study-hub --emptyOutDir false",
+    "build:public": "npm run data -- --public && npm run check && vite build --outDir ../_site --emptyOutDir false"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.1",
+    "katex": "^0.19.4",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-fsrs": "^6.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "marked": "^18.4.4",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "yaml": "^2.9.1"
+  }
+}

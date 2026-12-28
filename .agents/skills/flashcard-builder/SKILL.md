@@ -1,30 +1,32 @@
 ---
 name: flashcard-builder
 description: >-
-  Atomi magyar tanulókártyák készítése és szinkronizálása az egységes
-  data/cards.json forrásból az Anki (.apkg, genanki) és az interaktív HTML
-  tanulóhub felületére. Használd új kártyák generálásakor vagy frissítésekor.
+  Leckék és tanulókártyák írása vagy javítása a data/lessons/*.yaml és
+  data/cards/*.yaml forrásban, majd az Anki-pakli (.apkg) és a tanulóoldal
+  újraépítése. Használd új kártyák, leckemagyarázatok készítésekor vagy
+  frissítésekor, és ha megváltozott az Aldine-szöveg.
 ---
 
-# Flashcard Builder (Anki + HTML Hub egy forrásból)
+# Lecke- és kártyakészítő
 
-## Architektúra (Single Source of Truth)
-- **Kanonikus kártyaforrás:** `data/cards.json`
-- **Anki generátor:** `scripts/build_anki.py` (`genanki`, `uv run --with genanki`)
-- **Interaktív HTML hub generátor:** `scripts/build_site.py` (beágyazza `data/*.json` adatait a `study-hub/index.html`-be)
+## Források
+- Leckék: `data/lessons/<ID>.yaml`, kártyák: `data/cards/<ID>.yaml` (ID: E1–E6, G1–G7)
+- **Írás előtt olvasd el:** `data/lessons/AUTHORING.md` (séma, stílus) és `data/lessons/_minta.yaml` (minta)
+- Szakmai alap: `sources/aldine_main.tex` (helyi). Frissítés: `python3 scripts/sync_aldine.py`, amely kiírja a változott altételeket.
 
-## Kártyaszerkesztési szabályok
-1. **Atomi elv:** 1 kártya = 1 konkrét tény, képlet, különbség, feltétel vagy jogszabályi határ. Kerüld a féloldalas esszékártyákat.
-2. **Stabil ID:** minden kártya kötelezően kap egy állandó `id` mezőt (pl. `e3-004`, `g5-012`), amelyből a `genanki` determinisztikus GUID-ot képez — így újrageneráláskor Anki frissíti, nem duplikálja a kártyát!
-3. **Matematika (MathJax):** inline `\( ... \)`, kiemelt `\[ ... \]`. Ne használj `$ ... $` határolókat Anki-kompatibilitás miatt!
-4. **Magyar UTF-8 és naprakészség:** pontos ékezetek (`áéíóöőúüű`). Ha egy állítás elavult és van újabb szabály, mindkettőt tüntesd fel röviden (pl. „régen: ... | 2026-tól: ...”).
-5. **Ábrák és egyenlőtlenségek:** ne használj CDN-es Mermaid JS-t Anki-kártyán belül; csak helyi, előre renderelt SVG/PNG vagy HTML táblázat/egyenlet. A HTML-tageken (`<b>`, `<i>`, `<br>`, `<code>`) kívüli `<` és `>` jeleket `&lt;` / `&gt;` alakban írd!
-6. **Címkézés:** minden kártyán `topic` (`E1`..`E6`, `G1`..`G7`), `subtopic`, `difficulty` (`1`–`3`), `type` (`def` | `formula` | `compare` | `law` | `trap`), `tags`.
+## Szabályok
+1. A kártya `id` mezője állandó: ebből képződik az Anki-GUID. Meglévőt ne nevezz át, ne használj újra.
+2. Egy kártya egy dolgot kérdez. `back`: rövid válasz, `explain`: miért van így, `example`: konkrét eset.
+3. Képlet: `\( ... \)` és `\[ ... \]`. Nyers HTML és emoji nem kell.
+4. A példák számait mindig számold újra pythonnal.
+5. Jogszabály, határidő, verziószám csak ellenőrzött forrásból. Ha a main.tex hibás, a helyeset írd, és jelezd a felhasználónak.
 
-## Rebuild lépés
-Kártyamódosítás után mindig futtasd:
+## Kész, ha
 ```bash
+python3 scripts/validate_content.py <ID>                    # 0 hiba
+npm run build --prefix web
 uv run --with genanki python3 scripts/build_anki.py
-python3 scripts/build_site.py
+(cd web && node smoke.mjs ../study-hub/index.html)
 ```
-és ellenőrizd, hogy `data/cards.json` érvényes JSON, nincs duplikált `id`, és a HTML + `.apkg` frissült.
+
+A `study-hub/index.html` az Aldine-szöveget is tartalmazza, ezért nem publikus. Közzétenni csak az `npm run build:public` kimenetét (`_site/`) szabad.

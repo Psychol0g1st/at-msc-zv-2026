@@ -1,0 +1,368 @@
+topic: E1
+cards:
+  - id: e1-001
+    sub: E1.1
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [cia, alapfogalom]
+    front: |-
+      Mit jelent a CIA hármas három célja?
+    back: |-
+      **Bizalmasság**: csak jogosult ismerheti meg. **Sértetlenség**: nincs jogosulatlan módosítás, illetve az kiderül. **Rendelkezésre állás**: a jogosultak a szükséges időben elérik.
+    explain: |-
+      Angolul confidentiality, integrity, availability. Mindegyikhez tartozik egy jellemző fenyegetés: lehallgatás, adatmódosítás, túlterhelés.
+  - id: e1-007
+    sub: E1.1
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [cia, alapfogalom]
+    front: |-
+      Miben különbözik a hitelesség, a letagadhatatlanság és az elszámoltathatóság?
+    back: |-
+      **Hitelesség**: a fél vagy adat az, aminek mondja magát. **Letagadhatatlanság**: a küldő utólag nem tagadhatja le, mert bizonyíték van rá. **Elszámoltathatóság**: minden tevékenység visszakövethető az elkövetőhöz (naplózás).
+    explain: |-
+      Az elszámoltathatóság teszi lehetővé a letagadhatatlanságot és az utólagos vizsgálatot. Letagadhatatlansághoz olyan bizonyíték kell, amelyet csak a küldő állíthatott elő, például digitális aláírás.
+  - id: e1-008
+    sub: E1.1
+    type: def
+    tier: 1
+    difficulty: 2
+    tags: [alapfogalom]
+    front: |-
+      Az informatikai biztonság definíciója szerint milyen négy tulajdonságú a megfelelő védelem?
+    back: |-
+      **Zárt, teljes körű, folytonos és kockázatarányos.**
+    explain: |-
+      Zárt: minden releváns fenyegetést figyelembe vesz. Teljes körű: a rendszer minden elemére kiterjed. Folytonos: időben változó körülmények közt is fennáll. Kockázatarányos: a költség arányos a lehetséges kárral.
+  - id: e1-009
+    sub: E1.1
+    type: trap
+    tier: 2
+    difficulty: 2
+    tags: [alapfogalom]
+    front: |-
+      Egy cég minden szerverét és laptopját védi, de az adathalászattal egyáltalán nem számol. A védelem mely tulajdonsága sérül?
+    back: |-
+      A **zártság**: egy releváns fenyegetés kimaradt. A teljes körűség a rendszerelemekre vonatkozik.
+    explain: |-
+      Zárt = fenyegetések felől hiánytalan. Teljes körű = a rendszer elemei felől hiánytalan.
+  - id: e1-010
+    sub: E1.1
+    type: apply
+    tier: 1
+    difficulty: 2
+    tags: [kockazat]
+    front: |-
+      Egy káresemény évi valószínűsége 0,1, a kára 20 millió Ft. Évi 3 millió Ft-os intézkedés teljesen megszüntetné. Hogyan döntesz, és milyen számítás alapján?
+    back: |-
+      Az évi várható kár \( 0{,}1 \times 20 = 2 \) millió Ft, az intézkedés 3 millió: **nem arányos**.
+    explain: |-
+      Kockázat = valószínűség × hatás. Az intézkedés legfeljebb a teljes kockázatot spórolhatja meg, itt ez kevesebb a költségénél. Olcsóbb kontrollt, áthárítást vagy elfogadást érdemes mérlegelni.
+  - id: e1-011
+    sub: E1.2
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [bcp, drp]
+    front: |-
+      Mit korlátoz az RTO, és mit az RPO?
+    back: |-
+      **RTO**: legfeljebb mennyi ideig állhat le a szolgáltatás. **RPO**: időben mérve legfeljebb mennyi adat veszhet el.
+    explain: |-
+      Az RPO a mentés gyakoriságát, az RTO a visszaállítás gyorsaságát és a tartalék eszközöket szabja meg. RTO = Recovery Time Objective, RPO = Recovery Point Objective (az a múltbeli időpont, amelynek az állapotát még vissza kell tudni állítani).
+    example: |-
+      Napi egy mentés mellett az adatvesztés akár 24 óra is lehet, ez 4 órás RPO-t nem teljesít.
+  - id: e1-012
+    sub: E1.2
+    type: def
+    tier: 2
+    difficulty: 2
+    tags: [nist]
+    front: |-
+      Melyik hat funkcióból áll a NIST Cybersecurity Framework 2.0?
+    back: |-
+      **Irányítás** (govern), **azonosítás** (identify), **védelem** (protect), **észlelés** (detect), **reagálás** (respond), **helyreállítás** (recover).
+    explain: |-
+      Az irányítás keretet ad a többinek. A másik öt egy incidens időrendjét követi: felmérem, védem, észreveszem, reagálok, helyreállok.
+  - id: e1-013
+    sub: E1.2
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [nist]
+    front: |-
+      Egy cég leltárba veszi szervereit és adatait, majd felméri, mi fenyegeti őket. Melyik NIST CSF funkció ez?
+    back: |-
+      **Azonosítás** (identify).
+    explain: |-
+      Amiről nem tudsz, azt nem tudod védeni. Az irányítás ezzel szemben a felelősöket, a szabályzatot és a kockázatkezelési stratégiát jelöli ki.
+  - id: e1-014
+    sub: E1.2
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [ids]
+    front: |-
+      Mi az előnye és a hátránya az aláírásalapú, illetve az anomáliaalapú behatolásészlelésnek?
+    back: |-
+      **Aláírásalapú**: kevés téves riasztás, de új támadást nem ismer fel. **Anomáliaalapú**: ismeretlent is észlelhet, de több a téves riasztás.
+    explain: |-
+      Az egyik a rossz mintáit ismeri, a másik a normális működést tanulja meg, és mindent jelez, ami eltér tőle, az ártalmatlan szokatlant is.
+  - id: e1-015
+    sub: E1.2
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [kriptografia]
+    front: |-
+      Milyen problémát okoz a szimmetrikus titkosításnál a kulcs, és hogyan oldja meg az aszimmetrikus?
+    back: |-
+      Szimmetrikusnál a **közös kulcsot biztonságosan el kell juttatni** a másik félhez. Aszimmetrikusnál a **nyilvános kulcs szabadon terjeszthető**, a titkos kulcs nem hagyja el a gazdáját.
+    explain: |-
+      A nyilvános kulcsból a titkos a titkos paraméterek ismerete nélkül gyakorlatilag nem számolható ki. A szimmetrikus (AES) viszont gyorsabb, ezért a gyakorlatban kombinálják őket. Azt, hogy a nyilvános kulcs kié, tanúsítvány igazolja.
+  - id: e1-002
+    sub: E1.3
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [ransomware, mentes]
+    front: |-
+      Miért nem elég az offline biztonsági mentés a mai zsarolóvírusok ellen?
+    back: |-
+      A támadók titkosítás előtt gyakran **ellopják az adatokat**, és nyilvánosságra hozatallal is zsarolnak. A mentés a rendelkezésre állást adja vissza, a **bizalmasságot nem**.
+    explain: |-
+      Ezt hívják kettős zsarolásnak; hármasnál még túlterheléses támadás vagy az ügyfelek megkeresése is jön. Ezért a behatolást és az adatkivitelt is meg kell akadályozni.
+  - id: e1-016
+    sub: E1.3
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [malware]
+    front: |-
+      Miben különbözik a vírus, a féreg és a trójai terjedése?
+    back: |-
+      **Vírus**: gazdaprogramhoz tapad, annak futtatásával terjed. **Féreg**: önállóan, hálózaton, sebezhetőségeken át. **Trójai**: nem szaporodik, hasznosnak álcázva a felhasználó telepíti.
+    explain: |-
+      A kulcskérdés: kell-e gazdaprogram, kell-e ember, sokszorozódik-e.
+  - id: e1-017
+    sub: E1.3
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [malware, ransomware]
+    front: |-
+      A WannaCry melyik kategóriába esik a terjedés módja és a büntető rutin szerint?
+    back: |-
+      Terjedés szerint **féreg**, büntető rutin szerint **zsarolóvírus**.
+    explain: |-
+      A két osztályozási szempont független: az egyik az eljutás módját, a másik az okozott kárt írja le.
+  - id: e1-018
+    sub: E1.3
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [malware]
+    front: |-
+      Mi a fő feladata egy rootkitnek, és miben más, mint egy backdoor?
+    back: |-
+      A **rootkit elrejti** magát és más kártevőket, és tartós rendszergazdai hozzáférést ad. A **backdoor** rejtett bejárat, amely megkerüli a normál hitelesítést.
+    explain: |-
+      A rootkit a rendszerintegritást rombolja: a fertőzött gép saját eszközei sem mutatják, mi fut rajta. A kettő gyakran együtt jelenik meg.
+  - id: e1-019
+    sub: E1.3
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [malware, eszleles]
+    front: |-
+      Miért tudja a polimorf vírus kijátszani az aláírásalapú észlelést?
+    back: |-
+      Minden példányát **másképp kódolja**, ezért nincs állandó bájtminta, amelyre az aláírás illeszkedhetne.
+    explain: |-
+      Ezért kell viselkedésalapú vizsgálat vagy sandbox: a kinézet változik, az, amit a program futás közben tesz, sokkal kevésbé. A metamorf vírus a saját kódját is átírja.
+  - id: e1-020
+    sub: E1.4
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [tamadas]
+    front: |-
+      Mi a viszony a támadási vektor és a támadási felület között?
+    back: |-
+      A **vektor** egy konkrét behatolási útvonal, a **felület** az összes lehetséges belépési pont, azaz az összes vektor együtt.
+    explain: |-
+      Ezért alapelv a felület csökkentése: minden megszüntetett port, fiók vagy szolgáltatás egy lehetséges útvonallal kevesebb.
+  - id: e1-021
+    sub: E1.4
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [web, sqli]
+    front: |-
+      Miért véd a paraméterezett lekérdezés az SQL injection ellen?
+    back: |-
+      A lekérdezés szerkezete előre rögzül, a bemenet **csak adatként** kerül bele, nem válhat az SQL-parancs részévé.
+    explain: |-
+      A támadás abból él, hogy a program szövegösszefűzéssel rakja össze a lekérdezést, így egy idézőjel kiléphet az adat szerepéből.
+    example: |-
+      A `' OR '1'='1` jelszó paraméterként csak egy furcsa jelszó, amely nem egyezik a tárolttal.
+  - id: e1-022
+    sub: E1.4
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [web, xss, csrf]
+    front: |-
+      Mi a különbség az XSS és a CSRF működése között?
+    back: |-
+      **XSS**: a támadó szkriptje fut az áldozat böngészőjében, a sebezhető oldal nevében. **CSRF**: idegen oldal küldet kérést az áldozat **bejelentkezett munkamenetével**.
+    explain: |-
+      XSS ellen kimeneti kódolás és CSP, CSRF ellen CSRF-token véd. XSS-sel a CSRF-token is kiolvasható, mert a szkript az oldalon belül fut.
+  - id: e1-023
+    sub: E1.4
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [jelszo]
+    front: |-
+      Miben tér el a password spraying a credential stuffingtól?
+    back: |-
+      **Spraying**: néhány gyakori jelszó sok fiókon. **Stuffing**: máshonnan kiszivárgott felhasználónév–jelszó párok kipróbálása.
+    explain: |-
+      A spraying a fiókzárolást kerüli ki, mert fiókonként kevés a próba. A stuffing a jelszavak újrahasználatára épít. Mindkettő ellen segít az MFA.
+  - id: e1-024
+    sub: E1.4
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [jelszo, hash]
+    front: |-
+      Miért teszi használhatatlanná a sózás a szivárványtáblát?
+    back: |-
+      A felhasználónként egyedi véletlen **só** bekerül a hash-be, ezért az előre kiszámolt hash-ek nem egyeznek; minden sóhoz külön táblát kellene készíteni.
+    explain: |-
+      A só nem titkos, a hash mellett tárolják. Az a haszna, hogy az előre elvégzett munka nem használható fel újra, és az azonos jelszavak hash-e is különbözik.
+  - id: e1-003
+    sub: E1.5
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [mac, blp, biba]
+    front: |-
+      Milyen olvasási és írási tilalom jellemzi a Bell–LaPadula és a Biba modellt, és mit véd a kettő?
+    back: |-
+      **BLP** (bizalmasság): no read up, no write down. **Biba** (integritás): no read down, no write up.
+    explain: |-
+      BLP: a titok nem folyhat lefelé. Biba: a szemét nem folyhat felfelé. A BLP megengedi a felfelé írást (vakírás), így alacsony szintről elrontható egy titkos fájl.
+    example: |-
+      Titkos jogosultságú elemző BLP-ben olvashat bizalmas fájlt, de nem írhat bele.
+  - id: e1-004
+    sub: E1.5
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [dac, mac, rbac, abac, cbac]
+    front: |-
+      Mi a döntés alapja DAC, MAC, RBAC, ABAC és CBAC esetén?
+    back: |-
+      **DAC**: a tulajdonos döntése. **MAC**: központi szabályzat és címkék. **RBAC**: szerepkör. **ABAC**: attribútumok feletti szabályok. **CBAC**: a futó kód eredete vagy aláírója.
+    explain: |-
+      Mindegyiknél kérdezd meg: ki vagy mi dönt. A CBAC rövidítést kontextusalapú és képességalapú értelemben is használják.
+  - id: e1-026
+    sub: E1.5
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [dac, mac]
+    front: |-
+      Miért nem védi meg a DAC a titkos fájlodat egy általad futtatott trójaitól?
+    back: |-
+      A program **a te összes jogoddal fut**, így elolvashatja a fájlt és más számára elérhető helyre másolhatja. A DAC nem szabályozza az **információáramlást**.
+    explain: |-
+      A DAC csak azt nézi, ki indítja a műveletet, azt nem, hová kerül az adat. MAC-ben a címkék és a „no write down” ezt megakadályozzák.
+  - id: e1-025
+    sub: E1.5
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [matrix, acl]
+    front: |-
+      Hogyan származik a hozzáférési mátrixból az ACL és a képességlista?
+    back: |-
+      **ACL**: a mátrix egy **oszlopa**, az objektumnál tárolva. **Képességlista**: egy **sora**, az alanynál tárolva.
+    explain: |-
+      A sorok az alanyok, az oszlopok az objektumok. ACL-ből gyorsan látszik, ki fér hozzá egy fájlhoz; képességlistából az, hogy egy felhasználó mihez fér hozzá.
+  - id: e1-005
+    sub: E1.5
+    type: update
+    tier: 2
+    difficulty: 2
+    tags: [cbac, java, dotnet]
+    front: |-
+      Mi lett a kódalapú hozzáférés-szabályozás két klasszikus példájának, a Java SecurityManagernek és a .NET CAS-nak a sorsa?
+    back: |-
+      A SecurityManagert a **Java 17** (JEP 411) elavultnak jelölte, a **Java 24** (JEP 486) végleg letiltotta. A .NET CAS a .NET Core-ban már nem élt, a **.NET 5-től elavult**.
+    explain: |-
+      A kód elszigetelésére ma inkább konténert, virtuális gépet és operációs rendszerbeli sandboxot használunk.
+  - id: e1-006
+    sub: E1.6
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [kerberos, as, tgs]
+    front: |-
+      Mi a különbség a Kerberosban az AS és a TGS feladata között?
+    back: |-
+      Az **AS** a bejelentkezéskor hitelesíti a klienst és **TGT-t** ad. A **TGS** a TGT alapján ad **szolgáltatásjegyet** egy adott szerverhez.
+    explain: |-
+      Mindkettő a KDC része. A szétválasztás miatt a jelszóból képzett kulcsra csak egyszer, bejelentkezéskor van szükség, utána a TGT dolgozik.
+  - id: e1-028
+    sub: E1.6
+    type: why
+    tier: 1
+    difficulty: 3
+    tags: [kerberos]
+    front: |-
+      Hogyan hitelesít a Kerberos úgy, hogy a jelszó nem megy át a hálózaton?
+    back: |-
+      Az AS a munkamenetkulcsot a **jelszóból képzett kulccsal titkosítva** küldi. Csak az tudja kinyitni, aki a jelszót ismeri; utána jegyek és munkamenetkulcsok dolgoznak.
+    explain: |-
+      A KDC előre ismeri a kulcsot, a kliens helyben képezi a jelszóból. A bizonyíték az, hogy a kliens ki tudja bontani és használni tudja a munkamenetkulcsot.
+  - id: e1-029
+    sub: E1.6
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [oauth, oidc]
+    front: |-
+      Mit ad az OAuth 2.0, és mit tesz hozzá az OpenID Connect?
+    back: |-
+      **OAuth 2.0**: jogosultság delegálása korlátozott **hozzáférési tokennel**. **OIDC**: erre épülő **hitelesítés**, aláírt **ID tokennel** arról, ki a felhasználó.
+    explain: |-
+      A hozzáférési token azt mondja meg, mit szabad tenni, nem azt, ki ül a gép előtt. Ezért önmagában bejelentkeztetésre nem alkalmas.
+  - id: e1-027
+    sub: E1.6
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [elosztott]
+    front: |-
+      Elosztott hozzáférés-szabályozásban miért nehezebb a jog visszavonása push, mint pull modellben?
+    back: |-
+      **Push**: a kliens viszi az aláírt tokent, amely lejáratig érvényes, a szolgáltatás nem kérdez vissza. **Pull**: minden döntésnél a központot kérdezik, ezért a változás azonnal érvényes.
+    explain: |-
+      A pull ára a lassúság és a központi függés, a push előnye a skálázhatóság. A rövid token-élettartam a kettő közötti kompromisszum.
+  - id: e1-030
+    sub: E1.6
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [abe]
+    front: |-
+      Hol van a hozzáférési szabály CP-ABE, illetve KP-ABE esetén?
+    back: |-
+      **CP-ABE**: a **titkosított üzenetben**. **KP-ABE**: a **kulcsban**.
+    explain: |-
+      CP = ciphertext policy, KP = key policy. A másik oldalon attribútumok állnak: CP-ABE-nél a kulcs, KP-ABE-nél a titkosított üzenet hordozza őket.

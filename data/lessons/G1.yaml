@@ -1,0 +1,886 @@
+topic: G1
+big_picture: |-
+  Ez a tétel arról szól, mit kapsz, ha nem saját gépet veszel, hanem számítási kapacitást bérelsz a hálózaton keresztül. Először tisztázzuk, mitől felhő a felhő (G1.1), és miből épül fel az infrastruktúra (G1.2). Utána két külön kérdés jön: mennyit üzemeltet helyetted a szolgáltató (IaaS, PaaS, SaaS, G1.3), és kinek a hardverén, kinek a használatára fut a rendszer (telepítési modellek, G1.4). Ha már fut, tudni akarod, mennyire bízhatsz benne (G1.5), ezt számokkal és szerződéssel hogyan rögzítik (G1.6), és mennyibe kerül mindez (G1.7).
+oral_outline:
+  - { min: 1, say: "Felhő: NIST-definíció, az öt alapjellemző és a szereplők." }
+  - { min: 1.5, say: "Infrastruktúra rétegei: adatközpont, régió és zóna, virtualizáció (VM, konténer, serverless), tárolás, hálózat, infrastruktúra kódként." }
+  - { min: 1.5, say: "IaaS, PaaS, SaaS egy-egy példával, a megosztott felelősség; az adatokért mindig az ügyfél felel." }
+  - { min: 1, say: "Nyilvános, privát, helyhez kötött, hibrid: előny, hátrány, cloud bursting; közösségi felhő és multicloud." }
+  - { min: 2, say: "Megbízhatóság és rendelkezésre állás: A = MTTF/(MTTF+MTTR), soros és párhuzamos képlet számpéldával, redundancia, katasztrófa-helyreállítás, skálázás és rugalmasság." }
+  - { min: 1.5, say: "SLA, SLO, SLI, a kilencesek éves és havi kiesése, MTBF és MTTR, RTO és RPO." }
+  - { min: 1.5, say: "Költségek: CapEx és OpEx, TCO, költségelemek az egress-díjjal, díjmodellek, FinOps, megtérülési számítás." }
+subtopics:
+  - id: G1.1
+    question: |-
+      Mitől felhő valami, és miben több annál, hogy egy gép máshol áll?
+    minutes: 6
+    pretest:
+      q: |-
+        Bérelsz egy szervert egy cégtől. Ha még egyet szeretnél, e-mailt írsz, és egy hét múlva beállítják. A díj fix, akár használod, akár nem. Felhő ez? Miért?
+      a: |-
+        A felhő szokásos meghatározása szerint nem. Hiányzik az önkiszolgálás, a gyors bővítés és visszaadás, és nem a használat alapján fizetsz. Attól még, hogy a gép máshol van és hálózaton éred el, nem lesz felhő.
+    plain: |-
+      Képzeld el, hogy egy adatelemző projekthez gép kell. A régi út: árajánlat, rendelés, hetekig várakozás, beüzemelés. Ha a projekt véget ér, a gép ott marad, és porosodik. A **felhő** ezt fordítja meg: egy szolgáltató rengeteg gépet, tárolót és hálózatot tart fenn közös készletben, te pedig a hálózaton keresztül veszel ki belőle annyit, amennyi éppen kell, és visszaadod, ha végeztél.
+
+      Az amerikai szabványügyi intézet, a **NIST** (SP 800-145 kiadvány) ezt így rögzíti: hálózaton keresztül, igény szerint, kényelmesen elérhető, konfigurálható erőforrások közös készlete, amely minimális adminisztrációval gyorsan lefoglalható és felszabadítható.
+
+      Öt jellemzőt vár el hozzá. Érdemes mindegyikhez egy kérdést kötni.
+
+      1. **Igény szerinti önkiszolgálás** (on-demand self-service): magad el tudod indítani a gépet, ember közbeiktatása nélkül?
+      2. **Széles körű hálózati hozzáférés** (broad network access): eléred a hálózaton, sokféle eszközről?
+      3. **Erőforrás-összevonás** (resource pooling): több ügyfél osztozik-e ugyanazon a fizikai hardveren? Ezt hívják **több bérlős** (multitenancy) működésnek: mindenki elkülönítve dolgozik, de a vas közös.
+      4. **Gyors rugalmasság** (rapid elasticity): nő és csökken-e a kapacitás gyorsan, akár automatikusan?
+      5. **Mért szolgáltatás** (measured service): mérik-e a használatot, és az alapján fizetsz?
+
+      Thomas Erl felhős tankönyve hatodikként hozzáveszi a **rezilienciát** (resiliency): a rendszer elviseli a hibákat, mert egy másik helyen tartalék példány áll készen.
+
+      A felhő körül öt szereplőt szokás megkülönböztetni. A **felhőszolgáltató** adja az erőforrást, a **felhőfelhasználó** (ügyfél) használja. A **felhőbróker** közvetít több szolgáltató és az ügyfél között. A **felhőauditor** függetlenül ellenőrzi a szolgáltatást, például a biztonságot. A **hálózati szolgáltató** adja az összeköttetést a szolgáltató és az ügyfél között.
+    example:
+      title: |-
+        Modell tanítása hétvégén, az öt jellemzővel
+      body: |-
+        Péntek este kiderül, hogy a hétfői leadáshoz négy GPU-s gépen kell tanítanod egy modellt.
+
+        - **Önkiszolgálás:** a webes felületen te magad indítod el a négy gépet, senkit nem kell felhívni.
+        - **Hálózati hozzáférés:** a saját laptopodról, otthonról lépsz be rájuk.
+        - **Erőforrás-összevonás:** a gépek egy nagy adatközpontban vannak, ahol ugyanezen a hardverparkon más cégek is dolgoznak, tőled elszigetelve.
+        - **Rugalmasság:** ha szombaton látod, hogy kevés, még négyet indítasz; vasárnap este mind a nyolcat leállítod.
+        - **Mért szolgáltatás:** a számlán gépóra szerepel. Ha 4 gép fut 20 órát, az 80 gépóra, és ennyit fizetsz a gépekért.
+
+        Ha ehhez saját gépet vennél, a hétfő utáni hetekben is ott állna, kifizetve.
+    terms:
+      - { term: "Felhő (NIST)", meaning: "Hálózaton, igény szerint elérhető közös erőforráskészlet, amely gyorsan lefoglalható és felszabadítható." }
+      - { term: "Erőforrás-összevonás", meaning: "Közös fizikai készletből szolgálnak ki több, egymástól elszigetelt ügyfelet." }
+      - { term: "Gyors rugalmasság", meaning: "A lefoglalt kapacitás gyorsan, akár automatikusan nő és csökken a terheléssel." }
+      - { term: "Mért szolgáltatás", meaning: "A használatot mérik, és az alapján számláznak." }
+      - { term: "Felhőbróker", meaning: "Közvetítő, amely több szolgáltató kínálatát kapcsolja az ügyfélhez." }
+    say_it:
+      - |-
+        A NIST SP 800-145 szerint a felhő olyan modell, amely hálózaton keresztül, igény szerint, kényelmes hozzáférést biztosít konfigurálható számítási erőforrások közös készletéhez, amelyek minimális adminisztrációval gyorsan lefoglalhatók és felszabadíthatók.
+      - |-
+        Az öt alapjellemző: igény szerinti önkiszolgálás, széles körű hálózati hozzáférés, erőforrás-összevonás, gyors rugalmasság és mért szolgáltatás.
+      - |-
+        Erl ezekhez hozzáveszi a rezilienciát, vagyis a hibatűrést.
+      - |-
+        A szereplők: felhőszolgáltató, felhőfelhasználó, felhőbróker, felhőauditor és hálózati szolgáltató.
+    pitfalls:
+      - wrong: |-
+          Ami az interneten keresztül érhető el, az már felhő.
+        right: |-
+          A hálózati elérés csak egy az öt jellemzőből. Önkiszolgálás, közös készlet, rugalmasság és mért használat nélkül egy távoli bérelt szerver nem felhő.
+      - wrong: |-
+          A több bérlős működés azt jelenti, hogy az ügyfelek látják egymás adatait.
+        right: |-
+          A fizikai hardver közös, a bérlők környezete logikailag elszigetelt.
+    questions:
+      - level: 1
+        q: |-
+          Sorolja fel és egy-egy mondatban magyarázza el a felhő öt NIST alapjellemzőjét.
+        a: |-
+          Igény szerinti önkiszolgálás: az ügyfél maga foglal erőforrást. Széles körű hálózati hozzáférés: a szolgáltatás hálózaton, sokféle eszközről elérhető. Erőforrás-összevonás: közös készletből több bérlőt szolgálnak ki. Gyors rugalmasság: a kapacitás gyorsan nő és csökken. Mért szolgáltatás: a használatot mérik, és az alapján számláznak.
+      - level: 2
+        q: |-
+          Miért függ össze az erőforrás-összevonás a felhő gazdaságosságával?
+        a: |-
+          Az ügyfelek terhelése nem egyszerre tetőzik, ezért a közös készlet kisebb lehet, mint amennyit külön-külön mindenkinek a saját csúcsára kellene megvennie. A gépek kihasználtsága jobb lesz, a szabad kapacitást pedig azonnal oda lehet adni, ahol kell. Ez teszi lehetővé a gyors rugalmasságot és a használat szerinti díjat.
+      - level: 3
+        q: |-
+          Egy cég saját virtuális gépeket futtat a pincéjében, és ha valaki újat kér, az informatikus két nap alatt létrehozza. Felhő ez?
+        a: |-
+          Virtualizált környezet, de a NIST szerint nem felhő. Hiányzik az önkiszolgálás és a gyors rugalmasság, és valószínűleg a használat mérése is. Privát felhő akkor lenne belőle, ha a belső felhasználók maguk, automatizáltan foglalhatnának és adhatnának vissza erőforrást egy mért, közös készletből.
+    quiz:
+      - q: |-
+          Melyik NIST-jellemző sérül, ha egy új virtuális géphez jegyet kell nyitni, és egy rendszergazda hozza létre kézzel?
+        options:
+          - |-
+            Az igény szerinti önkiszolgálás.
+          - |-
+            A széles körű hálózati hozzáférés.
+          - |-
+            A mért szolgáltatás.
+          - |-
+            Az erőforrás-összevonás.
+        correct: 0
+        why: |-
+          Az önkiszolgálás lényege, hogy a foglaláshoz nem kell emberi közreműködés a szolgáltató oldalán. A többi jellemző ettől még teljesülhet: a gép elérhető hálózaton, a készlet közös, a használat mérhető.
+      - q: |-
+          Mit jelent a több bérlős (multitenant) működés?
+        options:
+          - |-
+            Egy ügyfél egyszerre több szolgáltatótól bérel.
+          - |-
+            Minden ügyfél saját, dedikált fizikai szervert kap.
+          - |-
+            Több ügyfél osztozik a fizikai erőforrásokon, egymástól elszigetelve.
+        correct: 2
+        why: |-
+          Az erőforrás-összevonás adja a több bérlős működést. A több szolgáltató egyidejű használata a multicloud. A dedikált fizikai szerver éppen az összevonás ellentéte.
+    related: [G1.3, G1.4]
+  - id: G1.2
+    question: |-
+      Mi van fizikailag és logikailag a „felhő” mögött, és milyen építőkockákból rakok össze benne egy rendszert?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy webáruház ezer termékfotót, egy adatbázist és a weboldal programját tárolja a felhőben. Szerinted ugyanolyan fajta tárhelyre való mind a három?
+      a: |-
+        Nem. A fotók sok, ritkán módosuló fájlok, olcsó, kulcs alapján elérhető objektumtárba valók. Az adatbázisnak gyors, a géphez csatolt „virtuális merevlemez” kell. A program egy virtuális gépen, konténerben vagy függvényként fut.
+    plain: |-
+      A felhő a valóságban nagyon is kézzelfogható: épületek tele gépekkel. A **felhőinfrastruktúra** a szolgáltatásokhoz szükséges hardver és szoftver összessége, rétegekben egymásra építve: alul az **adatközpontok**, felettük a **virtualizáció**, amely elrejti a konkrét hardvert, legfelül a számítási, tárolási, hálózati és felügyeleti szolgáltatások.
+
+      **Adatközpont.** Rackszekrénybe szerelt szerverek, tárolórendszerek (SAN, NAS, objektumtár), gyors hálózat, többszörözött áram és hűtés. A szolgáltató **régiókba** (földrajzi terület) szervezi őket, egy régión belül pedig **rendelkezésre állási zónákba** (availability zone): ezek független áram- és hálózati ellátású adatközpontok, így egy hiba nem viszi el egyszerre mindet.
+
+      **Virtualizáció.** A **hipervizor** egy fizikai gépen több elszigetelt **virtuális gépet** (VM) futtat, mindegyiket saját operációs rendszerrel. Az 1-es típus közvetlenül a hardveren fut (VMware ESXi, Hyper-V, KVM, Xen), a 2-es egy gazda operációs rendszer felett (VirtualBox). A **konténer** (például Docker) nem hoz saját rendszermagot, a gazda kerneljét használja, ezért könnyebb és gyorsabban indul. Sok konténert a **Kubernetes** vezényel.
+
+      **Szerver nélküli futtatás** (serverless, FaaS). Csak függvényt írsz, amelyet esemény indít: HTTP-kérés, fájlfeltöltés, üzenet. A szervereket és a skálázást a szolgáltató kezeli (ha nincs kérés, akár nulla példányra is visszaskáláz), te pedig a tényleges futási időért fizetsz. Ára: hidegindítási késleltetés, futásiidő-korlát, és a függvény nem őriz állapotot két hívás között.
+
+      **Tárolás**, három fajta:
+
+      - **blokktároló**: virtuális merevlemez egy VM-en (operációs rendszer, adatbázis; AWS EBS, Azure Disk);
+      - **fájltároló**: több gép által közösen használt hálózati fájlrendszer (NFS, SMB);
+      - **objektumtároló**: kulcs alapján elérhető, olcsó, rendkívül skálázható hely nagy tömegű strukturálatlan adatnak (AWS S3, Azure Blob Storage). Erre épülnek az **adattavak**. Forró, hideg és archív osztálya van aszerint, milyen gyakran nyúlsz az adathoz.
+
+      **Hálózat.** A **VPC/VNet** a saját, logikailag elkülönített hálózatod alhálózatokkal, útválasztással és tűzfalszabályokkal. A **terheléselosztó** a kéréseket szétosztja a példányok között. A **CDN** (tartalomelosztó hálózat) a statikus tartalmat a felhasználóhoz közeli szervereken gyorsítótárazza. Jön még a DNS, a VPN és a dedikált vonal a saját telephelyed felé.
+
+      **Szoftveresen definiált infrastruktúra.** A hálózat (SDN, szoftveresen definiált hálózat), a tárolók, a terheléselosztó, az automatikus skálázó, az SLA- és használatfigyelők és a számlázás mind szoftverből vezérelhetők. Ezért az egész környezet kódban leírható és verziózható (**Infrastructure as Code**: Terraform, CloudFormation).
+
+      Adattudósként ebből azt nyered, hogy percek alatt indítasz GPU-s vagy TPU-s gépeket, csak a használatért fizetsz, könnyen telepíted a modellt, és kész ML-platformok várnak (SageMaker, Vertex AI, Azure ML).
+    example:
+      title: |-
+        Egy képfelismerő alkalmazás építőkockái
+      body: |-
+        A felhasználó növényfotót tölt fel, és megkapja a növény nevét.
+
+        1. A weboldal képeit és stíluslapjait a **CDN** adja a közeli peremszerverről.
+        2. A kérés a **terheléselosztóhoz** érkezik, amely két zónában futó **konténerek** között osztja el.
+        3. A feltöltött fotó **objektumtárba** kerül, például `foto/2026/123.jpg` kulcson.
+        4. A feltöltés eseménye elindít egy **serverless függvényt**, amely átméretezi a képet. Napi 100 feltöltésnél nem tartasz fenn emiatt folyton futó gépet.
+        5. Az eredmények **adatbázisba** mennek, amelynek lemeze **blokktároló**.
+        6. Az egész egy **VPC-ben** van, az adatbázis olyan alhálózatban, amely az internet felől nem érhető el.
+        7. A felállást **Terraform** fájl írja le, így a tesztkörnyezet ugyanazzal a kóddal újra felépíthető.
+
+        A modellt hetente egy GPU-s VM-en tanítod újra, amelyet a tanítás végén leállítasz.
+    terms:
+      - { term: "Rendelkezésre állási zóna", meaning: "Régión belüli, független áram- és hálózati ellátású adatközpont vagy adatközpont-csoport." }
+      - { term: "Hipervizor", meaning: "Szoftver, amely egy fizikai gépen több elszigetelt virtuális gépet futtat." }
+      - { term: "Konténer", meaning: "Elszigetelt futtatási egység, amely a gazda rendszermagját használja, ezért könnyű." }
+      - { term: "Serverless (FaaS)", meaning: "Eseményre induló függvények; a szervert és a skálázást a szolgáltató kezeli." }
+      - { term: "Objektumtároló", meaning: "Kulccsal elérhető, olcsó, nagyon nagyra nőhető tár strukturálatlan adatoknak." }
+      - { term: "VPC / VNet", meaning: "Logikailag elkülönített virtuális hálózat a felhőn belül." }
+      - { term: "CDN", meaning: "A statikus tartalmat a felhasználóhoz közeli szervereken gyorsítótárazó hálózat." }
+      - { term: "Infrastructure as Code", meaning: "Az infrastruktúra leírása verziózható kódban, amelyből automatikusan felépül." }
+    say_it:
+      - |-
+        A felhőinfrastruktúra a szolgáltatások nyújtásához szükséges hardver- és szoftverelemek rétegzett összessége: fizikai adatközpontok, virtualizációs réteg, és erre épülő számítási, tárolási, hálózati és felügyeleti szolgáltatások.
+      - |-
+        A szolgáltatók az adatközpontokat régiókba, azon belül független áram- és hálózati ellátású rendelkezésre állási zónákba szervezik.
+      - |-
+        A virtuális gép teljes operációs rendszert futtat a hipervizor felett, a konténer a gazda kerneljét osztja meg, ezért könnyebb és gyorsabban indul.
+      - |-
+        Háromféle tárolót különböztetünk meg: a VM-hez csatolt blokktárolót, a megosztott fájltárolót és a kulcs alapján elérhető objektumtárolót, amely az adattavak alapja.
+      - |-
+        Az infrastruktúra szoftveresen definiált, ezért kódként leírható és verziózható.
+    pitfalls:
+      - wrong: |-
+          A konténer egy kisebb virtuális gép.
+        right: |-
+          A virtuális gépnek saját operációs rendszere van a hipervizor felett. A konténer a gazda rendszermagját használja, csak a folyamatokat szigeteli el.
+      - wrong: |-
+          Serverless esetén nincsenek szerverek.
+        right: |-
+          Vannak, csak a szolgáltató kezeli és skálázza őket. Te a függvényt adod, és a futásért fizetsz.
+      - wrong: |-
+          A régió és a rendelkezésre állási zóna ugyanaz.
+        right: |-
+          A régió földrajzi terület, a zóna azon belül független ellátású adatközpont. Egy régióban több zóna van.
+    questions:
+      - level: 1
+        q: |-
+          Milyen rétegekből épül fel a felhőinfrastruktúra?
+        a: |-
+          Alul a fizikai adatközpontok szerverekkel, tárolókkal, hálózattal, áramellátással és hűtéssel. Felettük a virtualizációs réteg, amely az erőforrásokat absztrahálja. Erre épülnek a számítási, tárolási, hálózati és felügyeleti szolgáltatások.
+      - level: 2
+        q: |-
+          Hasonlítsa össze a virtuális gépet, a konténert és a serverless függvényt.
+        a: |-
+          A VM saját operációs rendszert futtat, ezért a legnagyobb kontrollt adja, de lassabban indul és több erőforrást fogyaszt. A konténer a gazda kernelét osztja meg, könnyű és gyorsan indul, sok példányt Kubernetes vezényel. A serverless függvényt esemény indítja, a futtatókörnyezetet teljesen a szolgáltató kezeli, a díj a futásidő szerint jár, cserébe van hidegindítás, időkorlát és állapotmentesség.
+      - level: 2
+        q: |-
+          Mikor választ blokk-, fájl- és objektumtárolót?
+        a: |-
+          Blokktárolót, ha egy VM-nek gyors lemez kell, például adatbázishoz. Fájltárolót, ha több gépnek ugyanazt a fájlrendszert kell látnia. Objektumtárolót nagy mennyiségű strukturálatlan adatra, például képekre, mentésekre vagy ML-adathalmazokra.
+      - level: 3
+        q: |-
+          Egy feldolgozás naponta néhányszor fut pár másodpercig, egy másik órákon át folyamatosan számol. Melyiket teszi serverless függvénybe, és miért?
+        a: |-
+          Az elsőt: ritka és rövid, nem érdemes miatta gépet fenntartani, nullára skálázva a szünetekben nem kerül pénzbe. A második beleütközne a futásiidő-korlátba, és folyamatos terhelésnél a függvényenkénti díj is kedvezőtlen lehet; oda VM vagy konténer való.
+    quiz:
+      - q: |-
+          Miért indul gyorsabban egy konténer, mint egy virtuális gép?
+        options:
+          - |-
+            Mert mindig erősebb hardveren fut.
+          - |-
+            Mert nem kell saját operációs rendszert elindítania, a gazda kernelét használja.
+          - |-
+            Mert a hipervizor közvetlenül a hardveren fut.
+        correct: 1
+        why: |-
+          A konténer a gazda rendszermagját osztja meg, így csak a saját folyamatait indítja. Az 1-es típusú hipervizor a VM-ekre vonatkozik, és ott is teljes operációs rendszernek kell elindulnia.
+      - q: |-
+          Egy adattóban több millió képet és naplófájlt tárolnál olcsón. Melyik tároló való erre?
+        options:
+          - |-
+            Blokktároló.
+          - |-
+            Megosztott fájltároló.
+          - |-
+            Objektumtároló.
+          - |-
+            A virtuális gép memóriája.
+        correct: 2
+        why: |-
+          Az objektumtároló olcsó, rendkívül skálázható, és kulcs alapján ad elérést; ez az adattavak alapja. A blokktároló egy VM virtuális lemeze, nem tömeges tárolásra való.
+    related: [G2.2, G1.5]
+  - id: G1.3
+    question: |-
+      Ha bérlek valamit a felhőben, meddig az én dolgom, és honnantól a szolgáltatóé?
+    minutes: 9
+    pretest:
+      q: |-
+        Egy cég ügyfélfájlokat tesz egy felhős tárhelyre, és véletlenül nyilvánosra állítja. Az adatok kiszivárognak. Kinek a hibája?
+      a: |-
+        A cégé. A hozzáférés beállítása minden szolgáltatási modellben az ügyfél feladata, a szolgáltató a mögötte lévő infrastruktúráért felel.
+    plain: |-
+      Egy alkalmazás futtatásához sok minden kell egymásra rakva: fizikai gépek, virtualizáció, operációs rendszer, futtatókörnyezet, maga az alkalmazás, végül az adatok és a felhasználók. A három szolgáltatási modell abban különbözik, hogy ebből a toronyból alulról mennyit vállal át a szolgáltató.
+
+      **IaaS** (Infrastructure as a Service, infrastruktúra mint szolgáltatás): virtuális gépet, tárolót és hálózatot kapsz. Az operációs rendszertől felfelé minden a tiéd: te telepíted, te frissíted. Példa: AWS EC2, Azure Virtual Machines. Ez adja a legtöbb szabadságot és a legtöbb munkát.
+
+      **PaaS** (Platform as a Service, platform mint szolgáltatás): kész futtatókörnyezetet kapsz (runtime, middleware, adatbázis szolgáltatásként). A runtime a programnyelv futtató környezete, a middleware az alkalmazás és az operációs rendszer közötti köztes szoftver. Te csak az alkalmazásodat és az adataidat kezeled. Példa: Azure App Service, Google App Engine, Heroku, menedzselt adatbázisok.
+
+      **SaaS** (Software as a Service, szoftver mint szolgáltatás): kész alkalmazást használsz böngészőből. A saját adataidat, felhasználóidat és beállításaidat kezeled. Példa: Gmail, Microsoft 365, Salesforce.
+
+      Vannak finomabb fokozatok is: **FaaS/serverless** (eseményre futó függvények, AWS Lambda), **CaaS** (konténer mint szolgáltatás), **DBaaS** (adatbázis), **MLaaS** (gépi tanulás).
+
+      | Réteg | Helyszíni | IaaS | PaaS | SaaS |
+      |---|---|---|---|---|
+      | Adatok, felhasználók, hozzáférések | te | te | te | te |
+      | Alkalmazás | te | te | te | szolgáltató |
+      | Futtatókörnyezet, middleware | te | te | szolgáltató | szolgáltató |
+      | Operációs rendszer | te | te | szolgáltató | szolgáltató |
+      | Virtualizáció | te | szolgáltató | szolgáltató | szolgáltató |
+      | Fizikai szerverek, tárolók, hálózat | te | szolgáltató | szolgáltató | szolgáltató |
+
+      Ez a **megosztott felelősség** (shared responsibility). A rétegekkel együtt a kockázat is átkerül. IaaS-nél a szolgáltató az alapinfrastruktúra kockázatát viszi (hardver, virtualizáció). PaaS-nél az üzemeltetési kockázatot is (operációs rendszer, futtatókörnyezet, frissítések). SaaS-nél a teljes szoftveres kockázatot, magát az alkalmazást is.
+
+      Egy sor viszont soha nem vándorol át: **az adatokért, a felhasználókért és a hozzáférésekért mindig az ügyfél felel**. A gyenge jelszó vagy a nyilvánosra állított tároló a te hibád.
+
+      A szabály egyben: minél magasabb az absztrakció, annál kevesebb a teher, és annál kisebb a kontrollod.
+    example:
+      title: |-
+        Biztonsági rés az operációs rendszerben: ki foltozza be?
+      body: |-
+        Kritikus hiba derül ki a Linux egyik összetevőjében. Ugyanazt a webes nyilvántartót háromféleképpen futtathatnád.
+
+        - **IaaS** (saját telepítés egy EC2 gépen): a frissítés a te dolgod. Ha elfelejted, a gép sebezhető marad.
+        - **PaaS** (a kódod Azure App Service-ben): az operációs rendszert a szolgáltató frissíti. A te kódodban lévő hibákat, például egy rosszul ellenőrzött űrlapmezőt, neked kell javítani.
+        - **SaaS** (kész CRM, azaz ügyfélkapcsolat-kezelő rendszer, például Salesforce): az operációs rendszer és az alkalmazás javítása is a szolgáltatóé.
+
+        Mindhárom esetben a te feladatod marad, hogy a kilépett kolléga fiókját letiltsd, és hogy ne lásson mindenki minden ügyféladatot.
+    terms:
+      - { term: "IaaS", meaning: "Virtuális gép, tároló, hálózat bérlése; az operációs rendszertől felfelé az ügyfél kezel mindent." }
+      - { term: "PaaS", meaning: "Kész futtatókörnyezet bérlése; az ügyfél az alkalmazást és az adatokat kezeli." }
+      - { term: "SaaS", meaning: "Kész alkalmazás bérlése; az ügyfél használja, és adatait, felhasználóit kezeli." }
+      - { term: "Megosztott felelősség", meaning: "A rétegek és kockázatok felosztása szolgáltató és ügyfél között a modell szerint." }
+      - { term: "FaaS", meaning: "Function as a Service: eseményre futó függvények, szerverkezelés nélkül." }
+    say_it:
+      - |-
+        IaaS-nél virtuális gépet, tárolót és hálózatot kapunk, és az operációs rendszertől felfelé minden az ügyfél feladata.
+      - |-
+        PaaS-nél kész futtatókörnyezetet kapunk, és az ügyfél csak az alkalmazást és az adatokat kezeli.
+      - |-
+        SaaS-nél kész alkalmazást használunk, az ügyfél a saját adatait és felhasználóit kezeli.
+      - |-
+        A megosztott felelősségi modell szerint az adatokért, a felhasználókért és a hozzáférésekért mindhárom modellben az ügyfél felel.
+      - |-
+        Az absztrakció szintje és a kontroll fordítottan arányos: az IaaS a legrugalmasabb és a legnagyobb teherrel jár, a SaaS a legkevesebb kontrollt és a legkisebb terhet adja.
+    pitfalls:
+      - wrong: |-
+          SaaS-nél a biztonság teljesen a szolgáltató dolga.
+        right: |-
+          Az alkalmazást és az alatta lévő rétegeket ő viszi, a fiókok, jogosultságok és megosztások beállítása és az adatok az ügyfél felelőssége maradnak.
+      - wrong: |-
+          PaaS-nél az alkalmazás hibáit is a szolgáltató javítja.
+        right: |-
+          PaaS-nél az alkalmazás az ügyfélé. A szolgáltató a futtatókörnyezetig mindent kezel.
+    questions:
+      - level: 1
+        q: |-
+          Mondjon egy-egy példát IaaS, PaaS és SaaS szolgáltatásra, és indokolja a besorolást.
+        a: |-
+          IaaS: AWS EC2, mert virtuális gépet kapok, amelyen az operációs rendszert is én kezelem. PaaS: Google App Engine, mert csak a kódomat adom, a futtatókörnyezetet a szolgáltató tartja fenn. SaaS: Gmail, mert kész alkalmazást használok böngészőből.
+      - level: 2
+        q: |-
+          Mit nyer és mit veszít egy cég, ha IaaS-ről PaaS-re vált?
+        a: |-
+          Megszabadul az operációs rendszer és a futtatókörnyezet frissítésétől, gyorsabban halad a fejlesztés, és kisebb az üzemeltetési kockázat. Cserébe kevesebb a kontroll: a kínált verziókhoz és beállításokhoz kell igazodnia, és erősebben kötődhet a szolgáltatóhoz.
+      - level: 3
+        q: |-
+          Háromfős startup gépi tanulásos webalkalmazást indít, nincs üzemeltetőjük. Milyen modellt javasol, és mire figyelmeztetné őket?
+        a: |-
+          PaaS-t és menedzselt szolgáltatásokat (alkalmazásplatform, menedzselt adatbázis, ML-platform), mert az operációs rendszerrel és a skálázással nem akarnak foglalkozni. Levelezésre kész SaaS való. Figyelmeztetném őket, hogy a jogosultságok és az adatok védelme az ő felelősségük marad, és hogy a szolgáltatófüggőséget érdemes számon tartani.
+    quiz:
+      - q: |-
+          PaaS modellben melyik réteg az ügyfél feladata?
+        options:
+          - |-
+            Az operációs rendszer frissítése.
+          - |-
+            A virtualizációs réteg.
+          - |-
+            Az alkalmazás és az adatok.
+          - |-
+            A futtatókörnyezet karbantartása.
+        correct: 2
+        why: |-
+          PaaS-nél a szolgáltató a fizikai rétegtől a futtatókörnyezetig mindent kezel. Az operációs rendszer frissítése IaaS-nél lenne az ügyfélé.
+      - q: |-
+          Egy SaaS levelezőrendszerben a volt alkalmazott fiókja aktív maradt, és belépett vele. Ki felel ezért?
+        options:
+          - |-
+            Az ügyfél, mert a felhasználók és hozzáférések kezelése az ő dolga.
+          - |-
+            A szolgáltató, mert SaaS-nél minden réteg az övé.
+          - |-
+            A hálózati szolgáltató, mert a belépés rajta keresztül történt.
+        correct: 0
+        why: |-
+          A megosztott felelősségben az adatok, a felhasználók és a hozzáférések minden modellben az ügyfélé. A „SaaS-nél minden a szolgáltatóé” csak a szoftveres rétegekre igaz.
+    related: [G1.2, G2.7, E1.5]
+  - id: G1.4
+    question: |-
+      Kié a vas, és ki használhatja: mikor jó a nyilvános, a privát, a helyben tartott vagy a kevert megoldás?
+    minutes: 7
+    pretest:
+      q: |-
+        Egy kórház betegadatokkal dolgozik, de évente néhányszor nagy számítási kapacitás is kell neki egy kutatáshoz. Mindent a saját gépein tartson, vagy mindent vigyen nyilvános szolgáltatóhoz?
+      a: |-
+        Lehet a kettő között is: az érzékeny adatok maradnak saját kézben, a nagy, alkalmi számítás mehet nyilvános felhőbe, lehetőleg anonimizált adaton. Ez a hibrid megoldás.
+    plain: |-
+      A szolgáltatási modell azt mondta meg, mennyit csinál helyetted a szolgáltató. A **telepítési modell** más kérdésre felel: kinek a hardverén fut a rendszer, és ki osztozik rajta.
+
+      **Nyilvános felhő** (public cloud): a szolgáltató infrastruktúráját sok ügyfél használja közösen, interneten át, használat szerinti díjért (AWS, Azure, Google Cloud). Nem kell beruháznod, gyakorlatilag korlátlanul bővíthetsz, gyorsan indulsz, és kész menedzselt szolgáltatásokat kapsz. Cserébe kisebb a kontrollod. Kérdés, hogy az adat hol tárolódik (ez a GDPR miatt is számít). Kialakulhat **szolgáltatófüggőség** (vendor lock-in): a váltás drága, mert a rendszered a szolgáltató saját megoldásaira épült. A költség pedig nehezebben jósolható.
+
+      **Privát felhő** (private cloud): egyetlen szervezet kizárólagos használatára készül, a saját adatközpontjában vagy egy szolgáltatónál (OpenStack, VMware). Teljes a kontroll, könnyebb a megfelelés, testre szabható. Viszont drága megépíteni és üzemeltetni, a kapacitása véges, és saját szakember kell hozzá.
+
+      **Helyhez kötött** (on-premises): a hagyományos felállás. Saját hardver, saját telephely, felhős önkiszolgálás és rugalmasság nélkül. Minden költség és minden felelősség a tiéd. A privát felhőtől éppen ez a két hiány választja el: a privát felhőben a belső felhasználók maguk foglalnak erőforrást egy rugalmas, közös készletből.
+
+      **Hibrid felhő** (hybrid cloud): privát vagy helyben futó infrastruktúra és nyilvános felhő összekapcsolva úgy, hogy a munkaterhelés mozgatható köztük. Tipikus eset: az érzékeny adat otthon marad, a csúcsterhelést a nyilvános felhő veszi át. Ezt hívják **cloud burstingnek** (a terhelés „kicsordul” a felhőbe). Az ára a bonyolultabb integráció és üzemeltetés.
+
+      Még két változatot érdemes ismerni. A **közösségi felhőn** (community cloud) hasonló igényű szervezetek osztoznak. A **multicloud** azt jelenti, hogy több nyilvános szolgáltatót használsz egyszerre. A hibrid és a multicloud tehát mást jelöl: a hibrid a saját és a nyilvános összekötése, a multicloud több nyilvános szolgáltató.
+
+      A NIST maga négy telepítési modellt sorol fel: privát, közösségi, nyilvános és hibrid. A helyhez kötött üzemeltetés nincs köztük, az a viszonyítási alap, amelyhez a felhőt mérjük.
+    example:
+      title: |-
+        Cloud bursting egy jegyértékesítő cégnél
+      body: |-
+        A cég saját 10 szervere egyenként 200 kérést bír másodpercenként, együtt 2000-et. Ez az év nagy részében elég. Évente egyszer, egy fesztiválnyitáskor 3 napig 3500 kérés érkezik másodpercenként.
+
+        A hiány: 3500 − 2000 = 1500 kérés/s. Ehhez 1500 / 200 = 7,5, vagyis 8 további szerver kell.
+
+        - **Saját vas** (feltételezett ár 4000 euró/gép): 8 × 4000 = 32 000 euró beruházás, a gépek az év 362 napján feleslegesek.
+        - **Hibrid** (feltételezett ár 0,20 euró/óra/példány): 8 példány × 72 óra × 0,20 = 115,20 euró.
+
+        A vásárlói nyilvántartás a saját rendszerben marad, a felhőbe a webes kiszolgálás csúcsa megy ki. A valóságban ehhez még jön a hálózati összekötés, az adatforgalom és az integráció költsége, de a nagyságrendi különbség jól látszik.
+    terms:
+      - { term: "Nyilvános felhő", meaning: "Szolgáltató infrastruktúrája, amelyet sok ügyfél oszt meg, használatalapú díjért." }
+      - { term: "Privát felhő", meaning: "Egyetlen szervezet kizárólagos felhője, saját helyen vagy szolgáltatónál." }
+      - { term: "Helyhez kötött (on-premises)", meaning: "Saját hardveren, saját telephelyen futó rendszer felhős rugalmasság nélkül." }
+      - { term: "Hibrid felhő", meaning: "Saját vagy privát infrastruktúra és nyilvános felhő összekapcsolva." }
+      - { term: "Cloud bursting", meaning: "A saját kapacitást meghaladó csúcsterhelést a nyilvános felhő veszi át." }
+      - { term: "Vendor lock-in", meaning: "Szolgáltatófüggőség: a váltás annyira drága, hogy a gyakorlatban nehéz." }
+    say_it:
+      - |-
+        A nyilvános felhőben sok ügyfél osztozik a szolgáltató infrastruktúráján használatalapú díjért, a privát felhő egyetlen szervezet kizárólagos használatára szolgál, saját vagy szolgáltatói adatközpontban.
+      - |-
+        A helyhez kötött modell a hagyományos saját üzemeltetés, felhős önkiszolgálás és rugalmasság nélkül.
+      - |-
+        A hibrid felhő a privát vagy helyszíni infrastruktúrát köti össze a nyilvános felhővel, a munkaterhelések mozgathatók közöttük, például cloud burstinggel.
+      - |-
+        A nyilvános felhő fő kockázatai a kisebb kontroll, az adattárolás helye, a szolgáltatófüggőség és a nehezebben tervezhető költség.
+    pitfalls:
+      - wrong: |-
+          A privát felhő és az on-premises ugyanaz.
+        right: |-
+          A privát felhőben van önkiszolgálás és rugalmasság, és akár egy szolgáltatónál is futhat. Az on-premises a helyszínt jelöli, hagyományos, felhős tulajdonságok nélküli üzemeltetéssel.
+      - wrong: |-
+          A multicloud a hibrid felhő másik neve.
+        right: |-
+          A hibrid saját vagy privát környezetet köt össze nyilvános felhővel. A multicloud több nyilvános szolgáltató együttes használata.
+    questions:
+      - level: 1
+        q: |-
+          Milyen telepítési modelleket ismer?
+        a: |-
+          Nyilvános, privát és hibrid felhő; a tétel ezek mellett a helyhez kötött, hagyományos modellt is kéri. További változat a közösségi felhő és a multicloud.
+      - level: 2
+        q: |-
+          Vesse össze a nyilvános és a privát felhő előnyeit és hátrányait.
+        a: |-
+          A nyilvános felhőnél nincs beruházás, szinte korlátlan a bővíthetőség és gyors az indulás, viszont kisebb a kontroll, kérdés az adat helye, és lehet szolgáltatófüggőség. A privát felhő teljes kontrollt, testreszabást és könnyebb megfelelést ad, de drága, véges a kapacitása, és saját szakembert igényel.
+      - level: 3
+        q: |-
+          Egy bank az ügyféladatait nem akarja kiadni, de a havi zárásnál a saját kapacitása kevés. Mit javasol, és mi a buktatója?
+        a: |-
+          Hibrid megoldást: az érzékeny adatok és a törzsrendszer privát környezetben maradnak, a csúcsban elvégezhető, anonimizált vagy nem érzékeny számítás nyilvános felhőbe megy. A buktató az integráció: a két környezet hálózati összekötése, egységes jogosultságkezelése és felügyelete, az adatmozgatás díja és késleltetése. Ha a számításhoz az érzékeny adat kell, a bursting nem megy adatvédelmi intézkedések nélkül.
+    quiz:
+      - q: |-
+          Egy cég a törzsadatait saját szerveren tartja, az ünnepi csúcsforgalmat viszont nyilvános felhőbe irányítja. Mi ez?
+        options:
+          - |-
+            Multicloud.
+          - |-
+            Hibrid felhő cloud burstinggel.
+          - |-
+            Közösségi felhő.
+          - |-
+            Privát felhő.
+        correct: 1
+        why: |-
+          Saját infrastruktúra és nyilvános felhő van összekötve, és a csúcs kerül át: ez a cloud bursting. A multicloudhoz több nyilvános szolgáltató kellene.
+      - q: |-
+          Melyik jellemzi a helyhez kötött (on-premises) modellt?
+        options:
+          - |-
+            Sok ügyfél osztozik a hardveren.
+          - |-
+            Csak a tényleges futási időért kell fizetni.
+          - |-
+            Minden költség és felelősség a szervezeté, felhős rugalmasság nélkül.
+        correct: 2
+        why: |-
+          On-premises esetben a saját telephelyen, saját hardveren fut minden. A megosztott hardver a nyilvános felhőre, a futásidő szerinti díj a serverlessre jellemző.
+    related: [G2.1, G1.7]
+  - id: G1.5
+    question: |-
+      Ha tudom, hogy minden alkatrész elromolhat, hogyan lesz belőle mégis alig leálló és a terheléssel együtt növő rendszer?
+    minutes: 13
+    pretest:
+      q: |-
+        Két szerver egyenként az idő 99%-ában működik, egymástól függetlenül hibáznak. Mekkora az esélye, hogy legalább az egyik megy? És ha a rendszerhez mindkettő kell?
+      a: |-
+        Legalább az egyik: mindkettő egyszerre az idő 0,01 · 0,01 = 0,0001 részében áll, tehát 99,99%. Ha mindkettő kell: 0,99 · 0,99 = 0,9801, vagyis csak kb. 98%.
+    plain: |-
+      Három rokon fogalom van itt, érdemes szétválasztani őket.
+
+      A **megbízhatóság** (reliability) azt mondja meg, mekkora valószínűséggel működik a rendszer hiba nélkül egy adott ideig. Egyik mérőszáma az **MTBF** (mean time between failures, hibák közötti átlagos idő).
+
+      A **rendelkezésre állás** (availability) azt, hogy az idő hányad részében éred el a szolgáltatást. Gondolj egy ciklusra: a rendszer megy egy ideig, elromlik, megjavítják, és kezdődik elölről. Az átlagos működő szakasz az **MTTF** (mean time to failure), az átlagos helyreállítás az **MTTR** (mean time to repair). A rendelkezésre állás a működő idő aránya a teljes ciklusban:
+
+      \[ A = \frac{MTTF}{MTTF + MTTR} \approx \frac{MTBF}{MTBF + MTTR} \]
+
+      Szigorúan véve egy hibától a következő hibáig tart a teljes ciklus, tehát \( MTBF = MTTF + MTTR \), és a pontos képlet az első. A második az elterjedt közelítés: ha a javítás sokkal rövidebb a működő szakasznál, a kettő gyakorlatilag egyenlő. A képletből látszik, hogy kétféleképpen javíthatsz: eléred, hogy ritkábban romoljon el, vagy hogy gyorsabban álljon helyre.
+
+      **Soros kapcsolás:** a rendszerhez minden elem kell (terheléselosztó és szerver és adatbázis). Független hibáknál a rendelkezésre állások szorzódnak, tehát az eredő romlik:
+
+      \[ A = \prod_i A_i \]
+
+      Két 99,9%-os elem együtt kb. 99,8%.
+
+      **Párhuzamos (redundáns) kapcsolás:** elég, ha egy példány él. A rendszer csak akkor áll, ha mind egyszerre áll:
+
+      \[ A = 1 - \prod_i (1 - A_i) \]
+
+      Két 99%-os tartalék együtt 99,99%. A képlet feltétele, hogy a hibák függetlenek: két szerver ugyanabban a leálló adatközpontban nem az.
+
+      **Mivel építesz megbízhatót?**
+
+      - redundancia, hogy ne legyen **egyetlen hibapont**, és hibatűrés;
+      - **failover**, átállás tartalékra: **aktív–aktív** esetben mindkettő dolgozik, **aktív–passzív** esetben a tartalék vár;
+      - replikáció (folyamatos másolás) több zónába vagy régióba, hogy egy adatközpont, sőt egy régió kiesését is túléld;
+      - állapotfigyelés (health check) és a hibás példányok automatikus cseréje;
+      - automatizált, földrajzilag elosztott mentés.
+
+      **Katasztrófa-helyreállítás.** Négy fokozat; sorban egyre drágábbak, cserébe egyre gyorsabb a helyreállítás és kisebb az adatvesztés:
+
+      1. **mentés és visszaállítás**: baj esetén építed fel újra a mentésekből;
+      2. **pilot light** (őrláng): a másik régióban csak a kritikus mag fut, például az adatbázis-replika;
+      3. **warm standby**: kisebb méretű, de működő másolat fut;
+      4. **aktív–aktív több régióban**: az átállás azonnali.
+
+      **Skálázhatóság**: bírja-e a rendszer a növekedést több erőforrással. **Vertikálisan** (scale up) nagyobb gépet veszel: egyszerű, de van felső határa, és gyakran leállással jár. **Horizontálisan** (scale out) több példányt indítasz terheléselosztó mögött; ehhez az alkalmazásnak **állapotmentesnek** kell lennie, vagyis bármelyik példány ki tudja szolgálni a következő kérést. A **rugalmasság** (elasticity) ennek az automatikus változata: a kapacitás magától nő és csökken, például a processzorterhelés alapján.
+    example:
+      title: |-
+        Webáruház: mennyit ér a tartalék?
+      body: |-
+        Terheléselosztó 99,99%, egy webszerver 99%, adatbázis 99,9%. A hibák függetlenek, egy hónap 730 óra.
+
+        **1. Mindenből egy (soros):**
+        \( 0{,}9999 \cdot 0{,}99 \cdot 0{,}999 = 0{,}98891 \), azaz 98,89%. Havi kiesés: \( 0{,}01109 \cdot 730 \approx 8{,}1 \) óra.
+
+        **2. Két webszerver párhuzamosan:**
+        a webréteg \( 1 - 0{,}01^2 = 0{,}9999 \).
+        Együtt \( 0{,}9999 \cdot 0{,}9999 \cdot 0{,}999 = 0{,}99880 \), azaz 99,88%, havi kb. 53 perc.
+
+        **3. Az adatbázis is kettőzve:**
+        az adatréteg \( 1 - 0{,}001^2 = 0{,}999999 \).
+        Együtt \( 0{,}9999 \cdot 0{,}9999 \cdot 0{,}999999 = 0{,}99980 \), azaz 99,98%, havi kb. 9 perc.
+
+        Először mindig a leggyengébb láncszemet érdemes megkettőzni. A végén már a 99,99%-os rétegek, a terheléselosztó és a webszerverpár korlátoznak.
+    terms:
+      - { term: "Megbízhatóság (reliability)", meaning: "Annak valószínűsége, hogy a rendszer adott ideig hiba nélkül működik." }
+      - { term: "Rendelkezésre állás (availability)", meaning: "Az idő azon része, amelyben a szolgáltatás elérhető." }
+      - { term: "MTTF", meaning: "Az átlagos működési idő a meghibásodásig." }
+      - { term: "MTTR", meaning: "Az átlagos javítási, helyreállítási idő." }
+      - { term: "Failover", meaning: "Hiba esetén automatikus átállás a tartalék elemre." }
+      - { term: "Vertikális / horizontális skálázás", meaning: "Nagyobb gép, illetve több példány terheléselosztóval." }
+      - { term: "Rugalmasság (elasticity)", meaning: "A kapacitás automatikus igazodása a terheléshez, felfelé és lefelé." }
+    say_it:
+      - |-
+        A rendelkezésre állás \( A = MTTF/(MTTF+MTTR) \); az elterjedt \( MTBF/(MTBF+MTTR) \) alak közelítés, mert szigorúan \( MTBF = MTTF + MTTR \), de ha az MTTR jóval kisebb az MTTF-nél, az eltérés elhanyagolható.
+      - |-
+        Sorba kapcsolt komponenseknél a rendelkezésre állások szorzódnak, ezért az eredő romlik; párhuzamos, redundáns komponenseknél \( A = 1 - \prod (1 - A_i) \), ezért javul.
+      - |-
+        A megbízhatóság eszközei a redundancia, a failover, a zónák és régiók közötti replikáció, az állapotfigyelés és a mentés.
+      - |-
+        A katasztrófa-helyreállítási stratégiák növekvő költség és csökkenő RTO/RPO szerint: mentés és visszaállítás, pilot light, warm standby, aktív–aktív több régióban.
+      - |-
+        A vertikális skálázás nagyobb gépet, a horizontális több példányt jelent, a rugalmasság pedig a kapacitás automatikus igazítása a terheléshez.
+    pitfalls:
+      - wrong: |-
+          Ha két 99,9%-os komponenst kapcsolok össze, az eredő is 99,9% körüli.
+        right: |-
+          Számít, hogyan kapcsolod. Sorban 99,8%-ra romlik, párhuzamosan, független hibákkal 99,9999%-ra javul.
+      - wrong: |-
+          A skálázhatóság és a rugalmasság ugyanaz.
+        right: |-
+          A skálázhatóság az a képesség, hogy több erőforrással nagyobb terhet bír. A rugalmasság azt jelenti, hogy ez automatikusan, mindkét irányba megtörténik.
+      - wrong: |-
+          A megbízhatóság és a rendelkezésre állás ugyanaz a szám.
+        right: |-
+          Egy gyakran meghibásodó, de másodpercek alatt helyreálló rendszer rendelkezésre állása magas lehet, miközben a megbízhatósága gyenge.
+    questions:
+      - level: 1
+        q: |-
+          Írja fel a rendelkezésre állás képletét, és magyarázza meg a tagjait.
+        a: |-
+          A = MTTF/(MTTF+MTTR), ahol az MTTF az átlagos működési idő a meghibásodásig, az MTTR az átlagos helyreállítási idő. A gyakran használt MTBF/(MTBF+MTTR) alak közelítés, mert az MTBF szigorúan az MTTF és az MTTR összege.
+      - level: 2
+        q: |-
+          Vesse össze a vertikális és a horizontális skálázást.
+        a: |-
+          Vertikálisnál ugyanazt a gépet cserélem nagyobbra: az alkalmazást nem kell átalakítani, de van felső határ, gyakran leállással jár, és egy hibapont marad. Horizontálisnál több példány fut terheléselosztó mögött: jobban bővíthető és hibatűrőbb, de állapotmentes alkalmazást igényel.
+      - level: 3
+        q: |-
+          Egy szolgáltatás három sorba kapcsolt elemből áll, mindegyik 99,9%-os. A vezetés 99,9%-ot vár az egésztől. Mit mond nekik?
+        a: |-
+          Így nem teljesül: a szorzat kb. 99,7%, ami havi 730 órával számolva nagyjából 2,2 óra kiesés a megengedett 44 perc helyett. Redundanciát kell beépíteni, elsősorban a legrosszabb vagy legnehezebben javítható elemekhez, több zónában, hogy a hibák függetlenek legyenek. Emellett automatikus failoverrel csökkentem az MTTR-t.
+      - level: 3
+        q: |-
+          Miért nem ad két egyforma szerver egy szekrényben annyit, amennyit a párhuzamos képlet ígér?
+        a: |-
+          A képlet független hibákat feltételez. Egy szekrényben közös az áram, a hálózat és a hűtés, egy hiba mindkettőt leállíthatja. A közös ok miatt a valódi rendelkezésre állás rosszabb a számítottnál, ezért teszik a példányokat külön zónába.
+    quiz:
+      - q: |-
+          Két redundáns, független hibájú komponens egyenként 90%-ban működik. Mennyi az eredő rendelkezésre állás?
+        options:
+          - |-
+            81%
+          - |-
+            90%
+          - |-
+            99%
+          - |-
+            99,99%
+        correct: 2
+        why: |-
+          Párhuzamosan \(1 - 0{,}1 \cdot 0{,}1 = 0{,}99\). A 81% a soros kapcsolás eredménye (0,9 · 0,9), a 99,99% két 99%-os elemre jönne ki.
+      - q: |-
+          Automatikus failover bevezetésével a helyreállítás 1 óráról 1 percre rövidül, a hibák gyakorisága nem változik. Mi történik?
+        options:
+          - |-
+            Javul a rendelkezésre állás, mert kisebb az MTTR.
+          - |-
+            Javul az MTTF, mert ritkábban hibáznak az elemek.
+          - |-
+            Semmi, mert a hibák száma ugyanannyi.
+        correct: 0
+        why: |-
+          Az MTTR az A képletének nevezőjében szerepel, ezért ha csökken, az A értéke nő. Az MTTF nem változik, mert az elemek ugyanúgy romlanak.
+    related: [G1.6, G2.4, E4.10]
+  - id: G1.6
+    question: |-
+      Milyen számokat ígér a szolgáltató, mit mérünk valójában, és mi történik, ha nem tartja be?
+    minutes: 13
+    pretest:
+      q: |-
+        A szolgáltató 99,9% rendelkezésre állást ígér. Nagyjából mennyi időre állhat le egy hónapban úgy, hogy még tartja a szavát?
+      a: |-
+        A hónap 0,1%-ára. Egy 730 órás átlagos hónapban ez 0,73 óra, vagyis kb. 44 perc.
+    plain: |-
+      Az **SLA** (Service Level Agreement, szolgáltatásiszint-megállapodás) a szolgáltató és az ügyfél szerződése. Rögzíti a garantált minimális szintet (üzemidő-százalék), azt, hogyan mérik a kiesést, és a szankciót. Ha a szolgáltató nem teljesít, a havi díj egy részét jóváírja (**service credit**). Ez ösztönzi a szolgáltatót, de a te üzleti károdat ritkán fedezi. Jellemző **kizárások**: tervezett karbantartás, vis maior, az ügyfél saját hibája. A nagy szolgáltatók alapszolgáltatásainál a vállalás tipikusan 99,9–99,99%; egyetlen, egy zónában futó VM-re kevesebb, több zónás felállásra több.
+
+      Két rokon rövidítés:
+
+      - **SLO** (objective): a vállalt, jellemzően belső célérték;
+      - **SLI** (indicator): a ténylegesen mért mutató, például a sikeres kérések aránya.
+
+      A 100% és az SLO közötti rész a **hibakeret** (error budget): ennyi hibát „engedhetsz meg magadnak”, például kockázatosabb új verziók kiadására.
+
+      A százalékokat „kilencesekben” szokás mondani. Érdemes fejben tartani:
+
+      | Rendelkezésre állás | Kiesés évente | Kiesés havonta (730 óra) |
+      |---|---|---|
+      | 99% | 3,65 nap | 7,3 óra |
+      | 99,9% | 8,76 óra | 43,8 perc |
+      | 99,95% | 4,38 óra | 21,9 perc |
+      | 99,99% | 52,6 perc | 4,4 perc |
+      | 99,999% | 5,26 perc | 26 másodperc |
+
+      A számolás egyszerű: \( \text{kiesés} = (1 - A) \cdot T \), ahol \(T\) a vizsgált időszak. Minden újabb kilences tizedére vágja a megengedett kiesést.
+
+      Erl és szerzőtársai a felhős **mérőszámokat** öt csoportba sorolják:
+
+      - rendelkezésre állási: rendelkezésre állási arány, a kiesések hossza (leghosszabb, átlagos);
+      - megbízhatósági: MTBF, megbízhatósági arány (sikeres műveletek aránya);
+      - teljesítmény: hálózati, tárolási és szerverkapacitás, példányindítási idő, válaszidő, befejezési idő;
+      - skálázhatósági: tárolók, illetve szerverek horizontális és vertikális skálázhatósága;
+      - rezilienciai: **MTSO** (mean time to switchover, átlagos átkapcsolási idő a tartalékra) és **MTSR** (mean time to system recovery, átlagos rendszer-helyreállítási idő).
+
+      A hibák körül négy időt mérünk:
+
+      - **MTBF**: átlagos idő két hiba között, minél nagyobb, annál jobb;
+      - **MTTR**: átlagos helyreállítási idő, minél kisebb, annál jobb;
+      - **MTTF**: átlagos idő az első meghibásodásig, a nem javítható elemek mérőszáma (a rendelkezésre állás képletében a javítható rendszer átlagos működő szakaszát jelöli);
+      - **MTTD** (mean time to detect): átlagos észlelési idő.
+
+      Végül két cél katasztrófa esetére, amelyeket te tűzöl ki. Az **RTO** (Recovery Time Objective): legfeljebb mennyi ideig tarthat a leállástól a helyreállításig. Az **RPO** (Recovery Point Objective): legfeljebb mennyi adatot veszíthetsz el, időben mérve, vagyis milyen régi lehet a legutolsó visszaállítható állapot. Egy banknál az RTO percekben mérhető, ehhez jellemzően több régióban futó aktív replikáció kell. 5 perces RPO nagyon gyakori mentést vagy folyamatos replikációt jelent.
+
+      A felhős tervezés abból áll, hogy az MTBF/MTTR-t, az RTO/RPO célokat és a garantált SLA-t összehangolod.
+    example:
+      title: |-
+        Egy rossz hónap elszámolása
+      body: |-
+        Egy szolgáltatás SLA-ja havi 99,9%. Egy 30 napos hónapban (43 200 perc) kétszer állt le, 25 és 40 percre. A számok a gyakorláshoz kitalált adatok.
+
+        - Megengedett kiesés: \( 0{,}001 \cdot 43200 = 43{,}2 \) perc. Tényleges: 65 perc.
+        - Mért rendelkezésre állás: \( 1 - 65/43200 = 0{,}998495 \), azaz 99,85%. Az SLA sérült.
+        - MTTR: \( 65/2 = 32{,}5 \) perc.
+        - MTTF: \( (43200 - 65)/2 = 21567{,}5 \) perc, kb. 359,5 óra.
+        - MTBF = MTTF + MTTR = 21 600 perc = 360 óra.
+        - Ellenőrzés: \( 21567{,}5 / 21600 = 0{,}998495 \).
+
+        Ha a szerződés 10% jóváírást ad, és a havi díj 2000 euró, visszakapsz 200 eurót. Ha a kiesés percenként 100 euró bevételbe kerül, a kár 6500 euró. A jóváírás tehát töredék.
+
+        Ha egy hiba után 10 perces adatvesztés történt, és az RPO 5 perc volt, a célt nem teljesítetted, akármilyen gyorsan álltál is helyre.
+    terms:
+      - { term: "SLA", meaning: "Szerződés a garantált szolgáltatási szintről, a mérés módjáról és a szankciókról." }
+      - { term: "SLO / SLI", meaning: "A vállalt célérték, illetve a ténylegesen mért mutató." }
+      - { term: "Hibakeret (error budget)", meaning: "A 100% és az SLO különbsége: ennyi hiba fér bele." }
+      - { term: "Service credit", meaning: "A havi díj egy részének jóváírása, ha a szolgáltató nem teljesíti az SLA-t." }
+      - { term: "MTTD", meaning: "Átlagos idő a hiba észleléséig." }
+      - { term: "RTO", meaning: "A leállástól a helyreállításig megengedett legnagyobb idő." }
+      - { term: "RPO", meaning: "A legfeljebb elveszíthető adat, időben kifejezve." }
+    say_it:
+      - |-
+        Az SLA a szolgáltató és az ügyfél közötti szerződés, amely rögzíti a garantált minimális szolgáltatási szintet, a kiesés mérésének módját és a szankciókat, jellemzően jóváírás formájában, kizárásokkal.
+      - |-
+        Az SLI a mért mutató, az SLO a célérték, a 100% és az SLO különbsége a hibakeret.
+      - |-
+        A 99,9% évi 8,76 óra, havi kb. 43,8 perc kiesést enged; a 99,99% évi 52,6 percet, a 99,999% évi 5,26 percet.
+      - |-
+        Az MTBF a két hiba közötti, az MTTR a helyreállításhoz szükséges, az MTTF a meghibásodásig eltelt, az MTTD az észlelésig eltelt átlagos idő.
+      - |-
+        Az RTO a megengedett legnagyobb helyreállítási idő, az RPO a megengedett legnagyobb adatvesztés időben kifejezve.
+    pitfalls:
+      - wrong: |-
+          Az RPO azt mondja meg, milyen gyorsan kell helyreállni.
+        right: |-
+          Az RPO az adatvesztésre vonatkozik (mekkora időszak adata veszhet el), a helyreállás idejét az RTO korlátozza.
+      - wrong: |-
+          Az SLA garantálja, hogy a szolgáltatás nem áll le ennél többet, és a károm megtérül.
+        right: |-
+          Az SLA vállalás szankcióval: megszegéskor jellemzően a díj egy része jár vissza, a kizárt leállások pedig bele sem számítanak.
+    questions:
+      - level: 1
+        q: |-
+          Mi az SLA, és mit tartalmaz?
+        a: |-
+          A szolgáltató és az ügyfél közötti szerződés. Rögzíti a garantált minimális szintet, például az üzemidő-százalékot, a kiesés mérésének módját, a kizárásokat és a szankciókat, rendszerint a díj részleges jóváírását.
+      - level: 2
+        q: |-
+          Mi a különbség az RTO és az RPO között, és hogyan hat az architektúrára?
+        a: |-
+          Az RTO azt korlátozza, mennyi ideig állhat a szolgáltatás, az RPO azt, mennyi idő adata veszhet el. Rövid RTO-hoz előre futó tartalék és automatikus átállás kell, rövid RPO-hoz gyakori mentés vagy folyamatos replikáció.
+      - level: 3
+        q: |-
+          Egy csapat SLO-ja 99,9% sikeres kérés, a hónapban 2 millió kérés volt, ebből 1500 sikertelen. Mit tanácsol?
+        a: |-
+          A hibakeret 0,1%, azaz 2000 kérés, ebből 1500 elfogyott, maradt 500, a keret negyede. A cél még teljesül, de a hónap hátralévő részében óvatosan kell kiadni új verziót, és érdemes megnézni, mi okozta a hibákat.
+      - level: 3
+        q: |-
+          Hogyan javíthatja a rendelkezésre állást úgy, hogy a hibák gyakorisága nem változik?
+        a: |-
+          Az MTTR csökkentésével. Jobb monitorozással rövidül az észlelés (MTTD), automatikus failoverrel és a hibás példányok automatikus cseréjével a helyreállítás. Ugyanannyi hiba mellett így kevesebb az összes kiesés.
+    quiz:
+      - q: |-
+          Egy adatbázisról óránként készül mentés, más védelem nincs. Mi a legszigorúbb (legkisebb) RPO, amelyet ez alapján biztosan vállalhatsz?
+        options:
+          - |-
+            Néhány másodperc.
+          - |-
+            Kb. 1 óra.
+          - |-
+            Nulla, mert van mentés.
+        correct: 1
+        why: |-
+          Ha a hiba közvetlenül a következő mentés előtt történik, majdnem egy órányi adat vész el. A mentés léte nem jelent nulla adatvesztést, ahhoz szinkron replikáció kellene.
+      - q: |-
+          Mennyi éves kiesést enged a 99,99%-os rendelkezésre állás?
+        options:
+          - |-
+            Kb. 8,76 óra.
+          - |-
+            Kb. 5,26 perc.
+          - |-
+            Kb. 4,4 perc.
+          - |-
+            Kb. 52,6 perc.
+        correct: 3
+        why: |-
+          Az év 525 600 perc, ennek 0,01%-a 52,6 perc. A 8,76 óra a 99,9%-hoz, az 5,26 perc a 99,999%-hoz tartozik, a 4,4 perc pedig a 99,99% havi értéke.
+    related: [G1.5, G2.4, G2.5, G2.6]
+  - id: G1.7
+    question: |-
+      Miből áll össze a felhőszámla, és mikor olcsóbb bérelni, mikor elköteleződni vagy saját gépet venni?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy gép óránként 0,20 euró, ha bármikor lemondhatod. Ha egy évre elkötelezed magad, 40% kedvezményt kapsz, de minden órát fizetsz. Napi pár órás használatnál melyiket választod?
+      a: |-
+        A lemondhatót. Az elkötelezés csak akkor éri meg, ha a gépet az idő több mint 60%-ában használod, mert a kedvezményes ár a ki nem használt órákra is jár.
+    plain: |-
+      Saját rendszernél előre fizetsz: hardvert, épületet. Ez a **CapEx** (capital expenditure, beruházás). A felhőben utólag, használat szerint fizetsz (pay-as-you-go): ez **OpEx** (operating expenditure, működési költség).
+
+      Tisztességesen összehasonlítani csak a **teljes birtoklási költséggel** (TCO) lehet. Saját oldalon: hardver, licenc, áram, hűtés, hely, karbantartás, emberek. Felhő oldalon: szolgáltatási díjak, átállás, integráció, szakértelem.
+
+      A számla főbb tételei:
+
+      - **számítás**: példányóra vagy -másodperc; függ a gép típusától, méretétől, a régiótól és a futási időtől;
+      - **tárolás**: GB/hó, osztályonként (forró, hideg, archív), plusz az írási és olvasási kérések díja;
+      - **adatforgalom**: befelé általában ingyen, kifelé (**egress**: internetre vagy másik régióba) drága, a régión belüli zónák között olcsóbb. Ez a szolgáltatóváltást is nehezíti;
+      - API-hívások, menedzselt szolgáltatások, licencek, támogatás.
+
+      **Díjmodellek.**
+
+      - **On-demand** (igény szerinti): nincs elkötelezés, a legrugalmasabb és a legdrágább.
+      - **Foglalt példány** vagy megtakarítási csomag: 1–3 évre elkötelezed magad, kb. 30–70% kedvezményért. Állandó, kiszámítható terhelésre való, például adatbázisszerverre.
+      - **Spot** (megszakítható): a szolgáltató szabad kapacitása, akár kb. 90%-kal olcsóbban, de rövid figyelmeztetéssel elveheti. Olyan munkára jó, amely kibírja a megszakítást: kötegelt feldolgozás, ML-tanítás **ellenőrzőpontokkal** (időnként elmentett állapottal).
+      - **Serverless**: a futási időért és a hívásokért fizetsz.
+      - Ingyenes keret kisebb használatra.
+
+      **Megtérülési pont foglalásnál.** Legyen \(p\) az óradíj, \(d\) a kedvezmény, \(H\) az időszak órái, \(h\) a ténylegesen használt órák. On-demand: \(p \cdot h\). Foglalva: \(p(1-d) \cdot H\). A kettő egyenlő, ha
+
+      \[ h^* = (1-d) \cdot H \]
+
+      Vagyis 40% kedvezménynél az idő 60%-a a határ: e felett a foglalás olcsóbb.
+
+      **FinOps**: a felhőköltség folyamatos, közös menedzselése pénzügyi és műszaki emberekkel. Eszközei:
+
+      - **right-sizing**: a kihasználatlan gépet kisebbre cseréled;
+      - automatikus skálázás, a fejlesztői környezet leállítása munkaidőn kívül;
+      - életciklus-szabályok, amelyek a régi adatot olcsóbb tárolási osztályba teszik;
+      - menedzselt PaaS/SaaS, hogy kevesebb legyen az üzemeltetési munka;
+      - foglalás a kiszámítható alapterhelésre;
+      - erőforrás-**címkézés** és költséghelyek, hogy lásd, ki mennyit költ;
+      - költségvetési riasztás, elemzőeszköz (AWS Cost Explorer, Azure Cost Management).
+
+      **Költségelemzés** a döntéshez: a kezdeti és a folyamatos költségeket, valamint a szolgáltatóváltás árát veted össze, és megnézed, mikor térül meg az egyik megoldás a másikhoz képest. Kiszámíthatatlan terhelésnél általában a felhő olcsóbb, tartósan egyenletes, nagy terhelésnél a saját infrastruktúra is megérheti.
+    example:
+      title: |-
+        On-demand vagy foglalás, és mikor térül meg a saját vas
+      body: |-
+        Feltételezett árak: on-demand 0,20 euró/óra, foglalva 40% kedvezmény, azaz 0,12 euró minden órára. Egy hónap 730 óra.
+
+        - Foglalás havi díja: \( 0{,}12 \cdot 730 = 87{,}60 \) euró.
+        - Megtérülési pont: \( 87{,}60 / 0{,}20 = 438 \) óra, a hónap 60%-a.
+        - Éjjel-nappal futó adatbázis: on-demand \( 0{,}20 \cdot 730 = 146 \) euró, foglalva 87,60. Havi 58,40 euró a megtakarítás.
+        - Fejlesztői gép, napi 10 óra, 22 nap: on-demand \( 0{,}20 \cdot 220 = 44 \) euró. Ide nem való foglalás.
+        - 100 órányi tanítás: on-demand 20 euró; spot 0,06 euróért, a megszakítások miatt 20% ráfutással \( 120 \cdot 0{,}06 = 7{,}20 \) euró.
+
+        **Saját vas vagy felhő:** a gép 12 000 euró és havi 200 euró üzemeltetés, ugyanez felhőben havi 700 euró. A különbség havi 500 euró, a beruházás \( 12000/500 = 24 \) hónap alatt térül meg. Ha a gépre 4 évig egyenletesen szükség van, a saját olcsóbb; ha egy év múlva leáll a projekt, a felhő.
+    terms:
+      - { term: "CapEx / OpEx", meaning: "Előzetes beruházás, illetve folyamatos működési költség." }
+      - { term: "TCO", meaning: "Teljes birtoklási költség: minden kiadás együtt, a rendszer teljes élettartamára." }
+      - { term: "Egress-díj", meaning: "A felhőből kifelé, internetre vagy másik régióba menő adatforgalom díja." }
+      - { term: "Foglalt példány", meaning: "1–3 éves elkötelezés kedvezményes díjért." }
+      - { term: "Spot példány", meaning: "Olcsó szabad kapacitás, amelyet a szolgáltató rövid figyelmeztetéssel visszavehet." }
+      - { term: "FinOps", meaning: "A felhőköltségek folyamatos, közös pénzügyi és műszaki menedzselése." }
+      - { term: "Right-sizing", meaning: "Az erőforrás méretének igazítása a tényleges terheléshez." }
+    say_it:
+      - |-
+        A saját infrastruktúra beruházási (CapEx), a felhő jellemzően működési költség (OpEx), az összehasonlításhoz a teljes birtoklási költséget kell nézni.
+      - |-
+        A fő költségelemek a számítás, a tárolás, az adatforgalom, a kérések, a menedzselt szolgáltatások, a licencek és a támogatás; gyakran rejtett, jelentős tétel a kimenő adatforgalom.
+      - |-
+        Az on-demand elkötelezés nélküli és a legdrágább, a foglalt példány 1–3 évre kedvezményt ad állandó terhelésre, a spot nagyon olcsó, de megszakítható, a serverless a futásidő szerint számláz.
+      - |-
+        A költségoptimalizálás eszközei a right-sizing, az automatikus skálázás és leállítás, a tárolási életciklus-szabályok, a foglalás, a címkézés és a költségvetési riasztások.
+    pitfalls:
+      - wrong: |-
+          A felhő mindig olcsóbb, mint a saját szerver.
+        right: |-
+          Ingadozó, kiszámíthatatlan terhelésnél általában az. Tartósan egyenletes, nagy terhelésnél a saját infrastruktúra is megérheti; ezt TCO- és megtérülési elemzés dönti el.
+      - wrong: |-
+          A foglalt példány mindig olcsóbb az on-demandnál.
+        right: |-
+          Csak akkor, ha a kihasználtság nagyobb, mint az 1 − kedvezmény. A foglalást a ki nem használt órákra is fizeted.
+    questions:
+      - level: 1
+        q: |-
+          Milyen díjmodelleket ismer, és melyik mire való?
+        a: |-
+          On-demand: rugalmas, elkötelezés nélküli, rövid vagy kiszámíthatatlan munkára. Foglalt példány vagy megtakarítási csomag: állandó terhelésre, 1–3 évre, kedvezménnyel. Spot: megszakítható munkára, nagyon olcsón. Serverless: ritka, eseményvezérelt feladatokra. Ezeken felül van ingyenes keret.
+      - level: 2
+        q: |-
+          Miért kapcsolódik össze az egress-díj és a szolgáltatófüggőség?
+        a: |-
+          Az adat bevitele általában ingyenes, a kivitele drága. Minél több adat gyűlik össze egy szolgáltatónál, annál költségesebb elvinni, és annál erősebb a kötődés, a saját API-kra épülő megoldások átírásán felül.
+      - level: 3
+        q: |-
+          Egy adattudományi csapat felhőszámlája megduplázódott. Hogyan vizsgálja ki és csökkenti?
+        a: |-
+          Először címkék és költségelemző eszköz alapján megnézem, melyik tétel és melyik projekt nőtt. Keresem a bekapcsolva felejtett GPU-s gépeket, a túlméretezett példányokat, az árván maradt lemezeket és az egress-forgalmat. Utána right-sizing, automatikus leállítás, a tanításokra spot ellenőrzőpontokkal, a régi adatokra archív tár, az állandó alapterhelésre foglalás, végül költségvetési riasztás.
+      - level: 3
+        q: |-
+          Egy foglalás 30% kedvezményt ad. Egy szerver várhatóan az idő felében fut. Lefoglalja?
+        a: |-
+          Nem. A megtérülési határ az idő 70%-a. Ha a teljes időszak on-demand díja 1 egység, akkor a foglalás 0,7 egységbe kerül, a csak az idő felében futó on-demand gép viszont 0,5 egységbe.
+    quiz:
+      - q: |-
+          Melyik feladatra való leginkább spot példány?
+        options:
+          - |-
+            Éles banki adatbázis-szerver.
+          - |-
+            Éjszakai kötegelt feldolgozás, amely folytatható a legutóbbi mentéstől.
+          - |-
+            Folyamatosan elérhető, egyetlen példányos webáruház.
+        correct: 1
+        why: |-
+          A spot gépet bármikor elvehetik, ezért csak megszakítást tűrő munkára való. Az adatbázis és az egypéldányos webáruház leállna; az állandó terhelésre foglalás illik.
+      - q: |-
+          50% kedvezményű foglalásnál mekkora kihasználtság felett olcsóbb a foglalás az on-demandnál?
+        options:
+          - |-
+            Az idő 50%-a felett.
+          - |-
+            Bármekkora kihasználtságnál.
+          - |-
+            Csak 100%-os kihasználtságnál.
+          - |-
+            Az idő 75%-a felett.
+        correct: 0
+        why: |-
+          A határ \(h^* = (1-d) \cdot H = 0{,}5 H\). A foglalást minden órára fizeted, ezért kis kihasználtságnál drágább, de nem kell hozzá teljes kihasználtság.
+    related: [G2.3, G1.4, G1.1]

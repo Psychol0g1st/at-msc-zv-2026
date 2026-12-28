@@ -1,0 +1,622 @@
+sort:
+  - id: gdpr-jogalap-valaszto
+    title: A kezelés jogalapja
+    subs: [G5.4]
+    question: A GDPR 6. cikkének melyik jogalapjára épül ez az adatkezelés?
+    options: [Hozzájárulás, Szerződés teljesítése, Jogi kötelezettség, Létfontosságú érdek, Közérdekű feladat, Jogos érdek]
+    items:
+      - text: |-
+          Egy kanapét árusító webáruház átadja a saját sofőrjének Péter címét és telefonszámát, hogy a megrendelt bútort házhoz vihessék.
+        answer: Szerződés teljesítése
+        why: |-
+          Péter a kiszállítást rendelte meg, cím nélkül ez nem teljesíthető. Jogos érdek akkor jönne szóba, ha a bolt a saját, a rendelésen túlmutató célját követné.
+      - text: |-
+          Egy irodaház tulajdonosa kamerát tesz a bejárathoz, mert egy év alatt három kerékpárt vittek el onnan. Erre semmilyen előírás nem kötelezi.
+        answer: Jogos érdek
+        why: |-
+          A tulajdonos a saját vagyonát védi, ami mérlegelést igényel a belépők érdekeivel szemben. Jogi kötelezettség nincs, hiszen semmi nem írja elő a kamerát.
+      - text: |-
+          Egy magánszálloda recepciósa beküldi a vendégek okmányadatait egy központi nyilvántartásba, különben a szálloda hatósági bírságot kapna.
+        answer: Jogi kötelezettség
+        why: |-
+          Jogszabály kötelezi a céget a továbbításra, nem a vendéggel kötött megállapodás. A szálloda nem lát el közfeladatot, csak egy rá rótt előírást teljesít.
+      - text: |-
+          A hegyimentők megkapják a kemping vezetőjétől az estig vissza nem tért, cukorbeteg vendég telefonszámát és túraútvonalát, mert sürgősen inzulinra van szüksége.
+        answer: Létfontosságú érdek
+        why: |-
+          Egy konkrét ember élete vagy testi épsége van veszélyben. A kemping nem közfeladatot lát el, és a foglaláshoz sem volt erre szükség.
+      - text: |-
+          A jegyző egy kerítésvitában birtokvédelmi döntést készít elő, ezért rögzíti a két szomszéd nevét, címét és nyilatkozatát.
+        answer: Közérdekű feladat
+        why: |-
+          A jegyző hatósági jogkört gyakorol, az adat ehhez kell. Jogi kötelezettségről inkább akkor beszélünk, ha egy jogszabály valakit meghatározott adatszolgáltatásra vagy megőrzésre kötelez.
+      - text: |-
+          Nóra a cipőrendelés közben külön, alapból üres négyzetet jelöl be, hogy a bolt eltárolhassa a születésnapját, és akkor kupont küldjön.
+        answer: Hozzájárulás
+        why: |-
+          Szabadon választhatta, a vásárlás enélkül is megtörténne. Ezért a születésnap nem a megrendelés teljesítéséhez kell.
+      - text: |-
+          Anna lakásbiztosítási ajánlatot kér a weben, és a társaság még az aláírás előtt bekéri a lakás címét és alapterületét a díj kiszámításához.
+        answer: Szerződés teljesítése
+        why: |-
+          Ez a jogalap az érintett kérésére, a megkötés előtt tett lépéseket is lefedi. Hozzájárulás helyett ez alkalmazandó, mert a díj enélkül nem számolható ki.
+      - text: |-
+          Egy webáruház naplózza a sikertelen belépéseket és az IP-címet, majd kitiltja azt, aki percenként száz jelszót próbál ki.
+        answer: Jogos érdek
+        why: |-
+          Az informatikai biztonság a cég, és részben a vevők érdeke. A vásárlás teljesítéséhez ez nem közvetlenül szükséges, és a támadóval nincs is megállapodás.
+      - text: |-
+          Egy munkáltató havonta megküldi az adóhivatalnak a dolgozói adóazonosító jelét, bérét és a levont járulékokat.
+        answer: Jogi kötelezettség
+        why: |-
+          Az adatszolgáltatást törvény rója a munkáltatóra, akkor is, ha a munkaszerződés nem említi. Ezért nem a szerződés az alapja.
+      - text: |-
+          Egy fitneszalkalmazás megkérdezi Balázst, átadhatja-e az edzéseit név szerint egy cipőgyártónak. Ha nemet mond, ugyanúgy használhatja tovább.
+        answer: Hozzájárulás
+        why: |-
+          Balázs valódi, hátrány nélküli választást kap. A cég érdekére hivatkozás helyett itt az ő igenje dönt, amelyet vissza is vonhat.
+      - text: |-
+          Egy étteremben egy vendég allergiás rohamot kap, és elájul. A pincér a foglalásból kikeresi a nevét és a hozzátartozója számát a mentősöknek.
+        answer: Létfontosságú érdek
+        why: |-
+          Az adat az élet védelméhez kell, és a vendég nem tud nyilatkozni. A foglalást nem erre gyűjtötték, a teljesítése ezt nem indokolná.
+      - text: |-
+          Egy videótár havonta automatikusan leemeli az előfizetési díjat arról a kártyáról, amelyet Zsófi a regisztrációkor megadott.
+        answer: Szerződés teljesítése
+        why: |-
+          A díj beszedése az előfizetés része, Zsófi ezt vállalta. Törvény nem írja elő, és külön igent sem kell hozzá kérni.
+      - text: |-
+          Egy építésügyi hatóság határozatot hoz egy életveszélyes ház bontásáról, és ehhez hatósági jogkörében kezeli a tulajdonos adatait.
+        answer: Közérdekű feladat
+        why: |-
+          Hatósági jogkör gyakorlásához kell az adat. A tulajdonosnak nincs szerződése a hivatallal, és beleegyezése sem feltétel.
+      - text: |-
+          Egy csomagküldő cég programja kiszűri, ha egy héten belül ugyanarra a címre tizenöt, átvételkor visszautasított utánvétes csomagot rendeltek.
+        answer: Jogos érdek
+        why: |-
+          A csalás megelőzése a cég valós érdeke, amelyet mérlegelni kell a megrendelők érdekeivel. Egy-egy csomag kézbesítéséhez ez az elemzés nem szükséges.
+
+  - id: gdpr-szerepek-hatarai
+    title: Ki micsoda az adat körül?
+    subs: [G5.3, G5.2]
+    question: Milyen szerepben van a kérdezett szereplő a leírt adatkezelés szempontjából?
+    options: [Adatkezelő, Közös adatkezelő, Adatfeldolgozó, Harmadik fél]
+    items:
+      - text: |-
+          Egy kórház felhőtárhelyen tartja a leleteket. A szolgáltató maga választja meg a szervereket, de a leleteket saját célra nem használja. Mi a szolgáltató?
+        answer: Adatfeldolgozó
+        why: |-
+          A szerverek megválasztása nem lényeges eszköz, a célról a kórház dönt. A szolgáltató a kórház nevében jár el.
+      - text: |-
+          Egy hírlevélküldő cég a megrendelője címlistájából titokban saját reklámadatbázist épít. Mi a küldőcég ennél az adatbázisnál?
+        answer: Adatkezelő
+        why: |-
+          Aki saját célt határoz meg, arra a műveletre maga felel döntéshozóként. Megbízott csak addig volt, amíg az utasítás keretein belül dolgozott.
+      - text: |-
+          Egy edzőterem tévedésből idegennek küldi el Dóra edzéstervét. A címzettnek semmi dolga a teremmel. Mi ő a terem adatkezelése szempontjából?
+        answer: Harmadik fél
+        why: |-
+          Nem dönt a célról, és a terem sem bízta meg. Attól, hogy megkapta az adatot, nem dolgozik a terem nevében.
+      - text: |-
+          Egy cég rajongói oldalt működtet egy közösségi hálón, és ő szabja meg, milyen látogatói statisztikát kér; az adatot a platform gyűjti, saját célra is. Mi a cég?
+        answer: Közös adatkezelő
+        why: |-
+          A cég a platformmal együtt alakítja a célt és az eszközöket (Wirtschaftsakademie-ügy). Nem pusztán megbízó, mert a platform saját célra is használja az adatot.
+      - text: |-
+          Egy étterem könyvelőirodát bíz meg: az iroda a saját bérprogramjával, az étterem utasításai szerint számolja ki a fizetéseket. Mi az iroda?
+        answer: Adatfeldolgozó
+        why: |-
+          A saját program nem teszi döntéshozóvá, mert a célt és a lényeges kérdéseket az étterem határozza meg.
+      - text: |-
+          Egy webáruház bérelt számlázóprogramot használ, és ő dönti el, mely vevőadatokat rögzíti, meddig őrzi, és ki láthatja. Mi a webáruház?
+        answer: Adatkezelő
+        why: |-
+          A cél és a lényeges eszközök nála dőlnek el. A program szállítója nem vesz részt a döntésben, ezért nincs szó közös döntésről.
+      - text: |-
+          Réka volt férje felhívja az edzőtermet, és Réka belépési időpontjait kéri. A terem nem ad neki semmit. Mi a férfi a terem adatkezelése szempontjából?
+        answer: Harmadik fél
+        why: |-
+          Nem érintett, nem dönt a terem kezeléséről, és nem dolgozik a terem megbízásából. Az, hogy érdeklődik, semmilyen szerepet nem ad neki a kezelésben.
+      - text: |-
+          Két egyetem egy hallgatói kutatásban a kérdőívet, a minta összeállítását és az elemzés célját közös döntéssel alakítja ki. Mi az egyik egyetem?
+        answer: Közös adatkezelő
+        why: |-
+          Mindkettő részt vesz a cél és az eszközök meghatározásában. Feldolgozó az lenne, amelyik csak a másik utasítását hajtja végre.
+      - text: |-
+          Egy bank megbízásából egy telefonos ügyfélszolgálat a kapott forgatókönyv szerint hívja az adósokat, és a híváslistát másra nem használhatja. Mi az ügyfélszolgálat?
+        answer: Adatfeldolgozó
+        why: |-
+          A bank nevében, kötött utasítás szerint dolgozik, saját célja nincs. Az, hogy ő beszél az érintettekkel, nem teszi döntéshozóvá.
+      - text: |-
+          Egy biztosító levélben kéri a teremtől a balesetet szenvedett tag adatait. Megállapodás nincs köztük, és még semmit sem kapott. Mi a biztosító a terem kezelése szempontjából?
+        answer: Harmadik fél
+        why: |-
+          Kívülálló, aki adatot szeretne kapni. A terem adatkezeléséről nem dönt, és a terem nevében sem jár el. Ha megkapná, a saját kezeléséért már ő felelne.
+      - text: |-
+          Egy szállodalánc és egy utazási iroda közös hűségprogramot indít, és együtt döntik el, milyen vendégadatot gyűjtenek és mire használják. Mi az iroda?
+        answer: Közös adatkezelő
+        why: |-
+          A célt és az eszközöket ketten határozzák meg. Ezért megállapodásban kell rendezniük a feladatokat, és a vendég bármelyikükhöz fordulhat.
+      - text: |-
+          Egy biztosító a kórháztól jogszerűen megkapott iratokat saját szabályai szerint bírálja el, és maga dönti el, meddig őrzi az aktát. Mi a biztosító ennél az elbírálásnál?
+        answer: Adatkezelő
+        why: |-
+          Az elbírálás célját és módját ő határozza meg. A kórház megbízásából nem dolgozik, és a kórházzal sem közösen dönt erről.
+
+  - id: gdpr-incidens-ertesites
+    title: Incidens után kit kell értesíteni?
+    subs: [G5.6]
+    question: Minden incidenst nyilván kell tartani. Kit kell ezen felül értesíteni ebben az esetben?
+    options: [Hatóság és érintettek, Csak a hatóság, Csak belső nyilvántartás]
+    items:
+      - text: |-
+          Ellopnak egy titkosítatlan laptopot egy klinika autójából, rajta 800 beteg neve, TAJ-száma és diagnózisa.
+        answer: Hatóság és érintettek
+        why: |-
+          Egészségügyi adat és azonosító került illetéktelen kézbe, védelem nélkül, ez magas kockázat. A hatóság értesítése ezért önmagában kevés.
+      - text: |-
+          Egy futár elveszíti azt a borítékot, amelyben 150 klubtag nevét és e-mail-címét tartalmazó nyomtatott lista volt. Az értékelés szerint adathalász levelekre lehet számítani, súlyosabb kárra nem.
+        answer: Csak a hatóság
+        why: |-
+          A megtaláló visszaélhet az elérhetőségekkel, tehát kockázat van. Érzékeny vagy pénzügyi adat nélkül viszont ez nem magas, ezért a tagokat nem kötelező tájékoztatni.
+      - text: |-
+          Rossz címre küldött boríték egy tag orvosi igazolásával néhány nap múlva bontatlanul visszaérkezik a feladóhoz.
+        answer: Csak belső nyilvántartás
+        why: |-
+          Senki nem láthatta a tartalmat, így valószínűleg nincs kockázat. Az adat érzékenysége önmagában nem teszi bejelentendővé az esetet.
+      - text: |-
+          Ellopnak egy erősen titkosított laptopot; a kulcs biztonságban van, de a tagok befizetéseit és bérletérvényességét csak ezen tartották nyilván, mentés nincs. Az értékelés szerint ez vitákat és kényelmetlenséget okozhat, komoly kárt nem.
+        answer: Csak a hatóság
+        why: |-
+          A tolvaj nem olvashatja az adatot, de az elveszett, és a tagok hátrányba kerülhetnek. Ez rendelkezésre állási incidens: van kockázat, de nem magas.
+      - text: |-
+          Egy webáruházból ismeretlenek lemásolják 5000 vevő bankkártyaszámát, a lejárati dátumot és a biztonsági kódot.
+        answer: Hatóság és érintettek
+        why: |-
+          Közvetlen pénzügyi kár fenyeget, a vevőknek azonnal le kell tiltaniuk a kártyát. Ezért nem elég a hatóságnak szólni.
+      - text: |-
+          Egy hibás parancs törli a hírlevél címlistáját, de az egy órával korábbi mentésből hiánytalanul helyreállítják, küldés sem maradt el.
+        answer: Csak belső nyilvántartás
+        why: |-
+          Az adat rövid ideig hiányzott, hátrány senkit nem ért, és illetéktelen nem látta. Valószínűleg nincs kockázat.
+      - text: |-
+          Titkosított pendrive-ot lopnak el ügyfelek hiteladataival és jövedelmével. A jelszó a pendrive-ra ragasztott cetlin olvasható.
+        answer: Hatóság és érintettek
+        why: |-
+          A titkosítás csak akkor mentesít, ha az adat az illetéktelennek értelmezhetetlen. A cetli ezt megszünteti, a pénzügyi adatok miatt pedig a kockázat magas.
+      - text: |-
+          Zsarolóvírus három napra megbénítja egy fodrászlánc foglalási rendszerét. Mentésből minden visszaáll, adatlopás nyoma nincs, de sok vendég elesett az időpontjától. Az értékelés szerint ez kisebb hátrány.
+        answer: Csak a hatóság
+        why: |-
+          A kiesés tényleges hátrányt okozott, ezért kockázat nélkülinek nem mondható. Kiszivárgás és súlyos következmény nélkül viszont nem magas.
+      - text: |-
+          Egy HR-es a szabadságlistát kolléganője helyett a titoktartásra kötelezett pénzügyesnek küldi, aki azonnal törli, és ezt visszaigazolja.
+        answer: Csak belső nyilvántartás
+        why: |-
+          Megbízható belső címzett, ártalmatlan adat, igazolt törlés: valószínűleg nincs kockázat. A dokumentálás akkor is kötelező.
+      - text: |-
+          Egy napközis tábor bárki számára elérhető linken hagyja 60 gyerek nevét, lakcímét és azt, mikor vannak otthon egyedül. Ismeretlenek letöltötték.
+        answer: Hatóság és érintettek
+        why: |-
+          Gyerekekről van szó, és az adat közvetlen veszélyt teremthet. A magas kockázat miatt a szülőket is késedelem nélkül tájékoztatni kell.
+      - text: |-
+          Egy hibás importálás miatt 60 tag névvel, lakcímmel és összeggel ellátott díjbekérőjét egy-egy másik tag kapja meg. Az értékelés szerint visszaélés előfordulhat, de súlyos következmény nem várható.
+        answer: Csak a hatóság
+        why: |-
+          Illetéktelenek, más tagok látták ezeket az adatokat, ez kockázat. Az érintett kör és az adattartalom szűk, ezért magas kockázatról nem beszélhetünk.
+      - text: |-
+          Ellopnak egy céges telefont ügyféladatokkal. Erősen titkosított, a kód nem került ki, távolról törölték, és az adatok a szerveren megvannak.
+        answer: Csak belső nyilvántartás
+        why: |-
+          A tolvaj semmit nem olvashat, és semmi nem veszett el. Az esemény így valószínűleg nem jár kockázattal.
+
+  - id: gdpr-alapelv-serulese
+    title: Melyik alapelv sérül?
+    subs: [G5.4]
+    question: Elsősorban melyik GDPR-alapelv sérül ebben a helyzetben?
+    options: [Célhoz kötöttség, Adattakarékosság, Pontosság, Korlátozott tárolhatóság, Integritás és bizalmasság, Átláthatóság]
+    items:
+      - text: |-
+          Egy bolt lopás ellen szerelt fel kamerát, a dolgozók tudnak róla. A vezető most a felvételekből méri, ki mennyit kávézik.
+        answer: Célhoz kötöttség
+        why: |-
+          Vagyonvédelemre gyűjtött felvételt használnak teljesítménymérésre. A kamerákról tudnak, tehát nem a titokban tartás a fő baj.
+      - text: |-
+          Egy ételrendelő alkalmazás csak akkor engedi leadni a rendelést, ha a vevő megadja az édesanyja leánykori nevét és a születési helyét.
+        answer: Adattakarékosság
+        why: |-
+          Ezek az adatok a kiszállításhoz nem kellenek. A baj már a gyűjtés pillanatában fennáll, nem a későbbi felhasználásnál vagy a megőrzés idejénél.
+      - text: |-
+          Tamás hónapokkal ezelőtt rendezte a tartozását, a szolgáltató nyilvántartásában mégis adósként szerepel.
+        answer: Pontosság
+        why: |-
+          Az adat már nem igaz, és nem javították. Az adós státusz tárolása lehet jogszerű, de csak naprakészen.
+      - text: |-
+          Egy rendelőben a takarítótól a főorvosig mindenki ugyanazzal a jelszóval léphet be a betegek nyilvántartásába.
+        answer: Integritás és bizalmasság
+        why: |-
+          Hiányzik a hozzáférés szabályozása, és nem követhető, ki mit nézett meg. Ez biztonsági intézkedés hiánya, akkor is, ha még nem történt visszaélés.
+      - text: |-
+          Egy cég a három éve lezárt felvételi eljárás elutasított pályázóinak önéletrajzait még őrzi, hátha valamikor jók lesznek.
+        answer: Korlátozott tárolhatóság
+        why: |-
+          Gyűjtéskor az adat szükséges volt, de a cél azóta megszűnt. Más célra még nem használták, a gond a megőrzés ideje.
+      - text: |-
+          Egy társasház jogszerű okból, csak a bejáratot kamerázza, a felvételt három nap után törli, de sehol nincs róla tábla vagy leírás.
+        answer: Átláthatóság
+        why: |-
+          A cél, a terjedelem és az idő rendben van. Az érintettek viszont nem tudják, hogy megfigyelik őket, ki és miért.
+      - text: |-
+          Egy edzőterem a foglalási emlékeztetőkre kért telefonszámokra a tulajdonos önkormányzati választási kampányának üzeneteit küldi.
+        answer: Célhoz kötöttség
+        why: |-
+          Az emlékeztetésre megadott szám egy ettől teljesen idegen célt szolgál. A szám maga szükséges és helyes adat, a felhasználása a baj.
+      - text: |-
+          Egy edzésidőzítő alkalmazás folyamatosan rögzíti a használója helyzetét, noha ez a stopperhez nem kell. A tájékoztató ezt nyíltan leírja.
+        answer: Adattakarékosság
+        why: |-
+          Attól, hogy őszintén leírják, a helyadat még nem szükséges a funkcióhoz. Az átláthatóság tehát teljesül, a mennyiség a gond.
+      - text: |-
+          Júlia bejelentette a bankjának, hogy elköltözött, de az átvezetés elmaradt, és a rendszerben most is a régi lakcíme áll.
+        answer: Pontosság
+        why: |-
+          A bank nem tartja naprakészen az adatot. A régi címet nem túl sokáig őrzött archívumként, hanem érvényes adatként kezelik.
+      - text: |-
+          Egy terem a kilépett tagok edzésnaplóit nyolc éve névvel együtt tartja. Senki nem használja őket, egyszerűen nem törölte senki.
+        answer: Korlátozott tárolhatóság
+        why: |-
+          Az adat akkor kellett, amíg a tagság tartott. Nincs sem új cél, sem túlzott gyűjtés, csak a törlés maradt el.
+      - text: |-
+          A váróteremben zár nélküli polcon állnak a kitöltött egészségügyi kérdőívek, a várakozók bármelyike belelapozhat.
+        answer: Integritás és bizalmasság
+        why: |-
+          Illetéktelenek férhetnek hozzá az adathoz. A kérdőív gyűjtése és őrzése lehet indokolt, a védelme hiányzik.
+      - text: |-
+          Egy alkalmazás jogszerűen ad át adatot partnereknek, de ez negyven oldal sűrű jogi szövegben, érthetetlenül megfogalmazva rejtőzik.
+        answer: Átláthatóság
+        why: |-
+          Az érthető tájékoztatás követelmény: hogy a szöveg valahol megvan, nem elég. A továbbításnak van alapja, ezért nem az a hiba.
+
+  - id: eub-iteletek-tenyallas-alapjan
+    title: Melyik ítélet dönti el?
+    subs: [G6.3]
+    question: Melyik uniós bírósági ítéletre hivatkoznál elsősorban ebben a helyzetben?
+    options: [Google Spain, Schrems II, Breyer, Planet49, Fashion ID, SCHUFA]
+    items:
+      - text: |-
+          Egy sportbolt honlapján beágyazott videólejátszó már az oldal betöltésekor elküldi a látogató adatait a videómegosztónak. A bolt szerint ehhez nincs köze.
+        answer: Fashion ID
+        why: |-
+          Aki külső elemet épít be, a gyűjtés és a továbbítás erejéig közös adatkezelő. A sütik érvényes elfogadása külön kérdés, itt a felelős személye a vita.
+      - text: |-
+          Egy magyar cég amerikai felhőbe küldi ügyfelei adatait. Aláírta a Bizottság mintakikötéseit, és szerinte ezzel minden kötelezettségét letudta.
+        answer: Schrems II
+        why: |-
+          A kikötések érvényesek, de a célország jogát esetenként vizsgálni kell, és szükség esetén kiegészítő védelem jár. Az aláírás önmagában kevés.
+      - text: |-
+          Ildikó nevére keresve ma is egy tizenöt éve rendezett végrehajtás jelenik meg elöl. Nem az újságcikk törlését kéri, hanem a találatét.
+        answer: Google Spain
+        why: |-
+          Az elavult, a nevéhez kapcsolt keresési találat eltávolítása a keresőtől kérhető, a nyilvánosság érdekével mérlegelve.
+      - text: |-
+          Egy hírportál szerint a látogatók változó hálózati címe nem személyes adat, mert nevet nem lát, pedig jogi úton megtudhatná, kié.
+        answer: Breyer
+        why: |-
+          Ha az üzemeltetőnek van jogszerű eszköze az emberhez kötésre, a cím neki személyes adat. A sütik hozzájárulása itt nem kérdés.
+      - text: |-
+          Egy telefonszolgáltató egy külső cég pontszáma alapján utasítja el az előfizetéseket. A pontozó szerint ő csak számol, nem dönt senkiről.
+        answer: SCHUFA
+        why: |-
+          Ha a pontszám döntő szerepet játszik, már a kiszámítása automatizált döntés. A pontozó nem bújhat az mögé, hogy a szerződésről más határoz.
+      - text: |-
+          Egy nyereményjáték oldalán a hirdetési sütik engedélyezése eleve ki van pipálva, a játékosnak kellene kivennie a jelet.
+        answer: Planet49
+        why: |-
+          Hozzájárulás csak aktív cselekvéssel adható. A vita a beleegyezés érvényességéről szól, nem arról, ki a felelős a gyűjtésért.
+      - text: |-
+          Egy adatvédelmi tisztviselő azt kéri, hogy küldés előtt nézzék meg, hozzáférhetnek-e a célország hatóságai az adatokhoz, és ha kell, titkosítsanak.
+        answer: Schrems II
+        why: |-
+          Az adattovábbítás hatásvizsgálata és a kiegészítő intézkedés ebből az ítéletből következik. Harmadik országba küldésről van szó, nem a címzett felelősségéről.
+      - text: |-
+          Egy keresőszolgáltató azzal védekezik, hogy csak gépiesen indexeli mások oldalait, ezért a megjelenő személyes adatokról nem ő dönt.
+        answer: Google Spain
+        why: |-
+          A bíróság szerint a kereső üzemeltetője maga is adatkezelő. Beépített külső elemről itt nincs szó.
+      - text: |-
+          Egy blog megosztógombja kattintás nélkül is adatot küld a közösségi oldalnak. A blogger sosem látja az adatot, mégis kérdés, felel-e a gyűjtésért.
+        answer: Fashion ID
+        why: |-
+          A beépítéssel részt vesz a gyűjtés céljának és eszközének meghatározásában. Ehhez nem kell, hogy maga hozzáférjen az adathoz.
+      - text: |-
+          Bérbeadók egy adatcég 100 pontos megbízhatósági száma alapján szinte mindig elutasítják az 50 alattiakat. Egy elutasított tudni akarja, vonatkozik-e rá az automatizált döntéshozatal tilalma.
+        answer: SCHUFA
+        why: |-
+          A döntő súlyú pontszám a 22. cikk alá eshet. A kérdés nem a keresési találat vagy a pontszám személyes adat jellege, hanem a döntés automatizáltsága.
+      - text: |-
+          Egy minisztériumi honlap védelmi okból naplózza a látogatók szolgáltatótól kapott, változó IP-címét, és vitatja, hogy a GDPR alá esnek.
+        answer: Breyer
+        why: |-
+          Ez az ítélet a dinamikus IP-címek személyes adat voltáról szól. A védelmi cél a jogalapnál számíthat, az adat minősítésén nem változtat.
+      - text: |-
+          Egy utazási portál követősütikhez kér beleegyezést, de sem a sütik élettartamát nem közli, sem azt, hogy harmadik fél is hozzájuk férhet.
+        answer: Planet49
+        why: |-
+          Az ítélet szerint a tájékoztatásnak erre a két adatra is ki kell terjednie. A portál felelőssége nem vitás, a kérdés a hozzájárulás érvényessége.
+
+  - id: ai-rendelet-kockazati-szint
+    title: Az MI-rendelet kockázati szintjei
+    subs: [G6.5]
+    question: Melyik szintbe sorolja az MI-rendelet ezt a rendszert?
+    options: [Tiltott, Magas kockázatú, Átláthatósági kötelezettség, Minimális kockázatú]
+    items:
+      - text: |-
+          Egy bank modellje a jövedelem és a korábbi törlesztések alapján becsli, visszafizeti-e a kérelmező a lakáshitelt.
+        answer: Magas kockázatú
+        why: |-
+          A hitelbírálat jelentősen érinti az ember életét: kockázatkezelés, dokumentáció és emberi felügyelet kell. Ez nem társadalmi pontozás, mert egy meghatározott pénzügyi döntéshez becsül.
+      - text: |-
+          Egy telefonos ügyfélközpont szoftvere a dolgozók hangjából méri, ki ideges vagy levert, és ez bekerül az értékelésükbe.
+        answer: Tiltott
+        why: |-
+          Munkahelyi érzelemfelismerés, amelyet a rendelet nem enged. Nem elég a dolgozókat tájékoztatni róla.
+      - text: |-
+          Egy légitársaság oldalán írásban válaszol a poggyászkérdésekre egy program, amelyet a látogató akár ügyintézőnek is hihet.
+        answer: Átláthatósági kötelezettség
+        why: |-
+          Az embernek tudnia kell, hogy géppel beszél. A poggyászkérdés megválaszolása nem dönt jelentős jogáról, ezért nem magas kockázatú.
+      - text: |-
+          Egy online könyvesbolt a kosárba tett kötet mellé hasonló témájú könyveket ajánl a vásárlónak.
+        answer: Minimális kockázatú
+        why: |-
+          Kis tétű ajánlás, nem dönt jogokról és nem téveszt meg senkit az emberi mivoltát illetően. A GDPR ettől még vonatkozik rá.
+      - text: |-
+          Egy egyetem programja pontozza a felvételizők dolgozatait, és a pontszám alapján dől el, ki jut be.
+        answer: Magas kockázatú
+        why: |-
+          Oktatásban a bejutásról szóló értékelés nagy tétű. Az oktatásban csak az érzelemfelismerés tiltott, a pontozás szigorú feltételekkel megengedett.
+      - text: |-
+          Egy város a lakók befizetett bírságai, ismeretségei és internetes bejegyzései alapján pontszámot ad, és az alacsony pontúakat kizárja szolgáltatásokból.
+        answer: Tiltott
+        why: |-
+          Ez társadalmi pontozás. Nem egyetlen, körülhatárolt döntéshez mér, mint a hitelbírálat, hanem az emberek általános viselkedését rangsorolja.
+      - text: |-
+          Egy reklámügynökség a színész engedélyével olyan valósághű videót készít, amelyben ő el nem hangzott mondatokat mond.
+        answer: Átláthatósági kötelezettség
+        why: |-
+          Mélyhamisítvány: jelölni kell, hogy mesterségesen készült. Az engedély a megjelölést nem váltja ki.
+      - text: |-
+          Egy levelezőprogram a tömegesen küldött reklámleveleket automatikusan külön mappába teszi.
+        answer: Minimális kockázatú
+        why: |-
+          Levelek rendezése, emberről nem hoz lényeges döntést. A rendelet ehhez nem ad külön követelményt.
+      - text: |-
+          Egy multinacionális cég szoftvere a beérkező önéletrajzokat rangsorolja, és eldönti, kit hívjanak meg interjúra.
+        answer: Magas kockázatú
+        why: |-
+          A toborzás a jelentkező megélhetését érinti. Az interjúra hívás nem érzelemfelismerés és nem társadalmi pontozás, ezért nem tiltott.
+      - text: |-
+          Egy cég internetes oldalakról és térfigyelő kamerákból válogatás nélkül gyűjt arcképeket egy arcfelismerő adatbázishoz.
+        answer: Tiltott
+        why: |-
+          Az arcképek válogatás nélküli gyűjtése ilyen adatbázishoz a rendelet tiltott gyakorlatai közé tartozik. Emberi felügyelettel vagy jelöléssel sem válik megengedetté.
+      - text: |-
+          Egy vízmű rendszere valós időben vezérli a szivattyúkat és a klóradagolást egy egész város ivóvízhálózatában.
+        answer: Magas kockázatú
+        why: |-
+          Kritikus infrastruktúra, hiba esetén sok ember egészsége forog kockán. Nincs benne tiltott gyakorlat, ezért feltételekkel üzemeltethető.
+      - text: |-
+          Egy hírportál valósághűnek látszó, programmal generált árvízfotót közöl egy cikk mellett.
+        answer: Átláthatósági kötelezettség
+        why: |-
+          Az olvasónak meg kell tudnia, hogy a kép nem valódi felvétel. Ez jelölési kötelezettség, nem tiltás.
+      - text: |-
+          Egy sakkprogram gépi ellenfele a játékos eddigi partijaihoz igazítja, milyen erősen játszik ellene.
+        answer: Minimális kockázatú
+        why: |-
+          Játék, jogokat és megélhetést nem érint, és a felhasználó eleve tudja, hogy géppel játszik.
+
+  - id: python-konyvtar-feladatra
+    title: Melyik Python-könyvtár?
+    subs: [G7.3, G7.4, G7.6]
+    question: Melyik könyvtárhoz nyúlnál elsősorban ehhez a feladathoz?
+    options: [NumPy, SciPy, pandas, scikit-learn, Keras/TensorFlow, Matplotlib]
+    items:
+      - text: |-
+          Két CSV-fájlt, a vevőkét és a rendelésekét, a vevőazonosító mentén kell összekapcsolni, majd városonként összegezni a forgalmat.
+        answer: pandas
+        why: |-
+          Címkézett táblák összekapcsolása és csoportosítása. A puszta számtömbben nincsenek oszlopnevek, és nincs kész kulcs szerinti összekapcsolás.
+      - text: |-
+          Méréseidre egy általad felírt exponenciális képlet paramétereit kell illeszteni, hogy a görbe a pontokra simuljon.
+        answer: SciPy
+        why: |-
+          Saját függvény illesztése a `curve_fit` dolga. A klasszikus tanuló könyvtár kész modellcsaládokat ad, nem tetszőleges képletet illeszt.
+      - text: |-
+          Röntgenképekből tüdőgyulladást felismerő, konvolúciós rétegekből álló hálót építesz, és videokártyán tanítod.
+        answer: Keras/TensorFlow
+        why: |-
+          Mély háló GPU-n: ehhez rétegek és automatikus deriválás kell. A klasszikus gépi tanulás könyvtára alapvetően CPU-ra és nem mély modellekre való.
+      - text: |-
+          2000 ügyfél táblázatos adatain véletlen erdőt és logisztikus regressziót hasonlítanál össze keresztvalidációval.
+        answer: scikit-learn
+        why: |-
+          Klasszikus modellek, egységes `fit` és `predict` felülettel, kész keresztvalidációval. Mély hálóra nincs szükség.
+      - text: |-
+          Egy 1000×1000-es számmátrixot kell megszoroznod egy vektorral, címkék és hiányzó értékek nélkül, ciklus írása nélkül.
+        answer: NumPy
+        why: |-
+          Alapvető tömbművelet. A tudományos algoritmusgyűjtemény erre épül, de egy egyszerű szorzáshoz nem kell, táblázat pedig nincs.
+      - text: |-
+          A tanítási és az ellenőrző veszteség két számlistáját kell egy ábrán két vonalként, jelmagyarázattal megjeleníteni.
+        answer: Matplotlib
+        why: |-
+          Ez rajzolási feladat: a számok megvannak, ábra kell belőlük. A modellező könyvtárak a veszteséget számolják, nem ábrát építenek.
+      - text: |-
+          Egy naponta mért hőmérséklet-idősorból, amelynek dátum az indexe, havi átlagokat kell készíteni.
+        answer: pandas
+        why: |-
+          A dátumindex és az átmintavételezés (`resample`) a táblázatkezelő könyvtár része. Tömbökkel a hónaphatárokat neked kellene kezelned.
+      - text: |-
+          Megbízható numerikus módszerrel meg kell keresni egy ötváltozós költségfüggvény minimumát, például BFGS-eljárással.
+        answer: SciPy
+        why: |-
+          Az általános optimalizálás kész eljárásként itt található. Az alap tömbkönyvtár nem ad ilyet, és nem adatból tanuló modellről van szó.
+      - text: |-
+          Egy saját, összetett veszteségfüggvény deriváltját kell a háló minden súlya szerint automatikusan kiszámoltatni.
+        answer: Keras/TensorFlow
+        why: |-
+          Az automatikus deriválást a `tf.GradientTape` adja. A tudományos algoritmusgyűjtemény függvényt minimalizálhat, de hálósúlyok gradiensére nem ez való.
+      - text: |-
+          Az előfeldolgozást és az osztályozót egyetlen objektumba fűzöd, hogy a skálázás minden körben csak a tanítórészen illeszkedjen.
+        answer: scikit-learn
+        why: |-
+          Ez a `Pipeline` szerepe az adatszivárgás ellen. A skálázás táblán is elvégezhető volna, de körönkénti újraillesztés nélkül.
+      - text: |-
+          Három szürke kamerakép egyforma típusú értékeit egy (3, 480, 640) alakú tömbben tartod, és mindegyik képponthoz hozzáadsz 10-et.
+        answer: NumPy
+        why: |-
+          Homogén, többdimenziós tömbön végzett vektorizált művelet. A táblakezelő könyvtár kétdimenziós, címkézett adatra való.
+      - text: |-
+          Egy képlettel adott függvény görbe alatti területét kell numerikusan kiszámítani 0 és 5 között.
+        answer: SciPy
+        why: |-
+          Numerikus integrálás, kész eljárásként (`scipy.integrate`). Az alapvető tömbműveletek ezt nem adják meg egy függvényre.
+      - text: |-
+          Egy betanított neurális hálót telefonos alkalmazásba kell átvinni, kis méretű futtatókörnyezettel.
+        answer: Keras/TensorFlow
+        why: |-
+          Ehhez a TensorFlow Lite, mai nevén LiteRT való. A többi könyvtár itt nem ad mobilos futtatót.
+      - text: |-
+          Egy jelentéshez két rajzterületet tennél egymás mellé, külön tengelyfeliratokkal, és PDF-be mentenéd.
+        answer: Matplotlib
+        why: |-
+          Az ábra és a benne lévő koordináta-rendszerek finom vezérlése. A táblák `.plot()` metódusa is erre a könyvtárra épül.
+
+  - id: kernel-harom-jelentes
+    title: Melyik kernel?
+    subs: [G7.2]
+    question: Mit jelent a „kernel” szó ebben a helyzetben?
+    options: [Rendszermag, Jupyter-kernel, Számítási kernel]
+    items:
+      - text: |-
+          Márk újraindítja a kernelt: a korábban létrehozott `df` változó eltűnik, a cellák szövege viszont megmarad.
+        answer: Jupyter-kernel
+        why: |-
+          A jegyzetfüzet változóit egy külön futó folyamat őrzi, amely a gép újraindítása nélkül cserélhető.
+      - text: |-
+          Egy hibás meghajtóprogram miatt az egész gép leáll, és a hibaüzenet szerint a kernelben történt a baj.
+        answer: Rendszermag
+        why: |-
+          Az operációs rendszer magja és a meghajtók hibája az egész gépet megállítja. Egy jegyzetfüzet folyamatának összeomlása nem tenné ezt.
+      - text: |-
+          A processzor elindít egy kernelt, amelyet a videokártyán szálak ezrei hajtanak végre egyszerre.
+        answer: Számítási kernel
+        why: |-
+          Gyorsítón párhuzamosan futó kis függvény. A CPU csak indítja.
+      - text: |-
+          A programod meg akar nyitni egy fájlt, ezért rendszerhívással a kernelhez fordul.
+        answer: Rendszermag
+        why: |-
+          A fájlokat és az eszközöket az operációs rendszer magja kezeli, a felhasználói program rendszerhívással kéri.
+      - text: |-
+          Egy végtelen ciklus miatt órák óta nem végez a cella. A kernel megszakítása segít, a gép többi programja közben rendben fut.
+        answer: Jupyter-kernel
+        why: |-
+          A megszakítás a cellát végrehajtó folyamatnak szól. Az operációs rendszert nem érinti.
+      - text: |-
+          A fordító egy szorzást és egy összeadást egyetlen kernelbe von össze, hogy kevesebbet kelljen mozgatni az adatot.
+        answer: Számítási kernel
+        why: |-
+          Ez az operator fusion: a gyorsítón futó számítási függvényeket egyesíti.
+      - text: |-
+          A jegyzetfüzetben Python helyett R nyelvű kernelt választasz, és ugyanabban a felületben R-kódot futtatsz.
+        answer: Jupyter-kernel
+        why: |-
+          Nyelvenként más végrehajtó folyamat tartozik a jegyzetfüzethez. A gép operációs rendszere nem változik.
+      - text: |-
+          Két egyszerre futó alkalmazás között a kernel osztja szét a processzoridőt és a memóriát.
+        answer: Rendszermag
+        why: |-
+          Az erőforrások elosztása minden program között az operációs rendszer magjának feladata.
+      - text: |-
+          A cuDNN a videokártyára hangolt, kész kernelt ad a konvolúció elvégzésére.
+        answer: Számítási kernel
+        why: |-
+          A könyvtár optimalizált, gyorsítón futó függvényeket ad a neurális hálók műveleteire.
+      - text: |-
+          Numbával rövid függvényt írsz, amely a GPU-n minden tömbelemre ugyanazt a képletet számolja ki. Ebből lesz a kernel.
+        answer: Számítási kernel
+        why: |-
+          Saját, gyorsítón futó függvény. Akkor is ez, ha jegyzetfüzetből indítod.
+
+order:
+  - id: incidens-ut-feldolgozotol-hatosagig
+    title: Incidens a felhős szolgáltatónál
+    subs: [G5.6, G5.3]
+    question: Egy edzőterem taglistáját felhős feldolgozó tárolja, és hiba történik. Mi követi egymást?
+    steps:
+      - A felhős szolgáltató észreveszi, hogy a rábízott taglista kívülről elérhető volt.
+      - A szolgáltató indokolatlan késedelem nélkül szól a teremnek mint adatkezelőnek.
+      - A terem felméri, mekkora kockázatot jelent az eset a tagokra.
+      - A terem bejelenti az incidenst a NAIH-nak, jelezve, mi még ismeretlen.
+      - A terem a bejelentést kiegészíti a naplókból kiderült letöltésszámmal.
+    why: |-
+      A terem csak a szolgáltató jelzéséből szerez tudomást, a bejelentés szükségességéről pedig a kockázat felmérése alapján dönt. Pótolni csak a már megtett bejelentést lehet; a 72 óra a terem tudomásszerzésétől fut.
+
+  - id: kozerdeku-adatigenyles-perig
+    title: Adatigényléstől az ítéletig
+    subs: [G6.2]
+    question: Anna a város egyik szerződését szeretné megismerni, de a hivatal ellenáll. Mi történik egymás után?
+    steps:
+      - Anna e-mailben, indokolás nélkül kéri a várostól a közvilágítási szerződést.
+      - A hivatal indokolt választ küld a megtagadásról, megjelölve a jogorvoslatot.
+      - Anna a törvényes határidőn belül adatigénylési pert indít a hivatal ellen.
+      - A bíróságon a hivatalnak kell bizonyítania, hogy jogszerűen tagadta meg a kiadást.
+      - A bíróság ítéletében a szerződés kiadására kötelezi a hivatalt.
+    why: |-
+      A megtagadásról 15 napon belül kell értesíteni, a per ennek közlésétől 30 napon belül indítható. A bizonyítás a perben történik, az ítélet ennek az eredménye.
+
+  - id: ml-modell-szivargas-nelkul
+    title: Modell adatszivárgás nélkül
+    subs: [G7.5, G7.8]
+    question: Táblázatos adatból építesz modellt úgy, hogy a teszt eredménye hiteles maradjon. Mi a sorrend?
+    steps:
+      - Beolvasod a nyers adatot egy táblába.
+      - Félreteszed a tesztrészt, amelyhez a végső mérésig nem nyúlsz.
+      - Keresztvalidációval hasonlítod össze a beállításokat, körönként újraillesztett csővezetékkel.
+      - A legjobb beállítással a teljes tanítórészen újra illeszted a csővezetéket.
+      - Egyetlen alkalommal leméred a kész csővezetéket a félretett tesztrészen.
+      - A bevált csővezetéket a modellel együtt telepíted.
+      - Figyeled, eltávolodik-e az élesben érkező adat a tanítóadattól.
+    why: |-
+      A tesztrészt minden adatból tanuló lépés előtt kell leválasztani. A beállításokat a tanítórészen választod ki, ezért a teszt csak a kész modell egyszeri mérésére marad, felügyelni pedig csak telepített modellt lehet.
+
+  - id: keras-modell-eletutja
+    title: Egy Keras-modell életútja
+    subs: [G7.6]
+    question: Képosztályozó hálót építesz, és telefonos alkalmazásba szánod. Mi követi egymást?
+    steps:
+      - Rétegekből összeállítod a háló szerkezetét.
+      - A `compile` hívással megadod az optimalizálót, a veszteséget és a metrikát.
+      - A `fit` hívás a tanítóadaton módosítja a súlyokat.
+      - Az `evaluate` hívással a félretett tesztadaton megméred a betanított hálót.
+      - A teszten bevált modellt elmented a `save` hívással.
+      - A mentett modellt átalakítod LiteRT formátumra, és a telefonon futtatod.
+    why: |-
+      A `fit` csak beállított (`compile`) modellen futhat, mérni betanított hálót érdemes, a mentés a bevált változatra vonatkozik, a mobilos átalakítás pedig kész modellből indul.
+
+  - id: adatvedelem-merfoldkovek
+    title: Az adatvédelem mérföldkövei
+    subs: [G5.1]
+    question: Hogyan követik egymást időben az adatvédelem történetének állomásai?
+    steps:
+      - Warren és Brandeis megfogalmazza a jogot, hogy békén hagyjanak.
+      - Az ENSZ emberi jogi nyilatkozata védelmet ad a magánéletnek.
+      - Hessen tartományban megszületik a világ első adatvédelmi törvénye.
+      - Az OECD nem kötelező adatvédelmi irányelveket ad ki.
+      - Az Európa Tanács kötelező erejű nemzetközi adatvédelmi egyezményt fogad el.
+      - Az Európai Unió elfogadja átfogó adatvédelmi irányelvét.
+      - A GDPR rendeletként alkalmazandóvá válik a tagállamokban.
+    why: |-
+      1890, 1948, 1970, 1980, 1981, 1995, 2018. A fejlődés a sajtó elleni magánszféra-igénytől a számítógépes adatfeldolgozás törvényein át vezet a közvetlenül alkalmazandó uniós rendeletig.

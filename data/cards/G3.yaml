@@ -1,0 +1,406 @@
+topic: G3
+cards:
+  - id: g3-005
+    sub: G3.1
+    type: def
+    tier: 1
+    difficulty: 2
+    tags: [stevens, eszleles]
+    front: |-
+      Mit mond ki Stevens hatványtörvénye, és mi következik belőle a terület és a térfogat érzékelésére?
+    back: |-
+      Az érzékelt nagyság a valódi nagyság **hatványával** nő: \( S \propto I^{\beta} \) (\(I\) a valódi, \(S\) az érzékelt nagyság). Területre és térfogatra \( \beta \lt 1 \), ezért **alábecsüljük** őket. Hosszra \( \beta \approx 1 \).
+    explain: |-
+      Ha a kitevő 1-nél kisebb, a nagy értékek kevésbé látszanak nagynak, mint amekkorák. Tájékoztató kitevő a területre kb. 0,7, a térfogatra kb. 0,6. Ezért pontosabb az oszlopdiagram, mint a buborékok.
+    example: |-
+      Négyszeres területű kör \( 4^{0{,}7} \approx 2{,}6 \)-szor nagyobbnak érződik.
+  - id: g3-007
+    sub: G3.1
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [anscombe]
+    front: |-
+      Miért nem elég az átlag, a szórás és a korreláció egy adathalmaz megismeréséhez? Melyik klasszikus példa mutatja ezt?
+    back: |-
+      **Anscombe kvartettje**: négy adathalmaz közel azonos átlaggal, szórással, korrelációval és regressziós egyenessel, **teljesen eltérő alakkal**. A különbség csak ábrán látszik.
+    explain: |-
+      Néhány szám sok információt eldob: görbült kapcsolat vagy egyetlen kiugró pont ugyanazt az eredményt adhatja, mint egy rendes lineáris ponthalmaz.
+  - id: g3-008
+    sub: G3.1
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [preattentiv, eszleles]
+    front: |-
+      Mit jelent az, hogy egy vizuális jellemző preattentív? Mondj példákat!
+    back: |-
+      **Figyelem és keresgélés nélkül**, kb. 250 ms alatt észrevesszük, az elem „kiugrik”. Például **szín, méret, irány, mozgás**.
+    explain: |-
+      Akkor használd, ha valaminek azonnal fel kell tűnnie. Két jellemző kombinációja (piros és kör egyszerre) viszont már lassú, egyenkénti keresést igényel.
+  - id: g3-009
+    sub: G3.1
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [gestalt]
+    front: |-
+      Egy szórásdiagramon a távol eső pontokat is összetartozónak látjuk, mert mind kék. Melyik Gestalt-elv működik?
+    back: |-
+      A **hasonlóság** elve: az egyforma megjelenésű elemeket egy csoportnak látjuk.
+    explain: |-
+      A többi Gestalt-elv: közelség, bekerítés, zártság, folytonosság, összekötöttség. Mind azt írja le, hogyan szervez az agy sok elemet csoportokba.
+  - id: g3-010
+    sub: G3.1
+    type: def
+    tier: 2
+    difficulty: 1
+    tags: [tortenet]
+    front: |-
+      Mit mutatott ki John Snow 1854-es térképe?
+    back: |-
+      A kolerás eseteket térképre rajzolva **azonosította a fertőzött kutat**: az esetek a körül sűrűsödtek.
+    explain: |-
+      Klasszikus példa arra, hogy a térbeli ábrázolás olyan mintázatot mutat meg, amely egy névsorban rejtve maradna.
+  - id: g3-011
+    sub: G3.2
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [attributum]
+    front: |-
+      Miben különbözik az ordinális attribútum a kvantitatívtól?
+    back: |-
+      Mindkettőnek van sorrendje, de az ordinálisnál **a különbség nem értelmes** (S, M, L méret), a kvantitatívnál **lehet számolni** vele (cm, Ft).
+    explain: |-
+      A harmadik típus a kategorikus (nominális), ahol sorrend sincs, például a gyümölcsfajta. A típus dönti el, melyik vizuális csatorna használható.
+  - id: g3-012
+    sub: G3.2
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [adatabsztrakcio]
+    front: |-
+      Mi a különbség a szemantikai és a strukturális adatabsztrakció között?
+    back: |-
+      A szemantikai azt írja le, **miről** szól az adat (például idősoros eladások), a strukturális azt, **milyen formában** van vagy legyen (például havi aggregált tábla).
+    explain: |-
+      Mindkettő a szakterületi adatot fordítja le a tervezéshez használható fogalmakra: először a jelentést, aztán az alakot.
+  - id: g3-013
+    sub: G3.2
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [szarmaztatott-adat]
+    front: |-
+      Miért érdemes a vizualizáció előtt származtatott attribútumot előállítani?
+    back: |-
+      Mert gyakran **nem az eredeti, hanem a számított attribútum** (arány, növekedési ráta, aggregátum) válaszol a kérdésre, így az olvasónak nem fejben kell számolnia.
+    explain: |-
+      A származtatott adat (derived data) az adatabsztrakció része.
+    example: |-
+      10-ről 12 millióra nőni 20%, 2-ről 3 millióra 50%: a kisebb bolt fejlődik gyorsabban, noha kevesebb új pénzt hozott.
+  - id: g3-014
+    sub: G3.2
+    type: def
+    tier: 2
+    difficulty: 1
+    tags: [tidy]
+    front: |-
+      Mi jellemzi a „tidy” szerkezetű adatot?
+    back: |-
+      **Minden változó egy oszlop, minden megfigyelés egy sor.**
+    explain: |-
+      A legtöbb ábrázoló eszköz ezt várja: egy oszlopot rendelsz a tengelyhez, egy másikat a színhez. Ha a hónapok külön oszlopokban vannak (széles formátum), hosszúra kell alakítani.
+  - id: g3-015
+    sub: G3.2
+    type: apply
+    tier: 2
+    difficulty: 1
+    tags: [attributum]
+    front: |-
+      A napszak (0–23 óra) rendezett attribútum. Szekvenciális, divergens vagy ciklikus, és miért számít ez?
+    back: |-
+      **Ciklikus**: a 23 óra után a 0 jön. Az ábrázolásnak érzékeltetnie kell, hogy a **két vég szomszédos** (például kör alakú elrendezés vagy ciklikus színskála).
+    explain: |-
+      Szekvenciális a kicsitől nagyig haladó adat, divergens az, amelynek természetes középpontja van, például a nyereség és a veszteség.
+  - id: g3-016
+    sub: G3.3
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [feladatabsztrakcio, munzner]
+    front: |-
+      Mi a feladatabsztrakció, és milyen két részből áll egy absztrakt feladat?
+    back: |-
+      A szakterületi kérdés lefordítása általános feladattá, amely **cselekvés + cél** párosként írható le (például összehasonlítás + trend).
+    explain: |-
+      Munzner „Miért?” kérdése. Az általános alak azért hasznos, mert különböző szakterületek kérdéseire ugyanaz az ábramegoldás illik.
+    example: |-
+      „Melyik termék fogy rosszul?” – a termékek forgalmának összehasonlítása, a szélsőértékek keresése.
+  - id: g3-017
+    sub: G3.3
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [kereses]
+    front: |-
+      Mi a különbség a lokalizálás (locate) és a böngészés (browse) között?
+    back: |-
+      Lokalizálás: **ismert a célpont, ismeretlen a helye**. Böngészés: **ismert a hely, a célpont nem**.
+    explain: |-
+      A másik két eset: kikeresés (lookup), ha mindkettő ismert, és felfedezés (explore), ha egyik sem.
+  - id: g3-018
+    sub: G3.3
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [kereses]
+    front: |-
+      Az elemző ezt kapja feladatul: „Nézd meg az adatokat, van-e bennük bármi szokatlan.” Melyik keresési feladat ez, és milyen ábra segíti?
+    back: |-
+      **Felfedezés (explore)**: sem a célpont, sem a helye nem ismert. **Áttekintő nézet** kell, amelyen a trendek és a kiugró értékek feltűnnek.
+    explain: |-
+      Egyetlen érték kikereséséhez elég lenne egy táblázat, itt viszont az egészet kell egyszerre látni, majd nagyítani a gyanús részre.
+  - id: g3-019
+    sub: G3.3
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [elemzes]
+    front: |-
+      Az elemzési cselekvéseknél mi a különbség az információ fogyasztása és előállítása között?
+    back: |-
+      **Fogyasztás**: a meglévőt használjuk (felfedezés, bemutatás, élvezet). **Előállítás**: új dolog keletkezik (annotálás, rögzítés, származtatás).
+    explain: |-
+      Az „Elemzés” az egyik cselekvéscsoport; a másik kettő a keresés és a lekérdezés.
+  - id: g3-021
+    sub: G3.4
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [munzner]
+    front: |-
+      Mi Munzner elemzési keretének három kérdése, és mit takarnak?
+    back: |-
+      **Mit?** (adatabsztrakció), **Miért?** (feladatabsztrakció), **Hogyan?** (vizuális kódolás és interakció, azaz az idiom).
+    explain: |-
+      Az ábra jósága a három illeszkedésén múlik: ugyanaz a diagram jó lehet egy feladatra, és rossz egy másikra.
+  - id: g3-022
+    sub: G3.4
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [munzner, validalas]
+    front: |-
+      Munzner beágyazott modelljében miért súlyosabb egy felső szinten elkövetett hiba, mint egy alsón?
+    back: |-
+      Mert a szintek egymásra épülnek: **rossz probléma vagy absztrakció az alsóbb szinteket is értelmetlenné teszi**. Sorrend: szakterület → adat- és feladatabsztrakció → kódolás és interakció → algoritmus.
+    explain: |-
+      Mindegyik szintet külön kell validálni, mert egy gyors algoritmus mérése semmit sem mond arról, hogy a jó kérdést oldod-e meg.
+  - id: g3-003
+    sub: G3.4
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [munzner, csatorna]
+    front: |-
+      Munzner szerint melyik a három leghatékonyabb csatorna egy rendezett (mennyiségi vagy ordinális) attribútumhoz, sorrendben?
+    back: |-
+      1. **pozíció közös skálán**, 2. **pozíció eltolt skálákon**, 3. **hossz**.
+    explain: |-
+      Utána jön a dőlésszög, a terület, a mélység, majd a fényesség és telítettség, végül a görbület és a térfogat. Kategorikus adatra más a sorrend: térbeli régió, színárnyalat, mozgás, alak.
+  - id: g3-020
+    sub: G3.4
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [csatorna, mackinlay]
+    front: |-
+      Egy szórásdiagramon öt gyümölcsfajtát kell megkülönböztetned a pontok színével. Fényességfokozatokat vagy eltérő árnyalatokat használsz, és melyik elv miatt?
+    back: |-
+      **Eltérő árnyalatokat (hue)**, a **kifejezőképesség** elve miatt: a fényesség sorrendet sugallna, pedig a fajtáknak nincs sorrendje.
+    explain: |-
+      A kifejezőképesség szerint a kódolás pontosan az adat tulajdonságait mutassa. A társa a hatékonyság: a legfontosabb attribútum kapja a leghatékonyabb csatornát.
+  - id: g3-024
+    sub: G3.4
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [tufte]
+    front: |-
+      Egy érték 100-ról 105-re nő. Az oszlopdiagram tengelye 95-nél kezdődik. Mekkora a Tufte-féle hazugsági tényező?
+    back: |-
+      **20**: az oszlopok magassága 5-ről 10-re nő (100%), az adat csak 5%-kal, és \( 100\% / 5\% = 20 \).
+    explain: |-
+      A hazugsági tényező az ábrán látható hatás osztva az adatbeli hatással, ideálisan 1. Az oszlop hossza kódol, ezért nulláról kell indulnia.
+  - id: g3-001
+    sub: G3.5
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [choropleth, cartogram]
+    front: |-
+      Mit jelent magyarul az angol *choropleth map* és *cartogram*, és miben különbözik a két térkép?
+    back: |-
+      *Choropleth map* = **(felület)kartogram**: a határok maradnak, a **szín** mutatja az értéket. *Cartogram* = **torzított kartogram (anamorf térkép)**: a területek **mérete** arányos az értékkel.
+    explain: |-
+      A csapda a hasonló hangzás: a magyar „kartogram” jelző nélkül nem az angol *cartogram*. Rajzban: a felületkartogram a megszokott megyetérkép kifestve, a torzított kartogramon a megyék felfúvódnak vagy összezsugorodnak.
+  - id: g3-028
+    sub: G3.5
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [terkep, aranyszam]
+    front: |-
+      Miért arányszámot, és miért nem abszolút számot ábrázolunk a felületkartogramon (choropleth)?
+    back: |-
+      Mert az abszolút szám főleg azt mutatja, **hol laknak sokan**. Az arány (például eset / lakos) teszi **összehasonlíthatóvá** az eltérő méretű területeket.
+    explain: |-
+      A sötét szín intenzitásnak olvasódik. Emellett a térkép vetülete is torzíthat: a Mercator a sarkok felé túl nagynak mutatja a területeket.
+    example: |-
+      500 eset 1 000 000 lakosra 50 / 100 000, 200 eset 100 000 lakosra 200 / 100 000: a kisebb számú helyen négyszer akkora a kockázat.
+  - id: g3-029
+    sub: G3.5
+    type: apply
+    tier: 1
+    difficulty: 2
+    tags: [eloszlas]
+    front: |-
+      Nyolc kórház várakozási időinek eloszlását akarod tömören összehasonlítani. Milyen diagramot választasz, és mit olvasol le róla?
+    back: |-
+      **Dobozdiagramot** egymás mellett (vagy hegedűdiagramot): látszik a **medián, a középső fél szélessége és a kiugró értékek**.
+    explain: |-
+      Nyolc hisztogramot nehéz összevetni. Ha az eloszlásnak több csúcsa lehet, a hegedűdiagram jobb, mert a doboz ezt elrejti.
+  - id: g3-030
+    sub: G3.5
+    type: why
+    tier: 2
+    difficulty: 1
+    tags: [kordiagram]
+    front: |-
+      Miért használjuk a kördiagramot csak ritkán?
+    back: |-
+      Mert a **szöget rosszul becsüljük**. Csak **rész–egész viszonyra és kevés kategóriára** való; összehasonlításra a rendezett oszlopdiagram jobb.
+    explain: |-
+      A csatornák rangsorában a szög és a terület jóval a közös skálán mért pozíció és a hossz mögött van.
+  - id: g3-031
+    sub: G3.5
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [ordinalis, likert]
+    front: |-
+      Likert-válaszokat („egyáltalán nem értek egyet” … „teljesen egyetértek”) hasonlítasz össze több kérdés között. Milyen diagramot rajzolsz?
+    back: |-
+      **Divergáló halmozott sávdiagramot**: kérdésenként egy sáv, a középvonaltól **balra az elutasító, jobbra az egyetértő** válaszok, sorrendben árnyalva.
+    explain: |-
+      Az adat ordinális és van középpontja, ezért a két irányt érdemes térben is szétválasztani.
+  - id: g3-032
+    sub: G3.6
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [fa, treemap]
+    front: |-
+      Mappák méretét és hierarchiáját mutatod. Mit nyersz és mit veszítesz, ha csúcs–él fa helyett fatérképet (treemap) használsz?
+    back: |-
+      Nyereség: a **méret** jól látszik (terület), és a hely ki van töltve. Veszteség: a **hierarchia szerkezete** nehezebben követhető.
+    explain: |-
+      A fatérkép egymásba ágyazott téglalapokból áll. Rokon megoldások a sunburst (gyűrűk) és a jégcsapdiagram (sávok).
+  - id: g3-006
+    sub: G3.6
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [graf, matrix]
+    front: |-
+      Mikor jobb a szomszédsági mátrix a csúcs–él (node-link) rajznál egy hálózat ábrázolásakor?
+    back: |-
+      **Sűrű** vagy nagy gráfnál: **nincs élkereszteződés**, és a sorok-oszlopok átrendezésével a klaszterek blokkokként látszanak. Hátránya, hogy az utakat nehéz követni.
+    explain: |-
+      A csúcs–él rajz sűrű gráfnál „szőrgombóccá” válik. A mátrixban minden lehetséges élnek saját cellája van, ezért a sűrűség nem okoz takarást.
+  - id: g3-033
+    sub: G3.6
+    type: def
+    tier: 2
+    difficulty: 1
+    tags: [graf, elrendezes]
+    front: |-
+      Hogyan helyezi el a csúcsokat az erőalapú (force-directed) gráfelrendezés?
+    back: |-
+      Fizikai szimuláció: az **élek rugóként vonzanak, a csúcsok taszítják egymást**, a rendszer alacsony energiájú állapotba áll be.
+    explain: |-
+      Például a Fruchterman–Reingold algoritmus. A sűrűn kapcsolódó csúcsok egy csomóba húzódnak; a tengelyeknek nincs jelentése.
+  - id: g3-034
+    sub: G3.6
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [hairball]
+    front: |-
+      A NetworkX-szel rajzolt hálózatod olvashatatlan „szőrgombóc”. Hogyan teszed áttekinthetővé?
+    back: |-
+      **Szűréssel, klaszterezéssel vagy csúcsösszevonással** (kevesebb elem), illetve **élköteg-képzéssel** (edge bundling); sűrű esetben szomszédsági mátrixra váltva.
+    explain: |-
+      A gubanc oka a túl sok egymást keresztező él. A fontos csúcsokat centralitás szerinti mérettel vagy színnel lehet kiemelni.
+  - id: g3-002
+    sub: G3.7
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [shneiderman, interakcio]
+    front: |-
+      Hogyan szól Shneiderman vizuális információkeresési mantrája?
+    back: |-
+      **Először áttekintés, aztán nagyítás és szűrés, majd részletek igény szerint** (*overview first, zoom and filter, then details-on-demand*).
+    explain: |-
+      A sorrend logikája: előbb lásd, mi van egyáltalán, abból szűkíts arra, ami érdekes, és csak ott kérj pontos értékeket. 1996-ban fogalmazta meg.
+  - id: g3-035
+    sub: G3.7
+    type: def
+    tier: 2
+    difficulty: 1
+    tags: [interakcio]
+    front: |-
+      Mit jelent a brushing & linking?
+    back: |-
+      **Összekapcsolt nézetek**: amit az egyik nézetben kijelölsz, az a **többiben is kiemelődik**.
+    explain: |-
+      Így ugyanazokat az elemeket több szempontból látod egyszerre, például a szórásdiagramon kijelölt pontokat a térképen.
+  - id: g3-026
+    sub: G3.7
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [skalazhatosag, overplotting]
+    front: |-
+      Egymillió pontos szórásdiagramod egyetlen tömör folt. Mi a jelenség neve, és mit teszel ellene?
+    back: |-
+      **Overplotting**. Megoldás: **aggregálás** (hexbin, hisztogram), mintavétel, szűrés, átlátszóság, illetve áttekintés + részletek.
+    explain: |-
+      A képpontok száma korlátos, az egymásra rajzolt pontokból nem látszik a sűrűség. Az aggregálás darabszámot rajzol pontok helyett.
+  - id: g3-027
+    sub: G3.7
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [animacio]
+    front: |-
+      Mire jó az animáció a vizualizációban, és mikor jobbak helyette a kis többszörösök?
+    back: |-
+      Animáció: **időbeli változás és állapotok közti átmenet** követésére. Kis többszörösök: ha **állapotokat kell pontosan összehasonlítani**, mert egyszerre láthatók.
+    explain: |-
+      Animációnál a korábbi képkockát fejben kell tartani, a változás könnyen elkerüli a figyelmet. Előnye, hogy segít megőrizni a mentális térképet.
+  - id: g3-004
+    sub: G3.7
+    type: compare
+    tier: 1
+    difficulty: 1
+    tags: [szin, viridis]
+    front: |-
+      Mikor használsz szekvenciális, és mikor divergens színskálát?
+    back: |-
+      **Szekvenciális**: rendezett érték kicsitől nagyig. **Divergens**: **értelmes középérték**től két irányba való eltérés (például hőmérsékleti anomália).
+    explain: |-
+      Kategóriákra külön árnyalatok valók (kb. 6–12). A szivárvány (jet) skálát kerüld, mert nem egyenletes; a viridis egyenletes és színtévesztéssel is olvasható.

@@ -1,0 +1,1067 @@
+topic: E3
+big_picture: |-
+  Ez a tétel arról szól, hogyan tanul meg egy program példákból jósolni. Először szétválasztjuk, mikor vannak helyes válaszaink (felügyelt tanulás) és mikor nincsenek. Utána jön a legegyszerűbb modell, a lineáris regresszió: hogyan mérjük a hibáját, és hogyan keressük meg a legjobb paramétereit lépésenként (gradiens csökkenés) vagy egyetlen képlettel (normál egyenlet). Ha a válasz igen vagy nem, logisztikus regressziót használunk. A túl egyszerű és a túl bonyolult modell is baj; az utóbbit a regularizáció fogja vissza. A végén a neurális háló sok ilyen kis egységet kapcsol össze, a backpropagation pedig kiszámolja hozzá a gradienst.
+oral_outline:
+  - { min: 1, say: "Gépi tanulás Mitchell szerint; felügyelt (regresszió, osztályozás) és nem felügyelt tanulás, egy-egy példával." }
+  - { min: 1.5, say: "Lineáris regresszió: hipotézis, négyzetes költségfüggvény, konvexitás és az egyértelmű minimum feltétele." }
+  - { min: 1.5, say: "Gradiens csökkenés: frissítési szabály, tanulási ráta, batch, sztochasztikus és mini-batch változat." }
+  - { min: 1, say: "Leírók normálása, polinomiális regresszió, normál egyenlet és összevetése a gradiens csökkenéssel." }
+  - { min: 1.5, say: "Logisztikus regresszió: szigmoid, döntési határ, kereszt-entrópia; one-vs-all, one-vs-one, softmax." }
+  - { min: 1.5, say: "Alul- és túltanulás, torzítás és variancia; L2, L1, elastic net és a lambda szerepe." }
+  - { min: 2, say: "Neurális háló: rétegek, előrecsatolás, költség, véletlen inicializálás; backpropagation lépései és numerikus gradiensellenőrzés." }
+subtopics:
+  - id: E3.1
+    question: |-
+      Mit jelent az, hogy egy program tanul, és mi változik, ha nincsenek hozzá helyes válaszok?
+    minutes: 6
+    pretest:
+      q: |-
+        Egy webáruház 10 000 vásárlóját szeretnéd hasonló csoportokba sorolni, de senki sem mondta meg előre, milyen csoportok vannak. Miben más ez, mint a spamszűrő tanítása?
+      a: |-
+        A spamszűrőhöz olyan leveleket kap a program, amelyekről tudjuk, hogy spamek-e. A vásárlóknál nincs ilyen helyes válasz, a programnak magában az adatban kell megtalálnia a hasonlóságokat.
+    plain: |-
+      Spamszűrőt írsz. Kézzel nem tudsz minden trükkre szabályt gyártani, ezért sok megjelölt levelet adsz a programnak, és ő jön rá a mintákra. Ez a **gépi tanulás**. Mitchell meghatározása: a program az \(E\) tapasztalatból (experience) tanul a \(T\) feladatra (task), ha a \(P\) teljesítménymérték (performance) szerinti eredménye \(E\) hatására javul. Itt \(T\) a levelek szétválogatása, \(E\) a megjelölt levelek, \(P\) a jól besorolt levelek aránya.
+
+      **Felügyelt tanulásnál** (supervised learning) minden példához megvan a helyes válasz, a **címke**. A tanítóhalmaz \(m\) darab párból áll: az \(x^{(i)}\) az \(i\)-edik példa adatai, az \(y^{(i)}\) a hozzá tartozó címke. A program egy \(h\) függvényt tanul, ezt **hipotézisnek** hívjuk: bemenetet kap, jóslatot ad. A lényeg az **általánosítás**, vagyis hogy új, még nem látott példára is jól jósoljon. Két fajtája van:
+
+      - **regresszió**: a válasz folytonos szám, például egy lakás ára;
+      - **osztályozás**: a válasz kategória, például spam vagy nem spam, jó- vagy rosszindulatú daganat.
+
+      **Nem felügyelt tanulásnál** (unsupervised learning) nincs címke, a program az adat szerkezetét keresi. Négy tipikus feladata van:
+
+      - **klaszterezés**: a hasonló pontok csoportokba sorolása (k-means, ügyfélszegmentálás);
+      - **dimenziócsökkentés**: sok változóból kevesebbet csinálunk úgy, hogy a lényeg megmaradjon (PCA), ábrázoláshoz vagy gyorsításhoz;
+      - **asszociációs szabályok**: mi fordul elő együtt, például aki kenyeret és vajat vesz, az tejet is (Apriori algoritmus);
+      - **anomáliadetektálás**: a szokásostól eltérő pontok keresése, például csalás vagy hibás szenzor.
+
+      Az asszociációs szabályt három számmal mérjük. A **támogatottság** (support) megmondja, a vásárlások mekkora részében fordul elő együtt az egész tételhalmaz. A **megbízhatóság** (confidence) azt, hogy az \(A\)-t tartalmazó kosarak mekkora részében van \(B\) is, ez \(P(B \mid A)\). A **lift** ezt elosztja \(B\) általános gyakoriságával. Ha a lift nagyobb 1-nél, \(A\) mellett tényleg gyakoribb \(B\), mint egyébként.
+
+      Van még két további típus. **Félig felügyelt tanulásnál** kevés címkézett és sok címkézetlen adatunk van. **Megerősítéses tanulásnál** egy ágens cselekszik egy környezetben, és a kapott jutalomból tanulja meg, mit érdemes tennie.
+    example:
+      title: |-
+        Kenyér, vaj és tej 1000 kosárban
+      body: |-
+        Egy bolt 1000 vásárlását nézzük. A szabály: aki kenyeret és vajat vesz, az tejet is vesz.
+
+        - kenyér és vaj együtt: 100 kosárban;
+        - ezek közül tej is van benne: 80 kosárban;
+        - tej az összes kosár közül: 400-ban.
+
+        **Támogatottság:** mindhárom együtt \(80/1000 = 0{,}08\), azaz 8%.
+
+        **Megbízhatóság:** a 100 kenyér-vaj kosárból 80-ban van tej, \(80/100 = 0{,}8\).
+
+        **Lift:** tejet amúgy a vásárlók \(400/1000 = 0{,}4\) része vesz, tehát \(0{,}8 / 0{,}4 = 2\).
+
+        A kenyeret és vajat vevők kétszer olyan gyakran vesznek tejet, mint az átlagos vásárló. Ha a tejet a kosarak 80%-ában vennék, ugyanez a 0,8-as megbízhatóság 1-es liftet adna, vagyis a szabály semmit sem mondana. A lift együttjárást mutat, okot nem.
+    terms:
+      - { term: "Felügyelt tanulás", meaning: "Címkézett példákból tanulunk jóslatot adó függvényt." }
+      - { term: "Nem felügyelt tanulás", meaning: "Címkék nélkül keresünk szerkezetet az adatban." }
+      - { term: "Hipotézis (h)", meaning: "A megtanult függvény, amely a bemenetből jóslatot ad." }
+      - { term: "Általánosítás", meaning: "A modell új, a tanításban nem látott adaton is jól teljesít." }
+      - { term: "Lift", meaning: "A feltételes gyakoriság és az általános gyakoriság hányadosa; 1 felett pozitív kapcsolat." }
+    say_it:
+      - |-
+        Mitchell szerint a program az E tapasztalatból tanul a T feladatra, ha a P teljesítménymérték szerinti teljesítménye E-vel javul.
+      - |-
+        Felügyelt tanulásnál címkézett párokból tanulunk olyan hipotézist, amely új adatra is jól jósol; folytonos célváltozónál regresszióról, diszkrétnél osztályozásról beszélünk.
+      - |-
+        Nem felügyelt tanulásnál nincs címke: ide tartozik a klaszterezés, a dimenziócsökkentés, az asszociációs szabályok feltárása és az anomáliadetektálás.
+      - |-
+        Az asszociációs szabályokat támogatottsággal, megbízhatósággal és lifttel mérjük.
+    pitfalls:
+      - wrong: |-
+          A klaszterezés ugyanaz, mint az osztályozás, mert mindkettő csoportokba sorol.
+        right: |-
+          Az osztályozás előre ismert, címkézett osztályokat tanul meg. A klaszterezés címkék nélkül maga alakítja ki a csoportokat, és a jelentésüket utólag mi adjuk meg.
+      - wrong: |-
+          A logisztikus regresszió a neve alapján regressziós feladatot old meg.
+        right: |-
+          Osztályozásra használjuk: a kimenete egy valószínűség, amelyből küszöbbel osztályt döntünk.
+    questions:
+      - level: 1
+        q: |-
+          Sorolj fel a nem felügyelt tanulás feladattípusaiból legalább hármat, példával.
+        a: |-
+          Klaszterezés, például ügyfélszegmentálás. Dimenziócsökkentés, például PCA ábrázoláshoz. Asszociációs szabályok, például kosárelemzés. Anomáliadetektálás, például csalások kiszűrése.
+      - level: 2
+        q: |-
+          Mi a különbség a regresszió és az osztályozás között?
+        a: |-
+          Mindkettő felügyelt tanulás, a célváltozó típusa különbözteti meg őket. Regressziónál folytonos értéket jósolunk, például árat, osztályozásnál diszkrét kategóriát, például spam vagy nem spam.
+      - level: 3
+        q: |-
+          Egy szabály megbízhatósága 90%, a liftje viszont 1. Érdemes erre ajánlást építeni?
+        a: |-
+          Nem. Az 1-es lift azt jelenti, hogy B az A-t tartalmazó kosarakban ugyanolyan gyakori, mint bármely kosárban, tehát B eleve a kosarak 90%-ában benne van. Az A ismerete semmit sem ad hozzá, a magas megbízhatóság csak B népszerűségét mutatja.
+    quiz:
+      - q: |-
+          Melyik feladat tartozik a nem felügyelt tanuláshoz?
+        options:
+          - |-
+            Lakásár becslése korábbi eladásokból.
+          - |-
+            Daganat minősítése szakorvos által címkézett képek alapján.
+          - |-
+            Ügyfelek csoportosítása vásárlási szokások szerint, előre adott csoportok nélkül.
+        correct: 2
+        why: |-
+          Itt nincs helyes válasz a példákhoz, a csoportokat az adatból kell kialakítani. A daganatos példa azért csábító, mert ott is csoportok vannak, de azokat a címkék előre megadják.
+      - q: |-
+          A spamszűrő példájában mi a Mitchell-féle E, azaz a tapasztalat?
+        options:
+          - |-
+            A spamként vagy nem spamként megjelölt levelek.
+          - |-
+            A levelek szétválogatása.
+          - |-
+            A helyesen osztályozott levelek aránya.
+        correct: 0
+        why: |-
+          A tapasztalat az, amiből a program tanul, itt a megjelölt levelek. A szétválogatás a T feladat, a helyes arány a P teljesítménymérték.
+    related: [E4.6, E4.7, E4.8]
+
+  - id: E3.2
+    question: |-
+      Hogyan illesztünk egyenest a pontokra, és honnan tudjuk, melyik egyenes a legjobb?
+    minutes: 7
+    pretest:
+      q: |-
+        Három lakásról tudod a méretet és az árat, és egyenest akarsz húzni rájuk. Mitől lenne az egyik egyenes jobb a másiknál?
+      a: |-
+        Attól, hogy közelebb van a pontokhoz. Ezt úgy mérjük, hogy minden pontnál megnézzük, mennyit téved az egyenes, és a tévedéseket egy számmá adjuk össze.
+    plain: |-
+      Van néhány lakásod méretekkel és árakkal, és egy új lakás árát akarod megbecsülni. A legegyszerűbb ötlet: húzz egyenest a pontokra. Ez a **lineáris regresszió**.
+
+      **Egy jellemzővel** a jóslatot a \(h_\theta(x)\) adja. A \(\theta_0\) azt mondja meg, hol metszi az egyenes a függőleges tengelyt, a \(\theta_1\) a meredekség, vagyis mennyit nő a jóslat, ha \(x\) eggyel nő:
+
+      \[ h_\theta(x) = \theta_0 + \theta_1 x \]
+
+      A \(\theta\) betűvel jelölt számok a **paraméterek**. A tanulás annyit jelent, hogy ezeket megkeressük.
+
+      **Több jellemzővel** (méret, szobaszám, kor) minden jellemző kap saját súlyt. Az \(n\) a jellemzők száma, az \(x_j\) a \(j\)-edik jellemző. Kényelmi okból bevezetünk egy \(x_0 = 1\) álljellemzőt, így a konstans tag is beleolvad a szorzatba:
+
+      \[ h_\theta(x) = \theta_0 + \theta_1 x_1 + \dots + \theta_n x_n = \theta^T x \]
+
+      A \(\theta^T x\) két oszlopvektor skaláris szorzata: az összetartozó elemeket összeszorozzuk és összeadjuk. Ha az összes példát egymás alá írjuk egy \(X\) mátrixba (soronként egy példa, az első oszlop csupa 1), akkor az \(X\theta\) egyszerre adja az összes jóslatot.
+
+      **Melyik egyenes jó?** Minden példánál kivonjuk a jóslatból a valódi értéket, a különbséget négyzetre emeljük, és átlagoljuk. Ez a **költségfüggvény** (cost function), jele \(J(\theta)\): a bemenete a paraméterek, a kimenete egy szám a modell rosszaságáról. Az \(m\) a példák száma:
+
+      \[ J(\theta) = \frac{1}{2m} \sum_{i=1}^{m} \bigl(h_\theta(x^{(i)}) - y^{(i)}\bigr)^2 = \frac{1}{2m}(X\theta - y)^T(X\theta - y) \]
+
+      A négyzet miatt a fölé és az alá lövés is büntetést kap, a nagy tévedés pedig aránytalanul nagyot. Az \(\frac12\) csak azért van ott, hogy deriváláskor a kettes kiessen. A feladat: keresd meg azt a \(\theta\)-t, ahol \(J\) a legkisebb.
+
+      Lineáris regressziónál \(J\) **konvex**: tál alakú, nincsenek külön völgyei, ezért bármelyik lokális minimum globális is. Ha \(X\) oszlopai lineárisan függetlenek (**teljes oszloprang**), a tálnak egyetlen legalsó pontja van, a szintvonalai pedig ellipszisek. Ha viszont egy oszlop a többi súlyozott összege (például ugyanaz a méret m²-ben és négyzetlábban is), a tál alja egy lapos vályú, és végtelen sok egyformán jó \(\theta\) létezik.
+    example:
+      title: |-
+        Három pont, három egyenes
+      body: |-
+        A pontok \((x, y)\): \((1, 2)\), \((2, 3)\), \((3, 5)\), tehát \(m = 3\) és \(J = \frac{1}{6}\sum(\text{hiba}^2)\).
+
+        | egyenes | jóslatok | hibák (jóslat mínusz valódi) | \(J\) |
+        |---|---|---|---|
+        | \(h = x\) | 1; 2; 3 | −1; −1; −2 | \(6/6 = 1\) |
+        | \(h = 1{,}5x\) | 1,5; 3; 4,5 | −0,5; 0; −0,5 | \(0{,}5/6 \approx 0{,}083\) |
+        | \(h = \frac13 + 1{,}5x\) | 1,83; 3,33; 4,83 | −0,17; 0,33; −0,17 | \(\approx 0{,}028\) |
+
+        A harmadik a legkisebb négyzetek szerinti legjobb egyenes: ennél kisebb \(J\) egyetlen más egyenessel sem érhető el. A pontokon nem megy át pontosan, mert a három pont nincs egy egyenesen. Új \(x = 4\) esetén a jóslat \(\frac13 + 1{,}5 \cdot 4 \approx 6{,}33\).
+    terms:
+      - { term: "Hipotézis", meaning: "A modell jóslófüggvénye, itt a jellemzők súlyozott összege." }
+      - { term: "Paraméter (theta)", meaning: "A tanulás során beállított súlyok: tengelymetszet és meredekségek." }
+      - { term: "Költségfüggvény J", meaning: "Egy szám arról, mennyit téved a modell adott paraméterekkel." }
+      - { term: "Konvex függvény", meaning: "Tál alakú: minden lokális minimuma globális is." }
+      - { term: "Teljes oszloprang", meaning: "Az adatmátrix egyik oszlopa sem írható fel a többi súlyozott összegeként." }
+    say_it:
+      - |-
+        A lineáris regresszió hipotézise a paraméterek és a jellemzők skaláris szorzata, az x0 = 1 konvencióval.
+      - |-
+        A paramétereket a négyzetes hibán alapuló költségfüggvény minimalizálásával határozzuk meg, ahol a költség a hibanégyzetek összege osztva 2m-mel.
+      - |-
+        Ez a költségfüggvény konvex, ezért nincs rossz lokális minimuma; a minimum akkor egyértelmű, ha az adatmátrix teljes oszloprangú.
+    pitfalls:
+      - wrong: |-
+          A négyzetes hiba konvex, tehát mindig pontosan egy legjobb paramétervektor van.
+        right: |-
+          A konvexitás annyit garantál, hogy minden lokális minimum globális. Egyértelmű minimum csak teljes oszloprangú X esetén van, lineárisan függő jellemzőknél végtelen sok azonos költségű megoldás létezik.
+    questions:
+      - level: 1
+        q: |-
+          Írd fel a lineáris regresszió hipotézisét és költségfüggvényét.
+        a: |-
+          A hipotézis \(h_\theta(x) = \theta^T x\), ahol \(x_0 = 1\). A költség \(J(\theta) = \frac{1}{2m}\sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)})^2\), ezt minimalizáljuk a paraméterek szerint.
+      - level: 2
+        q: |-
+          Miért négyzetre emeljük a hibákat, és mire való a kettes a nevezőben?
+        a: |-
+          A négyzet miatt a pozitív és negatív hibák nem oltják ki egymást, a nagy hiba erősebben számít, és a függvény sima, deriválható, konvex. A kettes csak a deriváláskor lejövő kettest ejti ki, a minimum helyét nem változtatja meg.
+      - level: 3
+        q: |-
+          Az adatban a lakás mérete m²-ben és négyzetlábban is szerepel. Mi történik a költségfüggvénnyel és a megoldással?
+        a: |-
+          A két oszlop egymás konstansszorosa, ezért X nem teljes oszloprangú. A költség továbbra is konvex, de a minimum nem egyetlen pont: a két súly egymás rovására eltolható úgy, hogy a jóslat ne változzon. Elhagyom az egyik jellemzőt, vagy regularizálok.
+    quiz:
+      - q: |-
+          Mikor van a lineáris regresszió négyzetes költségének egyetlen globális minimuma?
+        options:
+          - |-
+            Mindig, mert a függvény konvex.
+          - |-
+            Ha az adatmátrix oszlopai lineárisan függetlenek.
+          - |-
+            Csak ha a pontok pontosan egy egyenesen vannak.
+        correct: 1
+        why: |-
+          Teljes oszloprang mellett a tál minden irányban emelkedik, így egy legalsó pontja van. A konvexitás önmagában lapos vályút is megenged. A pontoknak nem kell egy egyenesen lenniük, olyankor csak a minimális költség nagyobb nullánál.
+      - q: |-
+          A modell \(h(x) = 2 + 3x\). Az egyik példában \(x = 4\) és \(y = 12\). Mennyi ennek a példának a hibanégyzete?
+        options:
+          - |-
+            4
+          - |-
+            2
+          - |-
+            14
+        correct: 0
+        why: |-
+          A jóslat \(2 + 3 \cdot 4 = 14\), a hiba \(14 - 12 = 2\), a négyzete 4. A 2 még nincs négyzetre emelve, a 14 pedig maga a jóslat.
+    related: [E3.3, E3.5, E5.8]
+
+  - id: E3.3
+    question: |-
+      Hogyan jutunk le a költségfüggvény völgyébe, ha csak azt látjuk, merre lejt a talaj ott, ahol állunk?
+    minutes: 11
+    pretest:
+      q: |-
+        Sűrű ködben állsz egy domboldalon, és le akarsz jutni a völgybe. Csak a lábad alatt érzed a lejtést. Mit teszel, és mi a baj, ha óriásit lépsz?
+      a: |-
+        A legmeredekebben lefelé mutató irányba lépsz, majd újra megnézed a lejtést. Ha túl nagyot lépsz, átugorhatod a völgyet, és a túloldalon magasabbra érkezhetsz, mint ahonnan indultál.
+    plain: |-
+      Van egy \(J(\theta)\) függvényünk, és meg akarjuk találni az alját. Ehhez azt kell tudni, merre lejt az adott pontban.
+
+      A \(\frac{\partial J}{\partial \theta_j}\) **parciális derivált** megmondja, mennyit változik \(J\), ha csak a \(j\)-edik paramétert mozdítjuk meg egy kicsit. Ezeket egy vektorba gyűjtve kapjuk a **gradienst**, jele \(\nabla J(\theta)\). A gradiens a legmeredekebb *növekedés* irányába mutat.
+
+      A **gradiens csökkenés** (gradient descent) ezért a gradienssel ellentétesen lép. Az \(\alpha\) a **tanulási ráta**: ez szabja meg a lépés hosszát. A \(:=\) jel azt jelenti, hogy a bal oldal új értéket kap:
+
+      \[ \theta_j := \theta_j - \alpha \frac{\partial}{\partial \theta_j} J(\theta) \]
+
+      A paramétereket **egyszerre** frissítjük: előbb minden új értéket kiszámolunk a régi \(\theta\)-ból, csak utána írjuk felül. A minimum közelében a gradiens kicsi, ezért állandó \(\alpha\) mellett is egyre rövidebbet lépünk.
+
+      Lineáris regressziónál a derivált a hiba szorozva a jellemzővel, átlagolva. Vektoros alakban az \(X^T (X\theta - y)\) minden jellemzőre egyszerre adja össze ezeket:
+
+      \[ \theta_j := \theta_j - \frac{\alpha}{m}\sum_{i=1}^m \bigl(h_\theta(x^{(i)}) - y^{(i)}\bigr) x_j^{(i)}, \qquad \theta := \theta - \frac{\alpha}{m} X^T (X\theta - y) \]
+
+      **Az \(\alpha\) beállítása.** Ha túl kicsi, lassan haladunk. Ha túl nagy, átugorjuk a minimumot, \(J\) ide-oda ugrálhat vagy el is szállhat (divergál). Ezért figyeljük \(J\) alakulását: a teljes adaton számolt lépéseknél folyamatosan csökkennie kell, és megállunk, ha már alig csökken. Nem konvex függvénynél a kezdőpont dönti el, melyik völgybe jutunk, és lokális minimumban is elakadhatunk.
+
+      **Hány példából számoljuk a lépést?**
+
+      - **Batch**: mind az \(m\) példából. Pontos és sima, de például \(10^8\) példánál egyetlen lépés is nagyon drága.
+      - **Sztochasztikus (SGD)**: a megkevert adatból egyetlen példa alapján: \(\theta_j := \theta_j - \alpha \bigl(h_\theta(x^{(i)}) - y^{(i)}\bigr) x_j^{(i)}\). Gyors, nagy adatra és folyamatosan érkező adatra (online tanulás) is jó, de zajos, a minimum körül ingadozik, ezért \(\alpha\)-t idővel csökkentjük.
+      - **Mini-batch**: \(b\) példából, tipikusan 32–256-ból. Kevésbé zajos, mint az SGD, és mátrixműveletként GPU-n gyorsan fut. A gyakorlatban ez a szokásos választás.
+
+      Egy **epoch** egy teljes kör a tanítóhalmazon.
+    example:
+      title: |-
+        Egy lépés kézzel, jó és túl nagy tanulási rátával
+      body: |-
+        Pontok: \((1, 2)\), \((2, 3)\), \((3, 5)\). Indulás: \(\theta_0 = 0\), \(\theta_1 = 0\), így minden jóslat 0, és \(J = 38/6 \approx 6{,}33\).
+
+        1. Hibák (jóslat mínusz valódi): \(-2;\ -3;\ -5\).
+        2. Derivált \(\theta_0\) szerint (hibák átlaga): \(-10/3 \approx -3{,}33\).
+        3. Derivált \(\theta_1\) szerint (hiba szorozva \(x\)-szel, átlagolva): \((-2 \cdot 1 - 3 \cdot 2 - 5 \cdot 3)/3 = -23/3 \approx -7{,}67\).
+        4. Lépés \(\alpha = 0{,}1\)-gyel: \(\theta_0 = 0{,}33\), \(\theta_1 = 0{,}77\).
+        5. Új jóslatok: 1,1; 1,87; 2,63, és \(J \approx 1{,}28\). Egy lépés alatt a költség kb. ötödére esett.
+
+        Ugyanez \(\alpha = 0{,}5\)-tel: \(\theta_0 = 1{,}67\), \(\theta_1 = 3{,}83\), a jóslatok 5,5; 9,33; 13,17, és \(J \approx 19{,}84\). Rosszabb lett, mint az indulás: átugrottuk a völgyet.
+
+        SGD-vel (\(\alpha = 0{,}1\)) csak az első pontot nézzük: hiba \(-2\), így \(\theta_0 = 0{,}2\), \(\theta_1 = 0{,}2\), és máris jöhet a következő pont.
+    terms:
+      - { term: "Gradiens", meaning: "A parciális deriváltak vektora, a legmeredekebb növekedés irányát mutatja." }
+      - { term: "Tanulási ráta (alfa)", meaning: "A lépéshosszt szabályozó, előre választott szám." }
+      - { term: "Batch gradiens csökkenés", meaning: "Minden lépés a teljes tanítóhalmazból számol." }
+      - { term: "Sztochasztikus gradiens csökkenés", meaning: "Minden lépés egyetlen példából számol; gyors, de zajos." }
+      - { term: "Mini-batch", meaning: "Néhány tucat vagy száz példából számolt lépés." }
+      - { term: "Epoch", meaning: "Egy teljes áthaladás a tanítóhalmazon." }
+    say_it:
+      - |-
+        A gradiens a legmeredekebb növekedés irányába mutat, ezért a gradiens csökkenés a negatív gradiens irányába lép, az összes paramétert egyszerre frissítve.
+      - |-
+        Túl kicsi tanulási rátánál a konvergencia lassú, túl nagynál a költség oszcillálhat vagy divergálhat.
+      - |-
+        A batch változat lépésenként az összes mintát, a sztochasztikus egyet, a mini-batch néhányat használ; a gyakorlatban a mini-batch a szokásos, mert jól vektorizálható.
+      - |-
+        Konvex költségnél megfelelő tanulási rátával a globális minimumhoz tartunk, nem konvexnél az eredmény a kezdőponttól függ.
+    pitfalls:
+      - wrong: |-
+          Először frissítem \(\theta_0\)-t, és az új értékkel számolom ki a \(\theta_1\) deriváltját.
+        right: |-
+          Az egyszerre frissítés azt jelenti, hogy minden deriváltat a régi paraméterekkel számolok ki, és csak utána írok felül bármit.
+      - wrong: |-
+          Fix tanulási ráta mellett a lépések mindig egyforma hosszúak.
+        right: |-
+          A lépés hossza a tanulási ráta és a gradiens hosszának szorzata. A minimumhoz közeledve a gradiens kicsi lesz, így a lépés is rövidül.
+    questions:
+      - level: 1
+        q: |-
+          Mi a gradiens csökkenés frissítési szabálya lineáris regresszióra?
+        a: |-
+          \(\theta_j := \theta_j - \frac{\alpha}{m}\sum_{i=1}^m (h_\theta(x^{(i)}) - y^{(i)}) x_j^{(i)}\) minden j-re egyszerre, a régi paraméterekből számolva. Vektorosan ugyanez egy sorban: \(\theta := \theta - \frac{\alpha}{m}X^T(X\theta - y)\).
+      - level: 2
+        q: |-
+          Hasonlítsd össze a batch, a sztochasztikus és a mini-batch gradiens csökkenést.
+        a: |-
+          A batch pontos gradienst ad az összes mintából, de lépésenként drága. Az SGD egy mintából lép, olcsó és online is használható, viszont zajos, ezért a tanulási rátát csökkentjük. A mini-batch néhány tucat vagy száz mintát vesz, kevésbé zajos és GPU-n jól vektorizálható.
+      - level: 3
+        q: |-
+          Tanítás közben azt látod, hogy J iterációról iterációra nő. Mit gondolsz, és mit teszel?
+        a: |-
+          A legvalószínűbb, hogy a tanulási ráta túl nagy, és a lépések átugorják a minimumot: csökkentem, például tizedére. Ha a jellemzők skálája nagyon eltér, normálom őket. Ha kis alfával is nő a teljes adaton számolt J, akkor hibát keresek a gradiensben, például az előjelben.
+    quiz:
+      - q: |-
+          Egy paraméter értéke 5, a költség szerinte vett deriváltja 4, a tanulási ráta 0,5. Mi az új érték egy lépés után?
+        options:
+          - |-
+            7
+          - |-
+            1
+          - |-
+            3
+        correct: 2
+        why: |-
+          \(5 - 0{,}5 \cdot 4 = 3\). A 7 a gradiens irányába lépne, vagyis felfelé a költségen. Az 1 a tanulási rátát hagyja ki.
+      - q: |-
+          Miért ingadozik a költség sztochasztikus gradiens csökkenésnél?
+        options:
+          - |-
+            Mert egy-egy minta gradiense eltérhet a teljes adaton számolttól.
+          - |-
+            Mert a költségfüggvény ettől nem konvex lesz.
+          - |-
+            Mert a paramétereket nem egyszerre frissíti.
+        correct: 0
+        why: |-
+          Egyetlen példa csak zajos becslése a teljes gradiensnek, ezért egy lépés ronthat is. A költségfüggvény alakja nem változik, és az SGD is egyszerre frissíti az összes paramétert.
+    related: [E5.3, E5.9, E3.4]
+
+  - id: E3.4
+    question: |-
+      Miért számít, milyen nagyságrendűek a jellemzők, és hogyan illeszthetünk görbét egy „lineáris” módszerrel?
+    minutes: 7
+    pretest:
+      q: |-
+        Egy modell egyik bemenete 1000 körüli szám (alapterület), a másik 1 és 5 közötti (szobaszám). Miért nehezíti ez meg, hogy egyetlen lépéshosszal tanítsuk?
+      a: |-
+        A nagy számokhoz tartozó súlyra a költség nagyon érzékeny, a kicsikéhez tartozóra alig. Ami az egyik irányban jó lépés, a másikban túl nagy vagy túl kicsi.
+    plain: |-
+      Lakásárat jósolsz az alapterületből (1000 körüli szám) és a szobaszámból (5 körüli szám). Az első súly kis megváltoztatása nagyot mozdít a jóslaton, a másodiké alig. A költségfüggvény szintvonalai ezért hosszú, keskeny ellipszisek. A gradiens csökkenés ilyenkor cikcakkban halad a völgy két fala között, és lassan konvergál, mert egyetlen \(\alpha\) nem jó mindkét irányba.
+
+      A megoldás a **leírók normálása** (feature scaling): minden jellemzőt hasonló skálára hozunk, nagyjából a \([-1, 1]\) környékére. Két szokásos módja van.
+
+      - **Standardizálás**: a \(j\)-edik jellemzőből kivonjuk a \(\mu_j\) átlagát, és elosztjuk a \(\sigma_j\) szórásával. Az eredmény átlaga 0, szórása 1:
+
+      \[ x_j := \frac{x_j - \mu_j}{\sigma_j} \]
+
+      - **Min–max skálázás**: kivonjuk a legkisebb értéket, és elosztjuk a terjedelemmel, így a \([0, 1]\) intervallumba kerülünk:
+
+      \[ x_j := \frac{x_j - \min_j}{\max_j - \min_j} \]
+
+      Két szabályt tarts be. Az átlagot, szórást, minimumot, maximumot **csak a tanítóhalmazon** számold, és ugyanezekkel a számokkal alakítsd át a teszt- és az új adatokat is. Az \(x_0 = 1\) álljellemzőt ne normáld.
+
+      **Polinomiális regresszió.** Mi van, ha a pontok görbe mentén helyezkednek el? Gyárts új jellemzőket a régiekből: \(x_1 = x\), \(x_2 = x^2\), \(x_3 = x^3\), vagy akár \(\sqrt{x}\), \(x_1 x_2\). A modell ekkor:
+
+      \[ h_\theta(x) = \theta_0 + \theta_1 x + \theta_2 x^2 + \theta_3 x^3 \]
+
+      Az \(x\) függvényében ez görbe, de a \(\theta\) paraméterekben továbbra is **lineáris**: minden paraméter csak meg van szorozva egy ismert számmal és össze van adva. Ezért ugyanazzal a módszerrel tanítható, mint az egyenes.
+
+      Itt a normálás különösen fontos, mert a hatványok elszállnak: ha \(x\) legfeljebb 1000, akkor \(x^3\) már egymilliárdig terjed.
+
+      A **fokszám** **hiperparaméter**, vagyis nem a tanítás állítja be, hanem mi választjuk. Több fokszámot kipróbálunk, és a **validációs halmazon** (a tanításhoz nem használt, összehasonlításra félretett adaton) a legjobbat tartjuk meg. A túl alacsony fokszám **alultanulást** okoz (a görbe nem tudja követni az adatot), a túl magas **túltanulást** (a görbe a zajt is követi).
+    example:
+      title: |-
+        Alapterület és szobaszám egy skálán
+      body: |-
+        A tanítóhalmazban az alapterületek: 800, 1000, 1200. A szobaszámok: 2, 3, 4.
+
+        **Standardizálás.** Az alapterület átlaga 1000, szórása \(\sqrt{(200^2 + 0 + 200^2)/3} \approx 163{,}3\). A szobaszám átlaga 3, szórása kb. 0,816. Mindkét oszlopból ez lesz: \(-1{,}22;\ 0;\ 1{,}22\). A két jellemző most ugyanakkora skálán mozog.
+
+        **Új lakás**, 1100 alapterülettel: \((1100 - 1000)/163{,}3 \approx 0{,}61\). Az átlag és a szórás a tanítóhalmazé marad, az új adatból nem számolunk újat.
+
+        **Min–max** skálázással ugyanez: \((1100 - 800)/(1200 - 800) = 0{,}75\).
+
+        **Polinomnál**: ha \(x = 20\), akkor \(x^2 = 400\), \(x^3 = 8000\). Három jellemző, három külön nagyságrend, ezért mindhármat külön normáljuk.
+    terms:
+      - { term: "Leírók normálása", meaning: "A jellemzők hasonló nagyságrendre hozása a gyorsabb tanításhoz." }
+      - { term: "Standardizálás", meaning: "Átlag kivonása, majd osztás a szórással: 0 átlag, 1 szórás." }
+      - { term: "Min–max skálázás", meaning: "A jellemző átszámítása a 0 és 1 közötti intervallumba." }
+      - { term: "Polinomiális regresszió", meaning: "Görbeillesztés hatvány- és szorzatjellemzőkkel, lineáris regresszióval." }
+      - { term: "Hiperparaméter", meaning: "A tanítás előtt általunk választott beállítás, például a fokszám." }
+    say_it:
+      - |-
+        Eltérő skálájú jellemzőknél a költség szintvonalai elnyújtottak, ezért a gradiens csökkenés cikcakkozva, lassan konvergál.
+      - |-
+        Standardizálásnál az átlagot kivonjuk és a szórással osztunk, min–max skálázásnál a 0 és 1 közötti intervallumba képezünk.
+      - |-
+        A normálás paramétereit csak a tanítóhalmazon becsüljük, és ugyanazokat alkalmazzuk a teszt- és az új adatokra.
+      - |-
+        A polinomiális regresszió a paramétereiben lineáris, ezért lineáris regresszióként tanítható; a fokszámot validációs halmazon választjuk.
+    pitfalls:
+      - wrong: |-
+          A tesztadatot a saját átlagával és szórásával standardizálom.
+        right: |-
+          A tanítóhalmaz átlagát és szórását használom. Különben a modell más skálán kapja az adatot, mint amin tanult, és a teszteredmény is torzul.
+      - wrong: |-
+          A polinomiális regresszió nemlineáris modell, ezért nem tanítható lineáris regresszióval.
+        right: |-
+          A bemenetben nemlineáris, a paraméterekben lineáris. A tanítás szempontjából a paraméterekben való linearitás számít.
+    questions:
+      - level: 1
+        q: |-
+          Írd le a standardizálás és a min–max skálázás képletét.
+        a: |-
+          Standardizálás: \((x_j - \mu_j)/\sigma_j\). Min–max: \((x_j - \min_j)/(\max_j - \min_j)\). Az első 0 átlagot és 1 szórást ad, a második a 0 és 1 közötti tartományt.
+      - level: 2
+        q: |-
+          Miért lassítja le a gradiens csökkenést az eltérő skála?
+        a: |-
+          A költség az egyik paraméter irányában meredek, a másikban lapos, a szintvonalak elnyújtott ellipszisek. A tanulási rátát a meredek irányhoz kell kicsire venni, emiatt a lapos irányban alig haladunk, nagyobb rátánál pedig cikcakkolunk vagy divergálunk.
+      - level: 3
+        q: |-
+          10 pontra 9-edfokú polinomot illesztesz, a tanítóhiba nulla. Elégedett vagy?
+        a: |-
+          Nem. A 9-edfokú polinomnak 10 paramétere van, így 10 különböző x-értékű ponton pontosan át tud menni, a zajt is beleértve. A pontok között és a tartományon kívül vadul kilenghet. Validációs halmazon hasonlítanám össze a fokszámokat, vagy regularizálnék.
+    quiz:
+      - q: |-
+          Melyik adatból kell kiszámolni a standardizáláshoz használt átlagot és szórást?
+        options:
+          - |-
+            A teljes adathalmazból, a tesztadattal együtt.
+          - |-
+            A tanítóhalmazból.
+          - |-
+            Mindegyik halmazból külön a sajátját.
+        correct: 1
+        why: |-
+          A tesztadat az új, ismeretlen adatot helyettesíti, ezért semmit sem vehetünk ki belőle a modellhez. A teljes adatból számolva a tesztről szivárogna információ, külön-külön számolva pedig eltérő átalakítást kapnának.
+      - q: |-
+          Melyik kifejezés nem illeszthető közönséges lineáris regresszióval, az \(x\)-ből gyártott jellemzőkkel?
+        options:
+          - |-
+            \(\theta_0 + \theta_1 x + \theta_2 x^2\)
+          - |-
+            \(\theta_0 + \theta_1 \sqrt{x}\)
+          - |-
+            \(\theta_0 + e^{\theta_1 x}\)
+        correct: 2
+        why: |-
+          Az utolsóban a paraméter a kitevőben van, tehát a modell a paraméterekben nem lineáris. A négyzetes és a gyökös tag csak a bemenet átalakítása, ezek új jellemzőként kezelhetők.
+    related: [E3.3, E3.7, E4.1]
+
+  - id: E3.5
+    question: |-
+      Ha a lineáris regresszió optimuma kiszámolható egy képlettel, minek lépegetni?
+    minutes: 8
+    pretest:
+      q: |-
+        A völgy alját lépésenként is megkeresheted. Mit tudsz a lejtésről a völgy alján, és segíthet-e ez, hogy egyből odaugorj?
+      a: |-
+        Az alján a talaj vízszintes, a derivált nulla. Ha a deriváltat nullával egyenlővé tesszük, és az egyenlet megoldható, akkor lépegetés nélkül megkapjuk a helyet.
+    plain: |-
+      A gradiens csökkenés lépésenként közelít. Lineáris regressziónál van rövidebb út is: a minimumban a gradiens nulla, tehát írjuk fel ezt egyenletként, és oldjuk meg.
+
+      A gradiens vektoros alakja: \(\nabla J(\theta) = \frac1m X^T(X\theta - y)\). Itt \(X\) az \(m \times (n+1)\)-es adatmátrix (soronként egy példa, az első oszlop csupa 1), \(y\) a valódi értékek oszlopa. Ha ez nulla, átrendezve a **normálegyenlet** adódik:
+
+      \[ X^T X\theta = X^T y \]
+
+      Ennek megoldása egy lépésben adja a legjobb paramétereket:
+
+      \[ \theta = (X^T X)^{-1} X^T y \]
+
+      Az \(X^T\) a mátrix transzponáltja (sorokból oszlopok), a \((\cdot)^{-1}\) a mátrix inverze. Az ilyen, iteráció nélkül kiszámolható megoldást **zárt alakúnak** nevezzük.
+
+      **Mikor nincs inverz?** Két tipikus ok van:
+
+      - redundáns jellemzők, például az alapterület m²-ben és négyzetlábban is;
+      - túl kevés példa a jellemzők számához képest (\(m \le n\)): ilyenkor \(X\)-nek a csupa 1 oszloppal együtt több oszlopa van, mint sora.
+
+      Ilyenkor három dolgot tehetsz: **pszeudoinverzet** használsz (az inverz általánosítása, amely ilyenkor is ad megoldást), elhagysz jellemzőket, vagy regularizálsz (a nagy paramétereket bünteted, lásd a regularizációnál).
+
+      **Melyiket válaszd?**
+
+      | | Gradiens csökkenés | Normál egyenlet |
+      |---|---|---|
+      | Tanulási ráta | választani kell | nem kell |
+      | Lépések | sok iteráció | egyetlen számítás |
+      | Normálás | szükséges a gyors konvergenciához | nem szükséges |
+      | Sok jellemző | jól működik | lassú |
+      | Mire jó | sokféle modellre | csak lineáris regresszióra |
+
+      A lassúság oka az inverz: \(X^T X\) mérete \((n+1) \times (n+1)\), az invertálás műveletigénye pedig nagyjából a méret köbével nő, ezt írjuk \(O(n^3)\)-nak. Tízszer annyi jellemző körülbelül ezerszer annyi munka. Néhány száz jellemzőnél ez nem gond, sok tízezernél vagy milliónál a gradiens csökkenés a járható út.
+    example:
+      title: |-
+        Ugyanaz a három pont egy lépésben
+      body: |-
+        Pontok: \((1, 2)\), \((2, 3)\), \((3, 5)\). Az \(X\) sorai \((1, 1)\), \((1, 2)\), \((1, 3)\), és \(y = (2, 3, 5)^T\).
+
+        1. \(X^T X = \begin{pmatrix} 3 & 6 \\ 6 & 14 \end{pmatrix}\) (3 a példák száma, 6 az \(x\)-ek összege, 14 a négyzetösszegük).
+        2. \(X^T y = (10, 23)^T\).
+        3. Determináns: \(3 \cdot 14 - 6 \cdot 6 = 6\), nem nulla, van inverz: \((X^T X)^{-1} = \frac16 \begin{pmatrix} 14 & -6 \\ -6 & 3 \end{pmatrix}\).
+        4. \(\theta_0 = (14 \cdot 10 - 6 \cdot 23)/6 = 2/6 = \frac13\).
+        5. \(\theta_1 = (-6 \cdot 10 + 3 \cdot 23)/6 = 9/6 = 1{,}5\).
+
+        Az eredmény \(h = \frac13 + 1{,}5x\), ugyanaz a legjobb egyenes, amelyhez a gradiens csökkenés sok lépésben közelítene. Nem kellett sem \(\alpha\), sem normálás.
+    terms:
+      - { term: "Normálegyenlet", meaning: "A nulla gradiensből adódó lineáris egyenletrendszer a paraméterekre." }
+      - { term: "Zárt alakú megoldás", meaning: "Iteráció nélkül, egyetlen képlettel kiszámolható eredmény." }
+      - { term: "Pszeudoinverz", meaning: "Az inverz általánosítása olyan mátrixokra, amelyeknek nincs inverzük." }
+      - { term: "O(n^3)", meaning: "A műveletigény a méret harmadik hatványával nő." }
+    say_it:
+      - |-
+        A gradienst nullával egyenlővé téve az X transzponált X-szer theta egyenlő X transzponált y normálegyenletet kapjuk, amelynek megoldása zárt alakú.
+      - |-
+        A normál egyenlethez nem kell tanulási ráta, iteráció és normálás, de a mátrixinverzió köbös költsége miatt sok jellemzőnél lassú.
+      - |-
+        Ha X transzponált X szinguláris, például redundáns jellemzők vagy a mintánál több jellemző miatt, pszeudoinverzet, jellemzőelhagyást vagy regularizációt alkalmazunk.
+    pitfalls:
+      - wrong: |-
+          A normál egyenlet minden modellre alkalmazható, csak lassabb.
+        right: |-
+          Ez a képlet a lineáris regresszió négyzetes költségére vonatkozik. Logisztikus regressziónál vagy neurális hálónál nincs zárt alakú megoldás, ott iterálni kell.
+    questions:
+      - level: 1
+        q: |-
+          Hogyan szól a normál egyenlet megoldása, és honnan származik?
+        a: |-
+          \(\theta = (X^TX)^{-1}X^Ty\). A költségfüggvény gradiensét, \(\frac1m X^T(X\theta - y)\)-t nullával tesszük egyenlővé, és az egyenletet theta szerint megoldjuk.
+      - level: 2
+        q: |-
+          Vesd össze a normál egyenletet a gradiens csökkenéssel.
+        a: |-
+          A normál egyenlet egy számítás, nem kell tanulási ráta és normálás, de a mátrix invertálása a jellemzők számának köbével drágul, és csak lineáris regresszióra jó. A gradiens csökkenés iteratív, rátát és normálást igényel, viszont sok jellemzőnél és más modelleknél is működik.
+      - level: 3
+        q: |-
+          50 páciens 20 000 génjének adatából akarsz lineáris modellt. Működik a normál egyenlet?
+        a: |-
+          Az eredeti alakban nem. Több a jellemző, mint a minta, ezért \(X^TX\) szinguláris, és végtelen sok megoldás van. Ezek jellemzően hibátlanul illeszkednek a tanítóadatra, ezért nagy a túltanulás veszélye. Regularizálnék, például ridge-dzsel, amely invertálhatóvá teszi a mátrixot, vagy jellemzőkiválasztást végeznék.
+    quiz:
+      - q: |-
+          Melyik helyzetben biztos, hogy az \((X^TX)^{-1}\) inverz nem létezik?
+        options:
+          - |-
+            Ha a példák száma jóval nagyobb a jellemzőkénél.
+          - |-
+            Ha a jellemzők skálája nagyon eltérő.
+          - |-
+            Ha az egyik jellemző a másik kétszerese.
+        correct: 2
+        why: |-
+          Lineárisan függő oszlopok mellett a mátrix szinguláris. Az eltérő skála numerikusan kényelmetlen lehet, de elvben nem szünteti meg az inverzet, és a sok példa éppen kedvező.
+      - q: |-
+          Miért nem a normál egyenletet használjuk, ha millió jellemzőnk van?
+        options:
+          - |-
+            Mert a mátrix invertálása a mérettel köbösen drágul.
+          - |-
+            Mert csak közelítő eredményt ad.
+          - |-
+            Mert ennyi jellemzőnél a költség nem konvex.
+        correct: 0
+        why: |-
+          Egy egymillió soros és egymillió oszlopos mátrixot tárolni és invertálni gyakorlatilag lehetetlen. A képlet egyébként pontos minimumot ad, és a lineáris regresszió költsége bármennyi jellemzőnél konvex.
+    related: [E3.3, E5.8, E3.7]
+
+  - id: E3.6
+    question: |-
+      Hogyan lesz egy súlyozott összegből valószínűség, és mi van, ha kettőnél több osztály közül kell választani?
+    minutes: 13
+    pretest:
+      q: |-
+        Egy modell azt mondja egy levélre, hogy biztosan nem spam, pedig az. Egy másik azt mondja, fele-fele. Melyiket büntetnéd jobban?
+      a: |-
+        Az elsőt, mert magabiztosan tévedett. A jó költségfüggvény a magabiztos tévedést sokkal erősebben bünteti, mint a bizonytalankodást.
+    plain: |-
+      A feladat igen-nem döntés: \(y = 1\), ha a levél spam, \(y = 0\), ha nem. A lineáris regresszió erre rossz: a kimenete bármekkora lehet, és egy-egy kiugró példa elbillenti a határt.
+
+      Ezért a \(\theta^T x\) súlyozott összeget (jelöljük \(z\)-vel) átküldjük a **szigmoid** függvényen, amely bármely számot 0 és 1 közé nyom:
+
+      \[ h_\theta(x) = g(\theta^T x), \qquad g(z) = \frac{1}{1 + e^{-z}} \]
+
+      A kimenetet valószínűségnek olvassuk: \(P(y = 1 \mid x; \theta)\). A \(g(0) = 0{,}5\), a függvény végig növekvő, és a deriváltja egyszerű: \(g'(z) = g(z)\bigl(1 - g(z)\bigr)\).
+
+      **Döntési határ.** Akkor mondunk 1-et, ha \(h \ge 0{,}5\), vagyis ha \(\theta^T x \ge 0\). A határ a \(\theta^T x = 0\) pontok halmaza. Négyzetes jellemzőkkel görbe is lehet: \(\theta = (-1, 0, 0, 1, 1)^T\) és az \((1, x_1, x_2, x_1^2, x_2^2)\) jellemzők mellett a határ az \(x_1^2 + x_2^2 = 1\) kör.
+
+      **Költség.** A négyzetes hiba a szigmoiddal nem konvex. Helyette a **log-veszteséget** (kereszt-entrópia, cross-entropy) használjuk: a helyes válaszra adott valószínűség negatív logaritmusát. Ha \(y = 1\), ez \(-\log h\), ha \(y = 0\), akkor \(-\log(1 - h)\). Egy képletben, ahol mindig csak az egyik tag él:
+
+      \[ J(\theta) = -\frac{1}{m}\sum_{i=1}^m \Bigl[ y^{(i)} \log h_\theta(x^{(i)}) + (1 - y^{(i)}) \log\bigl(1 - h_\theta(x^{(i)})\bigr) \Bigr] \]
+
+      A magabiztos tévedés költsége a végtelenhez tart. \(J\) konvex, és a **maximum likelihood** elvből jön: azt a \(\theta\)-t keressük, amely mellett a látott címkék a legvalószínűbbek.
+
+      **Tanítás.** A gradiens lépés formája ugyanaz, mint lineáris regressziónál, csak \(h_\theta\) most szigmoid. Zárt alakú megoldás nincs. Ügyesebb optimalizálók (konjugált gradiens, BFGS, L-BFGS) maguk választják a lépéshosszt, és gyorsabbak.
+
+      **Két osztály** esetén tipikus módszer a logisztikus regresszió (valószínűséget becsül) és az SVM (a legszélesebb sávot hagyó elválasztó hipersíkot keresi). **Több osztálynál** (\(K \ge 3\), egymást kizáró osztályok) eleve használható a softmax kimenetű neurális háló, a naiv Bayes, a döntési fa és a \(k\)-NN. Bináris módszert felbontással általánosítunk, vagy a softmaxot választjuk:
+
+      - **one-vs-all**: \(K\) osztályozó, mindegyik azt kérdezi, „\(k\)-e vagy nem”; a legnagyobb valószínűség nyer;
+      - **one-vs-one**: minden osztálypárra egy, összesen \(K(K-1)/2\), szavazással;
+      - **softmax**: egyetlen modell. Minden osztály kap egy \(\theta_k^T x\) pontszámot. Ebből \(e^{\text{pontszám}}\) lesz, ami mindig pozitív, majd mindegyiket elosztjuk az összegükkel, így a valószínűségek összege 1:
+
+      \[ P(y = k \mid x) = \frac{e^{\theta_k^T x}}{\sum_{j=1}^K e^{\theta_j^T x}} \]
+
+      \(K = 2\)-re a softmax a logisztikus regressziót adja. **Többcímkés** feladatnál (egy példának több címkéje is lehet) kimenetenként külön szigmoid kell.
+    example:
+      title: |-
+        Átmegy-e a vizsgán, és melyik osztály?
+      body: |-
+        **Bináris.** \(x\) a tanult órák száma, \(\theta_0 = -3\), \(\theta_1 = 1\). A határ \(x = 3\) óránál van.
+
+        4 óránál \(z = 1\), \(h = 1/(1 + e^{-1}) \approx 0{,}731\): 73% esély az átmenésre.
+
+        - Ha átment (\(y = 1\)): költség \(-\ln 0{,}731 \approx 0{,}31\).
+        - Ha megbukott (\(y = 0\)): költség \(-\ln 0{,}269 \approx 1{,}31\).
+
+        **Softmax, 3 osztály** (macska, kutya, ló). Pontszámok: 2; 1; 0. Hatványozva: 7,39; 2,72; 1, összegük 11,11. Valószínűségek: **0,665; 0,245; 0,090**, összegük 1. Ha a helyes válasz a kutya, a költség \(-\ln 0{,}245 \approx 1{,}41\).
+
+        Ugyanez a három pontszám három független szigmoiddal: 0,88; 0,73; 0,50. Az összegük 2,11, tehát ez nem egy eloszlás a három osztály felett.
+    terms:
+      - { term: "Szigmoid", meaning: "S alakú függvény, amely bármely számot 0 és 1 közé képez." }
+      - { term: "Döntési határ", meaning: "Az a felület, ahol a modell a két osztály között vált." }
+      - { term: "Kereszt-entrópia (log-veszteség)", meaning: "A helyes válaszra adott valószínűség negatív logaritmusa." }
+      - { term: "Softmax", meaning: "Több pontszámból 1 összegű valószínűségeket készítő függvény." }
+      - { term: "One-vs-all", meaning: "Osztályonként egy „ez vagy nem” osztályozó, a legerősebb nyer." }
+    say_it:
+      - |-
+        A logisztikus regresszió a lineáris kombinációt szigmoid függvénybe helyezi, a kimenet annak a valószínűsége, hogy y = 1, a döntési határ pedig theta transzponált x = 0.
+      - |-
+        Négyzetes hibával a költség nem lenne konvex, ezért a maximum likelihood elvből adódó, konvex kereszt-entrópiát minimalizáljuk, iteratívan.
+      - |-
+        Többosztályos feladatra egy a többi ellen K osztályozót, egy az egy ellen K(K−1)/2 osztályozót tanítunk, a softmax pedig egyetlen modellel ad 1 összegű valószínűségeloszlást.
+      - |-
+        Egymást kizáró osztályokhoz softmax, többcímkés feladathoz kimenetenként külön szigmoid való.
+    pitfalls:
+      - wrong: |-
+          A többosztályos és a többcímkés osztályozás ugyanaz.
+        right: |-
+          Többosztályosnál pontosan egy osztály igaz a K közül, erre való a softmax. Többcímkésnél egyszerre több címke is igaz lehet, ezért K független szigmoid kell.
+      - wrong: |-
+          A gradiens képlete ugyanaz, mint lineáris regressziónál, tehát a két módszer ugyanaz.
+        right: |-
+          Csak a formája egyezik. A hipotézis logisztikus regressziónál szigmoid, a költség pedig kereszt-entrópia, nem négyzetes hiba.
+    questions:
+      - level: 1
+        q: |-
+          Mi a szigmoid függvény és a deriváltja?
+        a: |-
+          A szigmoid \(g(z) = 1/(1+e^{-z})\). Értéke mindig 0 és 1 között van, és \(g(0) = 0{,}5\). A deriváltja a függvényértékből számolható: \(g(z)(1-g(z))\).
+      - level: 2
+        q: |-
+          Miben különbözik a one-vs-all a softmaxtól?
+        a: |-
+          A one-vs-all K külön bináris modellt tanít, a kimeneteik összege nem feltétlenül 1, a döntés a legnagyobb érték. A softmax egyetlen, együtt tanított modell, amely az osztályok feletti valószínűségeloszlást ad, és K = 2 esetén a logisztikus regresszióra egyszerűsödik.
+      - level: 3
+        q: |-
+          Miért nem jó a négyzetes hiba a logisztikus regresszióhoz, és mit ad helyette a kereszt-entrópia?
+        a: |-
+          A szigmoidba ágyazott négyzetes hiba nem konvex, a gradiens csökkenés rossz völgyben vagy lapos részen elakadhat. A kereszt-entrópia konvex, a likelihood negatív logaritmusa, és a magabiztosan rossz jóslatnál nagyon nagy költséget és erős gradienst ad.
+    quiz:
+      - q: |-
+          Logisztikus regresszióban \(\theta^T x = 0\). Mekkora a jósolt valószínűség?
+        options:
+          - |-
+            0
+          - |-
+            0,5
+          - |-
+            1
+        correct: 1
+        why: |-
+          \(g(0) = 1/(1+1) = 0{,}5\), ez a döntési határ. A 0 csábító, mert a \(z\) értéke nulla, de a kimenet a szigmoid értéke, nem maga \(z\).
+      - q: |-
+          Egy képen egyszerre lehet kutya is, autó is, fa is, és mindegyiket jelölni kell. Milyen kimenet való ide?
+        options:
+          - |-
+            Softmax három kimenettel.
+          - |-
+            Egyetlen szigmoid.
+          - |-
+            Három független szigmoid.
+        correct: 2
+        why: |-
+          Ez többcímkés feladat: mindhárom kérdés külön igen-nem döntés. A softmax 1-re osztaná szét a valószínűséget, így a három jelen lévő tárgy egymás elől venné el.
+    related: [E3.8, E4.5, E6.6]
+
+  - id: E3.7
+    question: |-
+      Mi a baj, ha a modell túl jól illeszkedik a tanítóadatra, és hogyan fogjuk vissza?
+    minutes: 13
+    pretest:
+      q: |-
+        Egy diák szóról szóra bemagolja a tavalyi vizsgakérdések válaszait. Egy másik csak annyit jegyez meg, hogy „mindig a B a jó”. Ki hogyan szerepel egy új vizsgán?
+      a: |-
+        Mindkettő rosszul. Az első a régi kérdéseken hibátlan, az újakon elbukik. A második a régieken is rosszul teljesít, mert túl egyszerű a szabálya.
+    plain: |-
+      **Alultanulás** (underfitting, nagy torzítás): a modell túl egyszerű, például egyenest húzol egy görbülő összefüggésre. A tanító- és a teszthiba is nagy. Segít: több jellemző, polinomiális tagok, összetettebb modell, gyengébb regularizáció.
+
+      **Túltanulás** (overfitting, nagy variancia): a modell túl bonyolult az adat mennyiségéhez képest, és a zajt is megtanulja. A tanítóhiba kicsi, új adaton viszont rossz. Segít: több tanítóadat, kevesebb jellemző (de ezzel információt is eldobsz), vagy regularizáció.
+
+      **Torzítás és variancia.** A **torzítás** (bias) azt méri, mennyit téved a modell átlagosan azért, mert az alakja nem elég gazdag. A **variancia** azt, mennyire változik a modell, ha másik tanítómintát kap. Négyzetes hibánál a várható teszthiba három részből áll: torzítás², variancia és **irreducibilis zaj** (amit semmilyen modell nem tüntet el). Bonyolultabb modellnél a torzítás csökken, a variancia nő, a legjobb pont a kettő egyensúlya.
+
+      **Hogyan ismered fel?** A **tanulási görbe** a tanító- és a validációs hibát mutatja a tanítóhalmaz mérete függvényében. Ha mindkettő magas és közel van egymáshoz, nagy a torzítás, több adat nem segít. Ha nagy köztük a rés, nagy a variancia, több adat segít.
+
+      **Regularizáció.** A költséghez **büntetőtagot** adunk, amely a nagy paramétereket drágítja. Minden jellemző megmaradhat, de a modell simább lesz. A \(\lambda\) a büntetés erőssége. A \(\theta_0\) konstans tagot nem büntetjük.
+
+      - **L2 (ridge)**: \(\frac{\lambda}{2m}\sum_{j=1}^n \theta_j^2\). A nagy súlyokat nulla felé húzza, de ritkán nullázza ki őket; korrelált jellemzőknél stabilizál.
+      - **L1 (lasso)**: \(\frac{\lambda}{m}\sum_{j=1}^n |\theta_j|\). Egyes súlyokat pontosan nullára visz, tehát **jellemzőt választ**. Ennek geometriai oka: az L1 által megengedett tartomány rombusz, a költség szintvonala gyakran a csúcsánál éri el először, és a csúcs valamelyik tengelyen van, ahol a többi súly nulla.
+      - **Elastic net**: a kettő keveréke, \(\lambda\bigl[\rho \sum_j |\theta_j| + \frac{1-\rho}{2}\sum_j \theta_j^2\bigr]\), ahol \(\rho\) az L1 aránya. Akkor is választ jellemzőt, ha erősen korrelált csoportok vannak (a lasso ezekből önkényesen egyet tartana meg), és \(n > m\) esetén is működik.
+
+      Neurális hálóknál további eszköz a **dropout** (tanításkor véletlenszerűen kikapcsolunk neuronokat), a **korai leállítás** (megállunk, amikor a validációs hiba nőni kezd), az adatbővítés (a meglévő példák módosított másolataival is tanítunk, például elforgatott képekkel) és a batch-normalizáció (a rétegek értékeit mini-batchenként normáljuk).
+
+      **A \(\lambda\) választása.** Túl nagy \(\lambda\): minden \(\theta_j \approx 0\), marad a konstans, alultanulás. Túl kicsi: marad a túltanulás. Több értéket kipróbálunk (0; 0,01; 0,02; … 10), és a validációs halmazon döntünk.
+
+      **Regularizált lineáris regresszió.** A költség \(J(\theta) = \frac{1}{2m}\bigl[\sum_{i} (h_\theta(x^{(i)}) - y^{(i)})^2 + \lambda \sum_{j \ge 1} \theta_j^2\bigr]\). A gradiens lépés \(j \ge 1\)-re előbb kicsit összezsugorítja a súlyt, aztán a szokásos korrekciót teszi (**weight decay**):
+
+      \[ \theta_j := \theta_j\Bigl(1 - \alpha\frac{\lambda}{m}\Bigr) - \frac{\alpha}{m}\sum_{i=1}^m \bigl(h_\theta(x^{(i)}) - y^{(i)}\bigr) x_j^{(i)} \]
+
+      Normál egyenlettel: \(\theta = (X^T X + \lambda L)^{-1} X^T y\), ahol \(L\) olyan egységmátrix, amelynek bal felső eleme 0. Ha \(\lambda > 0\), ez a mátrix mindig invertálható.
+
+      **Logisztikus regressziónál** ugyanígy: a kereszt-entrópiához hozzáadjuk a \(\frac{\lambda}{2m}\sum_{j \ge 1} \theta_j^2\) tagot, a gradiens pedig \(j \ge 1\)-re egy \(\frac{\lambda}{m}\theta_j\) taggal bővül.
+    example:
+      title: |-
+        Mit csinál a lambda a három ponttal
+      body: |-
+        Pontok: \((1, 2)\), \((2, 3)\), \((3, 5)\). Ridge normál egyenlettel, a \(\theta_0\)-t nem büntetjük, így \(\lambda\) csak az \(X^T X\) jobb alsó eleméhez adódik hozzá.
+
+        | \(\lambda\) | \(\theta_0\) | \(\theta_1\) |
+        |---|---|---|
+        | 0 | 0,33 | 1,50 |
+        | 1 | 1,33 | 1,00 |
+        | 10 | 2,83 | 0,25 |
+        | óriási | 3,33 | 0,00 |
+
+        Nagyobb \(\lambda\) laposabb egyenest ad. A végén vízszintes vonal marad az \(y\)-ok átlagán (3,33): ez az alultanulás.
+
+        **L2 és L1 különbsége** egy leegyszerűsített esetben, ahol súlyonként külön \(\tfrac12(\theta - a)^2\) a hiba. A büntetés nélkül legjobb értékek \(a = 3\) és \(a = 0{,}4\), és \(\lambda = 0{,}5\).
+
+        - L2 (\(\tfrac{\lambda}{2}\theta^2\) büntetés) mindkettőt elosztja 1,5-tel: 2 és 0,27.
+        - L1 (\(\lambda|\theta|\) büntetés) mindkettőből levon 0,5-öt, a nullán nem lép át: 2,5 és **0**.
+    terms:
+      - { term: "Alultanulás", meaning: "Túl egyszerű modell: a tanító- és a teszthiba is nagy." }
+      - { term: "Túltanulás", meaning: "A modell a zajt is megtanulja: kis tanítóhiba, nagy teszthiba." }
+      - { term: "Regularizáció", meaning: "Büntetőtag a költségben, amely a nagy paramétereket drágítja." }
+      - { term: "Ridge (L2)", meaning: "Négyzetes büntetés, zsugorítja a súlyokat, de ritkán nullázza." }
+      - { term: "Lasso (L1)", meaning: "Abszolútérték-büntetés, egyes súlyokat pontosan nullára visz." }
+      - { term: "Weight decay", meaning: "Minden gradiens lépésben a súly arányos kicsinyítése." }
+    say_it:
+      - |-
+        Alultanulásnál nagy a torzítás, a tanító- és a teszthiba is nagy; túltanulásnál nagy a variancia, a tanítóhiba kicsi, a teszthiba nagy.
+      - |-
+        Négyzetes hibánál a várható teszthiba a torzítás négyzetének, a varianciának és az irreducibilis zajnak az összege.
+      - |-
+        Az L2 büntetés zsugorítja a paramétereket, az L1 ritka megoldást ad és így jellemzőt választ, az elastic net a kettőt kombinálja.
+      - |-
+        A lambda túl nagy értéke alultanulást, túl kicsi értéke túltanulást okoz, ezért validációs halmazon választjuk, és a theta nullát nem büntetjük.
+    pitfalls:
+      - wrong: |-
+          Túltanulásnál és alultanulásnál is a több adat a megoldás.
+        right: |-
+          Több adat a nagy variancián segít. Nagy torzításnál a modell alakja a korlát, a hibák magasan maradnak; ott gazdagabb modell vagy több jellemző kell.
+      - wrong: |-
+          A regularizációt a \(\theta_0\)-ra is ugyanúgy alkalmazzuk.
+        right: |-
+          A konstans tag csak a jóslat alapszintjét állítja be, nem teszi bonyolultabbá a függvényt. Ha büntetnénk, a jóslatok a nulla felé torzulnának.
+    questions:
+      - level: 1
+        q: |-
+          Mi az L2 és az L1 regularizáció büntetőtagja, és mi a hatásuk?
+        a: |-
+          L2: \(\frac{\lambda}{2m}\sum_{j\ge1}\theta_j^2\), a súlyokat nulla felé zsugorítja. L1: \(\frac{\lambda}{m}\sum_{j\ge1}|\theta_j|\), egyes súlyokat pontosan nullává tesz, vagyis jellemzőket választ ki.
+      - level: 2
+        q: |-
+          Magyarázd el a torzítás–variancia kompromisszumot egy polinom fokszámán.
+        a: |-
+          Alacsony fokszámnál a görbe nem tudja követni az összefüggést, nagy a torzítás. Magas fokszámnál a görbe minden mintához másképp kanyarodik, nagy a variancia. A várható teszthiba e kettőből és a zajból áll, a legjobb fokszám valahol középen van, validációs halmazon keressük meg.
+      - level: 3
+        q: |-
+          A tanítóhiba 1%, a validációs hiba 15%. Mit próbálsz, és mit nem?
+        a: |-
+          Ez nagy variancia, azaz túltanulás. Több tanítóadatot gyűjtök, növelem a lambdát, csökkentem a jellemzők számát vagy a modell méretét, neurális hálónál dropoutot vagy korai leállítást használok. Nem adok hozzá polinomiális tagokat és nem csökkentem a lambdát, mert az tovább rontana.
+    quiz:
+      - q: |-
+          Sok jellemződ van, és gyanítod, hogy a többségük fölösleges. Melyik büntetés hagyja ki őket magától?
+        options:
+          - |-
+            L1 (lasso)
+          - |-
+            L2 (ridge)
+          - |-
+            Egyik sem, a jellemzőket csak kézzel lehet elhagyni.
+        correct: 0
+        why: |-
+          Az L1 egyes együtthatókat pontosan nullára állít, a hozzájuk tartozó jellemzők kiesnek. Az L2 kicsire húzza a súlyokat, de ritkán lesznek pontosan nullák.
+      - q: |-
+          Mi történik, ha a \(\lambda\) értéke nagyon nagy?
+        options:
+          - |-
+            A modell pontosabban követi a tanítóadatot.
+          - |-
+            A súlyok megnőnek, a modell túltanul.
+          - |-
+            A súlyok nullához közelednek, a modell alultanul.
+        correct: 2
+        why: |-
+          Nagy lambda mellett a nagy súlyok nagyon drágák, így a jóslat gyakorlatilag a konstans tagra egyszerűsödik. A túltanulás a túl kicsi lambda jellemzője.
+    related: [E4.2, E4.3, E3.5]
+
+  - id: E3.8
+    question: |-
+      Hogyan lehet egyszerű logisztikus egységekből olyan modellt építeni, amely maga találja ki a hasznos jellemzőket?
+    minutes: 12
+    pretest:
+      q: |-
+        Egy szabály csak akkor adjon 1-et, ha két kapcsoló egyforma állásban van. Megoldható-e egyetlen egyenes elválasztóvonallal a négy lehetséges eseten?
+      a: |-
+        Nem. A két „egyforma” eset a négyzet átellenes sarkain van, egy egyenes nem tudja őket a másik kettőtől elválasztani. Több lépésben, köztes eredményekkel viszont megoldható.
+    plain: |-
+      Görbe döntési határhoz eddig polinomiális jellemzőket gyártottunk. Egy \(50 \times 50\) pixeles képnél viszont 2500 jellemző van, és ebből kb. 3 millió másodfokú tag lesz. A **neurális háló** ehelyett maga tanulja meg a hasznos köztes jellemzőket.
+
+      **Neuron.** Súlyozva összeadja a bemeneteit, majd egy nemlineáris **aktivációs függvényt** alkalmaz: \(a = g(\theta^T x)\). Az \(a\) a neuron kimenete, az aktiváció. Gyakori függvények: szigmoid, tanh, ReLU (\(\max(0, z)\), a rejtett rétegek alapértelmezése), a kimeneten softmax. Egyetlen szigmoid neuron pontosan a logisztikus regresszió.
+
+      **Rétegek.** Van bemeneti réteg, egy vagy több **rejtett réteg** és kimeneti réteg. A kimeneti réteg kivételével minden rétegben van egy **torzítás (bias) egység**, amelynek értéke mindig 1, ez felel meg a konstans tagnak. (A neve ellenére más, mint a modell torzítása az alultanulásnál.) A \(\Theta^{(l)}\) súlymátrix az \(l\)-edik rétegből képez a következőbe. Ha az \(l\)-edik rétegben \(s_l\) egység van, a mérete \(s_{l+1} \times (s_l + 1)\): annyi sor, ahány célneuron, és annyi oszlop, ahány forrásneuron, plusz egy a biasnak. 3 bemenet és 3 rejtett egység esetén \(3 \times 4\).
+
+      **Előrecsatolás** (forward propagation). A bemenettől a kimenetig rétegenként haladunk. A \(z^{(l+1)}\) a következő réteg súlyozott összegei, az \(a^{(l+1)}\) ezek aktivációi:
+
+      \[ a^{(1)} = x, \qquad z^{(l+1)} = \Theta^{(l)} a^{(l)}, \qquad a^{(l+1)} = g\bigl(z^{(l+1)}\bigr), \qquad h_\Theta(x) = a^{(L)} \]
+
+      A szorzás előtt \(a^{(l)}\) elejére odaírjuk az \(a_0^{(l)} = 1\) elemet. \(L\) az utolsó réteg sorszáma.
+
+      **Mire képes?** Egy neuron csak lineárisan szétválasztható függvényt tud (AND, OR). Az **XNOR** (1, ha a két bemenet egyforma) rejtett réteget igényel. Elég nagy rejtett réteggel bármely folytonos függvény tetszőleges pontossággal közelíthető korlátos tartományon (**univerzális approximáció**). Sok rejtett rétegnél mély hálóról beszélünk.
+
+      **Kimeneti réteg.** A feladathoz igazítjuk. \(K\) osztálynál \(K\) kimeneti neuron van, a címke **one-hot** vektor (a helyes osztály helyén 1, máshol 0).
+
+      | feladat | kimenet | veszteség |
+      |---|---|---|
+      | regresszió | 1 lineáris neuron | négyzetes hiba |
+      | bináris | 1 szigmoid neuron | bináris kereszt-entrópia |
+      | többosztályos | \(K\) neuron softmaxszal | kategorikus kereszt-entrópia |
+
+      **Költség.** \(K\) független szigmoid kimenetnél (többcímkés eset) a logisztikus költséget adjuk össze minden kimenetre:
+
+      \[ J(\Theta) = -\frac{1}{m}\sum_{i=1}^m\sum_{k=1}^K \Bigl[y_k^{(i)}\log h_k^{(i)} + (1 - y_k^{(i)})\log\bigl(1 - h_k^{(i)}\bigr)\Bigr] + \frac{\lambda}{2m}\sum_{l,i}\sum_{j \ge 1} \bigl(\Theta_{ij}^{(l)}\bigr)^2 \]
+
+      Itt \(h_k^{(i)}\) a háló \(k\)-adik kimenete az \(i\)-edik példára. Softmaxnál, egymást kizáró osztályokra, csak a \(y_k \log h_k\) tag marad:
+
+      \[ J(\Theta) = -\frac{1}{m}\sum_{i=1}^m\sum_{k=1}^K y_k^{(i)}\log h_k^{(i)} + \frac{\lambda}{2m}\sum_{l,i}\sum_{j \ge 1} \bigl(\Theta_{ij}^{(l)}\bigr)^2 \]
+
+      A bias-súlyokat (\(j = 0\)) nem büntetjük. Ez a költség **nem konvex**, a tanítás lokális minimumba is érkezhet.
+
+      **Véletlen inicializálás.** Ha minden súly 0, egy réteg neuronjai ugyanazt számolják, ugyanazt a gradienst kapják, és örökre egyformák maradnak, a réteg egyetlen neuront ér. Ezért kis véletlen számokkal indulunk a \([-\varepsilon, \varepsilon]\) intervallumból (**szimmetriatörés**).
+    example:
+      title: |-
+        XNOR háló, két bemenet, két rejtett neuron
+      body: |-
+        A súlyokat most kézzel adjuk meg, a sorrend: bias, \(x_1\), \(x_2\).
+
+        - \(a_1 = g(-30 + 20x_1 + 20x_2)\): AND,
+        - \(a_2 = g(10 - 20x_1 - 20x_2)\): „egyik sem”,
+        - kimenet: \(g(-10 + 20a_1 + 20a_2)\): OR.
+
+        Mivel \(g(10) \approx 1\) és \(g(-10) \approx 0\), ez jön ki:
+
+        | \(x_1, x_2\) | \(a_1\) | \(a_2\) | kimenet |
+        |---|---|---|---|
+        | 0, 0 | 0 | 1 | 1 |
+        | 0, 1 | 0 | 0 | 0 |
+        | 1, 0 | 0 | 0 | 0 |
+        | 1, 1 | 1 | 0 | 1 |
+
+        A kimenet pontosan akkor 1, ha a két bemenet egyforma. A rejtett réteg két új jellemzőt állított elő, amelyekkel a feladat már egy egyenessel szétválasztható. Valódi tanításnál ezeket a súlyokat a háló maga keresi meg.
+
+        Méretek: \(\Theta^{(1)}\) \(2 \times 3\)-as, \(\Theta^{(2)}\) \(1 \times 3\)-as.
+    terms:
+      - { term: "Aktivációs függvény", meaning: "A súlyozott összegre alkalmazott nemlineáris függvény, például szigmoid vagy ReLU." }
+      - { term: "Rejtett réteg", meaning: "A bemenet és a kimenet közti réteg, amely köztes jellemzőket tanul." }
+      - { term: "Bias egység", meaning: "Állandóan 1 értékű bemenet, a konstans tagot adja." }
+      - { term: "Előrecsatolás", meaning: "A kimenet kiszámítása rétegről rétegre a bemenettől." }
+      - { term: "One-hot vektor", meaning: "Osztálycímke: egyetlen 1-es a helyes helyen, a többi 0." }
+      - { term: "Szimmetriatörés", meaning: "Véletlen kezdősúlyok, hogy a neuronok különbözőt tanuljanak." }
+    say_it:
+      - |-
+        A neurális háló rétegenként súlyozott összeget képez és nemlineáris aktivációt alkalmaz; a rejtett rétegek maguk tanulják meg a jellemzőket.
+      - |-
+        A Theta(l) súlymátrix mérete a következő réteg egységeinek száma szorozva az aktuális réteg egységeinek száma plusz eggyel.
+      - |-
+        Egy neuron csak lineárisan szeparálható függvényt valósít meg, az XNOR-hoz rejtett réteg kell, elég nagy rejtett réteggel pedig bármely folytonos függvény közelíthető.
+      - |-
+        Softmax kimenethez kategorikus, független szigmoid kimenetekhez kimenetenkénti bináris kereszt-entrópia tartozik.
+      - |-
+        A súlyokat kis véletlen értékekkel inicializáljuk, különben a réteg neuronjai szimmetrikusak maradnak.
+    pitfalls:
+      - wrong: |-
+          Több rejtett réteg nemlineáris aktiváció nélkül is bonyolultabb határt ad.
+        right: |-
+          Lineáris rétegek egymás után is csak egy lineáris leképezést adnak. A kifejezőerőt a nemlineáris aktiváció adja.
+      - wrong: |-
+          Nulla kezdősúlyokkal is jó, mert logisztikus regressziónál is működik.
+        right: |-
+          Logisztikus regressziónál egyetlen egység van és a költség konvex. Rejtett rétegben az egyforma súlyok miatt a neuronok sosem válnak szét.
+    questions:
+      - level: 1
+        q: |-
+          Írd fel az előrecsatolás lépéseit.
+        a: |-
+          \(a^{(1)} = x\). Rétegenként hozzáírjuk az 1 értékű bias elemet, kiszámoljuk a \(z^{(l+1)} = \Theta^{(l)}a^{(l)}\) összegeket, majd az \(a^{(l+1)} = g(z^{(l+1)})\) aktivációkat. Az utolsó réteg aktivációja a háló kimenete.
+      - level: 2
+        q: |-
+          Egy hálóban 4 bemenet, 5 rejtett egység és 3 kimenet van. Mekkorák a súlymátrixok, és hány súly van összesen?
+        a: |-
+          \(\Theta^{(1)}\) mérete 5 × 5, mert 5 rejtett egység és 4 bemenet plusz bias. \(\Theta^{(2)}\) mérete 3 × 6. Összesen 25 + 18 = 43 súly.
+      - level: 3
+        q: |-
+          10 kategóriába sorolod a híreket, minden hír pontosan egybe tartozik. Milyen kimeneti réteget és veszteséget választasz, és miért?
+        a: |-
+          10 neuront softmax aktivációval, kategorikus kereszt-entrópiával, one-hot címkékkel. Az osztályok kizárják egymást, ezért a kimenetnek 1 összegű eloszlásnak kell lennie. Tíz független szigmoid többcímkés feladatra való, ott egy hír több kategóriát is kaphatna.
+    quiz:
+      - q: |-
+          A második rétegben 3, a harmadikban 2 egység van (bias nélkül). Mekkora a \(\Theta^{(2)}\) mátrix?
+        options:
+          - |-
+            \(3 \times 2\)
+          - |-
+            \(2 \times 4\)
+          - |-
+            \(3 \times 3\)
+        correct: 1
+        why: |-
+          A méret \(s_{3} \times (s_2 + 1) = 2 \times 4\): soronként egy célneuron, oszloponként egy forrásneuron és a bias. A \(3 \times 2\) a sorrendet cseréli fel és kihagyja a biast.
+      - q: |-
+          Miért nem lehet minden súlyt nullával indítani egy rejtett rétegű hálóban?
+        options:
+          - |-
+            Mert a szigmoid nullában nincs értelmezve.
+          - |-
+            Mert nulla súlyoknál a költség végtelen lenne.
+          - |-
+            Mert a rejtett neuronok egyformák maradnának.
+        correct: 2
+        why: |-
+          Azonos súlyokkal ugyanazt számolják és ugyanazt a frissítést kapják, így sosem különülnek el. A szigmoid nullában 0,5, és a költség is véges.
+    related: [E3.6, E3.9, G7.6]
+
+  - id: E3.9
+    question: |-
+      Honnan tudja a háló, hogy sok ezer súly közül melyiket merre állítsa, és hogyan ellenőrizzük, hogy jól számol?
+    minutes: 15
+    pretest:
+      q: |-
+        Egy háló kimenete túl nagy lett. Hogyan tudnád eldönteni, hogy egy mélyen belül lévő súly mennyire hibás ebben?
+      a: |-
+        Visszafelé követve: a kimenet hibáját szétosztjuk a súlyok arányában az előző réteg neuronjaira, onnan tovább hátrafelé. Ez a láncszabály.
+    plain: |-
+      A gradiens csökkenéshez minden súlyra tudni kell a \(\partial J / \partial \Theta_{ij}^{(l)}\) deriváltat: mennyit változik a költség, ha azt az egy súlyt kicsit megmozdítjuk. A **backpropagation** ezt hatékonyan számolja a **láncszabállyal** (egymásba ágyazott függvény deriváltja a lépések deriváltjainak szorzata). A kimenettől halad visszafelé, és a közös részeredményeket csak egyszer számolja ki.
+
+      A kulcsfogalom a \(\delta_j^{(l)}\): az \(l\)-edik réteg \(j\)-edik egységének „hibája”, pontosan a példa költségének deriváltja az egység \(z_j^{(l)}\) súlyozott összege szerint.
+
+      **Lépések.** A \(\Delta^{(l)}\) gyűjtőmátrixokat egyszer, az első példa előtt nullázzuk. Utána minden tanítópéldára ez a négy lépés jön:
+
+      1. **Előrecsatolás**: kiszámoljuk és eltároljuk az összes \(a^{(l)}\) aktivációt.
+      2. **Kimeneti hiba**: \(\delta^{(L)} = a^{(L)} - y\), jóslat mínusz címke. Ilyen egyszerű szigmoid kimenet és log-veszteség esetén (softmax és kategorikus kereszt-entrópia is ugyanezt adja).
+      3. **Visszaterjesztés** a rejtett rétegekre:
+
+      \[ \delta^{(l)} = \Bigl(\bigl(\Theta^{(l)}_{\text{bias nélkül}}\bigr)^T \delta^{(l+1)}\Bigr) \odot g'(z^{(l)}) \]
+
+      A transzponált mátrix a hibát ugyanazokon a súlyokon küldi vissza, amelyeken a jel előre ment. A \(g'(z^{(l)})\) az aktiváció meredeksége, a \(\odot\) elemenkénti szorzás. Szigmoidnál \(g'(z^{(l)}) = a^{(l)} \odot (1 - a^{(l)})\). A bemeneti réteghez nem számolunk hibát.
+
+      **A bias-oszlop.** A \(\Theta^{(l)}\) első oszlopa a bias-egységé. Azt a szorzás előtt elhagyjuk, mert a bias értéke mindig 1, nincs \(z\)-je, tehát hibája sincs. Ha benne marad, a szorzat eggyel hosszabb, mint a \(g'(z^{(l)})\).
+
+      4. **Gyűjtés**: \(\Delta^{(l)} := \Delta^{(l)} + \delta^{(l+1)} \bigl(a^{(l)}\bigr)^T\). Egy súly deriváltja a céloldali hiba szorozva a forrásoldali aktivációval. Itt \(a^{(l)}\)-ben **benne van** az 1-es bias elem, hiszen a bias-súlyokat is tanítjuk.
+
+      Az összes példa után:
+
+      \[ D_{ij}^{(l)} = \frac{1}{m}\Delta_{ij}^{(l)} + \frac{\lambda}{m}\Theta_{ij}^{(l)} \]
+
+      A bias-súlyoknál (\(j = 0\)) a \(\lambda\)-s tag elmarad. \(D_{ij}^{(l)}\) a keresett derivált, ezzel futtatunk gradiens csökkenést vagy L-BFGS-t.
+
+      **A tanítás menete**: architektúra választása, véletlen inicializálás, előrecsatolás, \(J\) kiszámítása, backpropagation, egyszeri gradiensellenőrzés, majd optimalizálás.
+
+      **Numerikus gradiensellenőrzés.** A hibás backpropagation alattomos, mert \(J\) ettől még csökkenhet. Ezért a deriváltat a backpropagation kódjától függetlenül, két közeli pontból is megbecsüljük: a \(j\)-edik paramétert egy picivel feljebb és lejjebb toljuk. Az \(e_j\) a \(j\)-edik egységvektor (egyetlen 1-es), \(\varepsilon \approx 10^{-4}\):
+
+      \[ \frac{\partial J}{\partial \theta_j} \approx \frac{J(\theta + \varepsilon e_j) - J(\theta - \varepsilon e_j)}{2\varepsilon} \]
+
+      A relatív eltérés, \(\|D - D_{\mathrm{num}}\| / (\|D\| + \|D_{\mathrm{num}}\|)\), legyen nagyon kicsi, például \(10^{-7}\) alatt. A fenti közelítés neve **kétoldali (centrális) differencia**. Hibája \(\varepsilon^2\)-tel arányos, azaz \(O(\varepsilon^2)\), mert a Taylor-sorban a másodrendű tagok kiesnek. Az egyoldali közelítésé \(O(\varepsilon)\), vagyis nagyobb. Paraméterenként két teljes \(J\)-számítás kell, ezért nagyon lassú: kis hálón ellenőrzünk, tanítás előtt kikapcsoljuk.
+    example:
+      title: |-
+        Egy teljes előre- és visszaút kis hálón
+      body: |-
+        Bemenet \(x = (1, 0)\), címke \(y = 0\), 2 rejtett és 1 kimeneti szigmoid neuron, \(m = 1\), \(\lambda = 0\). A sorok elején a bias-súly: \(\Theta^{(1)}\) sorai \((0, 1, -1)\) és \((0, -1, 1)\), \(\Theta^{(2)} = (0, 2, -1)\).
+
+        **Előre.** \(z^{(2)} = (1, -1)\), \(a^{(2)} = (0{,}731;\ 0{,}269)\). \(z^{(3)} = 2 \cdot 0{,}731 - 0{,}269 = 1{,}193\), kimenet \(0{,}767\). Költség: \(-\ln(1 - 0{,}767) = 1{,}458\).
+
+        **Vissza.** \(\delta^{(3)} = 0{,}767 - 0 = 0{,}767\). A bias-oszlop nélküli \(\Theta^{(2)} = (2, -1)\), ezzel \((1{,}535;\ -0{,}767)\). Szorozva \(a(1-a) = (0{,}197;\ 0{,}197)\)-tel: \(\delta^{(2)} = (0{,}302;\ -0{,}151)\).
+
+        **Gradiens.** \(D^{(2)} = 0{,}767 \cdot (1;\ 0{,}731;\ 0{,}269) = (0{,}767;\ 0{,}561;\ 0{,}206)\). \(D^{(1)}\) sorai: \((0{,}302;\ 0{,}302;\ 0)\) és \((-0{,}151;\ -0{,}151;\ 0)\).
+
+        **Egy lépés** \(\alpha = 0{,}5\)-tel minden súlyon: a kimenet 0,767-ről **0,607**-re, a költség 1,458-ról **0,934**-re csökken.
+
+        **Ellenőrzés** a \(\Theta^{(2)}\) bias-súlyán \(\varepsilon = 10^{-4}\)-gyel: a numerikus érték 0,767309, egyezik a backpropagation eredményével.
+    terms:
+      - { term: "Backpropagation", meaning: "A gradiens hatékony számítása a láncszabállyal, a kimenettől visszafelé." }
+      - { term: "Delta (hibatag)", meaning: "A költség deriváltja egy egység súlyozott összege szerint." }
+      - { term: "Láncszabály", meaning: "Egymásba ágyazott függvények deriváltja a részderiváltak szorzata." }
+      - { term: "Numerikus gradiensellenőrzés", meaning: "A derivált becslése két közeli pontból, a kód ellenőrzésére." }
+      - { term: "Centrális differencia", meaning: "A függvényértékek különbsége a pont két oldalán, osztva 2 epszilonnal." }
+    say_it:
+      - |-
+        A backpropagation a láncszabállyal, a kimenettől visszafelé haladva és a részeredményeket újrahasznosítva számítja ki a költség súlyok szerinti parciális deriváltjait.
+      - |-
+        A kimeneti hiba a kimenet és a címke különbsége, a rejtett réteg hibája a bias-oszlop nélküli transzponált súlymátrix és a következő réteg hibájának szorzata, elemenként szorozva az aktiváció deriváltjával.
+      - |-
+        A gradiens a hibák és az aktivációk külső szorzatainak átlaga, a nem bias súlyoknál a regularizációs taggal kiegészítve.
+      - |-
+        A numerikus gradiensellenőrzés centrális differenciával, négyzetes rendű hibával közelíti a deriváltat; lassú, ezért csak ellenőrzésre való.
+    pitfalls:
+      - wrong: |-
+          A backpropagation maga a tanítási algoritmus, amely frissíti a súlyokat.
+        right: |-
+          A backpropagation csak a gradienst számolja ki. A súlyokat egy optimalizáló frissíti, például gradiens csökkenés vagy L-BFGS.
+      - wrong: |-
+          A bias elemet a delta kiszámításakor és a gradiensből is elhagyom.
+        right: |-
+          Delta számításakor nincs rá szükség, mert a bias-egységnek nincs hibája. A gyűjtésnél viszont a forrásoldali aktivációban benne van az 1, különben a bias-súlyok nem tanulnának.
+    questions:
+      - level: 1
+        q: |-
+          Sorold el a backpropagation lépéseit egy tanítópéldára.
+        a: |-
+          Előrecsatolással kiszámolom az aktivációkat. A kimeneti hiba a kimenet mínusz a címke. Visszafelé rétegenként a bias nélküli súlymátrix transzponáltjával szorzom a következő réteg hibáját, majd elemenként az aktiváció deriváltjával. Végül a hiba és az aktiváció külső szorzatát hozzáadom a gyűjtőmátrixhoz.
+      - level: 2
+        q: |-
+          Miért a centrális differenciát használjuk az egyoldali helyett?
+        a: |-
+          Taylor-sorfejtésben a pont fölötti és alatti érték különbségéből a másodrendű tagok kiesnek, így a hiba epszilon négyzetével arányos, míg az egyoldalinál epszilonnal. Ugyanakkora epszilonnal sokkal pontosabb, cserébe paraméterenként két kiértékelés kell.
+      - level: 3
+        q: |-
+          Miért nem tanítjuk a hálót egyszerűen a numerikus gradienssel?
+        a: |-
+          Egy gradienshez paraméterenként két teljes költségszámítás kell, egymillió súlynál kétmillió. A backpropagation az egész gradienst nagyjából egy előre- és egy visszaút árán adja. A numerikus változat ezért csak arra való, hogy kis hálón egyszer igazolja a kód helyességét.
+    quiz:
+      - q: |-
+          Szigmoid kimenet és log-veszteség esetén a kimenet 0,8, a címke 1. Mennyi a kimeneti réteg \(\delta\) értéke?
+        options:
+          - |-
+            −0,2
+          - |-
+            0,2
+          - |-
+            −0,032
+        correct: 0
+        why: |-
+          \(\delta^{(L)} = a - y = 0{,}8 - 1 = -0{,}2\). A 0,2 fordított sorrendű kivonás. A −0,032 még egyszer megszorozza \(a(1-a) = 0{,}16\)-tal, pedig log-veszteségnél ez a tényező kiesik.
+      - q: |-
+          A backpropagation kódodban hibát sejtesz, de a \(J\) csökken. Mit teszel?
+        options:
+          - |-
+            Semmit, a csökkenő költség igazolja a kódot.
+          - |-
+            Összevetem a gradienst egy numerikus közelítéssel.
+          - |-
+            Növelem a tanulási rátát, és figyelem a költséget.
+        correct: 1
+        why: |-
+          Egy részben rossz gradiens is mutathat lefelé, ezért a csökkenés nem bizonyít semmit. A numerikus közelítés a kódtól függetlenül adja a deriváltat. A tanulási ráta állítgatása nem a gradiens helyességét vizsgálja.
+    related: [E3.8, E3.3]

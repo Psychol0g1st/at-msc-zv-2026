@@ -1,0 +1,802 @@
+topic: G2
+big_picture: |-
+  Ez a tétel arról szól, hogyan viszel fel egy valódi rendszert a felhőbe, és hogyan tartod ott életben. Végig egy kitalált céget követünk: a **KertiBolt** kerti eszközöket árul webshopban, az irodájában pedig saját szerveren fut a könyvelés. A kérdések egymásra épülnek. Nyilvános, privát vagy hibrid felhő legyen? Hogyan épül fel a virtuális hálózat, tároló és gépek hármasa? Mennyibe kerül, és hol lehet faragni belőle? Mi romolhat el, és milyen gyorsan kell talpra állni? Miből állítod vissza az adatot? Honnan veszed észre a bajt? És ki felel azért, hogy illetéktelen ne férjen hozzá?
+oral_outline:
+  - { min: 1.5, say: "Nyilvános, privát és hibrid megvalósítás: ki mit üzemeltet, mi a különbség kontrollban, költségben, skálázásban, és mi kell a hibrid összekötéséhez." }
+  - { min: 2, say: "Virtuális környezet: VPC nyilvános és privát alhálózattal, internet- és NAT-átjáró, állapottartó biztonsági csoport és állapotmentes hálózati ACL, tárolótípusok, virtuális gépek, Infrastructure as Code." }
+  - { min: 1, say: "Működési költségek: címkézés, költségkeret és riasztás, rightsizing, leállítás, foglalt és spot kapacitás, életciklus-szabályok, FinOps." }
+  - { min: 2, say: "Kockázatok kategóriái, valószínűség és hatás, BIA, RTO és RPO, majd a négy DR-stratégia a mentés-visszaállítástól az aktív–aktívig." }
+  - { min: 1.5, say: "Mentés: teljes, inkrementális, differenciális; 3-2-1(-1-0) szabály; a replikáció nem mentés; módosíthatatlan példány és visszaállítási teszt." }
+  - { min: 1, say: "Felügyelet: gyűjtés, tárolás, vizualizáció, riasztás; metrikák, naplók, nyomkövetés; a négy aranyjel; megfigyelhetőség." }
+  - { min: 1, say: "Felhőbiztonság: megosztott felelősség, hibás konfiguráció, IAM, titkosítás, hálózati elszigetelés, naplózás, megfelelőség." }
+subtopics:
+  - id: G2.1
+    question: |-
+      Ha egy webshopot felhőbe viszel, mitől függ, hogy nyilvános, privát vagy hibrid megoldást választasz?
+    minutes: 7
+    pretest:
+      q: |-
+        Egy webshopnak év közben 2 szerver elég, a tavaszi szezonban 10 kell. Jobban jár, ha megveszi a 10 szervert, vagy ha bérli, amennyi éppen kell?
+      a: |-
+        Ilyen ingadozásnál általában a bérlés éri meg, mert a megvett 10 szerver az év nagy részében kihasználatlan. A saját vas akkor lehet jó, ha a terhelés egyenletes, vagy az adat nem kerülhet ki a házból.
+    plain: |-
+      A KertiBolt új webshopot indít, és el kell döntenie, hol fusson. Három út van.
+
+      **Nyilvános felhő** (public cloud): egy szolgáltató (például AWS, Azure) gépeit bérled. A portálon, parancssorból vagy kódból (Infrastructure as Code, az infrastruktúra leírása fájlokban) percek alatt létrehozol, amit akarsz. Kész, **menedzselt szolgáltatásokat** is kapsz: adatbázist, üzenetsort, gépi tanulást, amelyeket a szolgáltató üzemeltet. Három dologra figyelsz. A **régió** (az adatközpontok földrajzi helye) befolyásolja a késleltetést, és azt, hogy az adat a GDPR szerint megfelelő helyen van-e. A költség könnyen elszalad. És kialakulhat **szolgáltatófüggőség** (vendor lock-in): annyira ráépülsz egy szolgáltató egyedi elemeire, hogy az átköltözés nagyon drága.
+
+      **Privát felhő** (private cloud): saját vagy bérelt hardveren te futtatsz felhőplatformot, például OpenStacket, VMware vSphere-t, Proxmoxot vagy saját Kubernetes-fürtöt. Te döntöd el, hol van az adat, és mindent testre szabhatsz. Cserébe a kapacitást előre meg kell tervezned és beszerezned, a frissítés és a hibaelhárítás pedig a te embereid dolga. Ezért választja gyakran bank, egészségügy vagy közigazgatás.
+
+      A különbséget négy szempont mentén érdemes elmondani: **kontroll** (privátban teljes), **biztonság és megfelelés** (privátban magad szabályozod, nyilvánosban megosztod a szolgáltatóval), **költségszerkezet** (nyilvánosban OpEx, azaz használatarányos működési kiadás, privátban jellemzően CapEx, azaz előre fizetett beruházás) és **skálázhatóság** (nyilvánosban azonnali és szinte korlátlan, privátban a saját vas a határ).
+
+      **Hibrid felhő**: a kettőt összekötöd, és a két előnyt egyesíted, bonyolultabb üzemeltetés árán. Itt ezeket kell megoldanod:
+
+      - **kapcsolat**: VPN (titkosított alagút az interneten) vagy dedikált vonal (AWS Direct Connect, Azure ExpressRoute);
+      - **egységes identitás**: a helyi címtár összekapcsolása a felhős identitásszolgáltatóval, hogy egy fiókkal lépj be mindenhová;
+      - **egységes felügyelet**, például Azure Arc;
+      - **adatszinkronizálás**, és annak eldöntése, melyik terhelés hol fusson.
+
+      A hordozhatóságot a **konténerek** és a **Kubernetes** segítik, mert ugyanaz a csomag mindkét oldalon elindul.
+
+      A döntésnél ezt kérdezd meg: mennyire érzékeny az adat, és a törvény szerint hol lehet; mennyire kiszámítható a terhelés; mi van már megvéve; van-e hozzá szakember; mekkora baj lenne a szolgáltatófüggőség.
+    example:
+      title: |-
+        A KertiBolt tavaszi szezonja
+      body: |-
+        Az év 10 hónapjában 2 szerver elég, 2 hónapban 10 kell.
+
+        Saját vasból a csúcsra kell venni: 10 szervert fizetsz 12 hónapig, ez 120 szerverhónap. Ténylegesen használsz \(10 \cdot 2 + 2 \cdot 10 = 40\) szerverhónapot. A kihasználtság \(40/120 = 33\%\).
+
+        Nyilvános felhőben a 40 szerverhónapot fizeted. A saját megoldás ezért csak akkor olcsóbb, ha egy saját szerverhónap (vas, áram, szakember együtt) kevesebb a felhős ár harmadánál.
+
+        A döntés **hibrid**: a webshop a nyilvános felhőbe megy, mert ott követi a szezont. A könyvelés marad az irodai szerveren, mert egyenletes a terhelése, és a vas már megvan. A kettőt VPN köti össze, a megrendelések ezen jutnak el a könyvelésbe.
+    terms:
+      - { term: "Nyilvános felhő", meaning: "Szolgáltató erőforrásait bérled, igény szerint, használatarányos díjért." }
+      - { term: "Privát felhő", meaning: "Egy szervezetnek dedikált felhőplatform saját vagy bérelt hardveren." }
+      - { term: "Hibrid felhő", meaning: "Privát vagy helyszíni és nyilvános környezet összekötve, adat- és alkalmazáskapcsolattal." }
+      - { term: "Menedzselt szolgáltatás", meaning: "Kész szolgáltatás, amelyet a szolgáltató frissít és üzemeltet helyetted." }
+      - { term: "Szolgáltatófüggőség (vendor lock-in)", meaning: "Az egyedi szolgáltatások miatt az átköltözés drága vagy nehéz." }
+      - { term: "CapEx / OpEx", meaning: "Előre fizetett beruházás, illetve folyamatos, használatarányos működési kiadás." }
+    say_it:
+      - |-
+        A nyilvános és a privát megvalósítás a kontrollban, a biztonságban, a költségszerkezetben és a skálázhatóságban különbözik.
+      - |-
+        Nyilvános felhőben az erőforrás percek alatt létrejön és szinte korlátlanul bővíthető, OpEx-alapon, de figyelni kell a régióra, a költségre és a szolgáltatófüggőségre.
+      - |-
+        Privát felhőben a szervezeté a teljes kontroll, viszont a kapacitás a saját hardverhez kötött, CapEx-igényes, és saját szakemberek kellenek.
+      - |-
+        Hibrid megoldásnál a kulcskérdés a kapcsolat, az egységes identitáskezelés és felügyelet, az adatszinkronizálás és a terhelések elhelyezése.
+    pitfalls:
+      - wrong: |-
+          Hibrid felhő az, ha a cégnek van saját szervere, és mellette valamilyen felhős szolgáltatást is használ.
+        right: |-
+          Hibrid akkor, ha a két környezet össze van kapcsolva: hálózat, adat vagy alkalmazás szinten együttműködnek. Két egymástól független rendszer még nem hibrid felhő.
+      - wrong: |-
+          A privát felhő csak virtualizált szerverpark.
+        right: |-
+          A virtualizáció az alap. Felhő akkor lesz belőle, ha a felhasználók önkiszolgálóan, automatizáltan kapnak erőforrást, például OpenStack vagy vSphere-alapú platformon.
+    questions:
+      - level: 1
+        q: |-
+          Sorolj fel privát felhőhöz használt platformokat, és mondd meg, mi a te feladatod ilyenkor.
+        a: |-
+          OpenStack, VMware vSphere, Proxmox vagy saját Kubernetes-fürt. A kapacitás tervezése, a hardver beszerzése, a frissítés és a hibaelhárítás is a saját feladatod.
+      - level: 2
+        q: |-
+          Mi a kulcskérdés egy hibrid megoldás kiépítésénél?
+        a: |-
+          Meg kell oldani a kapcsolatot (VPN vagy dedikált vonal), az egységes identitáskezelést, az egységes felügyeletet és az adatszinkronizálást. El kell dönteni, melyik terhelés hol fusson. A hordozhatóságot konténerek és Kubernetes segítik.
+      - level: 3
+        q: |-
+          Egy kórház betegadatokat kezel, és emellett évente párszor nagy számítási kapacitás kell névtelenített kutatási adatok elemzéséhez. Mit javasolsz, és miért?
+        a: |-
+          Hibrid megoldást. A betegadat érzékeny, ezért privát környezetben marad, ahol az elhelyezés és a hozzáférés teljesen kézben tartható. A ritkán, de nagy kapacitást kérő elemzés nyilvános felhőben fut, mert ott nem kell csúcsra beruházni. Ellenőrizni kell, hogy a névtelenítés valóban megtörtént, és hogy a régió megfelel a szabályoknak.
+    quiz:
+      - q: |-
+          Melyik érv szól leginkább a nyilvános felhő mellett?
+        options:
+          - |-
+            Teljes kontroll a hardver felett.
+          - |-
+            Erősen ingadozó, nehezen megjósolható terhelés.
+          - |-
+            A meglévő, még le nem írt saját szerverpark.
+        correct: 1
+        why: |-
+          Ingadozó terhelésnél a nyilvános felhő percek alatt ad és vesz el kapacitást, és csak a használatot fizeted. A hardver feletti kontroll privát felhő melletti érv, a meglévő szerverpark pedig szintén a saját vas használata felé húz.
+      - q: |-
+          Mire szolgál az AWS Direct Connect vagy az Azure ExpressRoute?
+        options:
+          - |-
+            Dedikált hálózati vonal a telephely és a felhő között.
+          - |-
+            Egységes bejelentkezés a helyi címtár és a felhő között.
+          - |-
+            Helyi és felhős erőforrások közös felügyelete.
+        correct: 0
+        why: |-
+          Ezek dedikált vonalak, amelyek a hibrid kapcsolatot adják az internetes VPN helyett. A közös bejelentkezés az identitáskezelés összekapcsolása, a közös felügyeletre pedig például az Azure Arc való.
+    related: [G1.4, G1.7]
+  - id: G2.2
+    question: |-
+      Hogyan rakod össze a felhőben a hálózatot, a tárolót és a gépeket úgy, hogy a vevő elérje a boltot, az adatbázist viszont ne?
+    minutes: 14
+    pretest:
+      q: |-
+        A webshopnak van egy webszervere és egy adatbázisa. Melyiket érje el bárki az internetről, és mi legyen a másikkal, ha frissítést kell letöltenie?
+      a: |-
+        Csak a webes belépési pontot érje el a külvilág. Az adatbázis legyen elzárva, de tudjon kifelé kapcsolatot indítani a frissítésért, úgy, hogy kívülről senki ne kezdeményezhessen felé.
+    plain: |-
+      A felhőben nem látsz vasat. A **virtualizáció** szoftveresen leválasztja a CPU-t, a memóriát, a tárolót és a hálózatot a fizikai gépről, és egy vason több, egymástól elszigetelt virtuális erőforrást hoz létre. Három építőkockából dolgozol, ebben a sorrendben: **hálózat, tároló, virtuális gép**, mert a gépet már egy meglévő hálózatba teszed, lemezzel.
+
+      **Hálózat.** Kapsz egy saját, elkerített hálózatot (AWS: VPC, Azure: VNet) privát címtartománnyal, például `10.0.0.0/16`. Ezt **alhálózatokra** (subnet) vágod. A **nyilvános alhálózat** elérhető az internet felől (webszerver), a **privát** nem (adatbázis). Hogy melyik csomag merre megy, azt az **útválasztó tábla** mondja meg. Az **internetátjáró** (Internet Gateway) köti a hálózatot az internethez. A **NAT-átjáró** a privát gépeknek ad kifelé irányuló kapcsolatot, például frissítéshez, de kívülről nem lehet rajta keresztül befelé kezdeményezni. A céghez VPN-átjáróval, egy másik virtuális hálózathoz **peeringgel** (közvetlen összekötés) kapcsolódsz.
+
+      **Tűzfalak.** AWS-ben két szint van.
+
+      - A **biztonsági csoport** (security group) a gép előtt áll, és **állapottartó** (stateful): megjegyzi a kapcsolatot, ezért ha a kérést beengedte, a választ külön szabály nélkül kiengedi.
+      - A **hálózati ACL** (network ACL) az alhálózat határán áll, és **állapotmentes** (stateless): minden csomagot magában ítél meg, ezért a válasz irányát is engedélyezned kell.
+
+      Ez AWS-felosztás. Azure-ban az NSG (network security group) állapottartó, és alhálózatra is rárakható.
+
+      **Tároló.** A **blokktár** virtuális lemez egy géphez (operációs rendszer, adatbázis). A **fájltár** megosztott hálózati mappa több gépnek (NFS, SMB). Az **objektumtár** (S3, Azure Blob) fájlokat tárol a leíró adataikkal együtt gyűjtőkben (bucket), HTTP API-n éred el, gyakorlatilag korlátlan, és forró, hideg vagy archív osztályba teheted az adatot. Erre épülnek az adattavak. Van **menedzselt adatbázis** is, relációs és NoSQL. Megválaszthatod, hol legyenek a másolatok: egy zónán belül, zónák között vagy régiók között (a zóna egy régión belüli, önálló adatközpont-egység).
+
+      **Virtuális gép.** Kiválasztod a lemezképet (operációs rendszer), a méretet (vCPU, memória), a lemezt, a hálózatot és a régiót vagy zónát, majd SSH-kulcspárt adsz meg a belépéshez. Több egyforma gépet **skálázó csoportba** (auto scaling group, scale set) teszel terheléselosztó mögé: terheléskor nő a gépek száma, utána csökken.
+
+      **Infrastructure as Code.** Mindezt fájlban is leírhatod (Terraform, CloudFormation, Bicep). Akkor bármikor ugyanazt kapod, a változás verziókövethető, és kevesebb a kézi hiba.
+    example:
+      title: |-
+        A KertiBolt hálózata és egy vásárlás útja
+      body: |-
+        VPC: `10.0.0.0/16`, ez \(2^{16} = 65536\) cím. Két zónában egy-egy nyilvános (`10.0.1.0/24`, `10.0.2.0/24`) és privát (`10.0.11.0/24`, `10.0.12.0/24`) alhálózat. Egy `/24` 256 cím, AWS-ben ebből 251 osztható ki.
+
+        | Hely | Mi fut ott | Mit enged be a biztonsági csoport |
+        |---|---|---|
+        | nyilvános | terheléselosztó | 443-as port (HTTPS) bárhonnan |
+        | nyilvános | webszerverek | 443 csak a terheléselosztótól |
+        | privát | adatbázis | 5432 (PostgreSQL) csak a webszerverektől |
+
+        A vevő kérése az internetátjárón át a terheléselosztóhoz, onnan egy webszerverhez, onnan az adatbázishoz megy. A válasz ugyanezen az úton jön vissza, a biztonsági csoportok maguktól átengedik.
+
+        Ha hálózati ACL-lel is szűrsz, és a nyilvános alhálózaton csak a bejövő 443-at engeded, a válasz elakad: a vevő gépének egy véletlenszerű, magas portjára megy, ezért kifelé az 1024–65535 portokat is engedned kell.
+    terms:
+      - { term: "VPC / VNet", meaning: "Saját, elszigetelt virtuális hálózat a felhőben, privát címtartománnyal." }
+      - { term: "Nyilvános és privát alhálózat", meaning: "Az internet felől elérhető, illetve onnan közvetlenül el nem érhető hálózatrész." }
+      - { term: "NAT-átjáró", meaning: "Kimenő kapcsolatot ad a privát gépeknek, befelé kezdeményezni nem lehet rajta." }
+      - { term: "Biztonsági csoport", meaning: "Példányszintű, állapottartó tűzfal: a megengedett kapcsolat válasza automatikusan átmegy." }
+      - { term: "Hálózati ACL", meaning: "Alhálózatszintű, állapotmentes szűrő: a kérés és a válasz irányát külön kell engedni." }
+      - { term: "Objektumtár", meaning: "Objektumok gyűjtőkben, HTTP API-n elérve, gyakorlatilag korlátlan méretben." }
+      - { term: "Infrastructure as Code", meaning: "Az infrastruktúra leírása kódban, amelyből reprodukálhatóan felépíthető." }
+    say_it:
+      - |-
+        A virtualizáció a fizikai erőforrások szoftveres absztrakciója, amellyel egy infrastruktúrán több, egymástól elszigetelt virtuális erőforrás hozható létre.
+      - |-
+        A virtuális hálózatot nyilvános és privát alhálózatokra osztom; az internetelérést az internetátjáró, a privát gépek kimenő forgalmát a NAT-átjáró adja.
+      - |-
+        AWS-ben a biztonsági csoport állapottartó és példányszintű, a hálózati ACL állapotmentes és alhálózatszintű; Azure-ban az NSG állapottartó, és alhálózatra is alkalmazható.
+      - |-
+        Háromféle alaptároló van: blokktár egy géphez, fájltár megosztásra, objektumtár HTTP API-n nagy tömegű adathoz, mellette menedzselt adatbázisok.
+      - |-
+        Infrastructure as Code-dal a környezet reprodukálható, verziókövethető és automatizálható.
+    pitfalls:
+      - wrong: |-
+          A biztonsági csoport és a hálózati ACL ugyanaz, csak más néven.
+        right: |-
+          A biztonsági csoport a gépnél szűr és állapottartó, csak engedő szabályai vannak. A hálózati ACL az alhálózat határán szűr, állapotmentes, és tiltó szabályt is írhatsz bele.
+      - wrong: |-
+          A NAT-átjárón keresztül kívülről is elérhető a privát adatbázis.
+        right: |-
+          A NAT csak a belülről indított kapcsolatot és annak válaszait engedi át. Kívülről nem lehet rajta keresztül kapcsolatot kezdeményezni.
+    questions:
+      - level: 1
+        q: |-
+          Mi a felhős virtuális környezet három építőköve, és milyen sorrendben hozod létre őket?
+        a: |-
+          Virtuális hálózat, adattárolás és virtuális gép. Először a hálózat, aztán a tároló, végül a gépek, mert a gépet már egy meglévő hálózatba helyezed, lemezzel.
+      - level: 2
+        q: |-
+          Mikor választasz blokktárat, fájltárat és objektumtárat?
+        a: |-
+          Blokktárat, ha egy gépnek lemez kell, például az operációs rendszerhez vagy adatbázishoz. Fájltárat, ha több gép ugyanazt a mappát használja. Objektumtárat nagy tömegű fájlhoz, képhez, mentéshez, adattóhoz, ahol HTTP-n éred el és tárolási osztályt is választhatsz.
+      - level: 3
+        q: |-
+          A webszervered alhálózatának hálózati ACL-je beengedi a 443-as portot, a vevők mégsem kapnak választ. A biztonsági csoport jónak látszik. Mi a gyanúd, és miért?
+        a: |-
+          A hálózati ACL kimenő szabálya hiányzik. Az ACL állapotmentes, nem emlékszik a beengedett kérésre, ezért a választ külön kell engednie. A válasz a kliens ideiglenes, magas portjára megy, tehát kifelé az 1024–65535 tartomány engedélyezése kell.
+    quiz:
+      - q: |-
+          A biztonsági csoportban engeded a bejövő 443-at, kimenő szabályt nem írsz. Mi lesz a bejövő kérés válaszával?
+        options:
+          - |-
+            Elakad, mert kimenő szabály is kell.
+          - |-
+            A NAT-átjárón keresztül jut vissza a vevőhöz.
+          - |-
+            Kimegy, mert a csoport nyilvántartja a kapcsolatot.
+        correct: 2
+        why: |-
+          A biztonsági csoport állapottartó, a megengedett kapcsolat válaszát külön szabály nélkül átengedi. A „kimenő szabály is kell” az állapotmentes hálózati ACL-re igaz.
+      - q: |-
+          Hova teszed a KertiBolt adatbázisát?
+        options:
+          - |-
+            Privát alhálózatba, ahol csak a webszerverek érik el.
+          - |-
+            Nyilvános alhálózatba, erős jelszóval.
+          - |-
+            A NAT-átjáró mögé, hogy kívülről is elérhető legyen.
+        correct: 0
+        why: |-
+          Az adatbázisnak nincs dolga az internettel, ezért privát alhálózatba kerül, és a biztonsági csoport csak a webszerverektől engedi. Az erős jelszó nem csökkenti a támadási felületet, a NAT pedig befelé nem ad elérést.
+    related: [G1.2, G1.3, E1.5]
+  - id: G2.3
+    question: |-
+      Miért nő meg a felhőszámla, és mivel lehet rendbe tenni anélkül, hogy a bolt megérezné?
+    minutes: 8
+    pretest:
+      q: |-
+        A KertiBolt tesztszerverei éjjel-nappal futnak, pedig a fejlesztők csak hétköznap dolgoznak rajtuk. Mit tennél?
+      a: |-
+        Ütemezve leállítanám őket éjszakára és hétvégére. A felhőben a futó gépért akkor is fizetsz, ha senki nem használja.
+    plain: |-
+      A felhőben minden futó erőforrás számláz, akár használod, akár nem. Egy elfelejtett gép ugyanúgy fogyaszt, mint egy hasznos. A költségkezelés két lépés: először lásd, mire megy a pénz, aztán faragj.
+
+      **Átláthatóság.** A költségelemző eszközök megmutatják a kiadást. Hogy tudd, kié, **címkézed** (tag) az erőforrásokat: melyik projekt, ki a tulajdonos, éles vagy teszt környezet. **Költségkeretet** (budget) állítasz be **riasztással**, hogy a túllépésről időben értesülj, még a hónap végi számla előtt.
+
+      **Optimalizálás.** Ezek a fő fogások:
+
+      - **Rightsizing** (méretezés): a gép mérete igazodjon a tényleges terheléshez. Ha a CPU tartósan 15%-on áll, kisebb gép is elég, feltéve, hogy a memória is belefér.
+      - **Automatikus skálázás**: annyi gép fusson, amennyi a forgalomhoz kell.
+      - **Leállítás**: a fejlesztői és tesztkörnyezetet éjszakára és hétvégére kikapcsolod.
+      - **Foglalt kapacitás** (reserved): hosszabb időre elkötelezed magad, és kedvezményt kapsz. Tartós, egyenletes terhelésre való.
+      - **Spot példány**: a szolgáltató szabad kapacitása nagyon olcsón, de bármikor visszaveheti. Megszakítható kötegelt feladatra jó, például éjszakai képfeldolgozásra.
+      - **Életciklus-szabály**: a tároló a régi adatot magától átteszi hideg vagy archív osztályba, ami olcsóbban tárol, de az elérése lassabb vagy drágább.
+      - **Gazdátlan erőforrások törlése**: nem csatolt lemezek, régi pillanatképek, nem használt IP-címek.
+      - **Kimenő adatforgalom** csökkentése, mert a felhőből kifelé menő adatért jellemzően fizetsz.
+      - **Serverless** (a kódod csak kéréskor fut, és a futásért fizetsz) ingadozó, sok üresjáratos terhelésre.
+
+      **FinOps.** Az egyszeri takarítás után a költség visszakúszik. A FinOps azt jelenti, hogy a pénzügyi és a műszaki emberek közösen, folyamatosan kezelik. Három fázisa körforgás: **tájékoztatás** (ki mire költ), **optimalizálás** (mit lehet csökkenteni), **működtetés** (szabályok, felelősök, rendszeres ellenőrzés).
+
+      Egy gyakori csapda: a foglalás akkor is fizetős, ha a gépet leállítod. 30% kedvezménynél csak annak a gépnek éri meg, amelyik az idő több mint 70%-ában futna.
+    example:
+      title: |-
+        A KertiBolt havi számlája (kitalált árakkal, 730 órás hónap)
+      body: |-
+        | Tétel | Előtte | Beavatkozás | Utána |
+        |---|---|---|---|
+        | 4 webgép, 100 Ft/óra | 292 000 Ft | fele méret, 50 Ft/óra | 146 000 Ft |
+        | 2 tesztgép, 100 Ft/óra | 146 000 Ft | csak 220 órát fut | 44 000 Ft |
+        | adatbázisgép, 200 Ft/óra | 146 000 Ft | foglalás, −30% | 102 200 Ft |
+        | 2000 GB tárolás, 10 Ft/GB | 20 000 Ft | 1800 GB archívba, 2 Ft/GB | 5 600 Ft |
+        | gazdátlan lemezek | 14 000 Ft | törlés | 0 Ft |
+        | **Összesen** | **618 000 Ft** | | **297 800 Ft** |
+
+        A megtakarítás 320 200 Ft, azaz körülbelül 52%. A tesztgépet nem foglalod le, mert az idő \(220/730 \approx 30\%\)-ában fut, messze a 70%-os küszöb alatt.
+    terms:
+      - { term: "Címkézés (tagging)", meaning: "Az erőforrások jelölése projekt, tulajdonos, környezet szerint a költségek hozzárendeléséhez." }
+      - { term: "Rightsizing", meaning: "A példány méretének igazítása a tényleges terheléshez." }
+      - { term: "Foglalt kapacitás", meaning: "Hosszabb távú elkötelezettség kedvezményes árért, tartós terhelésre." }
+      - { term: "Spot példány", meaning: "Olcsó szabad kapacitás, amelyet a szolgáltató bármikor visszavehet." }
+      - { term: "Életciklus-szabály", meaning: "A régi adatokat automatikusan olcsóbb tárolási osztályba helyezi." }
+      - { term: "FinOps", meaning: "A pénzügyi és műszaki csapatok közös, folyamatos felhőköltség-kezelése." }
+    say_it:
+      - |-
+        A költségkezelés alapja az átláthatóság: költségelemző eszközök, címkézés, költségkeretek és riasztások.
+      - |-
+        Az optimalizálás fő eszközei a rightsizing, az automatikus skálázás, a nem éles környezetek leállítása, a foglalt és a spot kapacitás, a tárolási életciklus-szabályok és a gazdátlan erőforrások törlése.
+      - |-
+        Foglalt kapacitást tartós terhelésre, spot példányt megszakítható kötegelt feladatra használok.
+      - |-
+        A FinOps a pénzügyi és műszaki csapatok közös, folyamatos költségmenedzsmentje: tájékoztatás, optimalizálás, működtetés.
+    pitfalls:
+      - wrong: |-
+          A spot példány olcsó, ezért a webshop adatbázisát is arra tenném.
+        right: |-
+          A spot gépet a szolgáltató bármikor visszaveheti. Csak olyan feladatra való, amely megszakítható és újrakezdhető.
+      - wrong: |-
+          A költségriasztás megállítja a költést.
+        right: |-
+          A riasztás csak szól. A leállításhoz vagy korlátozáshoz külön automatizmus vagy emberi beavatkozás kell.
+    questions:
+      - level: 1
+        q: |-
+          Mivel teszed átláthatóvá a felhőköltséget?
+        a: |-
+          Költségelemző eszközökkel, az erőforrások címkézésével (projekt, tulajdonos, környezet), valamint költségkeretekkel és riasztásokkal.
+      - level: 2
+        q: |-
+          Mi a különbség a foglalt kapacitás és a spot példány között?
+        a: |-
+          A foglalásnál hosszabb időre elkötelezed magad kedvezményért, és tartós terhelésre használod. A spot példány a szabad kapacitás olcsó kiadása, amelyet a szolgáltató visszavehet, ezért megszakítható kötegelt feladatra való.
+      - level: 3
+        q: |-
+          A számla egy hónap alatt megduplázódott, a forgalom nem nőtt. Hogyan jársz utána?
+        a: |-
+          A költségelemzőben szolgáltatás és címke szerint megnézem, mi nőtt. Keresem az elszabadult vagy elfelejtett gépeket, a gazdátlan lemezeket és pillanatképeket, a megugrott kimenő forgalmat. Ellenőrzöm, nem került-e idegen kézbe egy hozzáférési kulcs, mert azzal gépeket is indíthatnak. Utána javítom az okot, és költségriasztást, címkézési szabályt állítok be.
+    quiz:
+      - q: |-
+          Melyik terhelésre való leginkább a spot példány?
+        options:
+          - |-
+            Éjszakai képátméretezés, amely megszakadás után folytatható.
+          - |-
+            A webshop éles adatbázisa.
+          - |-
+            A fizetési szolgáltatás, amelynek mindig válaszolnia kell.
+        correct: 0
+        why: |-
+          A spot gép bármikor elveszhet, a folytatható kötegelt feladat ezt elviseli. Az adatbázis és a fizetés folyamatos rendelkezésre állást kér, ott a kimaradás drágább a megtakarításnál.
+      - q: |-
+          Egy foglalás 30% kedvezményt ad, de az egész időszakra fizetni kell. Egy gép az idő 40%-ában futna. Megéri lefoglalni?
+        options:
+          - |-
+            Igen, mert a kedvezmény mindig spórol.
+          - |-
+            Nem, mert igény szerint a teljes ár 40%-át fizeted, foglalva a 70%-át.
+          - |-
+            Igen, mert 40% nagyobb, mint a 30%-os kedvezmény.
+        correct: 1
+        why: |-
+          A teljes időre számított listaárhoz képest igény szerint 0,4, foglalva 0,7 a költség. A foglalás csak akkor hoz hasznot, ha a gép az idő több mint 70%-ában futna. A 40%-os futási idő és a 30%-os kedvezmény közvetlen összehasonlítása félrevisz.
+    related: [G1.7]
+  - id: G2.4
+    question: |-
+      Mi minden üthet ki egy webshopot, és hogyan döntöd el, mennyit költesz arra, hogy gyorsan talpra álljon?
+    minutes: 13
+    pretest:
+      q: |-
+        Ha a KertiBolt minden órányi leállásnál nagyjából 400 ezer forintot veszít, megéri havi 700 ezret fizetni, hogy soha ne álljon le?
+      a: |-
+        Attól függ, milyen gyakran és meddig állna le. Ha ritka a kiesés, egy olcsóbb megoldás, amely egy órán belül helyreállít, jobban megéri.
+    plain: |-
+      A **kockázat** egy rossz esemény valószínűsége és hatása együtt. A **katasztrófaforgatókönyv** egy súlyos, kieséssel járó esemény (régió leállása, zsarolóvírus) és a rá adott, előre leírt válasz.
+
+      A kockázatokat négy csoportban érdemes elmondani.
+
+      - **Működési**: kiesik egy **rendelkezésre állási zóna** (egy régión belüli, önálló adatközpont-egység), rosszul beállított terheléselosztó vagy DDoS (túlterheléses támadás) elzárja a forgalmat, a szolgáltató hibás frissítése sokakat érint. A leállások leggyakoribb forrása az **emberi hiba**: törölt éles adatbázis, elrontott biztonsági csoport.
+      - **Biztonsági**: adatszivárgás gyenge jogosultságkezelés miatt, zsarolóvírus, kiszivárgott kulcs, belső támadó. A felhőben a leggyakoribb biztonsági hiba a **hibás konfiguráció**, például egy nyilvánosra állított tároló.
+      - **Pénzügyi és kontroll**: elszabaduló költség, jogszabályt sértő régióban tárolt személyes adat (GDPR), szolgáltatófüggőség. Leállás nélkül is fáj.
+      - **Katasztrófa**: tűz, árvíz, földrengés egy adatközpontban (válasz: több régiós replikáció), jogszabályváltozás (válasz: gyorsan áttelepíthető adatarchitektúra), teljes szolgáltatói leállás (válasz: multicloud, azaz a kritikus rész másik szolgáltatónál is futtatható).
+
+      **Értékelés.** Minden kockázathoz valószínűséget és hatást becsülsz, a kettő szorzata adja a sorrendet, és felelőssel együtt **kockázati nyilvántartásba** írod. Az **üzleti hatáselemzés** (BIA) rendszerenként megmondja, mennyire kritikus, és két számot rendel hozzá:
+
+      - **RTO** (Recovery Time Objective): legfeljebb mennyi **ideig** állhat;
+      - **RPO** (Recovery Point Objective): legfeljebb mennyi **adat** veszhet el, időben mérve.
+
+      **Katasztrófa-helyreállítás** (disaster recovery, DR): a működés visszaállítása előre megtervezett eljárással, az RTO és az RPO határain belül. Négy stratégia van, egyre drágábban és gyorsabban.
+
+      | Stratégia | Mi van készen a másik régióban | Visszaállás |
+      |---|---|---|
+      | mentés és visszaállítás | csak a mentések | órák |
+      | pilot light | a mag fut, például az adatbázis-replika | néhányszor tíz perc |
+      | warm standby | kicsinyített, működő teljes másolat | percek |
+      | aktív–aktív | teljes rendszer, amely most is kiszolgál | közel nulla |
+
+      Fontos határ van a **pilot light** és a **warm standby** között. A pilot light (őrláng, mint a gázkazánban) magában nem tud kérést kiszolgálni, előbb el kell indítani mellé a gépeket. A warm standby már ki tud szolgálni, csak fel kell méretezni.
+
+      Az adatsérülés és a véletlen törlés a replikákra is átterjed. Ez ellen a replika egyik stratégiában sem véd, ezért mentés is kell mellé.
+
+      Tipikus katasztrófaforgatókönyvek, amelyekre tervezned kell: hardverhiba, egy zóna kiesése, egy teljes régió kiesése, kibertámadás, véletlen törlés és a replikákra is átterjedő adatsérülés. A tervet lépésenkénti **forgatókönyvben** (runbook) rögzíted, és rendszeresen kipróbálod.
+    example:
+      title: |-
+        A KertiBolt választ DR-stratégiát (kitalált számok)
+      body: |-
+        Pontozás 1–5 skálán, valószínűség × hatás: véletlen törlés \(4 \cdot 4 = 16\), zóna kiesése \(3 \cdot 4 = 12\), zsarolóvírus \(2 \cdot 5 = 10\), régió kiesése \(1 \cdot 5 = 5\).
+
+        A BIA szerint a rendelésekre RTO = 1 óra, RPO = 5 perc. Régiókiesésre:
+
+        | Stratégia | RTO | Havi díj | Veszteség egy kiesésnél |
+        |---|---|---|---|
+        | mentés és visszaállítás | 8 óra | 20 000 Ft | 3 200 000 Ft |
+        | pilot light | 40 perc | 80 000 Ft | 266 667 Ft |
+        | warm standby | 5 perc | 250 000 Ft | 33 333 Ft |
+        | aktív–aktív | kb. 0 | 700 000 Ft | kb. 0 Ft |
+
+        A veszteség: órában mért kiesés × 400 000 Ft. A legolcsóbb, amely belefér az 1 órás RTO-ba, a **pilot light**. A folyamatosan replikált adatbázis az 5 perces RPO-t is tartja. A törlés és a zsarolóvírus ellen ettől külön, időponthoz kötött mentés kell.
+    terms:
+      - { term: "Kockázat", meaning: "Egy nemkívánatos esemény valószínűségének és hatásának együttese." }
+      - { term: "BIA (üzleti hatáselemzés)", meaning: "Rendszerenként meghatározza a kritikusságot, az RTO-t és az RPO-t." }
+      - { term: "RTO", meaning: "A leállástól a helyreállításig megengedett legnagyobb idő." }
+      - { term: "RPO", meaning: "A legfeljebb elveszíthető adatmennyiség, időben kifejezve." }
+      - { term: "Pilot light", meaning: "A másik régióban csak a kritikus mag fut, a többi igény szerint indul." }
+      - { term: "Warm standby", meaning: "Kicsinyített, de működő teljes másolat, amelyet átálláskor felméreteznek." }
+      - { term: "Aktív–aktív", meaning: "Több helyszín egyszerre szolgál ki, egy kiesésekor a többi viszi tovább." }
+      - { term: "Runbook", meaning: "Előre leírt, lépésenkénti eljárás egy helyzet kezelésére." }
+    say_it:
+      - |-
+        A kockázat egy nemkívánatos esemény bekövetkezési valószínűségének és hatásának együttese; működési, biztonsági, pénzügyi-kontroll és katasztrófa jellegű kockázatokat különböztetek meg.
+      - |-
+        A BIA rendszerenként meghatározza az RTO-t, a megengedett legnagyobb kiesési időt, és az RPO-t, az időben mért megengedett adatvesztést.
+      - |-
+        A DR-stratégiák növekvő költség és csökkenő RTO/RPO szerint: mentés és visszaállítás, pilot light, warm standby, aktív–aktív.
+      - |-
+        A replikáció az adatsérülést és a törlést is átviszi, ezért a DR-stratégia mellett mentés is kell.
+      - |-
+        A DR-tervet runbookban rögzítem és rendszeresen tesztelem.
+    pitfalls:
+      - wrong: |-
+          Az RPO a helyreállítás ideje, az RTO az adatvesztés.
+        right: |-
+          Fordítva. RTO: Time, mennyi ideig állsz. RPO: Point, melyik időpontig tudsz visszamenni, vagyis mennyi adat vész el.
+      - wrong: |-
+          Aktív–aktív rendszerhez nem kell mentés, hiszen több helyen megvan az adat.
+        right: |-
+          A hibás törlés vagy sérülés is átmásolódik minden helyre. Korábbi állapotot csak mentésből kapsz vissza.
+    questions:
+      - level: 1
+        q: |-
+          Sorold be a négy DR-stratégiát költség szerint, és mondd meg, mi fut mindegyiknél a tartalék régióban.
+        a: |-
+          Mentés és visszaállítás: csak mentések vannak ott. Pilot light: a kritikus mag, például az adatbázis-replika fut. Warm standby: kicsinyített, de működő teljes másolat. Aktív–aktív: teljes rendszer, amely már most is forgalmat szolgál ki.
+      - level: 2
+        q: |-
+          Mi a különbség a pilot light és a warm standby között?
+        a: |-
+          Pilot light esetén csak a mag fut, a rendszer kérést még nem tud kiszolgálni, a többi elemet átálláskor kell elindítani. Warm standby esetén minden réteg fut kisebb méretben, ezért csak fel kell méretezni és átirányítani a forgalmat. Ezért gyorsabb és drágább.
+      - level: 3
+        q: |-
+          A KertiBolt adatbázisa két régióba replikál. Egy hibás szkript kitörli a rendelések felét. Segít a replika? Mit teszel?
+        a: |-
+          Nem segít, mert a törlés a replikára is átment. Időponthoz kötött mentésből állítom vissza az adatot a törlés előtti pillanatra. Azt, hogy mennyi vész el, a mentés gyakorisága szabja meg. Utána szűkítem a szkript jogosultságát, és rendszeresen kipróbálom a visszaállítást.
+    quiz:
+      - q: |-
+          Egy rendszer RPO-ja 24 óra, RTO-ja 1 nap. Melyik stratégia a józan választás?
+        options:
+          - |-
+            Aktív–aktív több régióban.
+          - |-
+            Warm standby.
+          - |-
+            Mentés és visszaállítás.
+        correct: 2
+        why: |-
+          Napi mentéssel és órákban mért visszaállítással mindkét cél teljesül a legkisebb költségen. A drágább stratégiák is teljesítenék, de olyan gyorsaságért fizetnél, amelyet senki nem kér.
+      - q: |-
+          Melyik kockázat tartozik a pénzügyi és kontrollkockázatok közé?
+        options:
+          - |-
+            Szolgáltatófüggőség egy egyedi PaaS-szolgáltatás miatt.
+          - |-
+            Egy rendelkezésre állási zóna áramkimaradása.
+          - |-
+            Zsarolóvírus egy virtuális gépen.
+        correct: 0
+        why: |-
+          A függőség nem okoz azonnali leállást, de drágává teszi a váltást. A zóna kiesése működési, a zsarolóvírus biztonsági kockázat.
+    related: [G1.5, G1.6, E2.6]
+  - id: G2.5
+    question: |-
+      Hogyan mentsd az adatokat, hogy tűz, téves törlés vagy zsarolóvírus után is legyen miből visszaállni?
+    minutes: 10
+    pretest:
+      q: |-
+        Az adatbázisodnak van egy folyamatosan frissülő másolata egy másik gépen. Valaki véletlenül törli a vevőtáblát. Megvan még a másolaton?
+      a: |-
+        Nincs. A folyamatos másolat a törlést is azonnal átveszi. Ehhez egy korábbi időpontban készült, külön tárolt mentés kell.
+    plain: |-
+      A **biztonsági mentés** az adat külön tárolt másolata, amelyből egy korábbi állapot visszahozható. Ebből következik, hogy a **replikáció** (folyamatos tükrözés) nem mentés: a törlést és a sérülést is átviszi. Az **archiválás** sem az: régi adatot teszel el hosszú időre olcsó tárba, nem a visszaállás a célja.
+
+      **Háromféle mentés.**
+
+      - **Teljes**: minden adatot lement.
+      - **Inkrementális**: az utolsó, bármilyen típusú mentés óta változottakat. Kicsi és gyors, de visszaállításkor a teljes mentés és az összes utána készült darab kell.
+      - **Differenciális**: az utolsó **teljes** mentés óta változottakat. Napról napra nő, de visszaállításhoz csak a teljes és a legutolsó differenciális kell.
+
+      A **pillanatkép** (snapshot) az adatok egy adott időpontbeli állapota, amely gyorsan elkészül. Ha ugyanabban a rendszerben marad, azzal együtt elveszhet.
+
+      **3-2-1 szabály**: **3** példány az adatból (az éles is számít), **2** különböző adathordozón vagy tárolótípuson, **1** telephelyen kívül. A bővített **3-2-1-1-0** még egy **offline vagy módosíthatatlan** példányt kér, és **0** hibát a visszaállítási teszten.
+
+      **Helyszíni és külső.** A helyszíni mentés (helyi NAS, azaz hálózati tárolóegység, vagy szalag) gyorsan visszaállítható, de ha leég az iroda, vele ég. A külső mentés (felhős objektumtár másik régióban, külső szalagtár) földrajzilag elkülönül, viszont lassabban jön vissza, és a sávszélesség pénzbe kerül. Együtt adnak biztonságot.
+
+      **Szabályok.**
+
+      - **Megőrzési rend**: meddig tartod meg a példányokat, például napi, heti, havi generációk (nagyapa–apa–fiú séma).
+      - **Titkosítás** tároláskor és átvitelkor.
+      - **Módosíthatatlan tárolás** (WORM, object lock): a megadott ideig senki nem törölheti és nem írhatja felül, a zsarolóvírus sem.
+      - **Visszaállítási teszt** és DR-gyakorlat: a mentés csak akkor ér valamit, ha bizonyítottan visszaállítható.
+      - **SaaS-adat is mentendő**: a levelezésben vagy a felhős irodai programban tárolt adatért is te felelsz.
+
+      A **mentés gyakoriságát az RPO**, a **visszaállítás módját az RTO** határozza meg.
+
+      **A stratégia öt lépése**: (1) osztályozod az adatokat, és mindegyikhez RPO-t, RTO-t rendelsz; (2) eszközöket választasz a 3-2-1 teljesítéséhez; (3) titkosítasz; (4) automatizálod az ütemezést, hogy ne emberen múljon; (5) dokumentálod, és évente vagy félévente felülvizsgálod, kipróbált visszaállítási eljárással.
+    example:
+      title: |-
+        Heti mentési rend a KertiBoltnál
+      body: |-
+        Vasárnap teljes mentés: 100 GB. Naponta 5 GB új változás.
+
+        | | Inkrementális | Differenciális |
+        |---|---|---|
+        | egy heti tárigény (vasárnap–szombat) | \(100 + 6 \cdot 5 = 130\) GB | \(100+5+10+15+20+25+30 = 205\) GB |
+        | darabok a csütörtöki állapothoz | teljes + 4 (H, K, Sze, Cs) | teljes + 1 (Cs) |
+        | ehhez visszaolvasandó adat | 120 GB | 120 GB |
+
+        100 MB/s sebességgel 120 GB visszaolvasása 1200 másodperc, azaz 20 perc. Ha a gépek már fel vannak építve, és csak az adatot kell visszatölteni, ez belefér az 1 órás RTO-ba.
+
+        Az 5 perces RPO-t viszont az éjszakai mentés nem tartja. Ha csütörtökön 15:00-kor sérül az adat, és az utolsó mentés 02:00-kor készült, 13 órányi rendelés vész el. 5 perces RPO-hoz az adatbázis változásnaplóját is menteni kell legfeljebb 5 percenként.
+
+        Elhelyezés: éles lemez, napi mentés objektumtárba ugyanabban a régióban, harmadik példány másik régióban, object lockkal.
+    terms:
+      - { term: "Inkrementális mentés", meaning: "Az utolsó, bármilyen típusú mentés óta változott adatok mentése." }
+      - { term: "Differenciális mentés", meaning: "Az utolsó teljes mentés óta változott adatok mentése." }
+      - { term: "Pillanatkép (snapshot)", meaning: "Gyorsan elkészülő, időponthoz kötött állapot." }
+      - { term: "3-2-1 szabály", meaning: "Három példány, két különböző adathordozón, egy telephelyen kívül." }
+      - { term: "Módosíthatatlan tárolás (WORM)", meaning: "Egyszer írható: a megőrzési idő alatt nem törölhető és nem írható felül." }
+      - { term: "Megőrzési rend", meaning: "Szabály arra, melyik mentési generációt meddig kell megtartani." }
+    say_it:
+      - |-
+        A biztonsági mentés az adatokról készített, a forrástól elkülönítve tárolt másolat, amelyből adatvesztés vagy -sérülés esetén egy korábbi állapot visszaállítható.
+      - |-
+        Az inkrementális mentés az utolsó bármilyen mentés, a differenciális az utolsó teljes mentés óta változott adatokat menti.
+      - |-
+        A 3-2-1 szabály: három másolat, két különböző adathordozón, ebből egy telephelyen kívül; a 3-2-1-1-0 ehhez egy offline vagy módosíthatatlan példányt és hibátlan visszaállítási tesztet ad.
+      - |-
+        A replikáció nem mentés, az archiválás sem az; a mentés gyakoriságát az RPO, a visszaállítás módját az RTO határozza meg.
+    pitfalls:
+      - wrong: |-
+          A differenciális az előző napi mentés óta változott adatokat menti.
+        right: |-
+          Az az inkrementális. A differenciális mindig az utolsó teljes mentéshez viszonyít, ezért napról napra nő.
+      - wrong: |-
+          Ha az adat felhőben van, a szolgáltató menti, nekem nincs dolgom.
+        right: |-
+          Az adatokért az ügyfél felel, SaaS esetén is. A mentést, a megőrzést és a visszaállítás kipróbálását neked kell megoldanod.
+    questions:
+      - level: 1
+        q: |-
+          Mit jelent a 3-2-1-1-0 szabály?
+        a: |-
+          Három példány az adatból, két különböző adathordozón, egy telephelyen kívül, egy offline vagy módosíthatatlan, és nulla hiba a visszaállítási teszten.
+      - level: 2
+        q: |-
+          Vesd össze a helyszíni és a külső mentést.
+        a: |-
+          A helyszíni mentés gyorsan visszaállítható, de ugyanaz a tűz vagy zsarolóvírus elérheti, mint az eredetit. A külső mentés földrajzilag elkülönül, viszont a visszaállítás lassabb és sávszélesség-költséggel jár. Ezért a kettőt együtt használjuk.
+      - level: 3
+        q: |-
+          Egy zsarolóvírus rendszergazdai fiókot szerez. Mitől marad meg a mentésed?
+        a: |-
+          Attól, hogy van olyan példány, amelyet a rendszergazda sem törölhet: object lockkal módosíthatatlan vagy a hálózatról lekapcsolt másolat. Segít a külön fiók vagy helyszín is. Kell elég hosszú megőrzés, mert a fertőzés késve derülhet ki, és rendszeres visszaállítási teszt.
+    quiz:
+      - q: |-
+          Vasárnap teljes mentés készül, utána naponta inkrementális. Mi kell a szerdai állapot visszaállításához?
+        options:
+          - |-
+            A vasárnapi teljes és a szerdai mentés.
+          - |-
+            Csak a szerdai mentés.
+          - |-
+            A vasárnapi teljes, valamint a hétfői, keddi és szerdai mentés.
+        correct: 2
+        why: |-
+          Minden inkrementális csak az előző mentés óta történt változást tartalmazza, ezért a lánc minden eleme kell. A „teljes és szerdai” a differenciális mentésnél volna igaz.
+      - q: |-
+          Melyik ad védelmet a véletlen törlés ellen?
+        options:
+          - |-
+            Szinkron replikáció egy másik zónába.
+          - |-
+            Időponthoz kötött, külön tárolt mentés.
+          - |-
+            Terheléselosztó két webszerver előtt.
+        correct: 1
+        why: |-
+          A mentésben a törlés előtti állapot megmarad. A replikáció a törlést is átviszi, a terheléselosztó pedig a gépek kiesése ellen véd, az adat tartalma ellen nem.
+    related: [G2.4, E1.3]
+  - id: G2.6
+    question: |-
+      Honnan tudod meg, hogy a webshoppal baj van, mielőtt a vevők szólnának, és hogyan találod meg az okát?
+    minutes: 8
+    pretest:
+      q: |-
+        A vevők szerint lassú a bolt, de a webszerverek processzora alig dolgozik. Mit néznél még meg?
+      a: |-
+        A válaszidőt, a hibák arányát, az adatbázis kapcsolatait és lemezét, és azt, melyik lépésben telik az idő. A CPU egymagában keveset mond.
+    plain: |-
+      A felhőben nem hallod, hogy zúg a ventilátor. Amit a rendszerről tudsz, azt az adataiból tudod. A **felügyelet** (monitoring) azt jelenti, hogy folyamatosan gyűjtöd, elemzed és megjeleníted az infrastruktúra, az alkalmazás és a szolgáltatások állapotát, teljesítményét, rendelkezésre állását, költségeit és biztonsági adatait.
+
+      **A folyamat négy lépése.**
+
+      1. **Gyűjtés**: ügynökök (a gépen futó kis programok), API-k és SDK-k (az alkalmazásba építhető fejlesztői csomagok) küldik a mérőszámokat és naplókat.
+      2. **Tárolás és feldolgozás**: időbélyeggel, rendezetten, idősoros adatbázisban vagy központi naplókeresőben.
+      3. **Vizualizáció**: **irányítópultok** (dashboard).
+      4. **Riasztás**: ha egy érték átlép egy küszöböt, például a CPU 90% fölé megy, értesítés jön, vagy a rendszer magától lép, például új gépet indít.
+
+      **Mit figyelsz?**
+
+      - **Metrikák**: számok időben, például CPU, memória, lemez, hálózat, késleltetés, hibaarány, kérésszám.
+      - **Naplók** (log): időbélyeges feljegyzés egy-egy eseményről, hibaüzenettel.
+      - **Nyomkövetés** (tracing): egyetlen kérés útja a komponenseken át, lépésenkénti időkkel.
+      - **Rendelkezésre állás**: **health check** (él-e a példány) és **szintetikus ellenőrzés** (egy robot rendszeresen végigjátszik például egy vásárlást).
+      - Költségek, biztonsági események és **auditnapló** (ki, mikor, mit módosított).
+
+      Ha nem tudod, mivel kezdd, ott a Google SRE (üzemeltetésmérnöki gyakorlat) **négy aranyjele**: **késleltetés** (mennyi idő a válasz), **forgalom** (mennyi kérés jön), **hibák** (hány sikertelen) és **telítettség** (mennyire van tele a szűk erőforrás).
+
+      **Eszközök**: AWS CloudWatch, Azure Monitor, Google Cloud Monitoring; nyílt forrásból Prometheus és Grafana, ELK vagy OpenSearch, OpenTelemetry. Az eszköz mellé kell **ügyeleti rend** (ki kapja a riasztást) és **SLO** (szolgáltatási célérték, például a kérések 99,9%-a sikeres) követése.
+
+      **Megfigyelhetőség** (observability): a rendszer belső állapotát ki tudod következtetni a kimeneteiből. A hagyományos figyelés előre megírt kérdésekre felel („90% fölött van-e a CPU”). A megfigyelhető rendszer olyan kérdésre is ad választ, amelyre előre nem gondoltál.
+    example:
+      title: |-
+        Lassú a bolt az akció estéjén
+      body: |-
+        A négy aranyjel:
+
+        - késleltetés: a kérések 95%-a eddig 0,3 s alatt kész volt, most 2,5 s;
+        - forgalom: 50 helyett 200 kérés másodpercenként;
+        - hibák: 0,2% helyett 4%;
+        - telítettség: a webgépek CPU-ja 40%, az adatbázis-kapcsolatok száma 95 a 100-ból.
+
+        Egy CPU-riasztás hallgatott volna. A **nyomkövetés** megmutatja, hogy a 2,5 s-ból 2,3 s az adatbázisnál telik el, a **naplóban** pedig „too many connections” hibák állnak. Az ok a kapcsolatok elfogyása.
+
+        A kitűzött SLO: a kérések 99,9%-a legyen sikeres. Havi 10 millió kérésnél ez 10 000 hibás kérést enged meg. A 30 perces zavar alatt \(200 \cdot 1800 \cdot 0{,}04 = 14\,400\) kérés hibázott, tehát egyetlen este elvitte a havi keretet. Teendő: több kapcsolat vagy kapcsolatmegosztás, és riasztás a kapcsolatok számára.
+    terms:
+      - { term: "Metrika", meaning: "Időben mért számérték, például CPU-kihasználtság vagy válaszidő." }
+      - { term: "Napló (log)", meaning: "Időbélyeges feljegyzés egy eseményről." }
+      - { term: "Elosztott nyomkövetés (tracing)", meaning: "Egy kérés útjának és időinek követése a rendszer komponensein át." }
+      - { term: "Négy aranyjel", meaning: "Késleltetés, forgalom, hibák, telítettség." }
+      - { term: "Megfigyelhetőség", meaning: "A rendszer belső állapota a kimeneteiből kikövetkeztethető." }
+      - { term: "SLO", meaning: "A szolgáltatásra kitűzött mérhető célérték, például sikeres kérések aránya." }
+    say_it:
+      - |-
+        A monitorozás folyamata: gyűjtés, tárolás és feldolgozás, vizualizáció irányítópulton, majd küszöbérték alapú riasztás vagy automatikus beavatkozás.
+      - |-
+        Metrikákat, naplókat, elosztott nyomkövetést, rendelkezésre állást, költségeket és biztonsági, illetve auditeseményeket figyelünk.
+      - |-
+        A Google SRE négy aranyjele a késleltetés, a forgalom, a hibák és a telítettség.
+      - |-
+        A megfigyelhetőség azt jelenti, hogy a rendszer belső állapota a kimeneteiből kikövetkeztethető, és ez több az előre definiált figyelésnél.
+    pitfalls:
+      - wrong: |-
+          A megfigyelhetőség és a monitorozás ugyanaz.
+        right: |-
+          A monitorozás előre kiválasztott jeleket és küszöböket figyel. A megfigyelhetőség a rendszer tulajdonsága: a metrikákból, naplókból és nyomkövetésből új kérdésre is tudsz választ kapni.
+      - wrong: |-
+          Minél több riasztás van, annál biztonságosabb a rendszer.
+        right: |-
+          A sok fölösleges riasztást az ügyelet megszokja és átsiklik rajta. Arra riassz, ami a felhasználót érinti, vagy amire valakinek lépnie kell.
+    questions:
+      - level: 1
+        q: |-
+          Mi a felhős monitorozás négy lépése?
+        a: |-
+          Gyűjtés ügynökökkel és API-kkal, tárolás és feldolgozás időbélyeggel, vizualizáció irányítópulton, és riasztás küszöbérték átlépésekor, akár automatikus beavatkozással.
+      - level: 2
+        q: |-
+          Mire való a metrika, a napló és a nyomkövetés egy hiba felderítésekor?
+        a: |-
+          A metrika megmutatja, hogy baj van és mikor kezdődött, például nő a hibaarány. A nyomkövetés megmutatja, melyik komponensben telik az idő vagy törik el a kérés. A napló az adott komponensben megadja a konkrét hibaüzenetet.
+      - level: 3
+        q: |-
+          Minden irányítópult zöld, a vevők mégsem tudnak fizetni. Mi hiányzott a felügyeletből, és mit teszel?
+        a: |-
+          A belső erőforrásokat figyeltük, a felhasználói folyamatot nem. Kell szintetikus ellenőrzés, amely rendszeresen végigjátssza a vásárlást, és riasztás a sikertelen fizetések arányára. Nyomkövetéssel és naplókkal utánajárok, hol törik el, például egy külső fizetési szolgáltatónál.
+    quiz:
+      - q: |-
+          Melyik tartozik a négy aranyjel közé?
+        options:
+          - |-
+            Telítettség.
+          - |-
+            Havi költség.
+          - |-
+            Auditnapló.
+        correct: 0
+        why: |-
+          A négy jel: késleltetés, forgalom, hibák, telítettség. A költséget és az auditnaplót is figyeljük, de nem tartoznak az aranyjelek közé.
+      - q: |-
+          Egy kérés öt szolgáltatáson halad át, és lassú. Melyik mutatja meg leggyorsabban, hol telik az idő?
+        options:
+          - |-
+            Az összesített CPU-metrika.
+          - |-
+            Az elosztott nyomkövetés.
+          - |-
+            A költségjelentés.
+        correct: 1
+        why: |-
+          A nyomkövetés egy kérést követ végig, lépésenkénti időkkel. Az összesített CPU-érték nem mondja meg, melyik szolgáltatás lassítja a kérést, és a lassúság adatbázisra vagy hálózatra várakozás is lehet.
+    related: [E2.7, E2.6, G1.6]
+  - id: G2.7
+    question: |-
+      Ha a szolgáltató őrzi az adatközpontot, miért neked kell még mindig védened a webshopodat, és mivel?
+    minutes: 11
+    pretest:
+      q: |-
+        A KertiBolt egyik tárolóját valaki véletlenül nyilvánosra állítja, és kiszivárog a vevőlista. A felhőszolgáltató vagy a KertiBolt a felelős?
+      a: |-
+        A KertiBolt. A szolgáltató a háttérrendszert védi, azt viszont, hogy ki férhet hozzá a tárolóhoz, az ügyfél állítja be.
+    plain: |-
+      A felelősség két félre oszlik. Ezt hívják **megosztott felelősségi modellnek**. A szolgáltató felel a felhő biztonságáért: épület, hardver, hipervizor (a virtuális gépeket futtató réteg), hálózati infrastruktúra. Te felelsz azért, ami a felhőben van: **adatok, identitás- és hozzáférés-kezelés, konfiguráció**, és IaaS-nál (bérelt virtuális gépnél) az operációs rendszer is.
+
+      **Mi fenyeget?** A bajok leggyakoribb oka a **hibás konfiguráció**. Ezen kívül: ellopott jelszavak és fiókeltérítés, rosszul védett API-k, adatszivárgás, a több bérlős környezet (sok ügyfél ugyanazon a vason) elszigetelésének hibái, belső támadó, DDoS, és az, hogy nem látod, mi történik.
+
+      **Mivel védekezel?** Hat területet mondj.
+
+      1. **IAM** (identitás- és hozzáférés-kezelés): a **legkisebb jogosultság** elve (mindenki csak azt kapja, ami a feladatához kell), szerepkörök, **MFA** (többtényezős hitelesítés), a **root fiók** (a mindenre jogosult főfiók) mellőzése.
+      2. **Titkosítás** tároláskor és átvitelkor. A kulcsokat **KMS** (kulcskezelő szolgáltatás) vagy **HSM** (kulcsokat őrző célhardver) kezeli, a jelszavakat és tokeneket titoktároló, például Key Vault.
+      3. **Hálózati elszigetelés**: privát alhálózatok, biztonsági csoportok, **WAF** (a webes támadásokat szűrő tűzfal), DDoS-védelem.
+      4. **Konfigurációkezelés**: minden erőforrástípusra **biztonsági alapkonfiguráció** (security baseline), például tiltott SSH az internet felől és kötelező titkosítás; Infrastructure as Code a kézi kattintgatás helyett; **CSPM** (cloud security posture management), amely folyamatosan ellenőrzi, eltért-e valami az elvárttól.
+      5. **Naplózás és felügyelet**: minden belépés, módosítás és API-hívás központi naplóba megy (CloudTrail, Activity Log), onnan **SIEM**-be (biztonsági eseményeket gyűjtő és elemző rendszer). Fenyegetésészlelők: GuardDuty, Defender for Cloud.
+      6. **Mentés, frissítés és zero trust** (semmiben nem bízunk meg csak azért, mert belül van a hálózaton; minden hozzáférést ellenőrzünk).
+
+      **Megfelelőség** (compliance): bizonyítanod kell, hogy betartod a belső szabályokat és a külső előírásokat (GDPR, NIS2, ISO 27001, ágazati szabályok). A NIS2 hazai átültetése a 2024. évi LXIX. törvény. A megfelelést szabályalapú eszközök folyamatosan ellenőrzik (AWS Config, Azure Policy), a **data residency** (hol tárolódik az adat) a régió megválasztásával biztosítható, a naplókat pedig az auditokra megőrzöd.
+
+      **Hivatkozható keretek**: ISO/IEC 27017 (felhőbiztonsági kontrollok), ISO/IEC 27018 (személyes adatok védelme nyilvános felhőben), CSA Cloud Controls Matrix, SOC 2, valamint a GDPR adatelhelyezési és adattovábbítási szabályai.
+    example:
+      title: |-
+        Egy kulcs a nyilvános kódtárban
+      body: |-
+        Egy fejlesztő véletlenül feltölti a KertiBolt hozzáférési kulcsát egy nyilvános kódtárba. Egy idegen automata megtalálja.
+
+        - **Legkisebb jogosultság**: ha a kulcs csak a termékképek feltöltésére jó, a vevőadatot nem lehet vele olvasni, gépet nem lehet vele indítani. A kár kicsi marad. Ha rendszergazdai kulcs volt, minden veszélyben van.
+        - **Észlelés**: a naplóban idegen címről jönnek a hívások, a fenyegetésészlelő riaszt.
+        - **Elhárítás**: a kulcsot azonnal visszavonod és cseréled, a naplóból végignézed, mit csináltak vele, a módosításokat visszaállítod. Ha személyes adat érintett, a GDPR szerinti incidenskezelés is indul.
+        - **Megelőzés**: tartós kulcs helyett szerepkör ad ideiglenes hozzáférést a gépnek, a titkok titoktárolóban vannak, a kódtár pedig automatikusan keresi a véletlenül beírt kulcsokat.
+    terms:
+      - { term: "Megosztott felelősségi modell", meaning: "A szolgáltató a felhő biztonságáért, az ügyfél a felhőben lévőkért felel." }
+      - { term: "Legkisebb jogosultság", meaning: "Mindenki és minden program csak a feladatához szükséges jogot kapja." }
+      - { term: "KMS / HSM", meaning: "Kulcskezelő szolgáltatás, illetve a kulcsokat őrző biztonsági célhardver." }
+      - { term: "WAF", meaning: "Webalkalmazás-tűzfal, amely a webes támadó kéréseket szűri." }
+      - { term: "CSPM", meaning: "A felhős beállítások folyamatos, automatizált ellenőrzése eltérések és rések után." }
+      - { term: "SIEM", meaning: "Naplókat központosan gyűjtő, valós időben elemző és riasztó rendszer." }
+      - { term: "Data residency", meaning: "Annak biztosítása, hogy az adat az előírt földrajzi helyen tárolódjon." }
+    say_it:
+      - |-
+        A megosztott felelősségi modellben a szolgáltató a felhő biztonságáért, az ügyfél a felhőben lévő dolgok biztonságáért felel: adatok, identitás és hozzáférés, konfiguráció, IaaS-nál az operációs rendszer.
+      - |-
+        A felhős biztonsági incidensek leggyakoribb oka a hibás konfiguráció, ezért biztonsági alapkonfigurációt, Infrastructure as Code-ot és CSPM-et alkalmazunk.
+      - |-
+        A védelem rétegei: IAM a legkisebb jogosultsággal és MFA-val, titkosítás kulcskezeléssel, hálózati elszigetelés, központi naplózás és SIEM, mentés, frissítés és zero trust.
+      - |-
+        A megfelelőséget folyamatosan, szabályalapú eszközökkel ellenőrizzük, az adatelhelyezést a régió megválasztásával biztosítjuk.
+      - |-
+        Felhős szabványok: ISO/IEC 27017 a felhőbiztonsági kontrollokra, ISO/IEC 27018 a személyes adatok védelmére nyilvános felhőben.
+    pitfalls:
+      - wrong: |-
+          A szolgáltatónak van tanúsítványa, tehát az én rendszerem is megfelel.
+        right: |-
+          A tanúsítvány a szolgáltató rétegeire vonatkozik. A saját jogosultságaidra, beállításaidra és adatkezelésedre külön meg kell felelned.
+      - wrong: |-
+          A titkosítás megvédi a kiszivárgó adatot akkor is, ha a jogosultság rosszul van beállítva.
+        right: |-
+          A tároláskori titkosítás a lemez vagy az adathordozó illetéktelen kiolvasása ellen véd. Aki érvényes jogosultsággal kéri le az adatot, visszafejtve kapja.
+    questions:
+      - level: 1
+        q: |-
+          Ki miért felel a megosztott felelősségi modellben?
+        a: |-
+          A szolgáltató a felhő biztonságáért: fizikai biztonság, hardver, hipervizor, hálózati infrastruktúra. Az ügyfél a felhőben lévőkért: adatok, identitás és hozzáférés, konfiguráció, IaaS-nál az operációs rendszer.
+      - level: 2
+        q: |-
+          Mi a különbség a CSPM és a SIEM között?
+        a: |-
+          A CSPM a beállításokat vizsgálja: van-e nyilvános tároló, titkosítatlan lemez, nyitott port. A SIEM az eseményeket gyűjti és elemzi: ki lépett be, ki mit hívott meg, van-e gyanús minta. Az egyik a rést keresi, a másik a történést.
+      - level: 3
+        q: |-
+          Az auditor megkérdezi: honnan tudod, hogy a KertiBolt vevőadatai nem hagyták el az előírt területet, és ki fért hozzájuk?
+        a: |-
+          Az elhelyezést a régió megválasztása adja, és szabály tiltja, hogy máshol erőforrás vagy másolat jöjjön létre, ezt például AWS Config vagy Azure Policy ellenőrzi. A hozzáférést a központi auditnapló mutatja, amelyet módosíthatatlanul megőrzünk. A jogosultságok a legkisebb jogosultság elve szerint kiosztott szerepkörökben látszanak.
+    quiz:
+      - q: |-
+          IaaS virtuális gépen elmarad az operációs rendszer biztonsági frissítése. Kinek a mulasztása?
+        options:
+          - |-
+            A szolgáltatóé, mert az ő hardverén fut.
+          - |-
+            Az ügyfélé.
+          - |-
+            Senkié, mert a biztonsági csoport véd.
+        correct: 1
+        why: |-
+          IaaS-nál az operációs rendszer az ügyfélhez tartozik. A szolgáltató a hardvert és a virtualizációt adja, a biztonsági csoport pedig a nyitva hagyott porton érkező támadást nem szűri ki.
+      - q: |-
+          Melyik csökkenti leginkább egy ellopott jelszó kárát?
+        options:
+          - |-
+            Nagyobb virtuális gép.
+          - |-
+            Tárolási életciklus-szabály.
+          - |-
+            MFA és legkisebb jogosultság.
+        correct: 2
+        why: |-
+          Az MFA miatt a jelszó egymagában nem elég a belépéshez, a szűk jogosultság pedig korlátozza, mit tehet, aki bejutott. A másik kettő teljesítmény- és költségkérdés.
+    related: [G1.3, E1.5, E2.8, G5.6]

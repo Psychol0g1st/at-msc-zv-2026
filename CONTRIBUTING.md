@@ -1,47 +1,57 @@
-# Közreműködési útmutató (CONTRIBUTING)
+# Közreműködés
 
-Köszönjük, hogy bővíted az **AT MSc (2023) záróvizsga** tanulóhubot és Anki-paklit!
+## Mi kerülhet a repóba, és mi nem
 
-## Mi van itt — és mi nincs?
-- **Ebben a repóban:** kártyák (`data/cards.json`), összehasonlító mátrixok (`data/matrices.json`), Feynman-ellenőrzőlisták (`data/feynman.json`), ütemterv (`data/plan.json`), téma-alapadat (`data/topics.json`), a generátor scriptek (`scripts/`), a weboldal sablon (`study-hub/template.html`) és a 4 AI-ügynök skill (`.agents/skills/`).
-- **Aldine-ban (külön):** a közös `main.tex` kidolgozás — ide **ne** commitolj `main.tex`-et, PDF-et vagy személyes `progress.json`-t (a `.gitignore` védi ezeket).
-- **Automata build:** minden `main`-re kerülő push/PR-merge után a GitHub Actions (`.github/workflows/pages.yml`) ellenőrzi a JSON-okat és a JS-szintaxist, újragenerálja az `index.html`-t és a `AT_MSc_ZV_2026.apkg`-t, majd frissíti a [GitHub Pages oldalt](https://psychol0g1st.github.io/at-msc-zv-2026/).
+Kerülhet: leckék, kártyák, táblázatok, az oldal forrása, szkriptek.
 
-## Új kártya hozzáadása (`data/cards.json`)
-1. Válassz **egyedi, állandó `id`-t**, pl. `"e3-007"` vagy `"g5-008"`. **Ne írd át** a meglévő kártyák `id`-ját, mert ebből képződik az Anki stabil GUID (így újrageneráláskor frissíti, nem duplikálja a kártyát!).
-2. Mezők:
-   ```json
-   {
-     "id": "e3-007",
-     "topic": "E3",
-     "subtopic": "Regularizáció",
-     "type": "trap",
-     "difficulty": 2,
-     "tags": ["ridge", "lasso"],
-     "front": "Miért nem regularizáljuk a \\(\\theta_0\\) bias paramétert?",
-     "back": "Mert a bias csak eltolja a döntési határt, nem növeli a modell bonyolultságát / oszcillációját.",
-     "note": "Képletben a szumma \\(j=1\\)-től indul!"
-   }
-   ```
-3. **Fontos formázási szabályok:**
-   - **Típusok (`type`):** `def`, `formula`, `compare`, `law`, `trap`, `update`
-   - **Nehézség (`difficulty`):** `1`, `2` vagy `3`
-   - **Matematika (MathJax + KaTeX):** kizárólag `\\( ... \\)` (inline) és `\\[ ... \\]` (kiemelt) határolót használj (JSON-ban dupla backslash!).
-   - **Kisebb/nagyobb jelek:** `front`/`back`/`note` mezőkben a HTML-tageken (`<b>`, `<i>`, `<br>`, `<code>`) kívüli `<` és `>` jeleket **`&lt;` / `&gt;`** alakban írd! (A `build_anki.py` ezt automatikusan ellenőrzi és hibát dob, ha kimarad.)
-   - **2025–2026 frissítések:** ha egy régebbi tananyagbeli szabály változott, hagyd benne röviden a régit és jelöld az újat (`"type": "update"`).
+Nem kerülhet: a `main.tex` vagy belőle generált szöveg (`sources/`, `data/source/`), a hivatalos PDF, a személyes `progress.json`. A `.gitignore` és a CI is figyeli ezeket.
 
-## Helyi előnézet és ellenőrzés
-```bash
-uv run --with genanki python3 scripts/build_anki.py
-python3 scripts/build_site.py
+## Lecke javítása
+
+1. Nyisd meg a tétel fájlját, például `data/lessons/E3.yaml`, és keresd meg az altételt (`id: E3.7`).
+2. Írd át a szöveget. A mezők jelentése és a stílus szabályai a `data/lessons/AUTHORING.md` fájlban vannak, a követendő minta a `_minta.yaml`.
+3. Futtasd: `python3 scripts/validate_content.py E3`
+
+## Kártya hozzáadása vagy javítása
+
+A kártyák a `data/cards/<tétel>.yaml` fájlokban vannak:
+
+```yaml
+- id: e3-039
+  sub: E3.7
+  type: why
+  tier: 2
+  difficulty: 2
+  tags: [regularizacio]
+  front: |-
+    Miért nem regularizáljuk a \(\theta_0\) paramétert?
+  back: |-
+    Mert csak **eltolja** a jóslatot, a modell bonyolultságát nem növeli.
+  explain: |-
+    A büntetés a nagy súlyokat húzza nulla felé. Ha \(\theta_0\)-t is büntetnénk, a modell az adatok átlagos szintjét sem tudná eltalálni.
 ```
-Ez legenerálja a `dist/AT_MSc_ZV_2026.apkg` és a `study-hub/index.html` fájlokat (mindkettő `.gitignore`-ban van, ne commitold őket!).
 
-## Pull Request folyamat
-1. Készíts egy rövid branchet (pl. `cards-e1-e2`).
-2. Szerkeszd a `data/*.json` vagy `study-hub/template.html` fájlt.
-3. Futtasd le helyben a fenti két parancsot (vagy nyiss PR-t — a CI automatikusan lefut és validál!).
-4. Merge után ~1 perc múlva frissül az élő oldal és a letölthető `.apkg`.
+- Az `id` állandó. Ebből ismeri fel az Anki a kártyát, ezért meglévőt ne írj át, és törölt azonosítót ne használj újra.
+- `tier: 1` az alappakli, `tier: 2` a mélyítő.
+- Egy kártya egy dolgot kérdez. A `back` a rövid válasz, az `explain` mondja meg, miért van így.
+- Képlet: `\( ... \)` a sorban, `\[ ... \]` külön sorban. Dollárjel nem.
+- A szövegblokk (`|-`) miatt sem a visszaperjelet, sem az idézőjelet nem kell külön jelölni.
 
-## Saját AI-ügynök skillek (`.agents/skills/`)
-Ha Antigravity / Claude / Codex típusú ügynököt használsz ebben a repóban, a `.agents/skills/` alatti 4 skill (`oral-examiner`, `flashcard-builder`, `study-tracker`, `tex-fact-check`) automatikusan segít kártyákat generálni, szóbeliztetni és követni a haladást.
+## Játék bővítése
+
+A „Melyik ez?” és a „Rakd sorba” játékok a `data/games/*.yaml` fájlokban vannak, a szabályok a `data/games/AUTHORING.md`-ben. Ellenőrzés: `python3 scripts/validate_content.py --games`. Csak olyan helyzetet írj bele, amelyre egyetlen válasz védhető.
+
+## Az oldal módosítása
+
+```bash
+npm ci --prefix web
+npm run dev --prefix web
+```
+
+Az oldalak a `web/src/pages/` mappában vannak, a színek és a betűk a `web/src/index.css` elején. A tárolt haladás szerkezetét (`web/src/lib/state.ts`) csak bővíteni szabad, különben elveszik, amit a többiek eddig tanultak.
+
+## Beküldés
+
+1. Készíts ágat, például `kartyak-e1`.
+2. Futtasd az ellenőrzőt és a böngészős próbát (lásd README).
+3. Nyiss pull requestet. A CI ugyanezeket lefuttatja, összefésülés után pedig frissíti az élő oldalt és az Anki-paklit.

@@ -1,36 +1,69 @@
-# AT MSc (2023) Záróvizsga — Tanulóhub és Anki-pakli
+# AT MSc (2023) záróvizsga: tanulóoldal és Anki-pakli
 
-Közös, nyílt felkészülési repó a Debreceni Egyetem Informatikai Kar **Adattudomány MSc (2023)** záróvizsgájára (**2027. január 13. 8:00**).
+Közös felkészülési repó a Debreceni Egyetem Informatikai Kar Adattudomány MSc (2023) záróvizsgájára. A vizsga 2027. január 13-án 8:00-kor lesz.
 
-- **Élő webes tanulóhub:** https://psychol0g1st.github.io/at-msc-zv-2026/
-- **Közvetlen Anki-pakli letöltés:** https://psychol0g1st.github.io/at-msc-zv-2026/AT_MSc_ZV_2026.apkg
-- **Közreműködés (új kártyák, UI, PR):** lásd [CONTRIBUTING.md](CONTRIBUTING.md)
-- **17 napos felkészülési terv:** lásd [TANULASI_TERV.md](TANULASI_TERV.md)
+- Élő oldal: https://psychol0g1st.github.io/at-msc-zv-2026/
+- Anki-pakli: https://psychol0g1st.github.io/at-msc-zv-2026/AT_MSc_ZV_2026.apkg
+- Ütemterv: [TANULASI_TERV.md](TANULASI_TERV.md)
+- Miért így tanulunk: [docs/TANULASMODSZERTAN.md](docs/TANULASMODSZERTAN.md)
+- Közreműködés: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## Mit tartalmaz az oldal?
-- Mind a **13 tétel (E1–E6, G1–G7)** és **98 altétel** közlekedésilámpa-követéssel (`localStorage` + JSON export/import — mindenkinek saját helyi állapota marad!)
-- **78 atomi magyar tanulókártya** FSRS-stílusú ütemezéssel + KaTeX képletrendereléssel + letölthető **Anki `.apkg`** (13 altétel-pakli)
-- **Szóbeli vizsgaszimulátor** (vak tételhúzó, 10+10 perces időmérő, Feynman-ellenőrzőlista, tipikus szóbeli csapdák, 4 szempontos rubrika)
-- **7 összehasonlító mátrix** (cellaelrejtős gyakorló móddal)
-- **17 napos ütemterv** (dec. 28. – jan. 13.)
+## Mi van az oldalon
 
-## Mappaszerkezet
-- `data/` — kanonikus JSON források (`cards.json`, `matrices.json`, `feynman.json`, `plan.json`, `topics.json`)
-- `study-hub/template.html` — az egyfájlos HTML/JS/CSS sablon
-- `scripts/` — `build_anki.py` (`.apkg`) és `build_site.py` (`index.html`)
-- `.github/workflows/pages.yml` — automatikus validálás, build és GitHub Pages deploy
-- `.agents/skills/` — 4 projekt-skill (`oral-examiner`, `flashcard-builder`, `study-tracker`, `tex-fact-check`)
+| Oldal | Mire való |
+|---|---|
+| Ma | A következő lecke, az esedékes kártyák, a visszakérdezésre váró altételek |
+| Tételek | A 13 tétel, alatta a 98 altétel leckéje |
+| Lecke | Tipp olvasás előtt, egyszerű magyarázat kidolgozott példával, mellette az Aldine-szöveg, utána önellenőrzés |
+| Kártyák | 450 kártya FSRS-6 ütemezéssel: 250 az alappakliban, 200 a mélyítőben |
+| Játékok | Hét kísérlet (küszöb, lépéshossz, túltanulás, K-közép, PCA, hozzáférés, rendelkezésre állás), 30 válogató és 22 sorrendjáték |
+| Felelet | Tételhúzás, vázlat, felelet, bizottsági kérdések, értékelés |
+| Összehasonlítás, Fogalomtár, Ütemterv | Eltakarható táblázatok, kereshető fogalmak, napi terv |
 
-*(A közös `main.tex` az Aldine-ban van, a személyes `progress.json` és a hivatalos PDF `.gitignore`-ban marad.)*
+A haladás a böngészőben marad. Másik gépre a Beállítások oldalon lehet átvinni fájlban.
 
-## Helyi build
+## Két változat készül
+
+| | Helyi (`npm run build`) | Publikus (`npm run build:public`) |
+|---|---|---|
+| Kimenet | `study-hub/index.html` | `_site/index.html` |
+| Aldine-szöveg a leckék mellett | igen | nem |
+
+A közös `main.tex` nem nyilvános, ezért a szövege nem kerül a repóba és a publikus oldalra. A `study-hub/index.html` fájlt ne tedd ki sehova. Megnyitni elég duplakattintással, internet nélkül is működik.
+
+## Építés
+
+Kell hozzá Node 24 és Python 3 (`pyyaml`), az Anki-paklihoz `uv`.
+
 ```bash
-uv run --with genanki python3 scripts/build_anki.py
-python3 scripts/build_site.py
+npm ci --prefix web
+python3 scripts/validate_content.py                         # leckék és kártyák ellenőrzése
+npm run build --prefix web                                  # helyi oldal
+uv run --with genanki python3 scripts/build_anki.py         # Anki-pakli
+(cd web && node smoke.mjs ../study-hub/index.html)          # böngészős próba
 ```
 
-## Anki 17 napos FSRS beállítás
-- Kapcsold be az **FSRS**-t → **Desired Retention: `0.95`**
-- Learning / Relearning step: `15m` / `15m`
-- **Maximum Interval:** hagyhatod magasan (`365`), NE csökkentsd 17 napra!
-- Az új kártyák bevitelét fejezd be **január 4-ig (8. nap)**; az utolsó 48 órában használj **Filtered Deck**-et (*reschedule* kikapcsolva).
+Friss Aldine-szöveg letöltése (csak annak, akinek van hozzáférése):
+
+```bash
+python3 scripts/sync_aldine.py
+```
+
+A szkript a végén kiírja, melyik altétel szövege változott. Ezek leckéjét érdemes átnézni.
+
+## Mappák
+
+- `data/lessons/`: leckék tételenként, YAML-ben. Az írás szabályai: `data/lessons/AUTHORING.md`
+- `data/cards/`: kártyák tételenként, YAML-ben
+- `data/games/`: a válogató és a sorrendjátékok kérdései. A kísérletek kódja: `web/src/games/`
+- `data/*.json`: tételek, ütemterv, összehasonlító táblázatok, feleletlisták
+- `web/`: az oldal forrása (React, Tailwind, Lucide)
+- `scripts/`: ellenőrzés, Anki-építés, Aldine-szinkron
+- `.agents/skills/`: a projekt AI-skilljei
+
+## Anki-beállítás
+
+- FSRS bekapcsolva, Desired Retention 0,90. Ha marad időd, az utolsó napokra emelheted 0,95-ig, de az jóval több ismétlés.
+- Learning és relearning lépés: `15m`.
+- Új kártya január 4-ig jöjjön, utána csak ismétlés.
+- Az `alap` címkéjű kártyákkal kezdj, a `melyito` ráér.

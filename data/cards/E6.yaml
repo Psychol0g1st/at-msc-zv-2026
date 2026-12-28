@@ -1,0 +1,465 @@
+topic: E6
+cards:
+- id: e6-001
+  sub: E6.1
+  type: formula
+  tier: 1
+  difficulty: 2
+  tags:
+  - mahalanobis
+  front: |-
+    Mi a Mahalanobis-távolság **négyzetének** képlete egy \( \boldsymbol{x} \) pontra a \( \boldsymbol{\mu} \) középponttól?
+  back: |-
+    \[ d^2=(\boldsymbol{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\boldsymbol{x}-\boldsymbol{\mu}) \]
+    A **kovarianciamátrix inverze** súlyoz. Mintán \( \overline{\boldsymbol{x}} \) és \( \mathbf{S}_n \) kerül a helyükre.
+  explain: |-
+    Az inverz leoszt a szórásokkal, és kiveszi a korrelációt. Ha \( \boldsymbol{\Sigma}=\mathbf{I} \), visszakapod az euklideszi távolság négyzetét. Maga a távolság a gyök.
+- id: e6-008
+  sub: E6.1
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - kovariancia
+  front: |-
+    Miért pozitív szemidefinit minden kovarianciamátrix?
+  back: |-
+    Mert \( \boldsymbol{a}^\top\boldsymbol{\Sigma}\boldsymbol{a}=\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X}) \), és **variancia nem lehet negatív**.
+  explain: |-
+    A kvadratikus alak nem más, mint egy súlyozott összpontszám varianciája. Ha valamelyik \( \boldsymbol{a}\ne\boldsymbol{0} \) esetén nulla, a változók között lineáris összefüggés van, és a mátrix nem pozitív definit.
+- id: e6-009
+  sub: E6.1
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags:
+  - kovariancia
+  - linearis-transzformacio
+  front: |-
+    Két tárgy pontszámának kovarianciamátrixa \( \begin{pmatrix}10&6\\6&10\end{pmatrix} \). Mennyi a két pontszám **összegének** varianciája?
+  back: |-
+    **32**: \( \boldsymbol{a}=(1,1)^\top \), \( \boldsymbol{a}^\top\boldsymbol{\Sigma}\boldsymbol{a}=10+10+2\cdot6 \).
+  explain: |-
+    A \( \mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=\boldsymbol{a}^\top\boldsymbol{\Sigma}\boldsymbol{a} \) képlet a mátrix minden elemét összesúlyozza. A kovariancia kétszer szerepel.
+  example: |-
+    A különbség varianciája \( 10+10-12=8 \): az együtt mozgó pontszámok különbsége kevésbé szór, mint az összegük.
+- id: e6-010
+  sub: E6.1
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - becsles
+  front: |-
+    Miben különbözik a tapasztalati kovarianciamátrix \(n-1\) és \(n\) osztós változata?
+  back: |-
+    \(n-1\) osztóval (\( \mathbf{S}_n \)) **torzítatlan**; \(n\) osztóval (\( \mathbf{S}_n^* \)) normális mintánál **maximum likelihood** becslés, de torzított.
+  explain: |-
+    A mintaátlag éppen a mintához illeszkedik, ezért a tőle mért eltérések kicsit kisebbek, mint az igazi középtől mértek. Az \(n-1\) osztó ezt korrigálja.
+- id: e6-007
+  sub: E6.2
+  type: formula
+  tier: 1
+  difficulty: 2
+  tags:
+  - mahalanobis
+  - chi2
+  front: |-
+    Ha \( \boldsymbol{X}\sim\mathcal{N}_p(\boldsymbol{\mu},\boldsymbol{\Sigma}) \), milyen eloszlású a Mahalanobis-távolság négyzete \( \boldsymbol{\mu} \)-től?
+  back: |-
+    **\( \chi^2_p \)**, azaz khi-négyzet \(p\) szabadsági fokkal (invertálható \( \boldsymbol{\Sigma} \) esetén).
+  explain: |-
+    A \( \boldsymbol{\Sigma}^{-1/2} \) átalakítás \(p\) független standard normális változót ad, és a négyzetösszegük \( \chi^2_p \). Becsült paraméterekkel ez csak közelítőleg igaz.
+  example: |-
+    Két változónál a pontok 95%-ára \( d^2\le 5{,}99 \); ami ezen kívül van, kiugrógyanús.
+- id: e6-011
+  sub: E6.2
+  type: def
+  tier: 1
+  difficulty: 2
+  tags:
+  - normalis
+  front: |-
+    Lineáris kombinációkkal hogyan jellemezhető, hogy az \( \boldsymbol{X} \) vektor többdimenziós normális?
+  back: |-
+    \( \boldsymbol{X} \) pontosan akkor normális, ha **minden** \( \boldsymbol{a} \) vektorra \( \boldsymbol{a}^\top\boldsymbol{X} \) normális eloszlású.
+  explain: |-
+    Minden irányú vetületnek normálisnak kell lennie. Az, hogy a koordináták külön-külön normálisak, ehhez nem elég.
+- id: e6-012
+  sub: E6.2
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - normalis
+  - fuggetlenseg
+  front: |-
+    Milyen feltétel mellett következik a korrelálatlanságból a függetlenség normális változóknál?
+  back: |-
+    Ha a változók **együttesen** (többdimenziósan) normálisak. A külön-külön vett normalitás nem elég.
+  explain: |-
+    Együttes normalitásnál a sűrűség csak \( \boldsymbol{\mu} \)-től és \( \boldsymbol{\Sigma} \)-tól függ, átlós \( \boldsymbol{\Sigma} \) esetén pedig szorzattá esik szét.
+  example: |-
+    Legyen \(X\) standard normális, \(Z\) tőle független, egyenlő eséllyel \(\pm1\), és \(Y=ZX\). \(Y\) is normális, \(X\)-szel korrelálatlan, de \( |Y|=|X| \), tehát nem független.
+- id: e6-013
+  sub: E6.2
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - feltételes-eloszlas
+  front: |-
+    \( (X_1,X_2) \) normális, \( \boldsymbol{\mu}=(60,70) \), varianciák 10 és 10, kovariancia 6. Mennyi \(X_1\) feltételes várható értéke és varianciája, ha \(X_2=75\)?
+  back: |-
+    Várható érték \( 60+\frac{6}{10}\cdot5=\mathbf{63} \), variancia \( 10-\frac{36}{10}=\mathbf{6{,}4} \).
+  explain: |-
+    \( \mu_1+\Sigma_{12}\Sigma_{22}^{-1}(x_2-\mu_2) \) és \( \Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21} \). Az átlag lineárisan tolódik, a variancia csökken, és nem függ a megfigyelt értéktől.
+- id: e6-014
+  sub: E6.2
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - normalis
+  - sajatertek
+  front: |-
+    Mi határozza meg a többdimenziós normális sűrűség szintellipszoidjainak tengelyirányait és tengelyhosszait?
+  back: |-
+    A \( \boldsymbol{\Sigma} \) **sajátvektorai** adják az irányokat, a félhosszak **\( c\sqrt{\lambda_j} \)**.
+  explain: |-
+    A kitevő a sajátvektorok koordinátarendszerében \( \sum_j y_j^2/\lambda_j \), ami ellipszoid egyenlete. Ezek az irányok a főkomponensek irányai.
+- id: e6-015
+  sub: E6.3
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - pca
+  - lagrange
+  front: |-
+    Miért a kovarianciamátrix sajátvektora az első főkomponens súlyvektora?
+  back: |-
+    A \( \boldsymbol{q}^\top\boldsymbol{\Sigma}\boldsymbol{q} \) maximuma \( \boldsymbol{q}^\top\boldsymbol{q}=1 \) mellett a Lagrange-módszerrel **\( \boldsymbol{\Sigma}\boldsymbol{q}=\lambda\boldsymbol{q} \)**, és a variancia értéke \( \lambda \), ezért a legnagyobbat választjuk.
+  explain: |-
+    A hosszkorlát nélkül a súlyok növelésével a variancia bármekkora lehetne. A korlátos feladat deriválása adja a sajátérték-egyenletet.
+- id: e6-016
+  sub: E6.3
+  type: apply
+  tier: 1
+  difficulty: 1
+  tags:
+  - pca
+  front: |-
+    A kovarianciamátrix \( \begin{pmatrix}10&6\\6&10\end{pmatrix} \). A teljes variancia hány százalékát magyarázza az első főkomponens?
+  back: |-
+    **80%**: a sajátértékek 16 és 4, az arány \( 16/(16+4) \).
+  explain: |-
+    Az ilyen szimmetrikus 2×2-es mátrix sajátértékei \( 10\pm6 \), az irányok \( (1,1) \) és \( (1,-1) \). A sajátértékek összege a főátló összege.
+- id: e6-017
+  sub: E6.3
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - pca
+  - skalazas
+  front: |-
+    Eltérő mértékegységű változóknál miért a korrelációs mátrixon végzünk PCA-t?
+  back: |-
+    Mert a PCA **nem skálainvariáns**: a nagy szórású (nagy számokkal mért) változó uralná az első komponenst.
+  explain: |-
+    A korrelációs mátrix a standardizált változók kovarianciamátrixa, így minden változó 1 varianciával indul. Forgatásra a PCA invariáns, átskálázásra nem.
+- id: e6-018
+  sub: E6.3
+  type: def
+  tier: 2
+  difficulty: 1
+  tags:
+  - pca
+  - kaiser
+  front: |-
+    Mit mond ki a Kaiser-szabály a megtartandó főkomponensekről?
+  back: |-
+    Korrelációs mátrixnál az **1-nél kisebb sajátértékű** komponenseket elhagyjuk (módosított változat: 0,7 alatt).
+  explain: |-
+    A sajátértékek átlaga itt 1, egy eredeti standardizált változó varianciája. Ami ennél kevesebbet magyaráz, egy változónyi információt sem hordoz. A szabály Kaisertől való, 1960-ból; az 1958-as évszám a varimaxé.
+- id: e6-019
+  sub: E6.3
+  type: trap
+  tier: 2
+  difficulty: 2
+  tags:
+  - pca
+  - becsles
+  front: |-
+    Mi változik a PCA eredményében, ha a kovarianciamátrixot \(n-1\) helyett \(n\) osztóval számolod?
+  back: |-
+    A sajátértékek \( (n-1)/n \)-szeresükre változnak. A **főirányok és a magyarázott hányadok nem változnak**.
+  explain: |-
+    Egy mátrix pozitív számmal szorzása a sajátvektorokat nem mozdítja el, az arányokból pedig a szorzó kiesik.
+- id: e6-002
+  sub: E6.4
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - pca
+  - fa
+  front: |-
+    Mi a fő különbség a PCA és a faktoranalízis között?
+  back: |-
+    **PCA:** modell nélküli átalakítás, a **teljes** varianciát magyarázza. **Faktoranalízis:** látensváltozós modell, \( \boldsymbol{\Sigma}=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top+\boldsymbol{\Psi} \), a **közös** varianciát (a kovarianciákat) magyarázza, az egyedit \( \boldsymbol{\Psi} \) viszi.
+  explain: |-
+    A PCA-ban a komponens a változók kombinációja. A faktoranalízisben fordítva: a változó a faktorok kombinációja plusz hiba.
+- id: e6-003
+  sub: E6.4
+  type: formula
+  tier: 1
+  difficulty: 2
+  tags:
+  - fa
+  - szabadsagi-fok
+  front: |-
+    Mekkora a \(k\)-faktormodell szabadsági foka \(p\) változónál?
+  back: |-
+    \[ d=\frac{(p-k)^2}{2}-\frac{p+k}{2} \]
+    \(d\lt0\): nem meghatározható; \(d=0\): elvileg pontosan megoldható; \(d\gt0\): közelítő megoldás.
+  explain: |-
+    A \( \boldsymbol{\Sigma} \) \( p(p+1)/2 \) eleméből levonod a \( pk+p \) paramétert, és visszaadod a forgatás miatti \( k(k-1)/2 \) kikötést.
+  example: |-
+    \(p=6\): \(k=2\) esetén \(d=4\), \(k=3\) esetén \(d=0\).
+- id: e6-021
+  sub: E6.4
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags:
+  - fa
+  - kommunalitas
+  front: |-
+    Egy standardizált változó súlya két merőleges közös faktoron 0,7 és 0,4. Mennyi a kommunalitása és az egyedisége?
+  back: |-
+    Kommunalitás \( 0{,}49+0{,}16=\mathbf{0{,}65} \), egyediség \( 1-0{,}65=\mathbf{0{,}35} \).
+  explain: |-
+    \( \sigma_i^2=h_i^2+\psi_i \), ahol \( h_i^2 \) a súlyok négyzetösszege. Standardizált változónál \( \sigma_i^2=1 \).
+- id: e6-020
+  sub: E6.4
+  type: trap
+  tier: 2
+  difficulty: 2
+  tags:
+  - fa
+  - heywood
+  front: |-
+    Mit nevezünk Heywood-esetnek a faktoranalízisben?
+  back: |-
+    A becslés **negatív egyedi varianciát** ad (\( \psi_i\lt0 \)), standardizált változónál tehát a kommunalitás 1-nél nagyobb.
+  explain: |-
+    Variancia nem lehet negatív, ezért a megoldás nem értelmes. Gyakori ok a túl sok faktor, a kis minta vagy a rosszul specifikált modell.
+- id: e6-022
+  sub: E6.4
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - fa
+  - varimax
+  front: |-
+    Miért forgathatod szabadon a faktorsúlyokat anélkül, hogy a modell illeszkedése változna?
+  back: |-
+    Mert ortonormált \( \mathbf{G} \)-re \( (\boldsymbol{\Lambda}\mathbf{G})(\boldsymbol{\Lambda}\mathbf{G})^\top=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top \): **ugyanazt a kovarianciamátrixot** adja.
+  explain: |-
+    Ezért a forgatást az értelmezhetőség alapján választod. A varimax a normált négyzetes súlyok oszloponkénti varianciáját maximalizálja, így a súlyok nagyok vagy nullához közeliek lesznek.
+- id: e6-024
+  sub: E6.5
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - cca
+  front: |-
+    Mit maximalizál a kanonikus korrelációanalízis első lépése?
+  back: |-
+    A két változócsoport egy-egy lineáris kombinációjának, \( \boldsymbol{g}^\top\boldsymbol{X} \) és \( \boldsymbol{h}^\top\boldsymbol{Y} \), a **korrelációját**.
+  explain: |-
+    A PCA egy csoporton belül varianciát maximalizál, a CCA két csoport között korrelációt. A következő párok a saját oldalukon korrelálatlanok az előzőekkel.
+- id: e6-004
+  sub: E6.5
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - cca
+  front: |-
+    Mit kell teljesítenie a két változócsoport saját kovarianciamátrixának, hogy a CCA szokásos megoldása kiszámolható legyen?
+  back: |-
+    \( \boldsymbol{\Sigma}_{XX} \) és \( \boldsymbol{\Sigma}_{YY} \) legyen **pozitív definit**, vagyis invertálható.
+  explain: |-
+    A megoldásban \( \boldsymbol{\Sigma}_{XX}^{-1} \) és \( \boldsymbol{\Sigma}_{YY}^{-1/2} \) szerepel. Ha egy csoporton belül az egyik változó a többiek lineáris kombinációja, ezek nem léteznek.
+- id: e6-025
+  sub: E6.5
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - cca
+  - sajatertek
+  front: |-
+    A CCA \( \mathbf{R} \) mátrixának sajátértékei 0,64 és 0,16. Mennyi a két kanonikus korreláció?
+  back: |-
+    **0,8 és 0,4**: a sajátértékek **négyzetgyökei**.
+  explain: |-
+    \( \mathbf{R}=\boldsymbol{\Sigma}_{YY}^{-1/2}\boldsymbol{\Sigma}_{YX}\boldsymbol{\Sigma}_{XX}^{-1}\boldsymbol{\Sigma}_{XY}\boldsymbol{\Sigma}_{YY}^{-1/2} \) sajátértékei \( \varrho_j^2 \). Ha az \(Y\) csoport egyetlen változó, az egyetlen sajátérték éppen a regresszió \(R^2\)-e.
+- id: e6-023
+  sub: E6.5
+  type: trap
+  tier: 2
+  difficulty: 3
+  tags:
+  - cca
+  front: |-
+    Miért nincs értelme a kanonikus korrelációt a képlettel kiszámolni egy \( \lambda_j=0 \) sajátértékhez?
+  back: |-
+    Mert ott \( \boldsymbol{g}_j=\boldsymbol{0} \), így \( \xi_j \) azonosan nulla, és a korreláció **0/0** alakú.
+  explain: |-
+    Az \(X\)-oldali súly \( \boldsymbol{g}_j=\boldsymbol{\Sigma}_{XX}^{-1}\boldsymbol{\Sigma}_{XY}\boldsymbol{h}_j \), és \( \mathrm{Var}(\xi_j)=\lambda_j^2 \). Ez akkor fordul elő, ha a \( \boldsymbol{\Sigma}_{XY} \) rangja kisebb, mint az \(Y\)-változók száma. Az ilyen kanonikus korrelációt nullának vesszük.
+- id: e6-026
+  sub: E6.5
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - cca
+  - regresszio
+  front: |-
+    Mivé egyszerűsödik a kanonikus korreláció, ha az egyik csoport egyetlen változó?
+  back: |-
+    A **többszörös korrelációs együtthatóvá**: a lineáris regresszió \( \sqrt{R^2} \)-ével egyezik meg.
+  explain: |-
+    Az \(X\) legjobb lineáris kombinációja az egyetlen \(Y\)-nal éppen a regressziós becslés iránya. Ha mindkét csoport egy változó, a Pearson-korreláció abszolút értékét kapod.
+- id: e6-027
+  sub: E6.6
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - bayes
+  - ml
+  front: |-
+    Mit maximalizál a maximum likelihood, és mit a Bayes-osztályozó egy új \( \boldsymbol{x} \) megfigyelésnél?
+  back: |-
+    ML: az \( L_k(\boldsymbol{x}) \) feltételes likelihoodot. Bayes: a **\( \pi_kL_k(\boldsymbol{x}) \)** szorzatot, vagyis az a posteriori valószínűséget.
+  explain: |-
+    A Bayes-szabály az osztályok előzetes arányát is beszámítja, és ezzel minimalizálja a téves besorolás valószínűségét. Egyenlő priorokkal a kettő azonos.
+- id: e6-005
+  sub: E6.6
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - lda
+  - qda
+  front: |-
+    Mi okozza, hogy az LDA döntési határa lineáris, a QDA-é pedig kvadratikus?
+  back: |-
+    **LDA:** közös \( \boldsymbol{\Sigma} \), ezért az \( \boldsymbol{x}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{x} \) tag kiesik. **QDA:** osztályonként saját \( \boldsymbol{\Sigma}_k \), a másodfokú tag megmarad.
+  explain: |-
+    Mindkettő normális osztályokból indul, és a log-esélyhányadost nézi. A QDA rugalmasabb, de osztályonként \( p(p+1)/2 \) kovarianciaparamétert becsül.
+- id: e6-029
+  sub: E6.6
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - knn
+  front: |-
+    A k-NN módszerben miért veszélyes a túl kicsi, és miért a túl nagy \(k\)?
+  back: |-
+    Kis \(k\): **nagy variancia**, egy-egy zajos pont dönt. Nagy \(k\): **nagy torzítás**, a helyi szerkezet elmosódik, a többségi osztály nyer.
+  explain: |-
+    A \(k\) a simítás mértéke, keresztvalidációval választod. Két osztálynál páratlan \(k\) elkerüli a döntetlent.
+- id: e6-028
+  sub: E6.6
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - lda
+  - logreg
+  front: |-
+    Milyen feltevéseiben különbözik az LDA és a logisztikus regresszió, és mi ennek az ára?
+  back: |-
+    Az **LDA normális osztályokat és közös kovarianciát** tesz fel; a logisztikus regresszió **nem tesz fel eloszlást** a jellemzőkre, viszont több tanulóadat kell neki.
+  explain: |-
+    Mindkettő lineáris határt ad. Ha az LDA feltevései teljesülnek, az LDA jobban kihasználja az adatot: Efron (1975) szerint a logisztikus regresszió aszimptotikus hatékonysága ekkor jellemzően az LDA-énak 1/2–2/3-a, ha az osztályok jól elkülönülnek. Egymáshoz közeli osztályoknál alig van különbség. Sérülő feltevéseknél vagy kiugró értékeknél a logisztikus regresszió a biztonságosabb.
+- id: e6-030
+  sub: E6.6
+  type: apply
+  tier: 2
+  difficulty: 3
+  tags:
+  - bayes
+  - ecm
+  front: |-
+    Két osztály: \( \pi_1=0{,}2 \), \( \pi_2=0{,}8 \). Egy 1. osztálybeli elvétése 10, egy 2. osztálybeli elvétése 1 egység. Mekkora likelihoodaránytól sorolsz az 1. osztályba?
+  back: |-
+    Ha **\( L_1/L_2\ge 0{,}4 \)**: \( \frac{c(1\mid2)}{c(2\mid1)}\cdot\frac{\pi_2}{\pi_1}=\frac{1}{10}\cdot 4 \).
+  explain: |-
+    \( c(1\mid2) \) annak az ára, hogy 2. osztálybelit teszel az 1.-be. A drága elvétés lejjebb viszi a küszöböt, a ritka osztály feljebb.
+- id: e6-006
+  sub: E6.7
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - mds
+  - pca
+  front: |-
+    Mikor adja a klasszikus (Torgerson-féle) MDS ugyanazt az eredményt, mint a PCA?
+  back: |-
+    Ha a távolságok az adatpontok **euklideszi** távolságai: ekkor az MDS koordinátái a főkomponens-pontszámok (előjel erejéig).
+  explain: |-
+    Az MDS az \( \mathcal{X}\mathcal{X}^\top \), a PCA az \( \mathcal{X}^\top\mathcal{X} \) sajátfelbontását végzi a centrált adaton. A nem nulla sajátértékeik azonosak.
+- id: e6-032
+  sub: E6.7
+  type: formula
+  tier: 1
+  difficulty: 2
+  tags:
+  - mds
+  front: |-
+    A klasszikus MDS-ben a \( \boldsymbol{\Delta} \) távolságmátrixból hogyan kapod a sajátfelbontandó \( \mathcal{B} \) mátrixot?
+  back: |-
+    \( a_{ij}=-\tfrac12\delta_{ij}^2 \), majd **duplán centrálás**: \( \mathcal{B}=\mathcal{H}\mathcal{A}\mathcal{H} \), \( \mathcal{H}=\mathbf{I}_n-\frac1n\mathbf{1}_n \).
+  explain: |-
+    Itt \( \mathbf{1}_n \) a csupa egyesből álló \( n\times n \)-es mátrix. Így a centrált pontok belső szorzatait kapod, \( b_{ij}=\boldsymbol{x}_i^\top\boldsymbol{x}_j \). Ebből a koordináták \( \boldsymbol{\Gamma}_k\boldsymbol{\Lambda}_k^{1/2} \).
+- id: e6-033
+  sub: E6.7
+  type: def
+  tier: 2
+  difficulty: 2
+  tags:
+  - mds
+  - euklideszi
+  front: |-
+    Mi a szükséges és elégséges feltétele annak, hogy egy távolságmátrix euklideszi legyen?
+  back: |-
+    A duplán centrált \( \mathcal{B}=\mathcal{H}\mathcal{A}\mathcal{H} \) **nemnegatív definit** (nincs negatív sajátértéke).
+  explain: |-
+    Euklideszi pontoknál \( \mathcal{B}=(\mathcal{H}\mathcal{X})(\mathcal{H}\mathcal{X})^\top \), ami mindig nemnegatív definit. Fordítva, egy ilyen \( \mathcal{B} \) sajátfelbontásából megépíthetők a pontok.
+- id: e6-031
+  sub: E6.7
+  type: def
+  tier: 2
+  difficulty: 2
+  tags:
+  - mds
+  - stress
+  front: |-
+    Mit mér a stressz a nemmetrikus MDS-ben?
+  back: |-
+    A térképen mért \(d_{ij}\) távolságok eltérését a különbözőségek **sorrendjét követő** \( \hat d_{ij} \) célértékektől, a távolságokhoz viszonyítva. Kisebb a jobb.
+  explain: |-
+    \( \sqrt{\sum(d_{ij}-\hat d_{ij})^2/\sum d_{ij}^2} \). Irányértékek: 0,2 gyenge, 0,1 elfogadható, 0,05 jó, 0,025 kiváló.
+  example: |-
+    Három pár a különbözőségük szerint növekvő sorrendben áll, a térképi távolságuk 3, 5, 4. A célértékek 3; 4,5; 4,5, a stressz \( \sqrt{0{,}5/50}=0{,}1 \).

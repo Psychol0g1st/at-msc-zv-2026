@@ -1,0 +1,362 @@
+topic: G4
+cards:
+- id: g4-001
+  sub: G4.1
+  type: apply
+  tier: 1
+  difficulty: 1
+  tags:
+  - overplotting
+  - big-data
+  front: |-
+    Egy szórásdiagramon a sok pont egybefüggő folt. Milyen négy alapvető eszközzel segítesz ezen?
+  back: |-
+    **Átlátszóság** (alpha), **aggregálás** (hexbin, hőtérkép, KDE), **mintavétel** és **szűrés**.
+  explain: |-
+    Az átlátszóság és az aggregálás a sűrűséget teszi láthatóvá, a mintavétel és a szűrés a kirajzolt pontok számát csökkenti. Nagyon sok adatnál az átlátszóság telítődik, ezért az összesítés a megbízhatóbb.
+- id: g4-007
+  sub: G4.1
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - alpha
+  - overplotting
+  front: |-
+    Miért nem oldja meg az átlátszóság egymagában a túlrajzolást milliós adatnál?
+  back: |-
+    Mert a kép **telítődik**: néhány tíz egymásra eső pont már szinte teljesen fedő, így a 30 és az 1000 pontos hely egyformának látszik.
+  explain: |-
+    \(n\) egymásra eső pont együttes erőssége \(1-(1-\alpha)^n\), ami gyorsan 1-hez tart. A darabszámot összesíteni és színskálával mutatni kell.
+  example: |-
+    \(\alpha = 0{,}1\) mellett 10 pont 0,65, 30 pont 0,96 erősségű.
+- id: g4-008
+  sub: G4.1
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - keim
+  - mantra
+  front: |-
+    Hogyan szól Keim vizuális analitikai mantrája?
+  back: |-
+    **Először elemezz, mutasd a fontosat, nagyíts, szűrj és elemezz tovább, részletek igény szerint.**
+  explain: |-
+    Nagy adatnál nem lehet mindent kirajzolni, ezért a gépi elemzés megy elöl, és az ember a fontos részeken halad tovább. Az automatikus elemzés és a vizualizáció együtt működik.
+- id: g4-009
+  sub: G4.1
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - datashader
+  - webgl
+  - big-data
+  front: |-
+    Miben különbözik a WebGL-es és a Datashader-féle megközelítés nagy adat rajzolásakor?
+  back: |-
+    **WebGL** (pl. deck.gl): a néző gépének videokártyája rajzol a böngészőben. **Datashader**: a feldolgozó (szerver)oldalon összesíti a pontokat, és **kész rasztert** ad, akár milliárdnyi pontból.
+  explain: |-
+    WebGL-nél az adatot le kell küldeni a böngészőbe, ami egy határ fölött nem megy. Szerveroldali raszterizálásnál a küldött kép mérete nem függ a pontok számától.
+- id: g4-002
+  sub: G4.2
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - tsne
+  front: |-
+    Egy t-SNE ábrán foltokat látsz. Melyik két tulajdonságukat nem szabad értelmezni?
+  back: |-
+    A klaszterek **méretét** és az **egymástól mért távolságukat**. A t-SNE elsősorban a helyi szomszédságot őrzi.
+  explain: |-
+    A módszer a szomszédsági valószínűségeket illeszti, a távoli pontpárok alig számítanak, és a sűrűségkülönbségeket kiegyenlíti. Az ábra más perplexitással vagy véletlen kezdőértékkel át is rendeződhet.
+- id: g4-010
+  sub: G4.2
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - tsne
+  front: |-
+    Miért nem képezhetők le új adatpontok a scikit-learn t-SNE-jével?
+  back: |-
+    Mert a t-SNE **nem tanul leképező függvényt**: közvetlenül a meglévő pontok alacsony dimenziós koordinátáit optimalizálja, ezért nincs `transform`.
+  explain: |-
+    A PCA egy vetítőmátrixot ad, amellyel az új pont megszorozható. A t-SNE eredménye csak az adott pontok elrendezése; új ponttal együtt újra kellene futtatni, és az elrendezés megváltozhat.
+- id: g4-011
+  sub: G4.2
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - umap
+  - tsne
+  front: |-
+    Miben jobb a UMAP a t-SNE-nél?
+  back: |-
+    **Gyorsabb**, a **globális szerkezetből többet** tart meg, és **új pontot is le tud képezni**.
+  explain: |-
+    A UMAP szomszédsági gráfot épít és azt rendezi el alacsony dimenzióban. A klaszterek közti távolságot itt is óvatosan kell olvasni. Fő paraméterei: `n_neighbors` és `min_dist`.
+- id: g4-012
+  sub: G4.2
+  type: formula
+  tier: 1
+  difficulty: 2
+  tags:
+  - pca
+  front: |-
+    A standardizált adat kovarianciamátrixának sajátértékei 2,6; 1,4; 0,6; 0,3; 0,1. Hány főkomponens kell a variancia legalább 95%-ához?
+  back: |-
+    **Négy**: a kumulált arányok 52%, 80%, 92%, **98%**, 100%.
+  explain: |-
+    Egy komponens magyarázott varianciája a sajátértéke osztva a sajátértékek összegével (itt 5). A kumulált arány alapján választjuk a komponensek számát.
+- id: g4-013
+  sub: G4.2
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - feature-selection
+  - feature-extraction
+  front: |-
+    Mi a különbség a jellemzőkiválasztás és a jellemzőkinyerés között?
+  back: |-
+    A kiválasztás az **eredeti jellemzők egy részét** tartja meg; a kinyerés azok kombinálásával **új jellemzőket** (komponenseket) hoz létre.
+  explain: |-
+    Ezért a kiválasztás eredménye értelmezhető marad. Kiválasztás például az RFE vagy a lasso, kinyerés a PCA, az LDA vagy az autoenkóder.
+- id: g4-003
+  sub: G4.3
+  type: formula
+  tier: 2
+  difficulty: 2
+  tags:
+  - anscombe
+  - eda
+  front: |-
+    Milyen összegző statisztikák egyeznek meg Anscombe kvartettjének négy adathalmazában?
+  back: |-
+    **Átlagok** (\(\bar{x}=9\), \(\bar{y}=7{,}5\)), **szórásnégyzetek**, **korreláció** (\(r \approx 0{,}816\)) és **regressziós egyenes** (\(y=3+0{,}5x\)).
+  explain: |-
+    Az ábrák mégis teljesen eltérnek: zajos egyenes, görbe, egyenes egy kiugró ponttal, függőleges oszlop egy távoli ponttal.
+- id: g4-014
+  sub: G4.3
+  type: why
+  tier: 1
+  difficulty: 1
+  tags:
+  - anscombe
+  - eda
+  front: |-
+    Mi Anscombe kvartettjének tanulsága a feltáró adatelemzésre nézve?
+  back: |-
+    **Mindig ábrázolni kell az adatot**, mert azonos összegző statisztikák mögött teljesen eltérő szerkezet lehet.
+  explain: |-
+    Néhány szám sok információt eldob: a görbeséget és a kiugró pontokat az átlag, a szórás és a korreláció nem mutatja meg. Modern változata a „Datasaurus”.
+- id: g4-004
+  sub: G4.3
+  type: formula
+  tier: 1
+  difficulty: 2
+  tags:
+  - boxplot
+  - iqr
+  front: |-
+    Mekkora tartományon kívül számít egy érték kiugrónak a dobozdiagramon?
+  back: |-
+    A \(\left[Q_1 - 1{,}5\cdot IQR,\; Q_3 + 1{,}5\cdot IQR\right]\) intervallumon kívül, ahol \(IQR = Q_3 - Q_1\).
+  explain: |-
+    A bajusz a határon belüli legszélső tényleges adatpontig ér. Az 1,5 IQR csak jelzés, hogy utána kell nézni, nem törlési szabály.
+  example: |-
+    \(Q_1=4\), \(Q_3=8\): IQR = 4, a határok −2 és 14. A 30 kiugró érték.
+- id: g4-015
+  sub: G4.3
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - eda
+  - tukey
+  front: |-
+    Mi a különbség a feltáró és a megerősítő adatelemzés között?
+  back: |-
+    A **feltáró** (EDA) előzetes hipotézis nélkül ismeri meg az adatot és hipotéziseket fogalmaz meg; a **megerősítő** előre rögzített hipotézist **tesztel**.
+  explain: |-
+    Az EDA Tukey (1977) nevéhez fűződik. Ha ugyanazon az adaton találsz és „igazolsz” egy hipotézist, az eredmény megtévesztően jónak látszik.
+- id: g4-005
+  sub: G4.4
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - dashboard
+  - kpi
+  front: |-
+    Mi a dashboardok három fő típusa, és mire való mindegyik?
+  back: |-
+    **Operatív**: valós idejű felügyelet. **Stratégiai**: vezetői KPI-ok, hosszú távú trendek. **Analitikus**: feltárás, lefúrás.
+  explain: |-
+    A típus a közönségből és a döntés időtávjából következik, és meghatározza a frissítés gyakoriságát és a részletességet. Operatív például egy szerverfigyelő képernyő.
+- id: g4-016
+  sub: G4.4
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - dashboard
+  - few
+  front: |-
+    Hogyan határozza meg Stephen Few a dashboardot?
+  back: |-
+    A célok eléréséhez szükséges **legfontosabb információk** vizuális megjelenítése, **egyetlen képernyőn**, **egy pillantással** áttekinthetően.
+  explain: |-
+    A három feltételből következik a tervezés: szelektálni kell, nem szabad több képernyőre szétesnie, és a díszítés csak lassítja az olvasást.
+- id: g4-017
+  sub: G4.4
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - dashboard
+  - kpi
+  front: |-
+    Egy KPI-kártyán csak ennyi áll: „Elveszett hívások: 8%”. Mit teszel hozzá, hogy döntésre használható legyen?
+  back: |-
+    **Viszonyítást**: célértéket és/vagy az előző időszak értékét, esetleg egy trendet mutató sparkline-t.
+  explain: |-
+    A magányos számról nem dönthető el, hogy jó vagy rossz. A hiányzó kontextus Few egyik tipikus dashboardhibája.
+  example: |-
+    „8%, cél: legfeljebb 5%, tegnap: 4%.”
+- id: g4-018
+  sub: G4.4
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - dashboard
+  - layout
+  front: |-
+    Miért a bal felső sarokba kerül a dashboard legfontosabb eleme?
+  back: |-
+    Mert a néző **F vagy Z alakban** olvas, és a tekintet **bal felül indul**.
+  explain: |-
+    Az elrendezés vizuális hierarchiát ad: a hely, a méret és a rács jelzi, mit kell először megnézni.
+- id: g4-006
+  sub: G4.5
+  type: def
+  tier: 1
+  difficulty: 2
+  tags:
+  - knaflic
+  - storytelling
+  front: |-
+    Milyen hat lépést javasol Knaflic a Storytelling with Data módszerben?
+  back: |-
+    1. Kontextus megértése
+    2. Megfelelő ábra
+    3. Zaj eltávolítása
+    4. Figyelem irányítása
+    5. Tervezői gondolkodás
+    6. Történet felépítése
+  explain: |-
+    A sorrend logikus: előbb tudni kell, kinek mit mondasz, aztán jön az ábra, a tisztítás és a kiemelés, végül a történet eleje, közepe, vége.
+- id: g4-019
+  sub: G4.5
+  type: apply
+  tier: 1
+  difficulty: 1
+  tags:
+  - storytelling
+  - preattentive
+  front: |-
+    Nyolc vonal közül egyre akarod irányítani a közönség figyelmét. Hogyan színezel?
+  back: |-
+    A kiemelt vonal kap **egyetlen erős színt**, a többi **szürke**.
+  explain: |-
+    A szín preattentív jellemző: a szem keresés nélkül észreveszi az elütőt. Ha minden vonal élénk, egyik sem emelkedik ki.
+- id: g4-020
+  sub: G4.5
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - narrative
+  - segel-heer
+  front: |-
+    Hogyan ötvözi a martinispohár-szerkezet a szerző és az olvasó által vezérelt narratívát?
+  back: |-
+    Először a **szerző vezeti** végig a nézőt a fő üzeneteken (a pohár szára), utána **szabad felfedezés** nyílik (a kiszélesedő rész).
+  explain: |-
+    Így a néző előbb megkapja a kontextust, és csak utána böngész. Segel és Heer (2010) írta le.
+- id: g4-021
+  sub: G4.5
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - storytelling
+  - ethics
+  front: |-
+    Miért félrevezető, ha egy oszlopdiagram értéktengelye nem nulláról indul?
+  back: |-
+    Mert a néző az oszlop **hosszát** olvassa értéknek, így a levágott tengely a **kis különbséget felnagyítja**.
+  explain: |-
+    A történetmesélés etikájához tartozik, hogy ne vágjuk le félrevezetően a tengelyt, és ne csak a kedvező adatot mutassuk.
+  example: |-
+    98 és 100 körülbelül 2% különbség; 97-től induló tengelyen az oszlopok 1 és 3 egység magasak.
+- id: g4-022
+  sub: G4.6
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - matplotlib
+  - seaborn
+  front: |-
+    Milyen a viszony a Matplotlib és a Seaborn között?
+  back: |-
+    A **Matplotlib** alacsony szintű, mindent testre szabhatóvá tevő alap; a **Seaborn ráépül**, és **statisztikai ábrákat** ad tömör kóddal, pandas-integrációval.
+  explain: |-
+    Ezért a Seaborn-ábrát Matplotlib-hívásokkal lehet tovább finomítani.
+- id: g4-023
+  sub: G4.6
+  type: def
+  tier: 1
+  difficulty: 2
+  tags:
+  - ggplot2
+  - grammar-of-graphics
+  front: |-
+    Mit jelent a grafikák nyelvtana (grammar of graphics), amelyre a ggplot2 épül?
+  back: |-
+    Az ábra **rétegekből** áll össze: adat, esztétikai leképezés, geometria, statisztika, skála, koordináta-rendszer, facetting.
+  explain: |-
+    Nem kész diagramtípusokat választasz, hanem összetevőket kombinálsz; a geometria cseréjével a pontábrából vonalábra lesz. Az elmélet Wilkinsoné.
+- id: g4-024
+  sub: G4.6
+  type: why
+  tier: 2
+  difficulty: 1
+  tags:
+  - d3
+  front: |-
+    Miért a D3.js a legrugalmasabb webes vizualizációs eszköz?
+  back: |-
+    Mert az adatot **közvetlenül a weboldal elemeihez (SVG) köti**, így nem kész diagramtípusokhoz vagy kötve.
+  explain: |-
+    A rugalmasság ára a sok kódolás. Kész diagramhoz a Chart.js, az ECharts vagy a Vega-Lite gyorsabb.
+- id: g4-025
+  sub: G4.6
+  type: apply
+  tier: 1
+  difficulty: 1
+  tags:
+  - bi
+  - tool-choice
+  front: |-
+    Egy cég Excelben és Azure-ban tartja az adatait, és vállalati riportokat akar kód nélkül. Melyik eszköz illik hozzá leginkább?
+  back: |-
+    **Power BI**, mert szorosan integrálódik a Microsoft-ökoszisztémával.
+  explain: |-
+    Az eszközválasztás szempontjai: statikus vagy interaktív, célközönség, adatméret, testreszabhatóság, integráció. Itt az integráció dönt.

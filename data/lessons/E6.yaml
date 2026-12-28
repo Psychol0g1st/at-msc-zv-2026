@@ -1,0 +1,825 @@
+topic: E6
+big_picture: |-
+  A tétel azt kérdezi: mit kezdj egy adattáblával, ha minden emberről több, egymással összefüggő számot mértél? Például vizsgapontszámokat több tárgyból. Először három dolgot írunk le: hol van az adatok közepe, mennyire szórnak, és mely változók mozognak együtt. Ennek elméleti modellje a többdimenziós normális eloszlás. Erre épül a többi módszer. A PCA kevés új tengelyre tömöríti a változókat. A faktoranalízis rejtett okokat keres a korrelációk mögött. A CCA két változócsoport kapcsolatát méri. Az osztályozás megmondja, melyik csoportba tartozik egy új megfigyelés. A skálázás pedig pusztán távolságokból rajzol térképet.
+oral_outline:
+  - { min: 1.5, say: "Adatmátrix, várható érték vektor, kovariancia- és korrelációs mátrix, mintabeli becslések, Mahalanobis-távolság." }
+  - { min: 1, say: "Többdimenziós normális eloszlás: minden lineáris kombináció normális, sűrűség, ellipszoid szintfelületek, feltételes eloszlás." }
+  - { min: 2, say: "PCA: maximális varianciájú vetületek, a kovarianciamátrix sajátvektorai, magyarázott hányad, skálafüggés, komponensszám." }
+  - { min: 1.5, say: "Faktoranalízis: Σ = ΛΛᵀ + Ψ, kommunalitás, szabadsági fok, forgatás, különbség a PCA-tól." }
+  - { min: 1, say: "CCA: két változócsoport maximálisan korreláló vetületpárjai, kanonikus korrelációk." }
+  - { min: 2, say: "Osztályozás: ML és Bayes döntés, LDA és QDA, logisztikus regresszióval összevetve, k-legközelebbi társ." }
+  - { min: 1, say: "MDS: távolságmátrixból koordináták, duplán centrálás, kapcsolat a PCA-val, nemmetrikus változat és stressz." }
+subtopics:
+  - id: E6.1
+    question: |-
+      Öt diák két tárgyból kapott pontszámot: milyen számokkal írod le az egész táblázatot egyszerre?
+    minutes: 10
+    pretest:
+      q: |-
+        Két diák pontszáma ugyanannyival tér el az átlagtól matekból és fizikából. Az egyik mindkettőben jobb az átlagnál, a másik matekból jobb, fizikából rosszabb. Ha a két tárgy eredménye általában együtt mozog, melyik diák a szokatlanabb?
+      a: |-
+        A második. Ha a két tárgy együtt mozog, akkor a „mindkettőben jobb” megszokott minta, a „jó matek, gyenge fizika” viszont ritka.
+    plain: |-
+      Kiindulás egy táblázat: öt diák, két tárgy, matek és fizika. A sorok a diákok (megfigyelések), az oszlopok a tárgyak (változók). Ez az **adatmátrix**, \( n\times p \) méretű: \(n\) megfigyelés, \(p\) változó. Egy diák pontszámai egy vektort adnak, és az egész témakör ilyen **véletlen vektorokkal** dolgozik.
+
+      Először a közepet keresed. A **várható érték vektor** \( \boldsymbol{\mu} \) a változónkénti várható értékekből áll, a mintából a **mintaátlag vektorral** \( \overline{\boldsymbol{X}} \) becsled.
+
+      Utána a szóródást. A **kovarianciamátrix** \( \boldsymbol{\Sigma} \) főátlójában a varianciák állnak, azon kívül a **kovarianciák**: pozitív, ha két változó együtt nő. A mátrix szimmetrikus, és **pozitív szemidefinit**, vagyis \( \boldsymbol{a}^\top\boldsymbol{\Sigma}\boldsymbol{a}\ge 0 \) minden \( \boldsymbol{a} \) vektorra. Az ok egyszerű: ez a kifejezés az \( \boldsymbol{a}^\top\boldsymbol{X} \) kombinált pontszám varianciája, és variancia nem lehet negatív. Általában: ha \( \boldsymbol{Y}=\mathbf{A}\boldsymbol{X}+\boldsymbol{b} \), akkor a várható érték \( \mathbf{A}\boldsymbol{\mu}+\boldsymbol{b} \), a kovarianciamátrix \( \mathbf{A}\boldsymbol{\Sigma}\mathbf{A}^\top \). Minden vetítéses módszer innen indul.
+
+      A **korrelációs mátrix** a kovarianciákat elosztja a két szórással, \( \varrho_{ij}=\sigma_{ij}/(\sigma_i\sigma_j) \). Így nem számít a mértékegység, a főátlóban 1-esek állnak.
+
+      A mintából a **tapasztalati kovarianciamátrixot** \( \mathbf{S}_n \) számolod, \(n-1\) osztóval: ez torzítatlan becslés, és független, azonos eloszlású mintánál konzisztens is. Az \(n\) osztós \( \mathbf{S}_n^* \) normális mintánál a maximum likelihood becslés, de torzított. Mátrixosan \( \mathbf{S}_n=\frac{1}{n-1}\mathcal{X}^\top\mathcal{H}\mathcal{X} \), ahol a \( \mathcal{H}=\mathbf{I}_n-\frac1n\mathbf{1}_n \) **centráló mátrix** minden oszlopból levonja az átlagot (\( \mathbf{1}_n \) a csupa egyesből álló \( n\times n \)-es mátrix).
+
+      Az egész szóródást egy számba is sűrítheted: a **teljes szórásnégyzet** a főátló összege (\( \mathrm{tr}\,\mathbf{S}_n \)), az **általánosított szórásnégyzet** a determináns. Ez utóbbi nulla, ha a változók között pontos lineáris összefüggés van.
+
+      Két pont távolságára a sima vonalzó rossz, mert nem tud a skálákról és az együttmozgásról. A **Mahalanobis-távolság** négyzete \( d^2=(\boldsymbol{x}-\overline{\boldsymbol{x}})^\top\mathbf{S}_n^{-1}(\boldsymbol{x}-\overline{\boldsymbol{x}}) \): a megszokott irányban messze menni „olcsó”, a szokatlan irányban „drága”.
+
+      Végül két fogalom. Az **empirikus eloszlás** a mintából jön: minden megfigyelés \(1/n\) súlyt kap, és nagy mintánál az eloszlásfüggvénye az elméletihez tart. Az **elméleti eloszlást** modell és paraméterek adják meg.
+    example:
+      title: |-
+        Öt diák matek- és fizikapontja
+      body: |-
+        Matek: 66, 68, 70, 72, 74. Fizika: 58, 56, 64, 60, 62. Az átlagvektor \( (70, 60) \).
+
+        Az eltérések: matek \( -4,-2,0,2,4 \), fizika \( -2,-4,4,0,2 \).
+
+        - matek varianciája: \( (16+4+0+4+16)/4=10 \)
+        - fizika varianciája: \( (4+16+16+0+4)/4=10 \)
+        - kovariancia: \( (8+8+0+0+8)/4=6 \)
+
+        \[ \mathbf{S}=\begin{pmatrix}10&6\\6&10\end{pmatrix},\qquad r=\frac{6}{\sqrt{10\cdot 10}}=0{,}6 \]
+
+        Teljes szórásnégyzet: \(20\). Általánosított: \( 100-36=64 \).
+
+        Inverz: \( \mathbf{S}^{-1}=\frac{1}{64}\begin{pmatrix}10&-6\\-6&10\end{pmatrix} \).
+
+        Két új diák: A eltérése \( (4,4) \), B eltérése \( (4,-4) \). Vonalzóval mindkettő \(5{,}66\) messze van az átlagtól. Mahalanobisszal:
+
+        - A: \( d^2=(160-192+160)/64=2 \)
+        - B: \( d^2=(160+192+160)/64=8 \)
+
+        B Mahalanobis-távolsága \( \sqrt8\approx2{,}83 \), A-é \( \sqrt2\approx1{,}41 \). B tehát kétszer olyan messze van (a négyzet négyszeres), mert a jó matek gyenge fizikával ellentmond a megszokott együttmozgásnak.
+    terms:
+      - { term: "Adatmátrix", meaning: "n×p-es táblázat: sorai a megfigyelések, oszlopai a változók." }
+      - { term: "Kovarianciamátrix", meaning: "Főátlóban varianciák, azon kívül kovarianciák; szimmetrikus és pozitív szemidefinit." }
+      - { term: "Korrelációs mátrix", meaning: "Szórásokkal leosztott kovarianciamátrix; mértékegységtől független, főátlójában 1-esek." }
+      - { term: "Centráló mátrix", meaning: "Az a mátrix, amellyel szorozva minden oszlopból levonódik az átlaga." }
+      - { term: "Mahalanobis-távolság", meaning: "A változók skáláját és korrelációját is figyelembe vevő távolság." }
+      - { term: "Empirikus eloszlás", meaning: "A mintából származó eloszlás, minden megfigyelés 1/n súllyal." }
+    say_it:
+      - |-
+        A kovarianciamátrix \( \boldsymbol{\Sigma}=\mathsf{E}[(\boldsymbol{X}-\boldsymbol{\mu})(\boldsymbol{X}-\boldsymbol{\mu})^\top] \), szimmetrikus és pozitív szemidefinit, mert \( \boldsymbol{a}^\top\boldsymbol{\Sigma}\boldsymbol{a}=\mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})\ge0 \).
+      - |-
+        A korrelációs mátrix \( \mathbf{R}=\mathbf{D}^{-1/2}\boldsymbol{\Sigma}\mathbf{D}^{-1/2} \), ahol \( \mathbf{D} \) a \( \boldsymbol{\Sigma} \) átlója.
+      - |-
+        Független, azonos eloszlású mintánál a mintaátlag és az \(n-1\) osztós \( \mathbf{S}_n \) a \( \boldsymbol{\mu} \), illetve a \( \boldsymbol{\Sigma} \) torzítatlan és konzisztens becslése.
+      - |-
+        Lineáris transzformációnál \( \mathrm{Var}(\mathbf{A}\boldsymbol{X}+\boldsymbol{b})=\mathbf{A}\boldsymbol{\Sigma}\mathbf{A}^\top \).
+      - |-
+        A Mahalanobis-távolság négyzete \( (\boldsymbol{x}-\overline{\boldsymbol{x}})^\top\mathbf{S}_n^{-1}(\boldsymbol{x}-\overline{\boldsymbol{x}}) \), kiugró értékek keresésére és osztályozásra használjuk.
+    pitfalls:
+      - wrong: |-
+          A kvadratikus alak maga a Mahalanobis-távolság.
+        right: |-
+          Az \( (\boldsymbol{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\boldsymbol{x}-\boldsymbol{\mu}) \) a távolság **négyzete**. A távolság ennek a gyöke.
+      - wrong: |-
+          Ha a kovariancia nagy, a kapcsolat erős.
+        right: |-
+          A kovariancia függ a mértékegységtől. Az erősséget a korreláció mutatja, amely \(-1\) és \(1\) között van.
+    questions:
+      - level: 1
+        q: |-
+          Mi áll a kovarianciamátrix főátlójában és azon kívül, és milyen mátrix ez?
+        a: |-
+          A főátlóban a változók varianciái, azon kívül a páronkénti kovarianciák. A mátrix szimmetrikus és pozitív szemidefinit.
+      - level: 2
+        q: |-
+          Mi a különbség az \( \mathbf{S}_n \) és az \( \mathbf{S}_n^* \) között?
+        a: |-
+          Az osztó: \( \mathbf{S}_n \) esetén \(n-1\), \( \mathbf{S}_n^* \) esetén \(n\). Az első torzítatlan becslés, a második normális mintánál a maximum likelihood becslés, de torzított. Nagy mintánál a különbség elenyészik.
+      - level: 3
+        q: |-
+          Miért nem elég az euklideszi távolság, ha kiugró diákot keresel több tárgy pontszáma alapján?
+        a: |-
+          Az euklideszi távolság minden irányt egyformán kezel. Ha az egyik tárgy pontszáma jobban szór, az uralja a távolságot, és a korrelációt sem veszi észre. A Mahalanobis-távolság a kovarianciamátrix inverzével súlyoz, ezért a megszokott mintát megtörő diák akkor is kiugrik, ha külön-külön egyik pontszáma sem szélsőséges.
+    quiz:
+      - q: |-
+          A kovarianciamátrix determinánsa nulla. Mit jelent ez?
+        options:
+          - |-
+            A változók korrelálatlanok.
+          - |-
+            A változók között pontos lineáris összefüggés van.
+          - |-
+            Minden változó varianciája nulla.
+        correct: 1
+        why: |-
+          Nulla determinánsnál van olyan \( \boldsymbol{a}\ne\boldsymbol{0} \), amelyre \( \mathrm{Var}(\boldsymbol{a}^\top\boldsymbol{X})=0 \), tehát egy lineáris kombináció állandó. A korrelálatlanság átlós mátrixot ad, annak determinánsa a varianciák szorzata, ami általában nem nulla.
+      - q: |-
+          A matekpontot 100 pontos skáláról 1000 pontosra váltod. Melyik nem változik?
+        options:
+          - |-
+            A matek és a fizika korrelációja.
+          - |-
+            A matek és a fizika kovarianciája.
+          - |-
+            A teljes szórásnégyzet.
+        correct: 0
+        why: |-
+          A korreláció a szórásokkal leoszt, ezért a skálázás kiesik. A kovariancia tízszeresére nő, a matek varianciája százszorosára, tehát a teljes szórásnégyzet is megváltozik.
+    related: [E6.2, E6.3, E4.8]
+  - id: E6.2
+    question: |-
+      Hogyan néz ki a haranggörbe, ha egyszerre két vagy több összefüggő mennyiséget ír le?
+    minutes: 9
+    pretest:
+      q: |-
+        Egy évfolyamon a matek és a fizika pontszáma együtt mozog. Megtudod, hogy egy diák matekból jóval az átlag fölött van. Mit mondasz a várható fizikapontjáról, és mennyire vagy benne biztos?
+      a: |-
+        A fizikapontját is az átlag fölé tippeled, de szórásban mérve kisebb mértékben. A bizonytalanságod kisebb, mint a matek ismerete nélkül volt.
+    plain: |-
+      Egy változónál a normális eloszlás a harang alakú görbe. Két változónál dombot kapsz a sík fölött. Ha felülről nézed, a szintvonalai ellipszisek: ha a két tárgy együtt mozog, az ellipszis átlós irányban elnyúlt.
+
+      A pontos felépítés két lépés. A **\(p\)-dimenziós standard normális** \( \boldsymbol{Y} \) komponensei független standard normális változók. Ebből lineáris átalakítással kapod az általános esetet: \( \boldsymbol{X}=\mathbf{A}\boldsymbol{Y}+\boldsymbol{\mu} \), jele \( \mathcal{N}(\boldsymbol{\mu},\boldsymbol{\Sigma}) \), ahol \( \boldsymbol{\Sigma}=\mathbf{A}\mathbf{A}^\top \). Ekvivalens jellemzés: \( \boldsymbol{X} \) pontosan akkor normális, ha **minden** \( \boldsymbol{a}^\top\boldsymbol{X} \) lineáris kombinációja normális.
+
+      Ha \( \boldsymbol{\Sigma} \) pozitív definit (nem elfajult eset), van sűrűségfüggvény:
+      \[ f(\boldsymbol{x})=\frac{1}{(2\pi)^{p/2}\det(\boldsymbol{\Sigma})^{1/2}}\exp\Bigl(-\tfrac12(\boldsymbol{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\boldsymbol{x}-\boldsymbol{\mu})\Bigr) \]
+      A kitevőben a Mahalanobis-távolság négyzete áll. Ahol ez állandó (\(c^2\)), ott a sűrűség is állandó: a **szintfelületek ellipszoidok**. A tengelyek a \( \boldsymbol{\Sigma} \) sajátvektorainak irányába mutatnak, félhosszuk \( c\sqrt{\lambda_j} \). Ezek lesznek a főkomponensek irányai.
+
+      Fontos tulajdonságok:
+
+      - a lineáris transzformált is normális;
+      - a **peremeloszlások** (egy részvektor magában) normálisak;
+      - a **feltételes eloszlás** is normális: ha \( \boldsymbol{X}_2=\boldsymbol{x}_2 \) ismert, \( \boldsymbol{X}_1 \) várható értéke \( \boldsymbol{\mu}_1+\boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}(\boldsymbol{x}_2-\boldsymbol{\mu}_2) \), kovarianciája \( \boldsymbol{\Sigma}_{11}-\boldsymbol{\Sigma}_{12}\boldsymbol{\Sigma}_{22}^{-1}\boldsymbol{\Sigma}_{21} \). Az átlag lineárisan függ \( \boldsymbol{x}_2 \)-től: ez a lineáris regresszió elméleti alapja;
+      - **együttesen** normális komponenseknél a korrelálatlanság függetlenséget jelent;
+      - \( (\boldsymbol{X}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\boldsymbol{X}-\boldsymbol{\mu})\sim\chi^2_p \).
+
+      Becslés: a maximum likelihood becslés \( \hat{\boldsymbol{\mu}}=\overline{\boldsymbol{X}} \) és \( \hat{\boldsymbol{\Sigma}}=\mathbf{S}_n^* \). Normális mintánál \( \overline{\boldsymbol{X}}\sim\mathcal{N}_p(\boldsymbol{\mu},\boldsymbol{\Sigma}/n) \), \( (n-1)\mathbf{S}_n \) Wishart-eloszlású (a \( \chi^2 \) mátrixos megfelelője), és a kettő független. A várható érték vektorra a **Hotelling-féle \(T^2\)** próba a t-próba többdimenziós változata: \( T^2=n(\overline{\boldsymbol{X}}-\boldsymbol{\mu}_0)^\top\mathbf{S}_n^{-1}(\overline{\boldsymbol{X}}-\boldsymbol{\mu}_0) \), és ha a \( \boldsymbol{\mu}=\boldsymbol{\mu}_0 \) nullhipotézis igaz (és \(n\gt p\)), akkor \( \frac{n-p}{p(n-1)}T^2\sim F_{p,\,n-p} \).
+
+      A normalitást változónkénti Q–Q ábrával, a Mahalanobis-négyzetek \( \chi^2_p \) elleni ábrájával és a Mardia-féle ferdeségi és csúcsossági próbával ellenőrzöd.
+    example:
+      title: |-
+        Fizikapont tippelése a matekpontból
+      body: |-
+        Legyen a pontszámpár normális, \( \boldsymbol{\mu}=(70,60) \), \( \boldsymbol{\Sigma}=\begin{pmatrix}10&6\\6&10\end{pmatrix} \). Egy diák matekból 75 pontos.
+
+        - feltételes várható érték: \( 60+\frac{6}{10}(75-70)=63 \)
+        - feltételes variancia: \( 10-\frac{6\cdot 6}{10}=6{,}4 \)
+
+        A matek ismerete nélkül a fizika szórása \( \sqrt{10}\approx 3{,}16 \), ismeretében \( \sqrt{6{,}4}\approx 2{,}53 \).
+
+        Az ellipszisek alakja: a sajátértékek 16 és 4, a sajátvektorok iránya \( (1,1) \) és \( (1,-1) \). A \(c=1\) ellipszis félhossza tehát az átló mentén \(4\), rá merőlegesen \(2\).
+
+        Két változónál a \(95\%\)-os ellipszis: \( d^2\le 5{,}99 \) (a \( \chi^2_2 \) kvantilise).
+    terms:
+      - { term: "Többdimenziós normális eloszlás", meaning: "Standard normális vektor lineáris átalakítása; minden lineáris kombinációja normális." }
+      - { term: "Szintfelület", meaning: "Az azonos sűrűségű pontok halmaza; itt ellipszoid." }
+      - { term: "Peremeloszlás", meaning: "A vektor egy részének eloszlása, a többit nem figyelve." }
+      - { term: "Feltételes eloszlás", meaning: "Az egyik rész eloszlása, ha a másik rész értéke ismert." }
+      - { term: "Hotelling-féle T²", meaning: "A t-próba többváltozós megfelelője a várható érték vektorra." }
+    say_it:
+      - |-
+        \( \boldsymbol{X} \) pontosan akkor \(p\)-dimenziós normális, ha minden \( \boldsymbol{a}^\top\boldsymbol{X} \) lineáris kombinációja normális eloszlású.
+      - |-
+        Nem elfajult esetben a sűrűség kitevőjében a Mahalanobis-távolság négyzete áll, a szintfelületek ellipszoidok, a tengelyeik a \( \boldsymbol{\Sigma} \) sajátvektorai, félhosszuk \( c\sqrt{\lambda_j} \).
+      - |-
+        A peremeloszlások és a feltételes eloszlások is normálisak, a feltételes várható érték lineáris.
+      - |-
+        Együttesen normális komponensek pontosan akkor függetlenek, ha korrelálatlanok.
+      - |-
+        A maximum likelihood becslés a mintaátlag és az \(n\) osztós \( \mathbf{S}_n^* \).
+    pitfalls:
+      - wrong: |-
+          Ha két normális változó korrelálatlan, akkor független.
+        right: |-
+          Ez csak akkor igaz, ha **együttesen** normálisak. Abból, hogy külön-külön normálisak, ez még nem következik.
+      - wrong: |-
+          Ha minden peremeloszlás normális, a vektor is többdimenziós normális.
+        right: |-
+          A perem normalitása nem elég. Minden lineáris kombinációnak normálisnak kell lennie.
+    questions:
+      - level: 1
+        q: |-
+          Hogyan definiálod a többdimenziós normális eloszlást?
+        a: |-
+          Ha \( \boldsymbol{Y} \) komponensei független standard normálisak, akkor \( \boldsymbol{X}=\mathbf{A}\boldsymbol{Y}+\boldsymbol{\mu} \) normális, \( \boldsymbol{\mu} \) várható értékkel és \( \mathbf{A}\mathbf{A}^\top \) kovarianciával. Ekvivalensen: minden \( \boldsymbol{a}^\top\boldsymbol{X} \) normális.
+      - level: 2
+        q: |-
+          Mi köze a sűrűségfüggvény szintfelületeinek a sajátértékekhez?
+        a: |-
+          A szintfelület \( (\boldsymbol{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\boldsymbol{x}-\boldsymbol{\mu})=c^2 \), ez ellipszoid. A tengelyei a \( \boldsymbol{\Sigma} \) sajátvektorai, a félhosszak \( c\sqrt{\lambda_j} \). A legnagyobb sajátérték iránya a leghosszabb tengely, vagyis az első főkomponens.
+      - level: 3
+        q: |-
+          Hogyan ellenőriznéd, hogy egy tízváltozós minta elfogadhatóan többdimenziós normális?
+        a: |-
+          Először változónként Q–Q ábrát nézek, de ez csak a peremeket vizsgálja. Ezért kiszámolom a megfigyelések Mahalanobis-távolságának négyzetét, és a \( \chi^2_{10} \) kvantilisei ellen ábrázolom: normalitásnál közel egyenes. Formális próbának a Mardia-féle ferdeségi és csúcsossági tesztet használom.
+    quiz:
+      - q: |-
+          Együttesen normális \( (X_1,X_2) \) esetén mi történik \( X_1 \) feltételes varianciájával, ha megismered \( X_2 \)-t, és a korrelációjuk nem nulla?
+        options:
+          - |-
+            Nő, mert több információnk van.
+          - |-
+            Nem változik, csak a várható érték tolódik el.
+          - |-
+            Csökken, és nem függ \( X_2 \) megfigyelt értékétől.
+        correct: 2
+        why: |-
+          A feltételes variancia \( \sigma_1^2-\sigma_{12}^2/\sigma_2^2 \): kisebb az eredetinél, és \( x_2 \) nem szerepel benne. A várható érték valóban eltolódik, de a bizonytalanság is szűkül.
+      - q: |-
+          Mi a Hotelling-féle \(T^2\) próba tárgya?
+        options:
+          - |-
+            A várható érték vektor egy adott \( \boldsymbol{\mu}_0 \)-lal való egyezése.
+          - |-
+            A kovarianciamátrix átlós szerkezete, vagyis a változók korrelálatlansága.
+          - |-
+            A minta eloszlásának többdimenziós normalitása, a ferdeség és a csúcsosság alapján.
+        correct: 0
+        why: |-
+          A \(T^2\) a mintaátlag és \( \boldsymbol{\mu}_0 \) Mahalanobis-típusú távolságát méri, ez a t-próba többváltozós alakja. A normalitás feltétele a próbának, nem a tárgya.
+    related: [E6.1, E6.6, E4.8]
+  - id: E6.3
+    question: |-
+      Hogyan tömörítesz sok összefüggő változót néhány újba úgy, hogy a lehető legkevesebb információ vesszen el?
+    minutes: 12
+    pretest:
+      q: |-
+        A diákoknak matek- és fizikapontja van, és a kettő erősen együtt mozog. Egyetlen számmal kell jellemezned mindenkit úgy, hogy a diákok közti különbségek a lehető legjobban megmaradjanak. Mit számolnál?
+      a: |-
+        A két pontszám átlagát vagy összegét. Ebben az irányban szórnak leginkább a diákok, ha a két tárgy együtt mozog, és a szórásuk egyforma.
+    plain: |-
+      A diákok pontjai a síkon egy átlósan elnyúlt pontfelhőt adnak. Ha csak egy tengelyt tarthatsz meg, azt választod, amelyre vetítve a pontok a legjobban szétterülnek. A **főkomponens-analízis** (principal component analysis, PCA) ezt csinálja: a változók olyan lineáris kombinációit keresi, amelyeknek a **legnagyobb a szórása**.
+
+      A \(j\)-edik **főkomponens** \( Y_j=\boldsymbol{q}_j^\top(\boldsymbol{X}-\boldsymbol{\mu}) \), ahol a \( \boldsymbol{q}_j \) súlyvektor egységnyi hosszú (\( \boldsymbol{q}_j^\top\boldsymbol{q}_j=1 \)), különben a súlyok felfújásával bármekkora varianciát kapnál. \(Y_1\) varianciája a lehető legnagyobb. \(Y_2\) a legnagyobb azok között, amelyek \(Y_1\)-gyel korrelálatlanok, és így tovább.
+
+      A megoldás: \( \mathrm{Var}(\boldsymbol{q}^\top\boldsymbol{X})=\boldsymbol{q}^\top\boldsymbol{\Sigma}\boldsymbol{q} \) maximumát keresed \( \boldsymbol{q}^\top\boldsymbol{q}=1 \) mellett. A Lagrange-módszer a \( \boldsymbol{\Sigma}\boldsymbol{q}=\lambda\boldsymbol{q} \) egyenletet adja. Tehát **\( \boldsymbol{q} \) sajátvektor, a variancia pedig a hozzá tartozó sajátérték**. Az első főkomponenst a legnagyobb sajátérték adja, a másodikat a második legnagyobb, és így tovább. A spektrálfelbontás \( \boldsymbol{\Sigma}=\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top \), a főkomponensvektor \( \boldsymbol{Y}=\mathbf{Q}^\top(\boldsymbol{X}-\boldsymbol{\mu}) \), várható értéke nulla, kovarianciamátrixa a diagonális \( \boldsymbol{\Lambda} \).
+
+      Nem vész el szórás, csak átrendeződik: \( \sum\lambda_j=\mathrm{tr}\,\boldsymbol{\Sigma} \). A \(j\)-edik komponens a teljes variancia \( \lambda_j/\sum_i\lambda_i \) részét magyarázza.
+
+      A PCA **forgatásinvariáns, de nem skálainvariáns**. Ha az egyik változót más mértékegységben méred, mások lesznek a komponensek. Eltérő mértékegységeknél ezért a korrelációs mátrixból (standardizált változókból) számolsz.
+
+      Mintán a lépések: centrálás (szükség esetén standardizálás), kovariancia- vagy korrelációs mátrix, sajátértékek és sajátvektorok (vagy a centrált adatmátrix szinguláris felbontása, SVD), a legnagyobbak kiválasztása, vetítés.
+
+      Hány komponenst tarts meg?
+
+      - annyit, hogy a variancia 70–90%-a megmaradjon;
+      - az átlagos sajátértéknél nagyobbakat; korrelációs mátrixnál az átlag 1, ez a **Kaiser-szabály** (módosított változatában 0,7 a küszöb);
+      - **scree plot**: a sajátértékek csökkenő ábráján „könyököt” keresel; az előadás szerint a könyök utáni első komponenssel bezárólag tartod meg őket.
+
+      Értelmezés: a **súlyok** (loadings; \(q_{jk}\) a \( \boldsymbol{q}_j \) vektor \(k\)-adik eleme) mutatják, mely változókból áll a komponens. A komponens és a változó korrelációja \( \varrho(Y_j,X_k)=q_{jk}\sqrt{\lambda_j}/\sigma_k \). A **pontszámok** (scores) a megfigyelések új koordinátái, a **biplot** a kettőt együtt ábrázolja.
+
+      Használat: dimenziócsökkentés, ábrázolás, multikollinearitás kezelése (főkomponens-regresszió), zajszűrés, tömörítés.
+    example:
+      title: |-
+        A pontszámok két főkomponense
+      body: |-
+        \( \mathbf{S}=\begin{pmatrix}10&6\\6&10\end{pmatrix} \).
+
+        **Sajátértékek:** \( (10-\lambda)^2-36=0 \), tehát \( 10-\lambda=\pm 6 \): \( \lambda_1=16 \), \( \lambda_2=4 \).
+
+        **Sajátvektorok:** \( \boldsymbol{q}_1=\frac{1}{\sqrt2}(1,1) \) („általános teljesítmény”), \( \boldsymbol{q}_2=\frac{1}{\sqrt2}(1,-1) \) („matek a fizikához képest”).
+
+        **Magyarázott hányad:** \( 16/20=80\% \) és \( 4/20=20\% \). Az összeg 20, ugyanannyi, mint a két variancia együtt.
+
+        **Pontszám:** az ötödik diák eltérése \( (4,2) \). \( y_1=6/\sqrt2\approx 4{,}24 \), \( y_2=2/\sqrt2\approx 1{,}41 \).
+
+        **Korreláció a matekkal:** \( \frac{0{,}707\cdot 4}{\sqrt{10}}\approx 0{,}89 \).
+
+        **Skálafüggés:** ha a fizikapontot 10-zel szorzod, a mátrix \( \begin{pmatrix}10&60\\60&1000\end{pmatrix} \) lesz. Az első irány kb. \( (0{,}06;\ 1{,}00) \), vagyis szinte csak a fizika, és „99%-ot magyaráz”. A korrelációs mátrix sajátértékei viszont \(1{,}6\) és \(0{,}4\) maradnak.
+    terms:
+      - { term: "Főkomponens", meaning: "A változók egységnyi súlyvektorú, maximális varianciájú, az előzőekkel korrelálatlan kombinációja." }
+      - { term: "Sajátvektor, sajátérték", meaning: "Irány, amelyet a mátrix csak nyújt; a nyújtás mértéke itt a variancia." }
+      - { term: "Súly (loading)", meaning: "Megmutatja, mekkora szerepe van egy változónak a komponensben." }
+      - { term: "Pontszám (score)", meaning: "Egy megfigyelés koordinátája az új tengelyen." }
+      - { term: "Scree plot", meaning: "A sajátértékek ábrája sorrendben; a könyök segít a darabszám megválasztásában." }
+      - { term: "Kaiser-szabály", meaning: "Korrelációs mátrixnál az 1-nél kisebb sajátértékű komponenseket elhagyjuk." }
+    say_it:
+      - |-
+        A főkomponens-analízis a változók egységnyi hosszú súlyvektorú lineáris kombinációit keresi, amelyek maximális varianciájúak és egymással korrelálatlanok.
+      - |-
+        A súlyvektorok a kovarianciamátrix ortonormált sajátvektorai, a \(j\)-edik főkomponens varianciája a \(j\)-edik legnagyobb sajátérték.
+      - |-
+        A teljes variancia megmarad, mert a sajátértékek összege a kovarianciamátrix nyoma.
+      - |-
+        A PCA forgatásinvariáns, de nem skálainvariáns, ezért eltérő mértékegységeknél a korrelációs mátrixból dolgozunk.
+      - |-
+        A komponensek számát a magyarázott variancia 70–90%-a, a Kaiser-szabály vagy a scree plot alapján választjuk.
+    pitfalls:
+      - wrong: |-
+          A PCA a válaszváltozó szempontjából legfontosabb változókat választja ki.
+        right: |-
+          A PCA nem lát címkét és nem válogat: az összes változóból képez új kombinációkat, kizárólag a szórás alapján.
+      - wrong: |-
+          Az \(n\) és az \(n-1\) osztó más főkomponens-irányokat ad.
+        right: |-
+          Az osztó csak egy szorzó a mátrix előtt: a sajátvektorok és a magyarázott hányadok ugyanazok, a sajátértékek skálázódnak.
+    questions:
+      - level: 1
+        q: |-
+          Mi az első főkomponens, és mekkora a varianciája?
+        a: |-
+          A változók olyan lineáris kombinációja egységnyi hosszú súlyvektorral, amelynek a varianciája a legnagyobb. A súlyvektor a kovarianciamátrix legnagyobb sajátértékéhez tartozó sajátvektor, a variancia maga ez a sajátérték.
+      - level: 2
+        q: |-
+          Miért a sajátvektor a megoldás?
+        a: |-
+          A \( \boldsymbol{q}^\top\boldsymbol{\Sigma}\boldsymbol{q} \) mennyiséget maximalizálom a \( \boldsymbol{q}^\top\boldsymbol{q}=1 \) feltétellel. A Lagrange-függvény deriváltja nulla pontosan akkor, ha \( \boldsymbol{\Sigma}\boldsymbol{q}=\lambda\boldsymbol{q} \). Itt a célfüggvény értéke \( \lambda \), ezért a legnagyobb sajátérték adja a maximumot.
+      - level: 3
+        q: |-
+          Ügyféladatod van: életkor években, jövedelem forintban, vásárlások száma. PCA-t futtatsz, és az első komponens 99%-ot magyaráz. Mit gondolsz?
+        a: |-
+          Gyanús, hogy a skála okozza: a forintban mért jövedelem varianciája nagyságrendekkel nagyobb, így az első komponens gyakorlatilag maga a jövedelem. Standardizálom a változókat, vagyis a korrelációs mátrixból számolok újra. Utána a scree plot és a súlyok alapján értelmezem a komponenseket.
+    quiz:
+      - q: |-
+          Egy 4 változós korrelációs mátrix sajátértékei: 2,4; 1,1; 0,4; 0,1. Hány komponenst tart meg a Kaiser-szabály, és mennyit magyaráznak?
+        options:
+          - |-
+            Egyet, 60%-ot.
+          - |-
+            Kettőt, 87,5%-ot.
+          - |-
+            Hármat, 97,5%-ot.
+        correct: 1
+        why: |-
+          Az 1-nél nagyobb sajátértékek: 2,4 és 1,1. Összegük 3,5, a teljes variancia 4, tehát \( 3{,}5/4=87{,}5\% \). Egy komponens azért kevés, mert a második is átlag fölötti.
+      - q: |-
+          Melyik átalakítás után kaphatsz **más** főkomponens-pontszámokat a kovarianciamátrixból számolt PCA-ban?
+        options:
+          - |-
+            Minden megfigyelés eltolása ugyanazzal a vektorral.
+          - |-
+            Az adatfelhő elforgatása.
+          - |-
+            Az egyik változó mértékegységének átváltása.
+        correct: 2
+        why: |-
+          Az átváltás megnöveli vagy csökkenti az adott változó varianciáját, ezért elfordulnak a komponensek. Az eltolást a centrálás kiveszi, forgatásnál a komponensek a felhővel együtt fordulnak, a pontszámok nem változnak (előjel erejéig).
+    related: [E4.7, E5.2, E6.7, G4.2]
+  - id: E6.4
+    question: |-
+      Lehet, hogy a sok összefüggő mérés mögött néhány rejtett ok áll, és ezt ki lehet számolni?
+    minutes: 12
+    pretest:
+      q: |-
+        Aki jó matekból, az jellemzően jó fizikából és kémiából is. Szerinted miért, és hogyan írnád le ezt egy modellel?
+      a: |-
+        Van egy közös, közvetlenül nem mérhető képesség, amely mindhárom eredményt emeli. Minden tárgy pontszáma ebből a közös részből és egy saját, egyedi részből áll.
+    plain: |-
+      Három tárgy pontszáma együtt mozog. A kézenfekvő magyarázat: egy rejtett képesség hat mindháromra. Az ilyen, nem megfigyelt változót **látens változónak** vagy **faktornak** hívjuk. A **faktoranalízis** a megfigyelt változók **korrelációit** magyarázza kevés faktorral.
+
+      A **\(k\)-faktormodell**:
+      \[ \boldsymbol{X}-\boldsymbol{\mu}=\boldsymbol{\Lambda}\boldsymbol{f}+\boldsymbol{e} \]
+      \( \boldsymbol{f} \) a \(k\) darab **közös faktor** (nulla átlag, korrelálatlan, egységnyi variancia), \( \boldsymbol{e} \) az **egyedi faktorok** (hibák), egymással és a közös faktorokkal is korrelálatlanok. \( \boldsymbol{\Lambda} \) a \(p\times k\)-s **átviteli mátrix**, elemei a **faktorsúlyok** (nem a PCA-nál látott, sajátértékekből álló \( \boldsymbol{\Lambda} \)). Ebből
+      \[ \boldsymbol{\Sigma}=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top+\boldsymbol{\Psi}, \]
+      ahol \( \boldsymbol{\Psi} \) diagonális. Vagyis a kovarianciákat kizárólag a közös faktorok adják.
+
+      Egy változó varianciája két részre bomlik: \( \sigma_i^2=h_i^2+\psi_i \). A **kommunalitás** \( h_i^2=\sum_j\lambda_{ij}^2 \) a közös faktorokkal magyarázott rész, az **egyediség** \( \psi_i \) a maradék. Standardizált változóknál a faktorsúly a változó és a faktor korrelációja.
+
+      **A megoldás nem egyértelmű.** Ha \( \mathbf{G} \) ortonormált forgatás, akkor \( \boldsymbol{\Lambda}\mathbf{G} \) és \( \mathbf{G}^\top\boldsymbol{f} \) ugyanazt a modellt adja. Becsléshez ezért kikötést teszel (például \( \boldsymbol{\Lambda}^\top\boldsymbol{\Psi}^{-1}\boldsymbol{\Lambda} \) diagonális, ez \( k(k-1)/2 \) feltétel), utána pedig szabadon forgathatsz az érthetőség kedvéért.
+
+      **Szabadsági fok:** az egyenletek száma mínusz a szabad paramétereké,
+      \[ d=\frac{(p-k)^2}{2}-\frac{p+k}{2}. \]
+      \(d\lt0\): a modell nem meghatározható. \(d=0\): elvileg pontosan illeszthető, forgatástól eltekintve. \(d\gt0\): általában csak közelítő megoldás van, ez a szokásos eset. Ha a becslés negatív \( \psi_i \)-t ad (**Heywood-eset**), a megoldás nem értelmes.
+
+      **Becslés:** főkomponens-módszer (\( \hat{\boldsymbol{\Lambda}} \) oszlopai \( \sqrt{\hat\lambda_j}\hat{\boldsymbol{q}}_j \)), főfaktor-módszer (a kommunalitásokat iterálva) vagy maximum likelihood (normalitást feltételez, cserébe próbát ad \(k\)-ra). A faktorok száma: sajátérték \(\gt1\), scree plot, szabadsági fok, értelmezhetőség.
+
+      **Forgatás:** a cél az **egyszerű struktúra**, ahol minden változó lehetőleg egy faktorhoz kötődik. A **varimax** a normált négyzetes súlyok oszloponkénti varianciáját maximalizálja, így a súlyok vagy nagyok, vagy nullához közeliek. A ferde forgatások (promax, oblimin) korrelált faktorokat is megengednek. A **faktorpontszámokat** Bartlett vagy Thomson módszerével becsülöd.
+
+      **PCA vagy faktoranalízis?** A PCA modell nélküli átalakítás, a teljes varianciát rendezi át, a komponens a változók kombinációja. A faktoranalízis statisztikai modell: a közös varianciát magyarázza, és a változó a faktorok kombinációja plusz egyedi hiba.
+    example:
+      title: |-
+        Egy faktor három tárgy mögött
+      body: |-
+        A korrelációk: matek–fizika \(0{,}72\), matek–kémia \(0{,}63\), fizika–kémia \(0{,}56\).
+
+        Egy faktor esetén \( r_{ij}=\lambda_i\lambda_j \). Ezért
+        \[ \lambda_1^2=\frac{r_{12}r_{13}}{r_{23}}=\frac{0{,}72\cdot 0{,}63}{0{,}56}=0{,}81. \]
+
+        Innen \( \lambda_1=0{,}9 \), \( \lambda_2=0{,}72/0{,}9=0{,}8 \), \( \lambda_3=0{,}63/0{,}9=0{,}7 \). Ellenőrzés: \(0{,}8\cdot0{,}7=0{,}56\).
+
+        | Tárgy | Súly | Kommunalitás | Egyediség |
+        |---|---|---|---|
+        | matek | 0,9 | 0,81 | 0,19 |
+        | fizika | 0,8 | 0,64 | 0,36 |
+        | kémia | 0,7 | 0,49 | 0,51 |
+
+        \( d=\frac{(3-1)^2}{2}-\frac{3+1}{2}=0 \), ezért jött ki pontos megoldás.
+
+        Ha a korrelációk \(0{,}8;\ 0{,}8;\ 0{,}5\) volnának, \( \lambda_1^2=0{,}64/0{,}5=1{,}28 \) és \( \psi_1=-0{,}28 \) lenne: Heywood-eset.
+    terms:
+      - { term: "Közös faktor", meaning: "Nem megfigyelt változó, amely több mért változóra is hat." }
+      - { term: "Faktorsúly", meaning: "Egy változó súlya egy faktoron; ezek alkotják az átviteli mátrixot." }
+      - { term: "Kommunalitás", meaning: "A változó varianciájának a közös faktorokkal magyarázott része." }
+      - { term: "Egyediség", meaning: "A variancia megmaradó, csak az adott változóra jellemző része." }
+      - { term: "Varimax", meaning: "Merőleges forgatás, amely a súlyokat nagyra vagy nullához közelire tolja." }
+      - { term: "Heywood-eset", meaning: "A becslés negatív egyedi varianciát ad, a megoldás nem értelmes." }
+    say_it:
+      - |-
+        A \(k\)-faktormodell \( \boldsymbol{X}-\boldsymbol{\mu}=\boldsymbol{\Lambda}\boldsymbol{f}+\boldsymbol{e} \), ahol a faktorok korrelálatlanok, egységnyi varianciájúak, a hibák a faktoroktól és egymástól is korrelálatlanok.
+      - |-
+        A modell következménye \( \boldsymbol{\Sigma}=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top+\boldsymbol{\Psi} \), ahol \( \boldsymbol{\Psi} \) diagonális.
+      - |-
+        A variancia kommunalitásra és egyediségre bomlik: \( \sigma_i^2=h_i^2+\psi_i \).
+      - |-
+        A faktorsúlyok csak forgatás erejéig meghatározottak, ezt az értelmezhetőség javítására használjuk ki, például varimaxszal.
+      - |-
+        A szabadsági fok \( d=\frac{(p-k)^2}{2}-\frac{p+k}{2} \).
+      - |-
+        A PCA a teljes varianciát magyarázó átalakítás, a faktoranalízis a közös varianciát magyarázó látensváltozós modell.
+    pitfalls:
+      - wrong: |-
+          A faktoranalízis ugyanaz, mint a PCA, csak más néven.
+        right: |-
+          A faktoranalízisben van külön hibatag (\( \boldsymbol{\Psi} \)) és feltevés a látens változókról. A PCA-ban nincs modell, és az összes komponens együtt hiba nélkül visszaadja az adatot.
+      - wrong: |-
+          A forgatás javítja a modell illeszkedését.
+        right: |-
+          A forgatás ugyanazt a \( \boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top \)-ot adja, a kommunalitások sem változnak. Csak az értelmezés lesz könnyebb.
+    questions:
+      - level: 1
+        q: |-
+          Írd fel a faktormodellt, és mondd meg, mit jelent \( \boldsymbol{\Lambda} \) és \( \boldsymbol{\Psi} \).
+        a: |-
+          \( \boldsymbol{X}-\boldsymbol{\mu}=\boldsymbol{\Lambda}\boldsymbol{f}+\boldsymbol{e} \), ebből \( \boldsymbol{\Sigma}=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top+\boldsymbol{\Psi} \). \( \boldsymbol{\Lambda} \) a faktorsúlyok \(p\times k\)-s mátrixa, \( \boldsymbol{\Psi} \) az egyedi varianciák diagonális mátrixa.
+      - level: 2
+        q: |-
+          Miben más a faktoranalízis, mint a PCA?
+        a: |-
+          A PCA az adatokat forgatja új koordinátákba, és a teljes varianciát magyarázza. A faktoranalízis modellt feltesz: a kovarianciákat néhány látens faktor okozza, a maradék variancia változónként egyedi. A PCA-ban a komponens a változók kombinációja, a faktoranalízisben a változó a faktorok kombinációja plusz hiba.
+      - level: 3
+        q: |-
+          Hat kérdőívtételed van. Meddig mehetsz a faktorok számával, és mit teszel, ha a becslés negatív egyediséget ad?
+        a: |-
+          \(k=2\)-nél \(d=4\), \(k=3\)-nál \(d=0\), e fölött a szabadsági fok negatív, tehát legfeljebb 3 faktor jöhet szóba, és próbára csak a pozitív szabadsági fokú modellek alkalmasak. A negatív egyediség Heywood-eset: kevesebb faktorral próbálkozom, ellenőrzöm, nincs-e gyengén mért vagy szinte azonos tétel, és szükség esetén nagyobb mintát gyűjtök.
+    quiz:
+      - q: |-
+          Egy standardizált változó súlyai két merőleges faktoron \(0{,}6\) és \(0{,}5\). Mennyi az egyedisége?
+        options:
+          - |-
+            0,39
+          - |-
+            0,61
+          - |-
+            0,64
+        correct: 0
+        why: |-
+          A kommunalitás \( 0{,}36+0{,}25=0{,}61 \), az egyediség \( 1-0{,}61=0{,}39 \). A 0,61 a kommunalitás, a 0,64 pedig akkor jönne ki, ha csak az első faktort vonnád le.
+      - q: |-
+          Mi történik a varimax forgatás után?
+        options:
+          - |-
+            A kommunalitások megnőnek, ezért a modell jobban illeszkedik az adatokra.
+          - |-
+            A közös faktorok egymással korreláltak lesznek, hogy könnyebben elnevezhetők legyenek.
+          - |-
+            A súlyok átrendeződnek, a modell által adott kovarianciamátrix nem változik.
+        correct: 2
+        why: |-
+          \( (\boldsymbol{\Lambda}\mathbf{G})(\boldsymbol{\Lambda}\mathbf{G})^\top=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top \), mert \( \mathbf{G}\mathbf{G}^\top=\mathbf{I} \). Korrelált faktorokat csak a ferde forgatás enged meg, a varimax merőleges.
+    related: [E6.3, E6.5, E4.7]
+  - id: E6.5
+    question: |-
+      Hogyan méred, mennyire függ össze két egész változócsoport, például a tanulási szokások és a vizsgaeredmények?
+    minutes: 9
+    pretest:
+      q: |-
+        Van két adatod a tanulási szokásokról és két vizsgapontszámod. A négy páronkénti korreláció helyett egyetlen számot kérnek a két csoport kapcsolatára. Hogyan kapnád meg?
+      a: |-
+        Mindkét csoportból egy-egy súlyozott összeget képzek, és úgy választom a súlyokat, hogy a két összeg a lehető legjobban korreláljon.
+    plain: |-
+      Az egyik csoport \( \boldsymbol{X} \) (\(r\) változó), a másik \( \boldsymbol{Y} \) (\(s\) változó). Páronként korrelálhatnál, de az \(r\cdot s\) darab szám nehezen áttekinthető. A **kanonikus korrelációanalízis** (canonical correlation analysis, CCA) mindkét csoportot egy-egy lineáris kombinációba sűríti, \( \boldsymbol{g}^\top\boldsymbol{X} \) és \( \boldsymbol{h}^\top\boldsymbol{Y} \), és úgy választja a súlyokat, hogy a kettő korrelációja **maximális** legyen:
+      \[ \mathrm{Corr}=\frac{\boldsymbol{g}^\top\boldsymbol{\Sigma}_{XY}\boldsymbol{h}}{\sqrt{\boldsymbol{g}^\top\boldsymbol{\Sigma}_{XX}\boldsymbol{g}}\sqrt{\boldsymbol{h}^\top\boldsymbol{\Sigma}_{YY}\boldsymbol{h}}} \]
+      Itt \( \boldsymbol{\Sigma}_{XX} \) és \( \boldsymbol{\Sigma}_{YY} \) a csoportokon belüli, \( \boldsymbol{\Sigma}_{XY} \) a csoportok közötti kovarianciák mátrixa.
+
+      Az első pár \( (\xi_1,\eta_1) \) a legjobban korreláló kombináció, korrelációja \( \varrho_1 \) az első **kanonikus korreláció**. Utána jöhet a második pár: \( \xi_2 \) korrelálatlan \( \xi_1 \)-gyel, \( \eta_2 \) korrelálatlan \( \eta_1 \)-gyel, és e mellett a lehető legnagyobb a korrelációjuk. Legfeljebb \( \min(r,s) \) pár van, és \( \varrho_1\ge\varrho_2\ge\dots \).
+
+      A megoldás megint sajátérték-feladat. Képezed az
+      \[ \mathbf{R}=\boldsymbol{\Sigma}_{YY}^{-1/2}\boldsymbol{\Sigma}_{YX}\boldsymbol{\Sigma}_{XX}^{-1}\boldsymbol{\Sigma}_{XY}\boldsymbol{\Sigma}_{YY}^{-1/2} \]
+      mátrixot (itt \( \mathbf{R} \) nem a korrelációs mátrix). Sajátértékei \( \lambda_j^2 \), normált sajátvektorai \( \boldsymbol{q}_j \). Ekkor \( \varrho_j=\lambda_j \), a súlyok pedig
+      \[ \boldsymbol{h}_j=\boldsymbol{\Sigma}_{YY}^{-1/2}\boldsymbol{q}_j,\qquad \boldsymbol{g}_j=\boldsymbol{\Sigma}_{XX}^{-1}\boldsymbol{\Sigma}_{XY}\boldsymbol{\Sigma}_{YY}^{-1/2}\boldsymbol{q}_j. \]
+      Ehhez \( \boldsymbol{\Sigma}_{XX} \)-nek és \( \boldsymbol{\Sigma}_{YY} \)-nak invertálhatónak kell lennie. Ha valamelyik \( \lambda_j=0 \), ott \( \boldsymbol{g}_j=\boldsymbol{0} \), és a korreláció képlete 0/0 alakú. Az ilyen kanonikus korrelációt nullának vesszük: ebben az irányban már nincs lineáris kapcsolat.
+
+      Speciális esetek: \(r=s=1\) esetén a közönséges Pearson-korreláció abszolút értékét kapod, \(s=1\) esetén a **többszörös korrelációs együtthatót**, vagyis a lineáris regresszió \( \sqrt{R^2} \)-ét.
+
+      A gyakorlatban a mintabeli kovarianciamátrixokkal számolsz. A kanonikus korrelációk szignifikanciáját likelihood-hányados (Bartlett-, Wilks-féle) próbával vizsgálod. Az értelmezéshez a **kanonikus súlyokat** és a **struktúrakorrelációkat** nézed, vagyis az eredeti változók korrelációját az új változókkal.
+
+      Elhatárolás: a PCA egy csoporton belül maximalizál **varianciát**, a CCA két csoport között **korrelációt**.
+    example:
+      title: |-
+        Tanulási szokások és vizsgapontok
+      body: |-
+        \(X_1\): tanulási órák, \(X_2\): megoldott feladatok. \(Y_1\): matek, \(Y_2\): fizika. Minden standardizált, és az egyszerűség kedvéért a csoportokon belül nincs korreláció, tehát \( \boldsymbol{\Sigma}_{XX}=\boldsymbol{\Sigma}_{YY}=\mathbf{I} \).
+        \[ \boldsymbol{\Sigma}_{XY}=\begin{pmatrix}0{,}6&0{,}2\\0{,}2&0{,}6\end{pmatrix} \]
+
+        Ekkor
+        \[ \mathbf{R}=\boldsymbol{\Sigma}_{XY}^\top\boldsymbol{\Sigma}_{XY}=\begin{pmatrix}0{,}40&0{,}24\\0{,}24&0{,}40\end{pmatrix}. \]
+
+        Sajátértékek: \(0{,}64\) és \(0{,}16\). Kanonikus korrelációk: \( \varrho_1=0{,}8 \), \( \varrho_2=0{,}4 \).
+
+        Az első sajátvektor \( \frac{1}{\sqrt2}(1,1) \), tehát \( \eta_1 \) a két pontszám összegével, \( \xi_1 \) a két szokás összegével arányos. A második pár a különbségekből áll.
+
+        A legnagyobb egyedi korreláció csak \(0{,}6\), a két összeg viszont \(0{,}8\)-cel korrelál.
+    terms:
+      - { term: "Kanonikus faktor", meaning: "A két változócsoport egymással maximálisan korreláló lineáris kombinációinak párja." }
+      - { term: "Kanonikus korreláció", meaning: "Egy kanonikus faktorpár két tagjának korrelációja." }
+      - { term: "Keresztkovariancia-mátrix", meaning: "Az egyik és a másik csoport változói közötti kovarianciák mátrixa." }
+      - { term: "Struktúrakorreláció", meaning: "Egy eredeti változó korrelációja a kanonikus változóval." }
+      - { term: "Többszörös korreláció", meaning: "Egy változó korrelációja a többiek legjobb lineáris kombinációjával." }
+    say_it:
+      - |-
+        A CCA két változócsoport olyan lineáris projekciópárjait keresi, amelyek a legjobban korrelálnak egymással.
+      - |-
+        A további párok korrelálatlanok a saját csoportjuk korábbi kanonikus változóival, a párok száma legfeljebb \( \min(r,s) \).
+      - |-
+        A kanonikus korrelációk négyzete a \( \boldsymbol{\Sigma}_{YY}^{-1/2}\boldsymbol{\Sigma}_{YX}\boldsymbol{\Sigma}_{XX}^{-1}\boldsymbol{\Sigma}_{XY}\boldsymbol{\Sigma}_{YY}^{-1/2} \) mátrix sajátértékei.
+      - |-
+        \(s=1\) esetén a kanonikus korreláció a többszörös korrelációs együttható.
+    pitfalls:
+      - wrong: |-
+          A CCA sajátértékei maguk a kanonikus korrelációk.
+        right: |-
+          A mátrix sajátértékei a korrelációk **négyzetei**. A korreláció a sajátérték gyöke.
+      - wrong: |-
+          A CCA egy csoportból jósolja a másikat, ezért a két oldal nem cserélhető fel.
+        right: |-
+          A CCA szimmetrikus: nincs kijelölt magyarázó és válaszváltozó, a kanonikus korrelációk a csoportok felcserélésével sem változnak.
+    questions:
+      - level: 1
+        q: |-
+          Mit keres a kanonikus korrelációanalízis?
+        a: |-
+          Két változócsoport lineáris kombinációit, \( \boldsymbol{g}^\top\boldsymbol{X} \)-et és \( \boldsymbol{h}^\top\boldsymbol{Y} \)-t, amelyek korrelációja maximális. Utána további, az előzőekkel korrelálatlan párokat.
+      - level: 2
+        q: |-
+          Hasonlítsd össze a PCA-t és a CCA-t.
+        a: |-
+          Mindkettő lineáris kombinációkat képez, és sajátérték-feladatra vezet. A PCA egy változócsoporttal dolgozik és a varianciát maximalizálja, a CCA kettővel, és a közöttük lévő korrelációt. A PCA skálafüggő, a kanonikus korrelációk viszont a változók átskálázására nem érzékenyek.
+      - level: 3
+        q: |-
+          Hogyan kapod vissza a CCA-ból a többváltozós lineáris regressziót?
+        a: |-
+          Ha az egyik csoport egyetlen változó (\(s=1\)), a legjobban korreláló \( \boldsymbol{g}^\top\boldsymbol{X} \) a regressziós becslés irányával arányos, \( \boldsymbol{\Sigma}_{XX}^{-1}\boldsymbol{\Sigma}_{XY} \). A kanonikus korreláció ekkor a többszörös korrelációs együttható, a négyzete a regresszió \(R^2\)-e.
+    quiz:
+      - q: |-
+          Az egyik csoportban 5, a másikban 3 változó van. Legfeljebb hány kanonikus faktorpár képezhető?
+        options:
+          - |-
+            5
+          - |-
+            3
+          - |-
+            8
+          - |-
+            15
+        correct: 1
+        why: |-
+          Legfeljebb \( \min(r,s)=3 \) pár van, mert a kisebb csoportban csak ennyi korrelálatlan kombináció köthető párba. A 15 a páronkénti korrelációk száma.
+      - q: |-
+          A kanonikus korrelációanalízis \( \mathbf{R} \) mátrixának legnagyobb sajátértéke \(0{,}49\). Mennyi az első kanonikus korreláció?
+        options:
+          - |-
+            0,7
+          - |-
+            0,49
+          - |-
+            0,24
+        correct: 0
+        why: |-
+          A sajátérték a korreláció négyzete, ezért \( \varrho_1=\sqrt{0{,}49}=0{,}7 \). Ha a 0,49-et mondod, a négyzetet adod meg a korreláció helyett, a 0,24 pedig még egyszer négyzetre emel.
+    related: [E6.3, E6.4, E3.2]
+  - id: E6.6
+    question: |-
+      Ha címkézett példáid vannak, mi alapján döntöd el, melyik csoportba tartozik egy új megfigyelés?
+    minutes: 15
+    pretest:
+      q: |-
+        Egy tárgyat a hallgatók 90%-a teljesít. Egy új hallgató pontszámai egyformán illenek az átmenők és a megbukók közé. Melyik csoportba tippeled?
+      a: |-
+        Az átmenők közé, mert eleve sokkal többen vannak. Ha a pontszám nem dönt, az előzetes arány dönt.
+    plain: |-
+      Tanulóadataid vannak: \( (\boldsymbol{x}_i; y_i) \), ahol \( \boldsymbol{x}_i \) a tulajdonságvektor, \( y_i \) az osztálycímke a \(K\) osztály közül. Az új \( \boldsymbol{x} \)-hez osztályt keresel.
+
+      **Maximum likelihood (ML) döntés:** azt az osztályt választod, amelyben az adott \( \boldsymbol{x} \) a legvalószínűbb, azaz az \( L_k(\boldsymbol{x}) \) feltételes sűrűség a legnagyobb. Polinomiális (multinomiális) eloszlású adatnál, például szószámoknál, két osztályra: az 1. osztály, ha \( \sum_j x_j\log(\alpha_j/\beta_j)\gt0 \). Itt \(x_j\) a \(j\)-edik szó darabszáma, \( \alpha_j \) és \( \beta_j \) a szó valószínűsége az 1., illetve a 2. osztályban.
+
+      **Bayes-döntés:** az osztályok **a priori valószínűségét** (\( \pi_k \), előzetes arányát) is figyelembe veszed. Az **a posteriori** valószínűség \( p(\Pi_k\mid\boldsymbol{x})=\pi_kL_k(\boldsymbol{x})/\sum_\ell\pi_\ell L_\ell(\boldsymbol{x}) \). A \( \pi_kL_k(\boldsymbol{x}) \) szorzatot maximalizálod, és ez **minimalizálja a téves besorolás valószínűségét**. Egyenlő \( \pi_k \)-knál a két szabály azonos. Ha a kétféle hiba költsége eltér, a várható költséget (ECM) minimalizálod: a \( \Pi_1 \)-be sorolsz, ha
+      \[ \frac{L_1}{L_2}\ge\frac{c(1\mid2)}{c(2\mid1)}\cdot\frac{\pi_2}{\pi_1}, \]
+      ahol \( c(1\mid2) \) annak az ára, hogy egy 2. osztálybelit az 1.-be teszel.
+
+      **LDA (lineáris diszkriminanciaanalízis):** felteszed, hogy az osztályok normálisak, **közös** \( \boldsymbol{\Sigma} \)-val. A \( \pi_kL_k \) logaritmusában a négyzetes tag minden osztálynál ugyanaz, kiesik. Marad a lineáris **diszkriminánsfüggvény**:
+      \[ \delta_k(\boldsymbol{x})=\boldsymbol{x}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}_k-\tfrac12\boldsymbol{\mu}_k^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{\mu}_k+\log\pi_k. \]
+      A legnagyobb \( \delta_k \) nyer. Két osztály **log-esélyhányadosa**, \( \log\frac{\pi_kL_k}{\pi_\ell L_\ell}=\delta_k-\delta_\ell \), lineáris, ezért az osztályhatárok **hipersíkok** (síkban egyenesek). **Fisher** normalitás nélkül jut ide: azt a vetületet keresi, amelyen a csoportok közti eltérés a csoporton belüli szóráshoz képest a legnagyobb; megoldása \( \boldsymbol{a}\propto\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}_1-\boldsymbol{\mu}_2) \), ugyanaz az irány, mint az LDA-nál. Az LDA felügyelt dimenziócsökkentés is: legfeljebb \(K-1\) irány.
+
+      **QDA:** osztályonként **saját** \( \boldsymbol{\Sigma}_k \). A négyzetes tag megmarad, a határ görbült (másodrendű felület). Rugalmasabb, de osztályonként \( p(p+1)/2 \) kovarianciaparamétert becsül, így több adat kell, és könnyebben túltanul.
+
+      A gyakorlatban becsülsz: \( \hat\pi_k=n_k/n \), a \( \boldsymbol{\mu}_k \) helyett a csoportátlag, közös kovarianciánál az **összevont becslés** \( \hat{\boldsymbol{\Sigma}}=\sum_k(n_k-1)\mathbf{S}_k/(n-K) \).
+
+      **Logisztikus regresszió** ellenében: az LDA normalitást és közös kovarianciát tesz fel, a logisztikus regresszió nem tesz fel eloszlást a jellemzőkre, csak azt, hogy a log-esélyhányados lineáris. Az előadás szerint ha a feltevések sérülnek, a logisztikus regresszió jobb, és a kiugró értékekre is kevésbé érzékeny, viszont sokkal több tanulóadat kell neki.
+
+      A hibát **tévesztési mátrixszal** méred. A tanulómintán mért arány túl optimista, ezért keresztvalidáció kell (például egyet kihagyó, Lachenbruch).
+
+      **k-legközelebbi társ (k-NN):** megkeresed a \(k\) legközelebbi tanulópontot, és a köztük leggyakoribb címkét adod. Nincs eloszlásfeltevés (nemparaméteres), és nincs tanítás, csak tárolod a teljes adatot („lusta” tanuló). Kis \(k\): zajérzékeny (nagy variancia); nagy \(k\): elmossa a részleteket (nagy torzítás); \(k\)-t keresztvalidációval választod. Döntetlennél sorsolsz; két osztálynál páratlan \(k\)-val ez elkerülhető. Skálázni kell, nagy dimenzióban a távolságok elvesztik a jelentésüket, a jóslás pedig drága. Az 1-NN aszimptotikus hibája legfeljebb a Bayes-hiba kétszerese (Cover–Hart).
+    example:
+      title: |-
+        Átmegy-e a hallgató? LDA két pontszámból
+      body: |-
+        Átmenők átlaga \( (72,62) \), megbukóké \( (64,58) \), közös \( \boldsymbol{\Sigma}=\begin{pmatrix}10&6\\6&10\end{pmatrix} \).
+
+        \[ \boldsymbol{b}=\boldsymbol{\Sigma}^{-1}\begin{pmatrix}8\\4\end{pmatrix}=\frac1{64}\begin{pmatrix}10&-6\\-6&10\end{pmatrix}\begin{pmatrix}8\\4\end{pmatrix}=\begin{pmatrix}0{,}875\\-0{,}125\end{pmatrix} \]
+
+        Egyenlő priornál a határ átmegy a \( (68,60) \) felezőponton, ezért \( b_0=-(0{,}875\cdot68-0{,}125\cdot60)=-52 \).
+
+        Szabály: átmenő, ha \( L(\boldsymbol{x})=0{,}875x_1-0{,}125x_2-52+\log(\pi_1/\pi_2)\gt0 \).
+
+        Új hallgató: \( (70,66) \). \( 61{,}25-8{,}25-52=1 \).
+
+        - \( \pi_1=0{,}5 \): \(L=1\), átmenő, a posteriori \(0{,}73\).
+        - \( \pi_1=0{,}2 \): \( L=1+\log 0{,}25=1-1{,}39=-0{,}39 \), megbukó, az átmenés valószínűsége \(0{,}40\).
+
+        Ugyanaz a pontszám, más előzetes arány, más döntés. A matek súlya pozitív, a fizikáé kicsit negatív: a két tárgy annyira együtt mozog, hogy adott matekpont mellett a magasabb fizikapont már nem szól az átmenés mellett.
+    terms:
+      - { term: "A priori valószínűség", meaning: "Egy osztály aránya, mielőtt a megfigyelés értékeit ismernéd." }
+      - { term: "A posteriori valószínűség", meaning: "Egy osztály valószínűsége a megfigyelés ismeretében." }
+      - { term: "Bayes-osztályozó", meaning: "A legnagyobb π·L értékű osztályt választja; a téves besorolás esélye ekkor minimális." }
+      - { term: "LDA", meaning: "Normális osztályok közös kovarianciával; lineáris döntési határ." }
+      - { term: "QDA", meaning: "Normális osztályok saját kovarianciával; görbült, kvadratikus határ." }
+      - { term: "k-NN", meaning: "A k legközelebbi tanulópont leggyakoribb címkéjét adja." }
+    say_it:
+      - |-
+        A maximum likelihood döntés a legnagyobb \( L_k(\boldsymbol{x}) \) osztályát választja, a Bayes-döntés a legnagyobb \( \pi_kL_k(\boldsymbol{x}) \)-ét, és minimalizálja a téves besorolás valószínűségét.
+      - |-
+        LDA-nál a közös kovarianciamátrix miatt a kvadratikus tag kiesik, ezért a log-esélyhányados lineáris, a határok hipersíkok.
+      - |-
+        QDA-nál az osztályonként eltérő kovarianciamátrix miatt a határ másodrendű felület, cserébe több paramétert kell becsülni.
+      - |-
+        Az LDA normalitást és közös kovarianciát feltételez, a logisztikus regresszió eloszlásfüggetlen, de több tanulóadatot igényel.
+      - |-
+        A k-NN nemparaméteres lusta tanuló: a \(k\) legközelebbi szomszéd többségi címkéjét adja, a \(k\)-t keresztvalidációval választjuk.
+    pitfalls:
+      - wrong: |-
+          Az LDA azért lineáris, mert az adatok normális eloszlásúak.
+        right: |-
+          A normalitás egyedül nem elég. A linearitást a **közös kovarianciamátrix** adja; eltérőknél ugyanez a normális modell kvadratikus határt ad.
+      - wrong: |-
+          A Bayes-osztályozó soha nem téved.
+        right: |-
+          Ha az osztályok átfednek, hibázik. Csak annyit állít, hogy a téves besorolás valószínűsége nem csökkenthető tovább, ha a sűrűségek és a priorok ismertek.
+    questions:
+      - level: 1
+        q: |-
+          Mi a különbség a maximum likelihood és a Bayes-döntés között?
+        a: |-
+          Az ML csak az osztályon belüli valószínűséget nézi, \( L_k(\boldsymbol{x}) \)-et. A Bayes-döntés ezt az osztály előzetes valószínűségével szorozza. Egyenlő priorok esetén a két szabály egybeesik.
+      - level: 2
+        q: |-
+          Hasonlítsd össze az LDA-t és a QDA-t.
+        a: |-
+          Mindkettő normális osztályokat feltételez. Az LDA közös kovarianciamátrixot, ezért lineáris a határ és kevés a paraméter. A QDA osztályonként külön mátrixot becsül, görbült határt ad, rugalmasabb, de több adat kell hozzá, és könnyebben túltanul.
+      - level: 3
+        q: |-
+          Ritka betegséget szűrsz (a népesség 1%-a). A ki nem szűrt beteg ára 100-szorosa a téves riasztásénak. Hova teszed a küszöböt?
+        a: |-
+          Legyen \( \Pi_1 \) a beteg. Ekkor \( c(1\mid2)=1 \), \( c(2\mid1)=100 \), \( \pi_2/\pi_1=99 \). Betegnek mondom, ha \( L_1/L_2\ge\frac{1}{100}\cdot 99=0{,}99 \). A költség nagyjából kiegyenlíti a ritkaságot: már akkor riasztok, ha a mérés körülbelül egyformán illik a két csoportra.
+    quiz:
+      - q: |-
+          Mi teszi az LDA döntési határát lineárissá?
+        options:
+          - |-
+            Az egyenlő a priori valószínűségek.
+          - |-
+            A korrelálatlan jellemzők.
+          - |-
+            A közös kovarianciamátrix.
+        correct: 2
+        why: |-
+          Közös \( \boldsymbol{\Sigma} \) esetén az \( \boldsymbol{x}^\top\boldsymbol{\Sigma}^{-1}\boldsymbol{x} \) tag mindkét osztályban azonos és kiesik. A priorok csak a határ eltolását változtatják, a jellemzők pedig lehetnek korreláltak.
+      - q: |-
+          Mi történik, ha a k-NN-ben \(k\)-t a teljes tanulóminta méretére növeled?
+        options:
+          - |-
+            Minden új pont a tanulómintában leggyakoribb osztályt kapja.
+          - |-
+            A modell tökéletesen illeszkedik a tanulóadatokra.
+          - |-
+            A döntési határ egyre cikkcakkosabb lesz.
+        correct: 0
+        why: |-
+          Ha mindenki szomszéd, a többségi szavazás mindig ugyanazt adja: ez a legnagyobb torzítás. A cikkcakkos határ és a tökéletes illeszkedés a másik véglet, a \(k=1\).
+    related: [E3.6, E4.4, E6.2]
+  - id: E6.7
+    question: |-
+      Ha csak azt tudod, mi mitől mennyire különbözik, tudsz-e belőle térképet rajzolni?
+    minutes: 11
+    pretest:
+      q: |-
+        Megadják több város egymástól mért távolságait, de a koordinátáikat nem. Visszarajzolható a térkép? Mi marad benne bizonytalan?
+      a: |-
+        A városok egymáshoz viszonyított helyzete visszarajzolható. Nem derül ki, merre van észak, hol van a térkép a földgömbön, és az sem, hogy nem a tükörképét látod-e.
+    plain: |-
+      Itt nincs adatmátrix, csak páronkénti különbözőségek: városok távolságai vagy az, hogy a vásárlók két terméket mennyire éreznek hasonlónak. A **többdimenziós skálázás** (multidimensional scaling, MDS) olyan pontokat keres kevés (rendszerint 2) dimenzióban, amelyek távolságai minél jobban közelítik a megadott értékeket.
+
+      A bemenet a \( \boldsymbol{\Delta}=(\delta_{ij}) \) **távolságmátrix**: szimmetrikus, nemnegatív, a főátlója nulla. A kapott pontrendszert eltolhatod, forgathatod, tükrözheted, a távolságok nem változnak. A **metrikus** MDS magukat az értékeket használja, a **nemmetrikus** csak a sorrendjüket.
+
+      \( \boldsymbol{\Delta} \) **euklideszi**, ha létezik olyan ponthalmaz, amelynek a távolságai pontosan a \( \delta_{ij} \)-k. A **klasszikus (Torgerson-féle) megoldás** lépései:
+
+      1. \( a_{ij}=-\frac12\delta_{ij}^2 \);
+      2. **duplán centrálás**: \( \mathcal{B}=\mathcal{H}\mathcal{A}\mathcal{H} \), a sorokból és az oszlopokból is levonod az átlagot;
+      3. \( \mathcal{B} \) spektrálfelbontása: \( \mathcal{B}=\boldsymbol{\Gamma}\boldsymbol{\Lambda}\boldsymbol{\Gamma}^\top \);
+      4. koordináták: \( \mathcal{X}=\boldsymbol{\Gamma}_k\boldsymbol{\Lambda}_k^{1/2} \), az első \(k\) sajátértékből. A sorok a pontok.
+
+      Miért működik? Centrált pontokra \( b_{ij}=\boldsymbol{x}_i^\top\boldsymbol{x}_j \), vagyis \( \mathcal{B} \) a **belső szorzatok mátrixa**, \( \mathcal{X}\mathcal{X}^\top \). A távolságokból tehát először a skalárszorzatokat állítod helyre, abból pedig a koordinátákat.
+
+      **Tétel:** \( \boldsymbol{\Delta} \) pontosan akkor euklideszi, ha \( \mathcal{B} \) nemnegatív definit (más néven pozitív szemidefinit). Ha a rang \(p\), akkor \(p\) dimenzió hiba nélkül visszaadja a távolságokat; kevesebb dimenzió csak közelítést ad. Ha negatív sajátérték is van, csak a pozitívokat használod, az illeszkedést például a \( \sum_{i\le k}\lambda_i/\sum_{i}|\lambda_i| \) arány méri.
+
+      Ha **hasonlósági mátrixod** van (\(c_{ij}=c_{ji}\), \(c_{ij}\le c_{ii}\)), a standard átalakítás \( \delta_{ij}=(c_{ii}-2c_{ij}+c_{jj})^{1/2} \). Nemnegatív definit \( \mathcal{C} \) esetén ez euklideszi, és \( \mathcal{B}=\mathcal{H}\mathcal{C}\mathcal{H} \).
+
+      **Kapcsolat a PCA-val:** euklideszi távolságoknál a klasszikus MDS ugyanazt az alakzatot adja, mint a főkomponens-pontszámok. A PCA az \( \mathcal{X}^\top\mathcal{X} \), az MDS az \( \mathcal{X}\mathcal{X}^\top \) sajátfelbontásával dolgozik (centrált adatokon), és a kettő nem nulla sajátértékei azonosak.
+
+      **Nemmetrikus (Kruskal-féle) MDS:** ha a számoknak csak a sorrendje megbízható, iteratívan mozgatod a pontokat, hogy a **stressz** minimális legyen:
+      \[ \text{Stress}=\sqrt{\sum_{i\lt j}(d_{ij}-\hat d_{ij})^2\Big/\sum_{i\lt j}d_{ij}^2}, \]
+      ahol \(d_{ij}\) a térképen mért távolság, \( \hat d_{ij} \) pedig a különbözőségek sorrendjét követő (monoton regresszióval kapott) célérték. Irányértékek: 0,2 gyenge, 0,1 elfogadható, 0,05 jó, 0,025 kiváló. A dimenziószámot a stressz–dimenzió ábra könyöke adja, többnyire 2 vagy 3.
+    example:
+      title: |-
+        Térkép három pont távolságaiból
+      body: |-
+        \( \delta_{AB}=3 \), \( \delta_{AC}=9 \), \( \delta_{BC}=6 \).
+
+        \[ \mathcal{A}=-\tfrac12\delta^2=\begin{pmatrix}0&-4{,}5&-40{,}5\\-4{,}5&0&-18\\-40{,}5&-18&0\end{pmatrix} \]
+
+        Sorátlagok: \( -15;\ -7{,}5;\ -19{,}5 \). Teljes átlag: \(-14\).
+
+        \( b_{ij}=a_{ij}-\text{sorátlag}_i-\text{oszlopátlag}_j+\text{teljes átlag} \), például \( b_{11}=0+15+15-14=16 \).
+
+        \[ \mathcal{B}=\begin{pmatrix}16&4&-20\\4&1&-5\\-20&-5&25\end{pmatrix} \]
+
+        Ez a \( \boldsymbol{v}=(-4,-1,5) \) vektorral \( \boldsymbol{v}\boldsymbol{v}^\top \), ezért egyetlen nem nulla sajátértéke \( \lambda=16+1+25=42 \). A sajátvektor \( \boldsymbol{v}/\sqrt{42} \), ezt \( \sqrt{42} \)-vel szorozva a koordináták: A \(=-4\), B \(=-1\), C \(=5\).
+
+        Ellenőrzés a számegyenesen: A és B távolsága \(3\), A és C távolsága \(9\), B és C távolsága \(6\), ahogy megadtuk. Itt egy dimenzió is elég volt. A tükörképe, \( (4,1,-5) \), ugyanilyen jó megoldás.
+    terms:
+      - { term: "Távolságmátrix", meaning: "Szimmetrikus, nemnegatív mátrix nulla főátlóval, páronkénti különbözőségekkel." }
+      - { term: "Euklideszi távolságmátrix", meaning: "Van olyan ponthalmaz, amelynek a távolságai pontosan a mátrix elemei." }
+      - { term: "Duplán centrálás", meaning: "A sorok és az oszlopok átlagának kivonása: B = HAH." }
+      - { term: "Metrikus és nemmetrikus MDS", meaning: "Az első az értékeket, a második csak a sorrendjüket őrzi." }
+      - { term: "Stressz", meaning: "A térképi távolságok és a sorrendtartó célértékek eltérésének mérőszáma; kisebb a jobb." }
+    say_it:
+      - |-
+        Az MDS a páronkénti különbözőségek mátrixából keres alacsony dimenziós pontokat, amelyek távolságai a különbözőségeket közelítik.
+      - |-
+        A klasszikus megoldás: \( a_{ij}=-\frac12\delta_{ij}^2 \), \( \mathcal{B}=\mathcal{H}\mathcal{A}\mathcal{H} \), majd \( \mathcal{X}=\boldsymbol{\Gamma}_k\boldsymbol{\Lambda}_k^{1/2} \).
+      - |-
+        A távolságmátrix pontosan akkor euklideszi, ha a duplán centrált \( \mathcal{B} \) nemnegatív definit.
+      - |-
+        Euklideszi távolságokra a klasszikus MDS a PCA főkomponens-pontszámaival egyenértékű.
+      - |-
+        A nemmetrikus MDS csak a különbözőségek rangsorát őrzi meg, és a stresszt minimalizálja.
+    pitfalls:
+      - wrong: |-
+          Az MDS térképének tengelyei a mért változók.
+        right: |-
+          A tengelyek iránya önkényes, a megoldás forgatható és tükrözhető. Jelentést csak utólagos értelmezés ad nekik.
+      - wrong: |-
+          Bármilyen távolságmátrixhoz van pontos térkép, csak elég dimenzió kell.
+        right: |-
+          Ha \( \mathcal{B} \)-nek van negatív sajátértéke, akárhány dimenziót veszel, nincs pontos euklideszi ábrázolás.
+    questions:
+      - level: 1
+        q: |-
+          Mi a klasszikus MDS bemenete, kimenete és négy lépése?
+        a: |-
+          Bemenet a páronkénti távolságok mátrixa, kimenet pontkoordináták. Lépések: a négyzetes távolságok \(-\frac12\)-szerese, duplán centrálás, spektrálfelbontás, majd a sajátvektorok szorzása a sajátértékek gyökével.
+      - level: 2
+        q: |-
+          Mi a kapcsolat az MDS és a PCA között?
+        a: |-
+          Ha a távolságok adatpontok euklideszi távolságai, akkor a centrált \( \mathcal{X} \) adatmátrixra az MDS az \( \mathcal{X}\mathcal{X}^\top \), a PCA az \( \mathcal{X}^\top\mathcal{X} \) sajátfelbontását végzi. A nem nulla sajátértékek azonosak, a kapott koordináták a főkomponens-pontszámok, előjel erejéig. A különbség a bemenet: az MDS-nek elég a távolság.
+      - level: 3
+        q: |-
+          Vásárlók pontozták, mely üdítők hasonlítanak egymásra, egy 1-től 7-ig terjedő skálán. Melyik MDS-t választod, és miért?
+        a: |-
+          A nemmetrikusat. A pontszámoknál a sorrend megbízható, az viszont nem, hogy a 6 pont kétszer akkora hasonlóságot jelent, mint a 3. A hasonlóságot különbözőségbe fordítom, több dimenzióra futtatom, a stressz könyöke alapján választok (valószínűleg 2-t), és utólag nevezem el az irányokat.
+    quiz:
+      - q: |-
+          A duplán centrált \( \mathcal{B} \) egyik sajátértéke negatív. Mit jelent ez?
+        options:
+          - |-
+            Elszámoltad a centrálást.
+          - |-
+            A távolságmátrix nem euklideszi.
+          - |-
+            Több dimenzióval pontos lesz a térkép.
+        correct: 1
+        why: |-
+          Euklideszi távolságoknál \( \mathcal{B} \) belső szorzatok mátrixa, tehát nemnegatív definit. Negatív sajátértéknél ilyen pontrendszer nincs, a dimenziók növelése sem segít, csak közelíthetsz a pozitív sajátértékekkel.
+      - q: |-
+          Melyik átalakítás után marad ugyanaz a nemmetrikus MDS megoldása?
+        options:
+          - |-
+            Minden különbözőséget négyzetre emelsz.
+          - |-
+            Felcseréled a legnagyobb és a legkisebb különbözőséget.
+          - |-
+            Néhány párt véletlenszerűen átsorolsz.
+        correct: 0
+        why: |-
+          Nemnegatív számoknál a négyzetre emelés nem változtatja meg a sorrendet, a nemmetrikus módszer pedig csak a sorrendet használja. A másik két művelet átrendezi a rangsort.
+    related: [E6.3, E4.6, G4.2]

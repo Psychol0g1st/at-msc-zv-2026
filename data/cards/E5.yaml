@@ -1,0 +1,501 @@
+topic: E5
+cards:
+  - id: e5-001
+    sub: E5.1
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [hesse, sylvester]
+    front: |-
+      Miért nem elég a pozitív szemidefinitséghez, hogy minden bal felső sarokaldetermináns \(\ge0\)?
+    back: |-
+      Ellenpélda: \(\operatorname{diag}(0,-1)\). A sarokaldeterminánsai 0 és 0, mégis **negatív szemidefinit**. Pozitív szemidefinitséghez **minden főaldetermináns** nemnegativitása kell.
+    explain: |-
+      A nulla sarokaldetermináns „eltakarja” a mátrix többi részét. Pozitív definitséghez viszont elég, ha a bal felső sarokaldeterminánsok szigorúan pozitívak.
+  - id: e5-007
+    sub: E5.1
+    type: formula
+    tier: 1
+    difficulty: 1
+    tags: [hesse, optimalitas]
+    front: |-
+      Mi a szigorú lokális minimum másodrendű elégséges feltétele?
+    back: |-
+      **\(\nabla f(x^*)=0\) és \(\nabla^2 f(x^*)\) pozitív definit** (a Hesse-mátrix folytonos \(x^*\) környezetében).
+    explain: |-
+      A nulla gradiens miatt a Taylor-sorban a kvadratikus tag dönt, és az minden irányban pozitív.
+  - id: e5-008
+    sub: E5.1
+    type: why
+    tier: 1
+    difficulty: 1
+    tags: [gradiens, optimalitas]
+    front: |-
+      Miért kell lokális minimumban a gradiensnek nullának lennie?
+    back: |-
+      Ha \(\nabla f\ne0\), akkor a **\(-\nabla f\) irányba kicsit lépve \(f\) csökkenne**, tehát a pont nem lenne minimum.
+    explain: |-
+      A feltétel csak szükséges: a maximum- és a nyeregpontok is stacionáriusak.
+  - id: e5-009
+    sub: E5.1
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [hesse, sylvester]
+    front: |-
+      Egy stacionárius pontban a Hesse-mátrix sorai \((6,\,-3)\) és \((-3,\,6)\). Milyen típusú a pont, és miből látod?
+    back: |-
+      **Szigorú lokális minimum:** \(D_1=6\gt 0\), \(D_2=36-9=27\gt 0\), tehát pozitív definit.
+    explain: |-
+      A sajátértékek 3 és 9, mindkettő pozitív.
+  - id: e5-010
+    sub: E5.1
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [konvexitas]
+    front: |-
+      Mit nyersz az optimalizálásban azzal, ha a differenciálható célfüggvény konvex?
+    back: |-
+      **Minden stacionárius pont globális minimumhely.** Elég tehát nulla gradiensű pontot keresni.
+    explain: |-
+      Konvex függvény a saját érintősíkja felett halad, így ahol az érintősík vízszintes, ott sehol nem mehet alá. A minimum létezése viszont ebből nem következik.
+  - id: e5-002
+    sub: E5.2
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [kkt, lagrange]
+    front: |-
+      Mit követelnek a KKT-feltételek a \(\min f(x)\), \(c_i(x)=0\ (i\in\mathcal{E})\), \(c_i(x)\ge0\ (i\in\mathcal{I})\) feladat megoldásában?
+    back: |-
+      1. **Stacionaritás:** \(\nabla_x\mathcal{L}=0\)
+      2. **Megengedettség:** \(c_i=0\), illetve \(c_i\ge0\)
+      3. **Előjel:** \(\lambda_i\ge0\), ha \(i\in\mathcal{I}\)
+      4. **Komplementaritás:** \(\lambda_ic_i=0\)
+    explain: |-
+      Itt \(\mathcal{L}=f-\sum\lambda_ic_i\). A feltételek LICQ mellett szükségesek, konvex feladatnál elégségesek is.
+  - id: e5-011
+    sub: E5.2
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [kkt]
+    front: |-
+      Miért kell egy \(c(x)\ge0\) alakú aktív feltétel multiplikátorának nemnegatívnak lennie minimumban?
+    back: |-
+      \(\nabla f=\lambda\nabla c\). Negatív \(\lambda\) esetén a **megengedett tartomány belseje felé** lépve \(f\) még csökkenne.
+    explain: |-
+      \(\nabla c\) befelé mutat. Minimumban \(f\)-nek befelé nem szabad csökkennie. Egyenlőségnél nem lehet letérni a felületről, ezért ott az előjel szabad.
+  - id: e5-012
+    sub: E5.2
+    type: def
+    tier: 2
+    difficulty: 2
+    tags: [lagrange, erzekenyseg]
+    front: |-
+      Mit jelent egy Lagrange-multiplikátor értéke a gyakorlatban?
+    back: |-
+      **Árnyékár:** ha a feltételt \(c_i(x)\ge-\varepsilon\)-ra lazítjuk, az optimális érték körülbelül \(\lambda_i\varepsilon\)-nal csökken.
+    explain: |-
+      Az inaktív feltétel multiplikátora nulla, mert a lazítása helyben semmit nem változtat.
+    example: |-
+      \(\lambda=2\) és \(\varepsilon=0{,}1\): a minimum nagyjából 0,2-del lesz kisebb.
+  - id: e5-013
+    sub: E5.2
+    type: def
+    tier: 2
+    difficulty: 2
+    tags: [kkt, licq]
+    front: |-
+      Mit követel a LICQ feltétel, és mire kell?
+    back: |-
+      Az **aktív feltételek gradiensei lineárisan függetlenek**. Ez garantálja, hogy a megoldáshoz léteznek (egyértelmű) KKT-multiplikátorok.
+    explain: |-
+      Elfajult geometriánál, például egymást érintő határoknál, a merőlegesekből nem feltétlenül rakható ki \(\nabla f\).
+  - id: e5-014
+    sub: E5.2
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [kkt, lagrange]
+    front: |-
+      \(\min x_1+x_2\), feltéve hogy \(2-x_1^2-x_2^2\ge0\). Mi a megoldás és a multiplikátor?
+    back: |-
+      **\(x^*=(-1,-1)\), \(\lambda^*=\tfrac12\).** A feltétel aktív, és \((1,1)=\tfrac12\cdot(2,2)\).
+    explain: |-
+      A lineáris célfüggvény minimuma a körlap határán van, ott, ahol a kör merőlegese párhuzamos \(\nabla f\)-fel.
+  - id: e5-015
+    sub: E5.3
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [gradiens, vonalmenti-kereses]
+    front: |-
+      Milyen feltételt teljesít a \(p\) vektor, ha csökkenési irány az \(x\) pontban?
+    back: |-
+      **\(\nabla f(x)^Tp\lt 0\).** Ilyenkor elég kis \(\alpha\gt 0\)-ra \(f(x+\alpha p)\lt f(x)\).
+    explain: |-
+      A Taylor-sor elsőrendű tagja \(\alpha\nabla f^Tp\), kis lépésnél ez uralkodik. A \(p=-\nabla f\) a legmeredekebb csökkenés iránya.
+  - id: e5-016
+    sub: E5.3
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [armijo, wolfe]
+    front: |-
+      Mi a szerepe az Armijo-feltételnek és a görbületi feltételnek a lépéshossz választásában?
+    back: |-
+      **Armijo:** elégséges csökkenés, a túl hosszú lépés ellen. **Görbületi:** a lejtés már eléggé ellaposodjon, a túl rövid lépés ellen. Együtt: **Wolfe-feltételek**.
+    explain: |-
+      Armijo: \(f(x+\alpha p)\le f+c_1\alpha\nabla f^Tp\). Görbületi: \(\nabla f(x+\alpha p)^Tp\ge c_2\nabla f^Tp\), ahol \(0\lt c_1\lt c_2\lt 1\).
+  - id: e5-017
+    sub: E5.3
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [gradiens, kondicioszam]
+    front: |-
+      Miért lassú a gradiens módszer rosszul kondicionált feladaton?
+    back: |-
+      Az elnyújtott völgyben a negatív gradiens nem a minimum felé mutat, ezért a lépések **cikcakkolnak**, és a hibaszorzó 1 közelében van.
+    explain: |-
+      Kvadratikus esetben, pontos kereséssel a szorzó \(\left(\frac{\kappa-1}{\kappa+1}\right)^2\). \(\kappa=100\)-nál ez 0,96.
+  - id: e5-018
+    sub: E5.3
+    type: compare
+    tier: 2
+    difficulty: 3
+    tags: [konvergencia]
+    front: |-
+      Hogyan csökken a gradiens módszer függvényértékhibája konvex, illetve erősen konvex \(L\)-sima függvényen (\(\alpha=1/L\))?
+    back: |-
+      **Konvex:** \(O(1/T)\) (szublineáris). **\(\mu\)-erősen konvex:** \((1-\mu/L)^T\) szorzóval, vagyis **lineárisan**.
+    explain: |-
+      Az erős konvexitás alsó görbületi korlátot ad, ezért a gradiens a minimumtól távol nem lehet túl kicsi.
+  - id: e5-019
+    sub: E5.3
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [adagrad, rmsprop, adam]
+    front: |-
+      Mit javít az RMSProp az AdaGradhoz képest, és mit ad hozzá ehhez az Adam?
+    back: |-
+      **RMSProp:** a négyzetes gradiensek összege helyett csúszó átlag, így a lépés nem fogy el. **Adam:** ehhez **momentumot** és torzításkorrekciót ad.
+    explain: |-
+      Az AdaGrad nevezője monoton nő. Az Adam átlagai nulláról indulnak, ezért az elején korrigálni kell őket.
+  - id: e5-020
+    sub: E5.4
+    type: formula
+    tier: 1
+    difficulty: 1
+    tags: [newton]
+    front: |-
+      Melyik egyenletrendszerből kapod a Newton-irányt, és honnan származik?
+    back: |-
+      **\(\nabla^2 f_k\,p=-\nabla f_k\):** a másodrendű Taylor-modell \(p\) szerinti gradiense itt nulla.
+    explain: |-
+      A mátrixot nem invertáljuk, hanem megoldjuk a rendszert. Pozitív definit esetben a megoldás a modell minimuma.
+  - id: e5-021
+    sub: E5.4
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [newton, konvergencia]
+    front: |-
+      Milyen feltételek mellett konvergál a Newton-módszer négyzetesen?
+    back: |-
+      \(\nabla f(x^*)=0\), \(\nabla^2 f(x^*)\) **pozitív definit**, a Hesse-mátrix a környéken **Lipschitz-folytonos**, és a kezdőpont **elég közel** van.
+    explain: |-
+      Ekkor \(\lVert x_{k+1}-x^*\rVert\le C\lVert x_k-x^*\rVert^2\). Az eredmény helyi: távolról nincs garancia.
+  - id: e5-022
+    sub: E5.4
+    type: trap
+    tier: 1
+    difficulty: 2
+    tags: [newton, hesse]
+    front: |-
+      Mi a baj a tiszta Newton-lépéssel, ha a Hesse-mátrix indefinit?
+    back: |-
+      Lehet, hogy **nem csökkenési irány**: a lépés a modell stacionárius pontjába, akár nyeregpont vagy maximum felé visz.
+    explain: |-
+      Javítás: \(\nabla^2 f+\tau I\) módosítás, megbízhatósági tartomány vagy pozitív definit kvázi-Newton-mátrix.
+  - id: e5-023
+    sub: E5.4
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [newton]
+    front: |-
+      \(f(x)=\tfrac12x^TQx-b^Tx\), ahol \(Q\) pozitív definit. Hova jut egy tiszta Newton-lépés tetszőleges \(x_0\)-ból?
+    back: |-
+      **Egyenesen a minimumba:** \(x_1=Q^{-1}b\).
+    explain: |-
+      \(x_1=x_0-Q^{-1}(Qx_0-b)=Q^{-1}b\). A modell itt pontosan a függvény.
+  - id: e5-004
+    sub: E5.5
+    type: trap
+    tier: 1
+    difficulty: 3
+    tags: [trust-region, dogleg]
+    front: |-
+      Hogyan függ a Powell-féle dogleg lépés a \(\Delta_k\) sugártól?
+    back: |-
+      1. \(\lVert p^B\rVert\le\Delta_k\): \(p=p^B\).
+      2. \(\lVert p^U\rVert\ge\Delta_k\): \(p=-\frac{\Delta_k}{\lVert g\rVert}g\).
+      3. Közte: a \(p^U\to p^B\) szakasz és a gömb metszéspontja.
+    explain: |-
+      A törött vonal mentén a modell csökken, a távolság nő, ezért legfeljebb egy metszéspont van. A 2. esetben a lépés a Cauchy-pont.
+  - id: e5-024
+    sub: E5.5
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [trust-region]
+    front: |-
+      Milyen arány dönt a megbízhatósági tartomány sugarának módosításáról?
+    back: |-
+      \(\varrho_k=\frac{f(x_k)-f(x_k+p_k)}{m_k(0)-m_k(p_k)}\), a **tényleges és a jósolt csökkenés** hányadosa.
+    explain: |-
+      Kicsi vagy negatív: szűkítünk (negatívnál a lépést is eldobjuk). 1 körüli és a határon lévő lépés: tágítunk. Egyébként a sugár marad.
+  - id: e5-025
+    sub: E5.5
+    type: compare
+    tier: 2
+    difficulty: 2
+    tags: [trust-region, vonalmenti-kereses]
+    front: |-
+      Miben fordított a sorrend a megbízhatósági tartomány és a vonalmenti keresés között?
+    back: |-
+      **Vonalmenti keresés:** előbb irány, aztán lépéshossz. **Megbízhatósági tartomány:** előbb a maximális hossz (\(\Delta_k\)), ehhez keresünk irányt.
+    explain: |-
+      Ezért az irány a sugárral együtt változik: kis sugárnál közel a \(-\nabla f\), nagy sugárnál a Newton-lépés.
+  - id: e5-026
+    sub: E5.5
+    type: def
+    tier: 2
+    difficulty: 2
+    tags: [trust-region, cauchy]
+    front: |-
+      Mi a Cauchy-pont, és miért fontos?
+    back: |-
+      A modell minimuma a **negatív gradiens mentén, a tartományon belül**. Már ekkora modellcsökkenés is elég a globális konvergenciához.
+    explain: |-
+      Olcsó mérce: a dogleg- és a Steihaug-lépés legalább ekkora modellcsökkenést ad, ezért ezekkel is megmarad a globális konvergencia.
+  - id: e5-003
+    sub: E5.6
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [newton, bfgs]
+    front: |-
+      Miben különbözik a Newton- és a BFGS-módszer konvergenciája és lépésköltsége?
+    back: |-
+      **Newton:** pontos Hesse-mátrix, lokálisan **négyzetes**, \(O(n^3)\) lépésenként. **BFGS:** csak gradiens, **szuperlineáris**, \(O(n^2)\).
+    explain: |-
+      A BFGS a mátrixot frissíti, nem számolja újra, és az inverz alakban egyenletrendszert sem old meg.
+  - id: e5-027
+    sub: E5.6
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [bfgs, szeloegyenlet]
+    front: |-
+      Mit ír elő a kvázi-Newton-módszerek szelőegyenlete?
+    back: |-
+      **\(B_{k+1}s_k=y_k\)**, ahol \(s_k=x_{k+1}-x_k\) és \(y_k=\nabla f_{k+1}-\nabla f_k\).
+    explain: |-
+      A gradiens változása a görbület és a lépés szorzata. Az új közelítés az utolsó irányban ezt pontosan visszaadja.
+  - id: e5-028
+    sub: E5.6
+    type: why
+    tier: 2
+    difficulty: 3
+    tags: [bfgs, wolfe]
+    front: |-
+      Miért használ a BFGS Wolfe-feltételeket teljesítő lépéshosszt?
+    back: |-
+      Mert ez garantálja az **\(s_k^Ty_k\gt 0\) görbületi feltételt**, ami mellett a frissített mátrix pozitív definit marad.
+    explain: |-
+      Pozitív definit mátrixszal az irány mindig csökkenési irány. A szelőegyenletből \(s^TB_{k+1}s=s^Ty\), ennek pozitívnak kell lennie.
+  - id: e5-029
+    sub: E5.6
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [l-bfgs]
+    front: |-
+      Milliós paraméterszámnál miért L-BFGS, és mit tárol?
+    back: |-
+      A teljes \(n\times n\) mátrix nem fér el. Csak az **utolsó \(m\) (5–20) \((s_i,y_i)\) párt** tárolja: \(O(mn)\) memória és művelet.
+    explain: |-
+      A \(H_k\nabla f_k\) szorzatot kétciklusos rekurzió adja. Cserébe a konvergencia elméletileg csak lineáris.
+  - id: e5-030
+    sub: E5.7
+    type: def
+    tier: 1
+    difficulty: 1
+    tags: [cg, konjugalt]
+    front: |-
+      Mikor \(A\)-konjugáltak a \(p_1,\dots,p_m\) nem nulla vektorok?
+    back: |-
+      Ha \(A\) szimmetrikus pozitív definit, és **\(p_i^TAp_j=0\) minden \(i\ne j\)-re**.
+    explain: |-
+      Ez az \(A\) által adott skaláris szorzat szerinti merőlegesség, ezért az ilyen vektorok lineárisan függetlenek.
+  - id: e5-031
+    sub: E5.7
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [cg]
+    front: |-
+      Miért oldható meg egy SPD mátrixú \(Ax=b\) rendszer minimalizálással?
+    back: |-
+      A **\(\phi(x)=\tfrac12x^TAx-b^Tx\)** függvény gradiense \(Ax-b\), és SPD \(A\) mellett egyetlen minimuma ott van, ahol ez nulla.
+    explain: |-
+      A gradiens tehát maga a maradék. A CG konjugált irányok mentén minimalizál, és legfeljebb \(n\) lépésben végez.
+  - id: e5-005
+    sub: E5.7
+    type: trap
+    tier: 2
+    difficulty: 2
+    tags: [cg, komplexitas]
+    front: |-
+      Mennyi a CG egy lépésének valódi költsége ritka, illetve sűrű mátrixnál?
+    back: |-
+      **Egy \(Av\) szorzás + \(O(n)\) vektorművelet.** Ritka mátrixnál a szorzás \(O(\mathrm{nnz}(A))\), sűrűnél \(O(n^2)\).
+    explain: |-
+      Az \(O(n)\) a memóriára és a vektorműveletekre igaz, a mátrixszorzás ezen felül van. Az \(\mathrm{nnz}\) a nem nulla elemek száma.
+  - id: e5-032
+    sub: E5.7
+    type: formula
+    tier: 2
+    difficulty: 2
+    tags: [cg, fletcher-reeves]
+    front: |-
+      Hogyan képzi a Fletcher–Reeves-módszer az új keresési irányt?
+    back: |-
+      **\(p_{k+1}=-\nabla f_{k+1}+\beta_{k+1}p_k\)**, ahol \(\beta_{k+1}=\lVert\nabla f_{k+1}\rVert^2/\lVert\nabla f_k\rVert^2\).
+    explain: |-
+      A lineáris CG mása, maradék helyett gradienssel. A Polak–Ribière-féle \(\beta\) a gyakorlatban robusztusabb.
+  - id: e5-033
+    sub: E5.7
+    type: compare
+    tier: 2
+    difficulty: 3
+    tags: [cg, konvergencia]
+    front: |-
+      Miért gyorsabb a CG a gradiens módszernél rosszul kondicionált kvadratikus feladaton?
+    back: |-
+      A korlátjában **\(\sqrt\kappa\) áll \(\kappa\) helyett**, mert a konjugált irányok nem rontják el a korábbi minimalizálást.
+    explain: |-
+      A CG hibaszorzója \(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\). \(\kappa=100\)-nál ez \(9/11\), a gradiens módszeré \(99/101\). Mindkettő az \(A\)-normában mért hibára vonatkozik; a függvényérték hibájára ezek négyzete érvényes.
+  - id: e5-035
+    sub: E5.8
+    type: formula
+    tier: 1
+    difficulty: 1
+    tags: [legkisebb-negyzetek, normalegyenlet]
+    front: |-
+      Milyen egyenletet teljesít a \(\min\tfrac12\lVert Ax-b\rVert^2\) feladat megoldása, és mikor egyértelmű?
+    back: |-
+      **\(A^TAx=A^Tb\).** Egyértelmű, ha \(A\) oszlopai lineárisan függetlenek.
+    explain: |-
+      A gradiens \(A^T(Ax-b)\). Az egyenlet mindig megoldható; függő oszlopoknál végtelen sok megoldása van.
+  - id: e5-036
+    sub: E5.8
+    type: why
+    tier: 2
+    difficulty: 2
+    tags: [qr, cholesky, kondicionaltsag]
+    front: |-
+      Miért stabilabb a legkisebb négyzeteket QR-felbontással megoldani, mint a normálegyenlet Cholesky-felbontásával?
+    back: |-
+      Mert \(\operatorname{cond}(A^TA)=\operatorname{cond}(A)^2\). A **QR nem képzi az \(A^TA\) szorzatot**: \(A=QR\), majd \(Rx=Q^Tb\).
+    explain: |-
+      A Cholesky gyorsabb, de érzékenyebb a kerekítési hibákra. Rangdefektusnál SVD kell.
+  - id: e5-006
+    sub: E5.8
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [gauss-newton]
+    front: |-
+      Hogyan közelíti a Gauss–Newton-módszer a nemlineáris legkisebb négyzetek Hesse-mátrixát?
+    back: |-
+      A \(J^TJ+\sum_ir_i\nabla^2r_i\) mátrixból **elhagyja a második tagot**, és a \(J^TJp=-J^Tr\) rendszert oldja meg.
+    explain: |-
+      Nem kell második derivált, és kis maradéknál vagy közel lineáris modellnél az elhagyott tag amúgy is kicsi.
+  - id: e5-034
+    sub: E5.8
+    type: compare
+    tier: 1
+    difficulty: 2
+    tags: [lm, gauss-newton]
+    front: |-
+      Mit változtat a Levenberg–Marquardt-módszer a Gauss–Newtonon, és mit tesz a \(\lambda\)?
+    back: |-
+      **\((J^TJ+\lambda I)p=-J^Tr\).** Kis \(\lambda\): Gauss–Newton-lépés. Nagy \(\lambda\): rövid lépés a negatív gradiens irányába.
+    explain: |-
+      Megbízhatósági tartomány alapú módszer: a \(\lambda\) a sugárkorlát multiplikátora. Rangdefektusos \(J\) mellett is működik.
+  - id: e5-037
+    sub: E5.9
+    type: def
+    tier: 2
+    difficulty: 1
+    tags: [sztochasztikus]
+    front: |-
+      Mikor beszélünk sztochasztikus optimalizálásról?
+    back: |-
+      Ha a célfüggvény **csak zajjal figyelhető meg** (\(y=f+\varepsilon\)), vagy a **keresési irányokat véletlenül** választjuk.
+    explain: |-
+      Tágabban ide tartozik minden véletlen paraméterű feladat, például \(\min_x\mathbb{E}[F(x,\xi)]\).
+  - id: e5-038
+    sub: E5.9
+    type: why
+    tier: 1
+    difficulty: 2
+    tags: [sgd, mini-batch]
+    front: |-
+      Miért használhatunk a teljes gradiens helyett egyetlen véletlen minta gradiensét?
+    back: |-
+      Mert **torzítatlan becslés**: várható értéke a teljes gradiens. A lépés \(m\)-szer olcsóbb, de zajos.
+    explain: |-
+      \(b\) elemű mini-batch átlaga a varianciát \(b\)-edrészére csökkenti, és jól vektorizálható.
+  - id: e5-039
+    sub: E5.9
+    type: formula
+    tier: 1
+    difficulty: 2
+    tags: [sgd, robbins-monro]
+    front: |-
+      Mi a két Robbins–Monro-feltétel a sztochasztikus gradiens módszer lépéshosszaira?
+    back: |-
+      **\(\sum_k\alpha_k=\infty\)** és **\(\sum_k\alpha_k^2\lt\infty\)**, például \(\alpha_k=c/k\).
+    explain: |-
+      Az első miatt bármilyen messzi minimumot el lehet érni, a második miatt a zaj hatása elhal. Állandó lépéssel csak a minimum környezetéig jutunk.
+  - id: e5-040
+    sub: E5.9
+    type: def
+    tier: 1
+    difficulty: 2
+    tags: [szimulalt-hutes, metropolis]
+    front: |-
+      Mikor fogadja el a szimulált hűtés az új állapotot?
+    back: |-
+      Ha nem rosszabb (\(\Delta h\le0\)), **mindig**; ha rosszabb, **\(e^{-\Delta h/T}\) valószínűséggel**.
+    explain: |-
+      Magas \(T\)-n a rontó lépések is átmennek, így kijut a lokális minimumokból; \(T\) csökkenésével egyre szigorúbb.
+  - id: e5-041
+    sub: E5.9
+    type: apply
+    tier: 2
+    difficulty: 2
+    tags: [modszervalasztas]
+    front: |-
+      Ütemezési feladatot optimalizálsz: diszkrét, nincs derivált, sok a lokális optimum. Milyen módszert választasz, és miért?
+    back: |-
+      **Szimulált hűtést** (vagy más sztochasztikus keresőt, például genetikus algoritmust): csak célfüggvényértékeket kér, és néha rontó lépést is elfogad.
+    explain: |-
+      A gradiens-, Newton- és CG-módszerekhez folytonos változók és deriváltak kellenek. Az ár: nincs gyors, biztos garancia a globális optimumra.

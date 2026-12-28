@@ -9,7 +9,7 @@
     ],
     "traps": [
       "Miért nem véd az offline mentés önmagában modern zsarolóvírus ellen? (Kettős/hármas zsarolás: adatszivárgás!)",
-      "Mi a BLP fő gyengesége integritás szempontjából? (Vakírás felfelé: no write up nem akadályozza a szemét beírását!)",
+      "Mi a BLP fő gyengesége integritás szempontjából? (Vakírás felfelé: a BLP csak a lefelé írást tiltja, ezért alacsonyabb szintről hibás adat kerülhet a magasabb szintre. Ezt a Biba kezeli.)",
       "Melyik a mai státusza a Java SecurityManager-nek? (Java 17 deprecated, Java 24 véglegesen letiltva.)"
     ]
   },
@@ -57,7 +57,7 @@
   },
   "E5": {
     "checklist": [
-      "Feltétel nélküli (FONC/SONC/SOSC, Sylvester-korlát) és feltételes szélsőérték (Lagrange, KKT, LICQ, komplementaritás).",
+      "Feltétel nélküli (FONC/SONC/SOSC, Sylvester-kritérium) és feltételes szélsőérték (Lagrange, KKT, LICQ, komplementaritás).",
       "Vonalmenti keresés (Armijo, Wolfe, erős Wolfe), gradiens módszer konvergenciája (κ = L/μ), Momentum/RMSProp/Adam.",
       "Newton-módszer (lokális négyzetes, affin invariancia, indefinit Hesse gond) vs. Trust Region (dogleg esetszétválasztás!).",
       "Kvázi-Newton (BFGS szelőegyenlet, L-BFGS) és Konjugált gradiens (lineáris SPD + nemlineáris FR/PR).",
@@ -79,7 +79,7 @@
     ],
     "traps": [
       "Mi a különbség a PCA (1/m vs. 1/(n-1)) kovarianciamátrix osztójában — változnak-e a főirányok?",
-      "Mikor esik egybe az LDA döntési határa a logisztikus regresszióéval, és mi Efron kb. 70%-os hatékonysági eredménye?",
+      "Mikor esik egybe az LDA döntési határa a logisztikus regresszióéval, és mit mutatott ki Efron 1975-ben a hatékonyságukról? (Normális eloszlású osztályoknál, közös Σ mellett a logisztikus regresszió jellemzően fele–kétharmad olyan hatékony.)",
       "Miért lehet degenerált a CCA korrelációszámítás, ha r ≠ s?"
     ]
   },
@@ -116,11 +116,11 @@
       "Preattentív feldolgozás, Gestalt-elvek, Stevens hatványtörvénye (β < 1 területre/térfogatra).",
       "Adatabsztrakció (tidy data, adattípusok: nominális/ordinális/kvantitatív) + feladatabsztrakció (Munzner: analyze/search/query).",
       "Tervezési folyamat (4 szintű Munzner nested model) és vizuális csatornák pontossági rangsora.",
-      "Diagramválasztás adattípusonként (kloropléth ≠ kartogram!), fák/gráfok (node-link vs. treemap vs. szomszédsági mátrix), színskálák és skálázhatóság."
+      "Diagramválasztás adattípusonként (felületkartogram és torzított kartogram különbsége), fák/gráfok (node-link vs. treemap vs. szomszédsági mátrix), színskálák és skálázhatóság."
     ],
     "traps": [
-      "Mi a különbség a choropleth (kloropléth) és a cartogram (kartogram) között?",
-      "Miért nem szabad abszolút esetszámot ábrázolni kloropléth térképen? (Népsűrűség-torzítás → arányszám kell!)",
+      "Mi a különbség az angol choropleth map és a cartogram között? (Choropleth: felületkartogram, a terület színe hordozza az értéket. Cartogram: torzított kartogram, a terület mérete változik.)",
+      "Miért nem szabad abszolút esetszámot ábrázolni felületkartogramon? (Népsűrűség-torzítás → arányszám kell!)",
       "Melyik színskála való kvantitatív vs. előjeles eltérés vs. kategória adathoz? (Szekvenciális / divergens / kategorikus; viridis > jet.)"
     ]
   },

@@ -1,0 +1,595 @@
+sort:
+  - id: felho-szolgaltatasi-modellek
+    title: Ki mit üzemeltet a felhőben?
+    subs: [G1.3, G1.4]
+    question: Melyik modellről szól a leírt helyzet?
+    options: [IaaS, PaaS, SaaS, On-premises]
+    items:
+      - text: |-
+          Réka csak a webalkalmazása kódját tölti fel. A futtatókörnyezetet és az operációs rendszert a szolgáltató tartja naprakészen.
+        answer: PaaS
+        why: |-
+          Réka az alkalmazást és az adatokat kezeli, minden alatta lévő a szolgáltatóé. IaaS-nél az operációs rendszer is az ő dolga lenne, SaaS-nél saját kódja sem volna.
+      - text: |-
+          Gábor bérelt virtuális gépén súlyos Linux-hibát jelentenek. Neki kell feltennie a javítást, a mögötte lévő hardverhez viszont nincs köze.
+        answer: IaaS
+        why: |-
+          Az operációs rendszer az ügyfélé, a fizikai réteg a szolgáltatóé. On-premises esetén a hardver is Gábor cégének gondja lenne.
+      - text: |-
+          Egy gyár saját szerverszobájában fut a termelésirányítás. Ha elromlik egy lemez, a gyár informatikusa cseréli ki.
+        answer: On-premises
+        why: |-
+          Saját telephely, saját hardver, a fizikai hiba is a cégé. Bármelyik bérelt modellben a lemezcsere a szolgáltató feladata lenne.
+      - text: |-
+          Egy könyvelőiroda böngészőből használ egy kész ügyfélkezelő programot. Náluk csak a felhasználókat és a jogosultságokat kell beállítani.
+        answer: SaaS
+        why: |-
+          Kész alkalmazást használnak, az adatok, fiókok és jogosultságok maradnak náluk. PaaS-nél a saját alkalmazásukat futtatnák.
+      - text: |-
+          Egy csapat menedzselt adatbázist bérel. A táblákat és az adatokat ők tervezik, az adatbázis-motor frissítése nem az ő gondjuk.
+        answer: PaaS
+        why: |-
+          A szolgáltató kész platformelemet ad, a tartalmát az ügyfél építi fel. SaaS akkor lenne, ha kész üzleti alkalmazást kapnának, nem építőelemet.
+      - text: |-
+          Egy startupnak különleges, ritka szoftverkörnyezet kell. Percek alatt bérel gépet a szolgáltatótól, és az operációs rendszertől felfelé mindent maga telepít.
+        answer: IaaS
+        why: |-
+          Nyers számítási kapacitást bérel, a környezet teljesen az övé. PaaS-nél a kínált futtatókörnyezetekhez kellene igazodnia.
+      - text: |-
+          Márk cégénél új gép csak beszerzéssel, hetek alatt érkezik. Az áram, a hűtés és a virtualizációs réteg is az ő feladatuk.
+        answer: On-premises
+        why: |-
+          A fizikai réteg és a virtualizáció is a cégé, és nincs önkiszolgáló bővítés. IaaS-nél mindkettőt a szolgáltató adná.
+      - text: |-
+          Egy iskola levelezőrendszerében egyik reggel új funkció jelenik meg, pedig senki nem telepített semmit. A rendszergazda csak fiókokat kezel.
+        answer: SaaS
+        why: |-
+          Magát az alkalmazást is a szolgáltató frissíti. PaaS-nél az alkalmazás a tiéd, abban csak azután jelenik meg új funkció, ha te telepíted.
+      - text: |-
+          Egy rosszul ellenőrzött űrlapmezőn át feltörik a cég programját. A hibás kód a sajátjuk, az alatta futó rendszert viszont a szolgáltató foltozza.
+        answer: PaaS
+        why: |-
+          Saját alkalmazás, idegen üzemeltetésű platformon. SaaS-nél a program kódja is a szolgáltatóé lenne, IaaS-nél a rendszer foltozása is a cégé.
+      - text: |-
+          Nyári akcióra egy cég húsz virtuális gépet indít, saját rendszerképet tesz rájuk, maga intézi a tűzfalat és a frissítést, két hét múlva törli őket.
+        answer: IaaS
+        why: |-
+          A kapacitás bérelt és visszaadható, a gépek belseje a cégé. On-premises esetben a húsz gépet meg kellene venni, és nem lehetne visszaadni.
+      - text: |-
+          Péter havidíjas online tervezőprogramban dolgozik. Se kódot, se gépet nem kezel, csak a saját rajzait és azok megosztását.
+        answer: SaaS
+        why: |-
+          Kész szoftvert használ, az adatai és a megosztások az ő felelőssége. PaaS-nél saját alkalmazást kellene rá telepítenie.
+      - text: |-
+          Egy kórház előre kiszámolja a várható csúcsterhelést, megveszi hozzá a szervereket, és a saját gépházában mindent maga tart karban.
+        answer: On-premises
+        why: |-
+          Előre megvett, saját helyen üzemeltetett vas: a beruházás és a kapacitás kockázata is a kórházé.
+
+  - id: felho-dijmodellek
+    title: Felhős díjmodellek
+    subs: [G1.7, G2.3, G1.2]
+    question: Melyik díjmodell illik a helyzethez?
+    options: [Igény szerinti, Foglalt, Spot, Szerver nélküli]
+    items:
+      - text: |-
+          Márk modellje harminc órán át tanul, és negyedóránként elmenti az állapotát. A határidő laza, a lehető legolcsóbb gépet keresi.
+        answer: Spot
+        why: |-
+          A munka folytatható a mentett állapotból, ezért a visszavétel nem nagy baj. Foglalni egyszeri, 30 órás feladatra értelmetlen.
+      - text: |-
+          Anna kétnapos terheléspróbához kér gépet. A próba nem szakadhat félbe, és utána többé nem lesz rá szükség.
+        answer: Igény szerinti
+        why: |-
+          Rövid, egyszeri és megszakíthatatlan: nincs értelme elköteleződni. A spot olcsóbb volna, de a szolgáltató menet közben elveheti.
+      - text: |-
+          Egy cég adatbázisszervere éjjel-nappal fut, és még legalább három évig ugyanekkora terhelés várható rajta.
+        answer: Foglalt
+        why: |-
+          Állandó, kiszámítható terhelés: az elkötelezés kedvezménye végig hasznosul. Spotra adatbázist nem teszünk, mert elvehetik.
+      - text: |-
+          A nyugtafelismerő appba naponta néhány fotó érkezik, mindegyik pár másodperc feldolgozást kér. Két feltöltés között semmiért nem akarnak fizetni.
+        answer: Szerver nélküli
+        why: |-
+          Ritka, rövid, eseményre induló munka, üresjáratban nulla díjjal. Igény szerinti gépnél a várakozás óráit is fizetni kellene, hacsak valaki le nem állítja.
+      - text: |-
+          Új alkalmazás indul, még nem tudják, mekkora gép kell hozzá. Hónapokig mérnek és cserélgetik a méretet, a gép közben folyamatosan fut.
+        answer: Igény szerinti
+        why: |-
+          Ismeretlen méretre korai lenne elköteleződni, a futó szolgáltatást pedig nem veheti el a szolgáltató. Foglalni a mérések után érdemes.
+      - text: |-
+          A pénzügyes elfogadja, hogy a ki nem használt órák is fizetősek, mert cserébe 40%-kal olcsóbb az óradíj, a gép pedig az idő 90%-ában fut.
+        answer: Foglalt
+        why: |-
+          40% kedvezménynél az idő 60%-a a megtérülési határ, a 90% jóval fölötte van. Igény szerint a teljes ár 90%-át fizetnék, így csak 60%-át.
+      - text: |-
+          Dóra szimulációja ezer független részfeladatból áll. Hajnalban három gépet elvett tőle a szolgáltató, a félbemaradt részeket újra sorba tette.
+        answer: Spot
+        why: |-
+          A visszavehető szabad kapacitás jele, hogy a gép menet közben eltűnhet. A független, megismételhető feladatok ezt jól tűrik.
+      - text: |-
+          A kérések között hosszú szünetek vannak. Szünet után az első válasz érezhetően lassabb, mert a futtatókörnyezet csak akkor indul el.
+        answer: Szerver nélküli
+        why: |-
+          Ez a hidegindítás, a nullára skálázás ára. Egy folyamatosan futó, bármilyen díjazású gépnél nincs ilyen.
+      - text: |-
+          Egy fejlesztői gép munkanapokon napi hat órát fut. Munka közben nem tűnhet el, hosszabb távra pedig nem akarnak elköteleződni.
+        answer: Igény szerinti
+        why: |-
+          Kevés óra, megszakítás nélkül, elkötelezés nélkül. Foglalásnál a ki nem használt órákat is fizetnék, a spot gépet elvehetik.
+      - text: |-
+          A webshop forgalma ingadozik, de két webgép évek óta mindig fut. Ennek az alapterhelésnek a díját akarják lenyomni.
+        answer: Foglalt
+        why: |-
+          A mindig futó alap kiszámítható, erre éri meg az elkötelezés. Az ingadozó rész maradhat rugalmas díjazású.
+      - text: |-
+          Péter számláján a hívások száma és a futások ezredmásodpercei szerepelnek. Gépet sosem indított, és skálázást sem állított be.
+        answer: Szerver nélküli
+        why: |-
+          A hívás és a futásidő a számlázás alapja, a skálázás a szolgáltatóé. Igény szerinti modellben a futó gép ideje lenne a tétel.
+      - text: |-
+          Videóátkódolás várakozási sorból: ha egy gép rövid figyelmeztetés után leáll, a videót másik gép kezdi újra, a megrendelő ezt nem bánja.
+        answer: Spot
+        why: |-
+          Megszakítást tűrő kötegelt munka, itt a legnagyobb az elérhető kedvezmény. Az igény szerinti díj fölösleges biztonságért fizetne.
+
+  - id: katasztrofa-helyreallitasi-strategiak
+    title: Katasztrófa-helyreállítási stratégiák
+    subs: [G2.4, G1.5]
+    question: Melyik katasztrófa-helyreállítási stratégia ez, vagy melyiket választod?
+    options: [Mentés és visszaállítás, Pilot light, Warm standby, Aktív–aktív]
+    items:
+      - text: |-
+          A másik régióban az adatbázis-replika folyamatosan frissül, webszerver viszont egy sem fut. Baj esetén egy szkript indítja el őket.
+        answer: Pilot light
+        why: |-
+          Csak a kritikus mag működik, kérést még nem tud kiszolgálni. Warm standby esetén a webréteg is futna, kisebb méretben.
+      - text: |-
+          Egy alapítvány adománynyilvántartása egy teljes napig is állhat, az előző éjszakai állapot elég. A vezetés a lehető legkisebb havi díjat kéri.
+        answer: Mentés és visszaállítás
+        why: |-
+          A laza RTO és RPO mellett a legolcsóbb megoldás is bőven elég. Pilot light esetén fölöslegesen fizetnék a folyamatosan futó adatbázist.
+      - text: |-
+          A tartalék régióban minden réteg fut, de két kis gép a tíz nagy helyett. Átálláskor felméretezik, és átirányítják a forgalmat.
+        answer: Warm standby
+        why: |-
+          Kicsinyített, de teljes és működő másolat. Pilot light esetén az alkalmazásgépek nem futnának, aktív–aktív esetén már most is kiszolgálnának.
+      - text: |-
+          A budapesti vevőket normál üzemben is az egyik, a londoniakat a másik régió szolgálja ki. Ha az egyik kiesik, a másik átveszi mindet.
+        answer: Aktív–aktív
+        why: |-
+          Mindkét helyszín éles forgalmat visz. Warm standby esetén a tartalék nem dolgozna, amíg az elsődleges él.
+      - text: |-
+          Egy webshop régiókiesésnél 5 perces RPO-t és 2 órás RTO-t vár el. A mentések visszatöltése nyolc óra lenne. A legolcsóbb megoldást kérik, amely belefér.
+        answer: Pilot light
+        why: |-
+          A replikált adatbázis tartja az RPO-t, a többi elem néhányszor tíz perc alatt elindul. A mentésből visszaállítás órákig tart, a warm standby drágább a szükségesnél.
+      - text: |-
+          Péter régiókiesés után kódból építi fel az egész környezetet, majd a máshol tárolt éjszakai másolatból tölti vissza az adatbázist.
+        answer: Mentés és visszaállítás
+        why: |-
+          Előre semmi nem fut, az adat is visszatöltésre vár. Pilot light esetén az adatbázis-replika már működne.
+      - text: |-
+          Egy jegyárus néhány perc kiesést elvisel. A tartalék régió bármikor tudjon válaszolni egy próbakérésre, de teljes kapacitásért nem akarnak fizetni.
+        answer: Warm standby
+        why: |-
+          Kiszolgálni már most is képes, csak kicsi. A pilot light a próbakérésre sem válaszolna, az aktív–aktív teljes kapacitást kérne.
+      - text: |-
+          Egy fizetési szolgáltatónál másodpercek kiesése is súlyos kár, a költség másodlagos. Régió elvesztésekor nem lehet indítgatásra vagy felméretezésre várni.
+        answer: Aktív–aktív
+        why: |-
+          Közel nulla helyreállítási idő csak úgy lehet, ha több helyszín egyszerre szolgál ki. A warm standby perceket kér az átálláshoz.
+      - text: |-
+          Átállási gyakorlaton a tartalék régió húsz percig egyetlen vevőt sem tud kiszolgálni, pedig az adatai naprakészek: az alkalmazásgépek még indulnak.
+        answer: Pilot light
+        why: |-
+          Az adat élőben replikálódik, a kiszolgáló réteg viszont áll. Warm standby azonnal tudna válaszolni, mentésből pedig az adat sem lenne naprakész.
+      - text: |-
+          Egy tanszéki kutatási archívum három napot is kibír leállva. A tartalék régióban semmilyen gép vagy adatbázis ne fusson.
+        answer: Mentés és visszaállítás
+        why: |-
+          Ha a másik régióban semmi nem futhat, csak a mentések maradnak. A pilot light legalább a magot futtatná.
+      - text: |-
+          Dóra cégénél a tartalék régió minden rétege válaszol a belső tesztkérésekre, vevő viszont nem jut oda, amíg az elsődleges él.
+        answer: Warm standby
+        why: |-
+          Működő teljes másolat, amely még nem kap éles forgalmat. Aktív–aktív esetén vevőket is kiszolgálna.
+      - text: |-
+          A cég mindkét régióban a teljes kapacitást fizeti, és hétköznap délután mindkettő valódi rendeléseket dolgoz fel.
+        answer: Aktív–aktív
+        why: |-
+          Két teljes, egyszerre dolgozó helyszín: a legdrágább és a leggyorsabb. A tartalékként várakozó megoldások nem visznek éles forgalmat.
+
+  - id: megfigyelesi-jelfajtak
+    title: Metrika, napló vagy nyomkövetés?
+    subs: [G2.6]
+    question: Melyik jelfajtához nyúlsz, hogy a legközvetlenebbül választ kapj?
+    options: [Metrika, Napló, Nyomkövetés]
+    items:
+      - text: |-
+          Egy rendelés leadása hét szolgáltatáson megy keresztül, és négy másodpercig tart. Melyik lépés viszi el az időt?
+        answer: Nyomkövetés
+        why: |-
+          Egyetlen kérés útját kell látni lépésenkénti időkkel. Az egyes szolgáltatások átlagos válaszideje nem mondja meg, ennél a kérésnél mi történt.
+      - text: |-
+          Az ügyeletes riasztást kér arra az esetre, ha az adatbázis lemeze 90% fölé telik.
+        answer: Metrika
+        why: |-
+          Időben mért számértékre lehet küszöböt tenni. A naplóban események vannak, nem folyamatosan mért telítettség.
+      - text: |-
+          Márk tudni akarja, pontosan milyen hibaüzenetet írt ki a fizetési szolgáltatás 14:03:12-kor.
+        answer: Napló
+        why: |-
+          Egy adott pillanat eseményének szövege kell. A metrika csak a hibák számát mutatná, az üzenetet nem.
+      - text: |-
+          A vezető azt kérdezi, hogyan alakult a másodpercenkénti kérésszám az elmúlt három hétben.
+        answer: Metrika
+        why: |-
+          Összesített szám idősora. A naplósorokból ki lehetne számolni, de a mért érték közvetlenül adja.
+      - text: |-
+          Az auditor kérdése: ki törölte kedden a tárolót, melyik fiókból és hány órakor?
+        answer: Napló
+        why: |-
+          Egy konkrét esemény időbélyeges feljegyzése kell, szereplővel. Ezt az auditnaplóból olvasod ki, számsorból nem derül ki.
+      - text: |-
+          Péter nem érti, hogy egyetlen vevői kérés miért hívja meg háromszor a készletszolgáltatást, mielőtt válaszol.
+        answer: Nyomkövetés
+        why: |-
+          A kérés hívási láncát kell végigkövetni. A készletszolgáltatás naplója látná a három hívást, de azt nem, melyik kéréshez és milyen úton tartoznak.
+      - text: |-
+          A hibás kérések aránya 0,2%-ról 4%-ra ugrott, az ügyeletes egy görbén keresi, melyik percben kezdődött.
+        answer: Metrika
+        why: |-
+          A változás kezdete az arány idősorán látszik egyből. A napló az egyes hibák részleteihez jön utána.
+      - text: |-
+          Dóra egyetlen elutasított belépés okát keresi: lejárt jelszó vagy letiltott fiók volt?
+        answer: Napló
+        why: |-
+          Egy esemény részletei kellenek. Az elutasított belépések száma nem mondja meg, ennél az egynél mi volt az ok.
+      - text: |-
+          Egy lassú keresésnél látni kell, hogy a három másodpercből mennyit vett el a hitelesítés, a keresőmodul és az adatbázis.
+        answer: Nyomkövetés
+        why: |-
+          Egy kérés idejét kell komponensenként felbontani. A metrikák külön-külön mérik az elemeket, nem kötik össze őket egy kéréssel.
+      - text: |-
+          Anna azt vizsgálja, mióta és milyen ütemben kúszik felfelé a webgépek memóriafoglaltsága.
+        answer: Metrika
+        why: |-
+          Folyamatosan mintavett érték lassú változása. Eseményfeljegyzésekből ez legfeljebb akkor derül ki, amikor már elfogyott a memória.
+      - text: |-
+          A biztonsági csapat azt keresi, mely IP-címekről jöttek az éjjel a sikertelen bejelentkezések.
+        answer: Napló
+        why: |-
+          A címek az egyes eseményekhez tartozó adatok. A sikertelen belépések számlálója csak a darabszámot mutatja.
+      - text: |-
+          Egy vevő kérése időtúllépéssel elbukott. Tudni kell, melyik szolgáltatásig jutott el, és melyiknél várakozott a leghosszabban.
+        answer: Nyomkövetés
+        why: |-
+          Az útvonal és a lépések ideje a kérdés. A naplók szolgáltatásonként szétszórva vannak, a sorrendet és az időket a nyomkövetés köti össze.
+
+  - id: diagramvalasztas-feladathoz
+    title: Melyik diagram való a feladathoz?
+    subs: [G3.5, G3.4, G4.3]
+    question: Melyik ábrát választod?
+    options: [Oszlopdiagram, Vonaldiagram, Szórásdiagram, Hisztogram, Dobozdiagram, Felületkartogram]
+    items:
+      - text: |-
+          Egy ügyfélszolgálat tízezer hívásának hosszát vizsgálja. Kérdés, hogy van-e két külön csúcs: rövid és hosszú hívások.
+        answer: Hisztogram
+        why: |-
+          Egy számszerű változó eloszlásának alakja a kérdés. A dobozdiagram a kétcsúcsúságot elrejtené.
+      - text: |-
+          Nyolc üzlet tavalyi bevételét kell rangsorolni: melyik a legerősebb, és melyik a leggyengébb?
+        answer: Oszlopdiagram
+        why: |-
+          Külön kategóriák egy-egy értékét hasonlítod, nagyság szerint rendezve. Vonallal összekötni az üzleteket értelmetlen, mert nincs köztük folytonosság.
+      - text: |-
+          Egy elemző arra kíváncsi, hogy a 100 000 lakosra jutó magas esetszámok szomszédos járásokban csoportosulnak-e.
+        answer: Felületkartogram
+        why: |-
+          A kérdés a térbeli szomszédság, az érték pedig arányszám. Sávokban rangsorolva a szomszédos gócok nem látszanának.
+      - text: |-
+          Anna ötszáz eladott lakásnál nézi meg, együtt nő-e az alapterülettel az ár.
+        answer: Szórásdiagram
+        why: |-
+          Két számszerű változó kapcsolata a kérdés, lakásonként egy ponttal. A vonaldiagram az ötszáz pontot értelmetlenül összekötné.
+      - text: |-
+          Egy webshop két évnyi napi látogatószámában a vezető a hosszú távú irányt és a szezonális hullámokat keresi.
+        answer: Vonaldiagram
+        why: |-
+          Időbeli trendhez a folytonos vonal való. Több mint hétszáz oszlop vagy egy eloszlásábra nem mutatná a menetet.
+      - text: |-
+          Tizenkét telephely sok ezer szállítási idejét kell egy ábrán összevetni: hol jellemzően hosszabb, hol ingadozóbb, hol vannak extrém esetek.
+        answer: Dobozdiagram
+        why: |-
+          Sok csoport eloszlásának tömör összevetése a feladat. Az átlagot mutató oszlopok elrejtenék a szóródást, tizenkét hisztogramot pedig nehéz összenézni.
+      - text: |-
+          A tizenkilenc vármegye közül az öt legtöbb panaszt adót kell nagyság szerint összevetni, a földrajzi elhelyezkedés senkit nem érdekel.
+        answer: Oszlopdiagram
+        why: |-
+          Rangsorról van szó, ehhez a közös alapvonalú hossz a legpontosabb. Térképen a színárnyalatokból a sorrendet nehezen olvasnád ki.
+      - text: |-
+          Három termék havi eladása 36 hónapon át: látni kell, melyik mikor előzte meg a másikat.
+        answer: Vonaldiagram
+        why: |-
+          Három idősor, a kereszteződések a lényeg. Száznyolc egymás melletti oszlopból ez nehezen olvasható ki.
+      - text: |-
+          Egy tanár nyolcvan diáknál veti össze a tanulásra fordított órákat a vizsgapontszámmal, és a sorból kilógó diákokat keresi.
+        answer: Szórásdiagram
+        why: |-
+          Diákonként két érték, egy pontban: a kapcsolat és a kilógó párok is látszanak. Egyenkénti eloszlásábrák elveszítenék a párosítást.
+      - text: |-
+          Hat kórházi osztály várakozási idejének átlaga majdnem egyforma. A vezető egyetlen tömör ábrán látná, hol szóródnak jobban az értékek.
+        answer: Dobozdiagram
+        why: |-
+          A középső fél szélessége és a kiugró esetek csoportonként egymás mellett látszanak. Az átlagokat mutató oszlopok hat egyforma rudat adnának.
+      - text: |-
+          Egy újságíró azt mutatná meg, hol húzódik összefüggő, több vármegyén átnyúló térség, ahol kevés az ezer lakosra jutó orvos.
+        answer: Felületkartogram
+        why: |-
+          A földrajzi mintázat a mondanivaló, a mutató arányszám. Oszlopdiagramon nem látszana, melyik vármegye melyikkel határos.
+      - text: |-
+          Gábor kétezer vásárló pontos életkorából azt akarja látni, mely korosztályoknál sűrűsödnek az értékek, és hol vannak hézagok.
+        answer: Hisztogram
+        why: |-
+          Egy folytonos változó tartományonkénti darabszáma kell. A dobozdiagram a sűrűsödéseket és hézagokat nem mutatja.
+
+  - id: szinskala-tipusok
+    title: Melyik színskála való az adathoz?
+    subs: [G3.7, G3.2]
+    question: Milyen színskálát választasz?
+    options: [Szekvenciális, Divergens, Kategorikus]
+    items:
+      - text: |-
+          Harminc bolt havi eredménye nyereség vagy veszteség is lehet. Ránézésre kell látni, melyik bolt van nyereségben, melyik veszteségben, és mekkorában.
+        answer: Divergens
+        why: |-
+          Van természetes középpont, a nulla, és számít az irány. Egyetlen, sötétedő skálán a veszteség és a kis nyereség összefolyna.
+      - text: |-
+          Egy térkép minden körzetnél azt színezi, mi ott a leggyakoribb fűtési mód: gáz, távhő, fa vagy villany.
+        answer: Kategorikus
+        why: |-
+          A fűtési módoknak nincs sorrendjük, ezért eltérő árnyalat kell. A fényesség szerinti skála nem létező sorrendet sugallna.
+      - text: |-
+          Hőtérkép cellái azt jelzik, hány hívás érkezett a hét egyes óráiban, nullától több százig.
+        answer: Szekvenciális
+        why: |-
+          A mennyiség egy irányba nő a nullától. Nincs olyan középérték, amelytől két irányba kellene eltérni.
+      - text: |-
+          Korrelációs mátrix −1 és +1 közötti értékekkel: az erős negatív kapcsolat ugyanolyan feltűnő legyen, mint az erős pozitív.
+        answer: Divergens
+        why: |-
+          A nulla a semleges közép, a két véglet egyformán erős, de ellentétes irányú. Szekvenciálisan a −1 halvány, jelentéktelen értéknek látszana.
+      - text: |-
+          A raktártérkép a polcok telítettségét színezi 0 és 100% között, és az 50% semmilyen szempontból nem különleges.
+        answer: Szekvenciális
+        why: |-
+          Rendezett érték kicsitől nagyig. Divergens skála csak akkor kellene, ha a középnek jelentése volna.
+      - text: |-
+          Az ügyfeleket egy szórásdiagramon négy értékesítési csatorna szerint kell megkülönböztetni.
+        answer: Kategorikus
+        why: |-
+          A csatornák egyenrangú csoportok, sorrend nélkül. Az árnyalat jól elválasztja őket, egy világos–sötét skála rangsort mutatna.
+      - text: |-
+          Az idei július térképén azt kell látni, hol volt melegebb, és hol hűvösebb a sokévi átlagnál.
+        answer: Divergens
+        why: |-
+          Az átlag a semleges közép, az eltérés iránya a lényeg. Ha a nyers hőmérsékletet mutatnák, egyirányú skála is jó lenne.
+      - text: |-
+          Négyféle raktártípus kap színt. A nyilvántartásban 1, 2, 3 és 4 a jelük, de a számok csak kódok.
+        answer: Kategorikus
+        why: |-
+          Attól, hogy számmal jelölik, még nem mennyiség: a 4-es nem „több” az 1-esnél. Fokozatos skála hamis sorrendet mutatna.
+      - text: |-
+          Viharkár-besorolás a településeken 1-től 5-ig: minél nagyobb a szám, annál súlyosabb a kár.
+        answer: Szekvenciális
+        why: |-
+          Ordinális adat egyirányú sorrenddel, itt a számok nem puszta kódok. Külön árnyalatokkal a sorrend nem látszana.
+      - text: |-
+          Vármegyénként azt mutatják, mennyivel van a munkanélküliség az országos átlag alatt vagy fölött.
+        answer: Divergens
+        why: |-
+          Kiválasztott viszonyítási ponttól mérnek két irányba. Ugyanez a munkanélküliségi ráta magában szekvenciális skálát kérne.
+      - text: |-
+          Egy ábrán a pontok színe a betegek vércsoportját jelöli.
+        answer: Kategorikus
+        why: |-
+          A vércsoportok között nincs sorrend és nincs közép. Jól megkülönböztethető árnyalatok kellenek.
+      - text: |-
+          Egy térképen a járások népsűrűsége látszik, a ritkán lakott vidéktől a zsúfolt városokig.
+        answer: Szekvenciális
+        why: |-
+          Egyetlen irányban növekvő mennyiség, a világostól a sötétig. Semleges középpont nincs, amely két színt indokolna.
+
+  - id: dimenziocsokkento-modszerek
+    title: PCA, t-SNE vagy UMAP?
+    subs: [G4.2]
+    question: Melyik módszerről van szó, vagy melyiket választod?
+    options: [PCA, t-SNE, UMAP]
+    items:
+      - text: |-
+          Anna negyven pénzügyi mutatót két tengelyre sűrít, és meg kell mondania a vezetőnek, mely mutatók milyen súllyal alkotják az egyes tengelyeket.
+        answer: PCA
+        why: |-
+          A komponensek az eredeti oszlopok súlyozott összegei, a súlyok kiolvashatók. A két nemlineáris módszer tengelyeinek nincs ilyen jelentése.
+      - text: |-
+          Ötszáz új minta érkezett. Nóra az egész ábrát újraszámolja, mert a korábbi futás csak a régi pontok helyét adta meg, leképezést nem tanult.
+        answer: t-SNE
+        why: |-
+          A szokásos változat nem tud új pontot elhelyezni. A másik két módszer az illesztett leképezéssel az új mintákat is beteszi.
+      - text: |-
+          Márk két beállítással kísérletezik: hány szomszédból épüljön a gráf, és mennyire tömörülhessenek a pontok a síkon.
+        answer: UMAP
+        why: |-
+          Ez az n_neighbors és a min_dist. A t-SNE fő paramétere a perplexitás, a PCA-nál a komponensek számát választod.
+      - text: |-
+          Száz erősen korreláló szenzorjelből kevesebb új jellemző kell egy modellhez, annyi, amennyi a teljes variancia 95%-át megőrzi.
+        answer: PCA
+        why: |-
+          Kumulált magyarázott variancia alapján választani komponensszámot a főkomponens-elemzésben lehet. A másik kettő szomszédságot őriz, nem varianciahányadot.
+      - text: |-
+          A program pontpáronként szomszédsági valószínűséget számol, az eredeti térben Gauss-, a síkon Student-t-eloszlással, és a kettő eltérését csökkenti.
+        answer: t-SNE
+        why: |-
+          Ez a KL-divergencia minimalizálása két valószínűségeloszlás között. A UMAP szomszédsági gráfot optimalizál, a PCA varianciát keres.
+      - text: |-
+          Egy ábra tengelyfelirata: „1. tengely: a variancia 52%-a, 2. tengely: a variancia 28%-a”.
+        answer: PCA
+        why: |-
+          Tengelyenkénti magyarázott varianciát a sajátértékekből kapsz. A szomszédságőrző módszerek tengelyeihez nem tartozik ilyen arány.
+      - text: |-
+          Ívelt szerkezetű vásárlói adaton az egyenes vetítés összemosta a csoportokat. Olyan leképezés kell, amely a holnapi új vásárlókat is elhelyezi.
+        answer: UMAP
+        why: |-
+          Nemlineáris, és az illesztett modell új pontot is leképez. A szokásos t-SNE erre nem képes, a PCA pedig egyenes vetítés.
+      - text: |-
+          Bence a perplexitást 5 és 50 között változtatva ellenőrzi, megmaradnak-e ugyanazok a kis csoportok az ábrán.
+        answer: t-SNE
+        why: |-
+          A perplexitás ennek a módszernek a fő paramétere, nagyjából a figyelembe vett szomszédok száma. A UMAP-nál ezt n_neighbors néven állítod.
+      - text: |-
+          Gábor gyors, véletlentől független vetítést kér, amely a legnagyobb szóródás irányait tartja meg, egymásra merőleges tengelyekkel.
+        answer: PCA
+        why: |-
+          Determinisztikus, lineáris, a tengelyek merőlegesek. A t-SNE véletlenszerű indításból eltérő elrendezést adhat.
+      - text: |-
+          Dóra eljárása súlyozott szomszédsági gráfot épít az eredeti térben, és ezt a gráfot rendezi el a síkon.
+        answer: UMAP
+        why: |-
+          A gráf elrendezése a UMAP alapötlete. A t-SNE pontpárok valószínűségeloszlásait veti össze, a PCA a kovarianciamátrixot bontja fel.
+
+  - id: dashboard-tipusok
+    title: Milyen dashboard kell?
+    subs: [G4.4]
+    question: Melyik dashboardtípus szolgálja ki a leírt használatot?
+    options: [Operatív, Stratégiai, Analitikus]
+    items:
+      - text: |-
+          Az igazgatótanács negyedévente öt fő mutatót néz meg ötéves trenddel és célértékekkel.
+        answer: Stratégiai
+        why: |-
+          Vezetői mutatók hosszú távú trendje. Nincs szükség azonnali beavatkozásra, és nem ők kutatják az okokat.
+      - text: |-
+          A mentésirányító képernyőjén percenként frissül, hány autó szabad, és melyik hívás vár túl régóta.
+        answer: Operatív
+        why: |-
+          Valós idejű felügyelet, amelyre azonnal lépni kell. A múltbeli okok feltárása itt nem cél.
+      - text: |-
+          Egy elemző a visszaesett eladás okát keresi: régióról boltra, boltról termékre nyitja le a számokat.
+        answer: Analitikus
+        why: |-
+          Feltárás lefúrással. A stratégiai nézet megmutatná a visszaesést, de az okát nem segítene megkeresni.
+      - text: |-
+          Egy gyár mérnöke a múlt havi leállásokat gépenként és műszakonként szűrögeti, hogy megértse, miért halmozódtak.
+        answer: Analitikus
+        why: |-
+          Lezárt időszak adatait bontogatja ok után kutatva. Operatív nézet a most álló gépeket mutatná, hogy azonnal lépni lehessen.
+      - text: |-
+          A webshop ügyeletese az akció estéjén a fizetések hibaarányát figyeli, hogy rögtön beavatkozhasson.
+        answer: Operatív
+        why: |-
+          Folyamatos, élő figyelés gyors reakcióval. Az okok utólagos elemzése más nézet feladata.
+      - text: |-
+          Az ügyvezető egyetlen lapon akarja látni, hogy a cég tartja-e a hároméves piacrész-célját.
+        answer: Stratégiai
+        why: |-
+          Hosszú távú cél követése kiemelt mutatókkal. Nem percenként változik, és nem részletes feltárásra való.
+      - text: |-
+          Dóra szűrőkkel próbálgatja, melyik ügyfélcsoportban volt magasabb tavaly a lemorzsolódás, és mi a közös bennük.
+        answer: Analitikus
+        why: |-
+          Nyitott kérdést vizsgál, maga alakítja a bontásokat. Stratégiai nézet csak a lemorzsolódás alakulását mutatná.
+      - text: |-
+          A raktári műszakvezető azt látja rajta, melyik rakodókapunál torlódnak éppen a kamionok.
+        answer: Operatív
+        why: |-
+          A pillanatnyi állapot alapján küld embert. Havi trend vagy oknyomozó bontás ilyenkor nem segít.
+      - text: |-
+          A rektor évente a felvettek számát, a lemorzsolódást és a bevételt veti össze a középtávú intézményi tervvel.
+        answer: Stratégiai
+        why: |-
+          Vezetői mutatók a tervhez mérve, ritka frissítéssel. Analitikus lenne, ha a lemorzsolódás okait bontaná tovább.
+      - text: |-
+          HR-es kolléga a tavalyi kilépéseket osztály, szolgálati idő és bérsáv szerint forgatja, mintázatot keresve.
+        answer: Analitikus
+        why: |-
+          Több szempont szerinti szeletelés ismeretlen mintázat után. Ez nem élő felügyelet, és nem is rögzített vezetői mutatók követése.
+      - text: |-
+          Az osztályos nővérpulton az éppen riasztó betegmonitorok és a késésben lévő gyógyszeradások látszanak.
+        answer: Operatív
+        why: |-
+          Azonnali teendőt mutat az aktuális állapot alapján. A heti vagy havi statisztika máshová való.
+      - text: |-
+          A tulajdonosoknak szánt éves áttekintő képernyőn néhány kiemelt mutató áll: a bevételi cél teljesülése és az ügyfél-elégedettség többéves alakulása.
+        answer: Stratégiai
+        why: |-
+          Összefoglaló, hosszú távú kép a döntéshozóknak. A részletekbe fúrás és a perces frissítés itt fölösleges.
+
+order:
+  - id: dr-strategiak-koltseg-szerint
+    title: Katasztrófa-helyreállítás a legolcsóbbtól a legdrágábbig
+    subs: [G2.4, G1.5]
+    question: Rakd a négy tartalékmegoldást növekvő havi költség szerint.
+    steps:
+      - A másik régióban csak mentések várnak, baj esetén mindent fel kell építeni.
+      - Az adatbázis replikája fut, az alkalmazásgépeket átálláskor kell elindítani.
+      - Minden réteg fut kis méretben, átálláskor csak fel kell méretezni.
+      - Két teljes méretű rendszer egyszerre szolgál ki valódi forgalmat.
+    why: |-
+      Minél több minden fut előre a másik régióban, annál többet fizetsz havonta. Cserébe annál rövidebb a helyreállítás és kisebb az adatvesztés.
+
+  - id: munzner-beagyazott-szintek
+    title: Munzner beágyazott modellje
+    subs: [G3.4]
+    question: Egy kórházi ábrát tervezel. Haladj a legkülső tervezési szinttől a legbelső felé.
+    steps:
+      - "Ápolókat figyelsz meg: kik ők, és mi a gondjuk a műszak alatt."
+      - "A gondot átfogalmazod: betegenként mért értékek időbeli trendjét kell összehasonlítani."
+      - Betegenként kis vonaldiagramot tervezel, rámutatásra felugró részletekkel.
+      - Olyan algoritmust írsz, amely kétszáz betegnél is gyorsan kirajzolja az ábrát.
+    why: |-
+      Szakterület, adat- és feladatabsztrakció, kódolás és interakció, algoritmus: mindegyik a fölötte lévőre épül. Ha egy külső szinten hibázol, a belsők hiába jók.
+
+  - id: knaflic-tortenetmeseles-lepesei
+    title: Történetmesélés adatokkal Knaflic szerint
+    subs: [G4.5]
+    question: Panaszadatokból készítesz vezetői előadást. Milyen sorrendben tárgyalja Knaflic a lépéseket a könyvében?
+    steps:
+      - Tisztázod, ki a közönség, mit kell tennie, és mi a „nagy gondolat”.
+      - Kiválasztod a mondanivalóhoz illő ábratípust.
+      - "Eltünteted az ábráról a zajt: a fölösleges rácsot, keretet, díszt."
+      - Egyetlen kiemelő színnel a lényegre vezeted a szemet, a többi szürke.
+      - "Tervezőként átnézed az egészet: hozzáférhető-e, és rendezetten hat-e."
+      - "Történetbe foglalod: eleje, közepe, vége, feszültséggel és megoldással."
+    why: |-
+      A közönség és a mondanivaló dönti el az ábrát, a meglévő ábrát lehet letisztítani, a letisztított ábrán működik a kiemelés. A tervezői átnézés és a történet felépítése Knaflic sorrendjében ezután következik.
+
+  - id: webkeres-utja-a-vpc-ben
+    title: Egy webes kérés útja a virtuális hálózatban
+    subs: [G2.2]
+    question: Egy vevő megnyit egy termékoldalt. Mi történik egymás után?
+    steps:
+      - A vevő kérése az internetátjárón keresztül belép a virtuális hálózatba.
+      - A terheléselosztó fogadja a kérést, és kiválaszt hozzá egy webszervert.
+      - A webszerver biztonsági csoportja beengedi, mert a terheléselosztótól jön.
+      - A webszerver lekérdezést küld a privát alhálózatban lévő adatbázis felé.
+      - Az adatbázis biztonsági csoportja beengedi, mert webszervertől érkezik.
+      - Az adatbázis visszaadja a termék adatait a webszervernek.
+      - Az elkészült oldal a terheléselosztón és az internetátjárón át eljut a vevőhöz.
+    why: |-
+      A forgalom kívülről befelé halad rétegenként, és mindegyik tűzfal a címzett előtt dönt. A NAT-átjáró nincs ezen az úton, mert az a privát gépek kimenő kapcsolatait szolgálja.
+
+  - id: eda-szallitasi-adatok
+    title: Feltáró elemzés egy futárcég adatain
+    subs: [G4.3]
+    question: Szállítási időket elemzel, és minden lépés az előző eredményére épül. Mi a sorrend?
+    steps:
+      - Beolvasod a futárcég szállítási rekordjait egy táblába.
+      - Hisztogramot rajzolsz a szállítási időkre, és negatív értékeket látsz.
+      - "Utánajársz a negatív soroknak: felcserélték a felvétel és az átadás időpontját."
+      - Kijavítod a hibás sorokat, és szórásdiagramon veted össze a távolságot az idővel.
+      - Az ábrán ívelt kapcsolatot látsz, ezért logaritmizálod a szállítási időt.
+      - A transzformált adatra egyenest illesztesz, és kirajzolod a maradékokat.
+      - A modell tanulságait bemutatod a futárcég vezetőjének.
+    why: |-
+      Az ábra mutatja meg a hibát, a javított adaton látszik a valódi alak, abból következik a transzformáció és a modell. A valóságban ez a kör többször is megismétlődhet, mielőtt a kommunikációig eljutsz.
