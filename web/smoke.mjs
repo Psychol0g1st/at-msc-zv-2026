@@ -32,7 +32,7 @@ const go = async (page, route) => {
 const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
 const step = async (name, fn) => { await fn(); console.log(`rendben  ${name}`); };
 
-const pages = ["", "tetelek", "kartyak", "kartyak/lista", "felelet", "felelet/E3", "jatekok", "osszehasonlitas", "fogalmak", "terv", "beallitasok"];
+const pages = ["", "tetelek", "kartyak", "kartyak/lista", "felelet", "felelet/E3", "jatekok", "osszehasonlitas", "fogalmak", "fogalmak/roviditesek", "terv", "beallitasok"];
 const topics = content.topics.map((t) => `tetel/${t.id}`);
 const labs = ["hozzaferes", "lepeshossz", "tultanulas", "kuszob", "k-kozep", "fokomponens", "rendelkezesre-allas"];
 const games = [...labs, ...content.games.sort.map((g) => g.id), ...content.games.order.map((g) => g.id)].map((id) => `jatekok/${id}`);
@@ -251,6 +251,65 @@ await step("pomodoro telefonon: a sáv nem takarja a kártya gombját", async ()
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
   }
   await page.context().close();
+});
+
+await step("rövidítések: buborék egérre és koppintásra, tételenként jó jelentéssel, kérdésben nem árulja el a választ", async () => {
+  const page = await open();
+  const tip = page.locator("[role=tooltip]");
+  const hover = async (scope, term) => {
+    await page.mouse.move(0, 0);
+    await page.locator(`${scope} abbr`, { hasText: new RegExp(`^${term}$`) }).first().hover();
+    await tip.waitFor();
+    return tip.innerText();
+  };
+  // Ugyanaz a betűszó két tételben mást jelent.
+  await go(page, "lecke/E1.5");
+  assert.match(await hover("main .prose", "MAC"), /Mandatory Access Control/);
+  await go(page, "lecke/E2.4");
+  assert.equal(await tip.count(), 0, "lapváltáskor bezárul");
+  for (const sub of ["E4.4", "G5.6"]) {
+    await go(page, `lecke/${sub}`);
+    const ids = content.topics.flatMap((t) => t.subs).find((s) => s.id === sub).abbr;
+    assert.ok(ids.length > 0);
+    assert.equal(await page.locator("main dl abbr").count() >= ids.length, true);
+    const a = content.abbr[ids[0]];
+    assert.ok((await hover("main", a.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).includes(a.full));
+    const box = await tip.boundingBox();
+    assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= 1440 && box.y + box.height <= 900, JSON.stringify(box));
+  }
+  await page.keyboard.press("Escape");
+  assert.equal(await tip.count(), 0);
+
+  // Kártya: a kérdésen felfedés előtt nincs buborék, utána van.
+  const card = content.cards.find((c) => c.tier === 1 && c.front.includes("<abbr"));
+  await go(page, `kartyak?altetel=${card.sub}`);
+  for (let i = 0; i < 40 && !(await page.locator("article [data-quiet] abbr").count()); i++) { await page.keyboard.press("Space"); await page.keyboard.press("3"); await page.waitForTimeout(20); }
+  const q = page.locator("article .prose abbr").first();
+  await q.hover();
+  await page.waitForTimeout(300);
+  assert.equal(await tip.count(), 0, "a kérdés nem árulja el a választ");
+  await page.keyboard.press("Space");
+  await page.mouse.move(0, 0);
+  await q.hover();
+  await tip.waitFor();
+  assert.equal(await page.locator("[data-quiet] abbr").count(), 0);
+
+  // Fogalomtár: csak a rövidítések, keresés a teljes névre is.
+  await go(page, "fogalmak/roviditesek");
+  assert.equal(await page.locator("main dl > div").count(), content.abbr.length);
+  await page.fill("input[type=search]", "multi-factor");
+  assert.match(await page.locator("main dl > div").first().innerText(), /^MFA/);
+  await page.context().close();
+
+  const phone = await open({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
+  await go(phone, "lecke/E1.5");
+  await phone.locator("main .prose abbr").first().tap();
+  await phone.waitForSelector("[role=tooltip]");
+  const b = await phone.locator("[role=tooltip]").boundingBox();
+  assert.ok(b.x >= 0 && b.x + b.width <= 360 && b.y >= 0, JSON.stringify(b));
+  await phone.locator("main h1").tap({ position: { x: 5, y: 5 } });
+  await phone.waitForSelector("[role=tooltip]", { state: "detached" });
+  await phone.context().close();
 });
 
 await step("haladás mentése fájlba, majd betöltése másik böngészőbe", async () => {

@@ -79,11 +79,11 @@ function CardView({ card, mode, onNext }: { card: Card; mode: Mode; onNext: () =
     <article className="mx-auto max-w-3xl">
       <div className="rounded-lg border border-line bg-surface">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-sm text-muted sm:px-8">
-          <span className="min-w-0">{card.sub} {sub?.title}</span>
+          <span className="min-w-0">{card.sub} <Rich inline quiet={!shown} html={sub?.titleH ?? ""} /></span>
           <span>{TYPE_LABEL[card.type]}{!cs && ", új"}</span>
         </div>
         <div className="min-h-56 px-5 py-7 sm:px-8 sm:py-9">
-          <Rich html={card.front} className="text-xl font-semibold leading-snug" />
+          <Rich quiet={!shown} html={card.front} className="text-xl font-semibold leading-snug" />
           {shown && (
             <div aria-live="polite" className="mt-7 border-t border-line pt-7">
               <Rich html={card.back} className="text-lg" />
@@ -135,7 +135,7 @@ function Browse({ pool }: { pool: Card[] }) {
       <p className="mt-3 text-sm text-muted">{hits.length} kártya</p>
       {groups.map((g) => (
         <section key={g} className="mt-8">
-          <h2 className="font-serif text-lg font-semibold"><a className="hover:text-accent" href={href(`lecke/${g}`)}>{g} {subById.get(g)?.title}</a></h2>
+          <h2 className="font-serif text-lg font-semibold"><a className="hover:text-accent" href={href(`lecke/${g}`)}>{g} <Rich inline html={subById.get(g)?.titleH ?? ""} /></a></h2>
           <ul className="mt-2 border-t border-line">
             {hits.filter((c) => c.sub === g).map((c) => (
               <li key={c.id} className="border-b border-line">

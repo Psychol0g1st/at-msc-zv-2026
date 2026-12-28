@@ -86,8 +86,8 @@ function Exam({ id }: { id: string }) {
 
   return (
     <>
-      <h2 className="font-serif text-2xl font-semibold leading-tight">{topic.id}. {topic.shortTitle}</h2>
-      <p className="mt-2 max-w-[75ch] font-serif text-muted">{topic.title}</p>
+      <h2 className="font-serif text-2xl font-semibold leading-tight">{topic.id}. <Rich inline quiet={phase !== "score"} html={topic.shortTitleH} /></h2>
+      <p className="mt-2 max-w-[75ch] font-serif text-muted"><Rich inline quiet={phase !== "score"} html={topic.titleH} /></p>
 
       <ol className="mt-7 grid grid-cols-4 gap-1.5">
         {PHASES.map((p, i) => (
@@ -118,7 +118,7 @@ function Exam({ id }: { id: string }) {
             <ol className="border-t border-line">
               {asked.map((q, i) => (
                 <li key={i} className="border-b border-line py-4">
-                  <p className="max-w-[65ch] text-lg font-semibold"><Rich inline html={q.q} /></p>
+                  <p className="max-w-[65ch] text-lg font-semibold"><Rich inline quiet={!open.has(i)} html={q.q} /></p>
                   <div className="mt-3">
                     {open.has(i) ? <Rich html={q.a} className="max-w-[68ch] border-l-2 border-accent pl-4" /> : <button type="button" className="btn" onClick={() => setOpen(new Set(open).add(i))}>Mintaválasz</button>}
                   </div>

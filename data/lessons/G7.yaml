@@ -286,7 +286,7 @@ subtopics:
     plain: |-
       A Python-lista bármit tarthat egymás mellett: számot, szöveget, másik listát. Ez kényelmes, de számoláshoz pazarló: minden elem külön objektum, és a ciklus mindegyiknél újra megnézi a típusát.
 
-      A **NumPy** (Numeric Python) központi eleme az **`ndarray`**, egy N dimenziós tömb. Négy tulajdonságát jegyezd meg: **homogén** (egyetlen adattípusa, `dtype`-ja van), **rögzített méretű**, az adatai **összefüggő memóriaterületen** vannak, és tetszőleges számú dimenziója lehet (`shape` az alakja, `ndim` a dimenziók száma). Mivel minden elem egyforma és egymás mellett van, egy lefordított C-ciklus gyorsan végigmegy rajtuk.
+      A **NumPy** (Numerical Python) központi eleme az **`ndarray`**, egy N dimenziós tömb. Négy tulajdonságát jegyezd meg: **homogén** (egyetlen adattípusa, `dtype`-ja van), **rögzített méretű**, az adatai **összefüggő memóriaterületen** vannak, és tetszőleges számú dimenziója lehet (`shape` az alakja, `ndim` a dimenziók száma). Mivel minden elem egyforma és egymás mellett van, egy lefordított C-ciklus gyorsan végigmegy rajtuk.
 
       Ebből jön a **vektorizálás**: egyetlen műveletet írsz az egész tömbre, ciklus nélkül, például `bmi = suly / magassag ** 2`. Két azonos alakú tömb összeadása elemenként történik. Ez nagyságrendekkel gyorsabb a Python-ciklusnál.
 

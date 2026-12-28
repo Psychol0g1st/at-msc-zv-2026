@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { recordGame } from "../lib/state";
+import { Abbr } from "../ui";
 import { Board, hu, Slider, Stat, Tasks, Verdict } from "./kit";
 
 const SICK = [0.95, 0.91, 0.88, 0.83, 0.79, 0.72, 0.66, 0.58, 0.47, 0.31];
@@ -52,8 +53,8 @@ export function Threshold() {
       <p className="text-sm text-muted">Tele zöld: megtalált beteg. Üres piros: kihagyott beteg. Tele piros: téves riasztás. A vonaltól jobbra riasztunk.</p>
       <Slider label="Küszöb" value={t} min={0} max={1} step={0.01} show={hu(t)} onChange={(v) => { setT(v); setChecked(false); }} />
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Stat label="Kihagyott beteg (FN)" value={c.fn} />
-        <Stat label="Téves riasztás (FP)" value={c.fp} />
+        <Stat label={<>Kihagyott beteg (<Abbr t="FN" at="E4.4" />)</>} value={c.fn} />
+        <Stat label={<>Téves riasztás (<Abbr t="FP" at="E4.4" />)</>} value={c.fp} />
         <Stat label="Precizitás" value={c.tp + c.fp ? hu(c.p) : "nincs"} />
         <Stat label="Felidézés" value={hu(c.r)} />
       </dl>

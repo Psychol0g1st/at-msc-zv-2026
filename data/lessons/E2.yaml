@@ -133,7 +133,7 @@ subtopics:
       - **Birtoklásalapú**: ami nálad van (kulcs, intelligens kártya, telefon). Ezek a **tokenek**.
       - **Biometrikus**: ami vagy. Kiegészítésként szóba jön a hely és a viselkedés.
 
-      A biztonsági kérdéseket (KBA, például „mi az első kutyád neve”) a NIST SP 800-63B-4 (2025. július 31.) kifejezetten tiltja.
+      A biztonsági kérdéseket (KBA, például „mi az első kutyád neve”) a NIST SP 800-63B-4 (2025. július 31.) nem sorolja a hitelesítők közé, és jelszóválasztáskor kifejezetten tiltja.
 
       A **jelszó** olcsó, de kitalálható, sokan több helyen is használják, és adathalászattal ellopható. A szerver nem magát a jelszót tárolja, hanem a **hash-ét** (visszafelé nem számolható ujjlenyomatát). A jelszóhoz előbb **sót** fűz, ami felhasználónként egyedi véletlen érték: így az azonos jelszavak sem látszanak egyformának, és az előre kiszámolt **szivárványtáblák** használhatatlanok. A hash-függvény szándékosan **lassú** (bcrypt, scrypt, Argon2), hogy az ellopott adatbázison a próbálgatás sokáig tartson. A NIST ajánlása: a hossz fontosabb a bonyolultságnál, a kiszivárgott jelszavakat tiltólista szűrje, ne legyen kötelező időszakos csere (csak ha a jelszó kompromittálódott), és engedjék a jelszókezelőt.
 

@@ -3,7 +3,7 @@ import { topicsIn } from "../lib/progress";
 import { href } from "../lib/router";
 import { update, useStore } from "../lib/state";
 import { cx, dayKey, fmtDate } from "../lib/util";
-import { Page, Section, Title } from "../ui";
+import { Page, Rich, Section, Title } from "../ui";
 
 const PHASE = { 1: "Áttekintés, első felidézés, új kártyák", 2: "Mélyítés és a gyenge pontok", 3: "Főpróba" } as Record<number, string>;
 
@@ -29,10 +29,10 @@ export function Plan() {
                   <div className={cx("col-start-2 md:col-start-3", done && "text-muted")}>
                     <p className="font-semibold">{d.focus}</p>
                     <ul className="mt-1 grid gap-0.5 text-sm">
-                      {d.tasks.map((t, i) => <li key={i}>{t}</li>)}
+                      {d.tasks.map((t, i) => <li key={i}><Rich inline html={t} /></li>)}
                     </ul>
                     <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
-                      {topicsIn(d.focus).map((id) => <a key={id} href={href(`tetel/${id}`)} className="font-semibold text-accent hover:underline">{id} {topicById.get(id)?.shortTitle}</a>)}
+                      {topicsIn(d.focus).map((id) => <a key={id} href={href(`tetel/${id}`)} className="font-semibold text-accent hover:underline">{id} <Rich inline html={topicById.get(id)?.shortTitleH ?? ""} /></a>)}
                     </p>
                   </div>
                 </li>

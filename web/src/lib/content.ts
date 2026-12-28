@@ -15,12 +15,15 @@ export type Lesson = {
   quiz: Quiz[];
   related: string[];
 };
-export type Sub = { id: string; title: string; source: string | null; lesson: Lesson | null };
+/** A H végű mezők HTML-ek, bennük megjelölt rövidítésekkel. Az abbr a content.abbr sorszámait sorolja. */
+export type Sub = { id: string; title: string; titleH: string; source: string | null; lesson: Lesson | null; abbr: number[] };
+export type Abbr = { term: string; full: string; hu: string; note: string; noteH: string; subs: string[]; in?: string[] };
 export type Topic = {
   id: string;
   part: string;
   shortTitle: string;
-  title: string;
+  shortTitleH: string;
+  titleH: string;
   plannedDay: string;
   bigPicture: string;
   outline: { min: number; say: string }[];
@@ -43,8 +46,8 @@ export type Card = {
 export type Matrix = { id: string; title: string; topics: string[]; columns: string[]; rows: string[][] };
 export type PlanDay = { day: number; date: string; label: string; phase: number; focus: string; tasks: string[] };
 
-export type SortGame = { id: string; title: string; subs: string[]; question: string; options: string[]; items: { text: string; answer: number; why: string }[] };
-export type OrderGame = { id: string; title: string; subs: string[]; question: string; steps: string[]; why: string };
+export type SortGame = { id: string; title: string; titleH: string; subs: string[]; question: string; options: string[]; optionsH: string[]; items: { text: string; answer: number; why: string }[] };
+export type OrderGame = { id: string; title: string; titleH: string; subs: string[]; question: string; steps: string[]; why: string };
 
 type Content = {
   meta: { examDate: string; builtAt: string; hasSource: boolean };
@@ -54,6 +57,7 @@ type Content = {
   games: { sort: SortGame[]; order: OrderGame[] };
   matrices: Matrix[];
   plan: PlanDay[];
+  abbr: Abbr[];
 };
 export const content = raw as unknown as Content;
 

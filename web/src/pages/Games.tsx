@@ -55,7 +55,7 @@ function Sort({ g }: { g: SortGame }) {
             {wrong.map((i) => (
               <li key={i} className="border-b border-line py-4">
                 <Rich html={g.items[i].text} />
-                <p className="mt-2 font-semibold text-accent">{g.options[g.items[i].answer]}</p>
+                <p className="mt-2 font-semibold text-accent"><Rich inline html={g.optionsH[g.items[i].answer]} /></p>
                 <Rich html={g.items[i].why} className="text-muted" />
               </li>
             ))}
@@ -68,16 +68,16 @@ function Sort({ g }: { g: SortGame }) {
   return (
     <div className="max-w-3xl">
       <p className="text-sm text-muted">{at + 1}. a {queue.length} közül, eddig {at + (pick !== null ? 1 : 0) - wrong.length} jó</p>
-      <div className="mt-3 min-h-36 rounded-lg border border-line bg-surface px-5 py-6 sm:px-8"><Rich html={item.text} className="text-lg" /></div>
-      <p className="mb-3 mt-6 font-semibold"><Rich inline html={g.question} /></p>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="mt-3 min-h-36 rounded-lg border border-line bg-surface px-5 py-6 sm:px-8"><Rich quiet={pick === null} html={item.text} className="text-lg" /></div>
+      <p className="mb-3 mt-6 font-semibold"><Rich inline quiet={pick === null} html={g.question} /></p>
+      <div data-quiet={pick === null ? "" : undefined} className="grid gap-2 sm:grid-cols-2">
         {g.options.map((o, i) => {
           const right = pick !== null && i === item.answer;
           const bad = pick === i && !right;
           return (
             <button key={o} type="button" disabled={pick !== null} onClick={() => answer(i)} className={cx("flex min-h-12 items-center gap-3 rounded-md border bg-surface px-4 py-2 text-left font-semibold", right ? "border-green text-green" : bad ? "border-red text-red" : "border-line", pick === null ? "hover:border-accent" : !right && !bad && "text-muted")}>
               <span className="w-5 shrink-0 text-sm font-normal text-muted">{right ? <Check size={18} className="text-green" aria-label="Helyes" /> : bad ? <X size={18} className="text-red" aria-label="Téves" /> : i + 1}</span>
-              {o}
+              <Rich inline html={g.optionsH[i]} />
             </button>
           );
         })}
@@ -109,7 +109,7 @@ function Order({ g }: { g: OrderGame }) {
   const all = good === g.steps.length;
   return (
     <div className="max-w-3xl">
-      <p className="text-lg"><Rich inline html={g.question} /></p>
+      <p className="text-lg"><Rich inline quiet={!checked} html={g.question} /></p>
       <p className="mt-1 text-sm text-muted">Kattints a lépésekre abban a sorrendben, ahogy követik egymást. Amit már beraktál, azt kattintással visszaveheted.</p>
       <ol className="mt-5 grid gap-2">
         {g.steps.map((_, i) => {
@@ -122,7 +122,7 @@ function Order({ g }: { g: OrderGame }) {
                 <span className="block min-h-12 rounded-md border border-dashed border-line" />
               ) : (
                 <button type="button" disabled={checked} onClick={() => setPlaced(placed.filter((x) => x !== s))} className={cx("flex min-h-12 items-center justify-between gap-3 rounded-md border bg-surface px-4 py-2 text-left", !checked ? "border-line hover:border-accent" : ok ? "border-green" : "border-red")}>
-                  <Rich inline html={g.steps[s]} />
+                  <Rich inline quiet={!checked} html={g.steps[s]} />
                   {checked && (ok ? <Check size={18} className="shrink-0 text-green" aria-label="Jó helyen" /> : <X size={18} className="shrink-0 text-red" aria-label="Rossz helyen" />)}
                 </button>
               )}
@@ -132,7 +132,7 @@ function Order({ g }: { g: OrderGame }) {
       </ol>
       {left.length > 0 ? (
         <div className="mt-6 grid gap-2 border-t border-line pt-6">
-          {left.map((i) => <button key={i} type="button" onClick={() => setPlaced([...placed, i])} className="min-h-12 rounded-md bg-sunken px-4 py-2 text-left hover:bg-tint"><Rich inline html={g.steps[i]} /></button>)}
+          {left.map((i) => <button key={i} type="button" onClick={() => setPlaced([...placed, i])} className="min-h-12 rounded-md bg-sunken px-4 py-2 text-left hover:bg-tint"><Rich inline quiet html={g.steps[i]} /></button>)}
         </div>
       ) : !checked ? (
         <button type="button" className="btn btn-main mt-6" onClick={() => { setChecked(true); recordGame(g.id, good, g.steps.length); }}>Ellenőrzés</button>
@@ -174,7 +174,7 @@ export function Games({ id }: { id: string }) {
         <h1 className="mb-7 mt-2 font-serif text-2xl font-semibold leading-tight sm:text-3xl">{ref.title}</h1>
         {lab ? <div className="max-w-3xl"><lab.view /></div> : sort ? <Sort g={sort} /> : order ? <Order g={order} /> : null}
         <p className="mt-10 border-t border-line pt-5 text-sm text-muted">
-          Ehhez tartozó lecke: {ref.subs.map((x, i) => <span key={x}>{i > 0 && ", "}<a href={href(`lecke/${x}`)} className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-accent">{x} {subById.get(x)?.title}</a></span>)}
+          Ehhez tartozó lecke: {ref.subs.map((x, i) => <span key={x}>{i > 0 && ", "}<a href={href(`lecke/${x}`)} className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-accent">{x} <Rich inline html={subById.get(x)?.titleH ?? ""} /></a></span>)}
         </p>
       </Page>
     );

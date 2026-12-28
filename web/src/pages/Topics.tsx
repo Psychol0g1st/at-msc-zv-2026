@@ -22,7 +22,7 @@ export function Topics() {
                 <li key={t.id} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3 border-b border-line py-4 md:grid-cols-[2.75rem_minmax(0,1fr)_16rem] md:items-center">
                   <span className="font-serif text-xl font-semibold">{t.id}</span>
                   <a href={href(`tetel/${t.id}`)} className="group min-w-0">
-                    <span className="block font-semibold group-hover:text-accent">{t.shortTitle}</span>
+                    <span className="block font-semibold group-hover:text-accent"><Rich inline html={t.shortTitleH} /></span>
                     <span className="block text-sm text-muted">
                       {t.subs.length} altétel, {minutes} perc, {cardsByTopic.get(t.id)?.length ?? 0} kártya. Terv: {fmtDate(t.plannedDay)}{oral != null && `. Utolsó felelet: ${oral} / 16`}
                     </span>
@@ -50,10 +50,10 @@ export function TopicPage({ id }: { id: string }) {
   return (
     <Page>
       <header className="mb-8">
-        <h1 className="font-serif text-2xl font-semibold leading-tight sm:text-3xl">{t.id}. {t.shortTitle}</h1>
+        <h1 className="font-serif text-2xl font-semibold leading-tight sm:text-3xl">{t.id}. <Rich inline html={t.shortTitleH} /></h1>
         <details className="mt-3 text-sm text-muted">
           <summary className="w-fit font-semibold hover:text-ink">A tétel hivatalos szövege</summary>
-          <p className="mt-2 max-w-[75ch] font-serif">{t.title}</p>
+          <p className="mt-2 max-w-[75ch] font-serif"><Rich inline html={t.titleH} /></p>
         </details>
       </header>
 
@@ -71,7 +71,7 @@ export function TopicPage({ id }: { id: string }) {
               <a href={href(`lecke/${x.id}`)} className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 py-3.5">
                 <StatusIcon status={subState(s, x.id).status} className="mt-1" />
                 <span className="min-w-0">
-                  <span className="block font-semibold group-hover:text-accent">{x.id} {x.title}</span>
+                  <span className="block font-semibold group-hover:text-accent">{x.id} <Rich inline html={x.titleH} /></span>
                   {x.lesson && <Rich inline html={x.lesson.question} className="block text-sm text-muted" />}
                 </span>
                 <span className="whitespace-nowrap pt-0.5 text-right text-sm text-muted">

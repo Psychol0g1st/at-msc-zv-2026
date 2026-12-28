@@ -7,7 +7,7 @@ import { inDeck, isDue, newQuota } from "../lib/srs";
 import { topicState, useStore } from "../lib/state";
 import { dayDiff } from "../lib/util";
 import { PomodoroStart } from "../Pomodoro";
-import { Page, Section, StatusIcon, SubStrip } from "../ui";
+import { Page, Rich, Section, StatusIcon, SubStrip } from "../ui";
 
 function Task({ to, title, detail, action }: { to: string; title: ReactNode; detail: ReactNode; action: string }) {
   return (
@@ -59,13 +59,13 @@ export function Today() {
       <Section title="Mai teendők" className="mt-0">
         <ol className="border-t border-line">
           {lesson && (
-            <Task to={`lecke/${lesson.id}`} title={`${lesson.id} ${lesson.title}`} action={lastOpen ? "Folytatás" : "Lecke"} detail={`${lastOpen ? "Itt hagytad abba" : "A következő új lecke"}${lesson.lesson ? `, körülbelül ${lesson.lesson.minutes} perc` : ""}`} />
+            <Task to={`lecke/${lesson.id}`} title={<>{lesson.id} <Rich inline html={lesson.titleH} /></>} action={lastOpen ? "Folytatás" : "Lecke"} detail={`${lastOpen ? "Itt hagytad abba" : "A következő új lecke"}${lesson.lesson ? `, körülbelül ${lesson.lesson.minutes} perc` : ""}`} />
           )}
           <Task to="kartyak" title={load || "A mai kártyák készen vannak"} action="Kártyák" detail={quota.left > 0 ? `Napi ${quota.perDay} új kártyával január 4-ig végigérsz a paklin` : "Minden kártyát láttál már, innentől csak ismétlés jön"} />
           {back[0] && (
-            <Task to={`lecke/${back[0].sub.id}?felidezes=1`} title={`${back.length} altétel vár visszakérdezésre`} action="Visszakérdezés" detail={<span className="inline-flex items-center gap-1.5"><StatusIcon status={back[0].st.status} size={15} /> Elsőként: {back[0].sub.id} {back[0].sub.title}</span>} />
+            <Task to={`lecke/${back[0].sub.id}?felidezes=1`} title={`${back.length} altétel vár visszakérdezésre`} action="Visszakérdezés" detail={<span className="inline-flex items-center gap-1.5"><StatusIcon status={back[0].st.status} size={15} /> Elsőként: {back[0].sub.id} <Rich inline html={back[0].sub.titleH} /></span>} />
           )}
-          {oral && <Task to={`felelet/${oral.id}`} title={`Próbafelelet: ${oral.id} ${topicById.get(oral.id)?.shortTitle}`} action="Felelet" detail={oral.oralScore == null ? "Ebből még nem feleltél" : `Legutóbb ${oral.oralScore} / 16 pont`} />}
+          {oral && <Task to={`felelet/${oral.id}`} title={<>Próbafelelet: {oral.id} <Rich inline html={topicById.get(oral.id)?.shortTitleH ?? ""} /></>} action="Felelet" detail={oral.oralScore == null ? "Ebből még nem feleltél" : `Legutóbb ${oral.oralScore} / 16 pont`} />}
         </ol>
       </Section>
 
@@ -74,7 +74,7 @@ export function Today() {
           {content.topics.map((t) => (
             <div key={t.id} className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-x-2 py-1.5">
               <a href={href(`tetel/${t.id}`)} className="row-span-2 font-serif text-lg font-semibold hover:text-accent">{t.id}</a>
-              <a href={href(`tetel/${t.id}`)} className="truncate text-sm hover:text-accent">{t.shortTitle}</a>
+              <a href={href(`tetel/${t.id}`)} className="truncate text-sm hover:text-accent"><Rich inline html={t.shortTitleH} /></a>
               <SubStrip topic={t} state={s} />
             </div>
           ))}

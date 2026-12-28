@@ -41,6 +41,25 @@ A kártyák a `data/cards/<tétel>.yaml` fájlokban vannak:
 
 A „Melyik ez?” és a „Rakd sorba” játékok a `data/games/*.yaml` fájlokban vannak, a szabályok a `data/games/AUTHORING.md`-ben. Ellenőrzés: `python3 scripts/validate_content.py --games`. Csak olyan helyzetet írj bele, amelyre egyetlen válasz védhető.
 
+## Rövidítés hozzáadása
+
+A rövidítések a `data/abbreviations.yaml` fájlban vannak, betűrendben:
+
+```yaml
+- term: SP
+  full: Service Provider
+  hu: szolgáltató
+  note: Az a fél, amelynek a szolgáltatását el akarod érni. A hitelesítést az identitásszolgáltatóra bízza.
+  in: [E1, E2.4]
+```
+
+- A szövegekben semmit nem kell megjelölni, az építés minden előfordulást megtalál.
+- Az `in` csak akkor kell, ha ugyanaz a betűszó máshol mást jelent. Tétel, altétel vagy kártya azonosítója lehet.
+- Az építés kiírja, ha egy nagybetűs szónak nincs magyarázata. Ha nem rövidítés, írd be a `data/_abbr_ignore.txt` fájlba.
+- Kérdésben a buborék csak a válasz felfedése után jelenik meg, hogy ne árulja el a megoldást.
+
+Ellenőrzés: `python3 scripts/validate_content.py --abbr`
+
 ## Az oldal módosítása
 
 ```bash

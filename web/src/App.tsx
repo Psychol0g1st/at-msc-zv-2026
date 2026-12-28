@@ -6,7 +6,8 @@ import { href, useRoute } from "./lib/router";
 import { didSaveFail, subState, useStore } from "./lib/state";
 import { cx, dayDiff } from "./lib/util";
 import { PomodoroDock, PomodoroSide } from "./Pomodoro";
-import { StatusIcon } from "./ui";
+import { Tip } from "./Tip";
+import { Rich, StatusIcon } from "./ui";
 import { Cards } from "./pages/Cards";
 import { Compare } from "./pages/Compare";
 import { Games } from "./pages/Games";
@@ -43,7 +44,7 @@ function screen(parts: string[]) {
     case "felelet": return <Oral preset={id} />;
     case "jatekok": return <Games key={id} id={id} />;
     case "osszehasonlitas": return <Compare />;
-    case "fogalmak": return <Glossary />;
+    case "fogalmak": return <Glossary only={id === "roviditesek"} />;
     case "terv": return <Plan />;
     case "beallitasok":
     case "tobb": return <More links={EXTRA.slice(0, 4)} />;
@@ -77,6 +78,7 @@ export function App() {
       <a href="#tartalom" onClick={(e) => { e.preventDefault(); document.getElementById("tartalom")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-surface focus:p-3">
         Ugrás a tartalomhoz
       </a>
+      <Tip />
       <aside className="sticky top-0 hidden h-dvh flex-col gap-6 overflow-y-auto border-r border-line px-3 py-6 lg:flex">
         <a href={href("")} className="px-3 font-serif text-lg font-semibold leading-tight">
           AT MSc záróvizsga
@@ -86,13 +88,13 @@ export function App() {
         <nav aria-label="Fő menü" className="grid gap-0.5">{NAV.map(link)}</nav>
         {topic ? (
           <nav aria-label={`${topic.id} altételei`} className="border-t border-line pt-4">
-            <a href={href(`tetel/${topic.id}`)} className="block px-3 pb-2 text-sm font-semibold leading-snug hover:text-accent">{topic.id}. {topic.shortTitle}</a>
+            <a href={href(`tetel/${topic.id}`)} className="block px-3 pb-2 text-sm font-semibold leading-snug hover:text-accent">{topic.id}. <Rich inline html={topic.shortTitleH} /></a>
             {topic.subs.map((s) => {
               const on = parts[1] === s.id;
               return (
                 <a key={s.id} href={href(`lecke/${s.id}`)} aria-current={on ? "page" : undefined} className={cx("flex items-start gap-2 rounded-md px-3 py-1.5 text-sm leading-snug", on ? "bg-tint font-semibold text-accent" : "text-muted hover:bg-sunken hover:text-ink")}>
                   <StatusIcon status={subState(state, s.id).status} size={15} className="mt-0.5" />
-                  <span className="min-w-0">{s.title}</span>
+                  <Rich inline html={s.titleH} className="min-w-0" />
                 </a>
               );
             })}

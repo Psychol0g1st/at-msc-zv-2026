@@ -80,6 +80,11 @@
   .btn-quiet { @apply border-transparent bg-transparent text-muted hover:border-transparent hover:bg-sunken hover:text-ink; }
   .field { @apply rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted; min-height: 2.5rem; max-width: 100%; }
 
+  /* Rövidítés: rámutatva buborék (Tip.tsx). Amíg a válasz rejtve van, jelölést sem kap. */
+  abbr[data-ab] { text-decoration: underline dotted 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.22em; cursor: help; }
+  a abbr[data-ab], button:enabled abbr[data-ab], label abbr[data-ab] { cursor: pointer; }
+  [data-quiet] abbr[data-ab], details:not([open]) > summary abbr[data-ab] { text-decoration: none; cursor: inherit; }
+
   /* Futó szöveg: leckék, kártyák, Aldine-szöveg */
   .prose { overflow-wrap: break-word; }
   .prose > * + * { margin-top: 0.8em; }
