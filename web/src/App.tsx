@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { BookA, BookOpen, CalendarDays, Ellipsis, House, Layers, Mic, Puzzle, Settings, Table2, type LucideIcon } from "lucide-react";
 import { EXAM, topicById } from "./lib/content";
+import { setTitle } from "./lib/pomodoro";
 import { href, useRoute } from "./lib/router";
 import { didSaveFail, subState, useStore } from "./lib/state";
 import { cx, dayDiff } from "./lib/util";
+import { PomodoroDock, PomodoroSide } from "./Pomodoro";
 import { StatusIcon } from "./ui";
 import { Cards } from "./pages/Cards";
 import { Compare } from "./pages/Compare";
@@ -58,7 +60,7 @@ export function App() {
 
   useEffect(() => {
     scrollTo(0, 0);
-    document.title = `${[...NAV, ...EXTRA].find((n) => n.match.includes(page))?.label ?? "Ma"}${parts[1] ? ` ${parts[1]}` : ""} | AT MSc záróvizsga`;
+    setTitle(`${[...NAV, ...EXTRA].find((n) => n.match.includes(page))?.label ?? "Ma"}${parts[1] ? ` ${parts[1]}` : ""} | AT MSc záróvizsga`);
   }, [path]);
 
   const link = (n: NavItem) => {
@@ -80,6 +82,7 @@ export function App() {
           AT MSc záróvizsga
           <span className="mt-1 block font-sans text-sm font-normal text-muted">{days > 0 ? `még ${days} nap` : days === 0 ? "ma van" : "lezárult"}</span>
         </a>
+        <PomodoroSide />
         <nav aria-label="Fő menü" className="grid gap-0.5">{NAV.map(link)}</nav>
         {topic ? (
           <nav aria-label={`${topic.id} altételei`} className="border-t border-line pt-4">
@@ -99,7 +102,7 @@ export function App() {
         )}
       </aside>
 
-      <main id="tartalom" tabIndex={-1} className="min-w-0 pb-28 outline-none lg:pb-20">
+      <main id="tartalom" tabIndex={-1} className="min-w-0 pb-[calc(7rem+var(--dock))] outline-none lg:pb-20">
         {didSaveFail() && (
           <p role="alert" className="bg-red px-4 py-2 text-sm font-semibold text-bg">
             A böngésző nem engedi menteni a haladást. Privát ablakban vagy betelt tárhelynél fordul elő; exportáld a haladást a Beállításokban.
@@ -108,16 +111,19 @@ export function App() {
         {screen(parts)}
       </main>
 
-      <nav aria-label="Fő menü" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
-        {[...NAV, { to: "tobb", label: "Több", icon: Ellipsis, match: ["tobb", ...EXTRA.flatMap((e) => e.match)] }].map((n) => {
-          const on = n.match.includes(page);
-          return (
-            <a key={n.to} href={href(n.to)} aria-current={on ? "page" : undefined} className={cx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold", on ? "text-accent" : "text-muted")}>
-              <n.icon size={21} /> {n.label}
-            </a>
-          );
-        })}
-      </nav>
+      <div className="fixed inset-x-0 bottom-0 z-20 lg:hidden">
+        <PomodoroDock />
+        <nav aria-label="Fő menü" className="grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+          {[...NAV, { to: "tobb", label: "Több", icon: Ellipsis, match: ["tobb", ...EXTRA.flatMap((e) => e.match)] }].map((n) => {
+            const on = n.match.includes(page);
+            return (
+              <a key={n.to} href={href(n.to)} aria-current={on ? "page" : undefined} className={cx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold", on ? "text-accent" : "text-muted")}>
+                <n.icon size={21} /> {n.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
     </div>
   );
 }

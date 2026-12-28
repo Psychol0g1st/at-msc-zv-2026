@@ -18,6 +18,11 @@
   --c-accent: #0b5d47; --c-accent-ink: #ffffff; --c-tint: #dfece6; --c-marker: #ffe681; --c-marker-ink: #17211d;
   --c-red: #a82a1f; --c-amber: #855800; --c-green: #1b7446;
   color-scheme: light;
+  --dock: 0px; /* a telefonos pomodorosáv magassága */
+}
+@media (width < 64rem) {
+  :root:has([data-dock="run"]) { --dock: 3.25rem; }
+  :root:has([data-dock="over"]) { --dock: 7rem; }
 }
 .dark {
   --c-bg: #111614; --c-surface: #19201d; --c-sunken: #232c28; --c-ink: #e3e9e6; --c-muted: #9aa9a2; --c-line: #313c37;

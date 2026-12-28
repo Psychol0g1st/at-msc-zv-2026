@@ -6,6 +6,7 @@ import { href } from "../lib/router";
 import { inDeck, isDue, newQuota } from "../lib/srs";
 import { topicState, useStore } from "../lib/state";
 import { dayDiff } from "../lib/util";
+import { PomodoroStart } from "../Pomodoro";
 import { Page, Section, StatusIcon, SubStrip } from "../ui";
 
 function Task({ to, title, detail, action }: { to: string; title: ReactNode; detail: ReactNode; action: string }) {
@@ -52,6 +53,7 @@ export function Today() {
         <p className="mt-2 text-muted">
           2027. január 13., szerda 8:00.{plan && <> Ma az ütemterv {plan.day}. napja: <a href={href("terv")} className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-accent">{plan.focus}</a>.</>}
         </p>
+        <PomodoroStart className="mt-5 lg:hidden" />
       </header>
 
       <Section title="Mai teendők" className="mt-0">

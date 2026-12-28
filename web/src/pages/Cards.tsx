@@ -99,7 +99,7 @@ function CardView({ card, mode, onNext }: { card: Card; mode: Mode; onNext: () =
           )}
         </div>
       </div>
-      <div className="sticky bottom-16 mt-4 bg-bg py-2 lg:bottom-0">
+      <div className="sticky bottom-[calc(4rem+var(--dock))] mt-4 bg-bg py-2 lg:bottom-0">
         {!shown ? (
           <button type="button" className="btn btn-main w-full py-3 text-base" onClick={() => setShown(true)}>Válasz</button>
         ) : mode === "free" ? (

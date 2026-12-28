@@ -3,6 +3,7 @@ import { Download, Upload, type LucideIcon } from "lucide-react";
 import { content } from "../lib/content";
 import { href } from "../lib/router";
 import { exportState, importState, update, useStore } from "../lib/state";
+import { PomodoroSettings } from "../Pomodoro";
 import { Page, Section, Segmented, Title } from "../ui";
 
 type Theme = "auto" | "light" | "dark";
@@ -32,6 +33,7 @@ export function More({ links }: { links: { to: string; label: string; icon: Luci
         <Segmented label="Pakli" value={s.settings.deck} onChange={(v) => update((d) => { d.settings.deck = v; })} options={[{ value: "base", label: `Alap (${base})` }, { value: "all", label: `Teljes (${content.cards.length})` }]} />
         <p className="mt-3 max-w-[65ch] text-sm text-muted">Az alappakli elég ahhoz, hogy minden altételről tudj beszélni. A mélyítő kártyákat akkor kapcsold be, ha az alap már jól megy.</p>
       </Section>
+      <PomodoroSettings />
       <Section title="Haladás">
         <p className="mb-4 max-w-[65ch] text-muted">A haladásod ebben a böngészőben van, máshol nem. Ha másik gépen vagy telefonon folytatnád, mentsd ki itt, és töltsd be ott.</p>
         <div className="flex flex-wrap gap-2">
