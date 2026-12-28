@@ -175,6 +175,84 @@ await step("játékok: minden válogató és sorrend végigjátszható, a hibás
   await page.context().close();
 });
 
+await step("pomodoro: indul, túléli az újratöltést, egyszer számol, a kártyák billentyűit nem zavarja", async () => {
+  const page = await open();
+  const timer = () => page.evaluate(() => JSON.parse(localStorage.getItem("zv_pomodoro")));
+  // Az óra végét közelebb hozzuk, és újratöltünk, mintha addig zárva lett volna az oldal.
+  const endIn = async (p, ms) => {
+    await p.evaluate((d) => { const t = JSON.parse(localStorage.getItem("zv_pomodoro")); localStorage.setItem("zv_pomodoro", JSON.stringify({ ...t, end: Date.now() + d })); }, ms);
+    await p.reload();
+    await p.waitForSelector("h1, h2");
+  };
+  const focus = async () => Object.values((await stored(page))?.focus ?? {})[0];
+  await go(page, "kartyak");
+  await page.click("aside >> text=Pomodoro");
+  await page.keyboard.press("Space");
+  await page.waitForSelector("text=Újra");
+  await page.waitForTimeout(1300);
+  assert.ok((await timer()).end, "a szóköz nem állítja meg az órát");
+  assert.match(await page.innerText("aside [role=timer]"), /^24:5\d$/);
+  assert.match(await page.title(), /^24:5\d \| Kártyák/);
+  await page.click("aside >> [aria-label=Megállítás]");
+  const left = (await timer()).left;
+  await page.reload();
+  await page.waitForSelector("aside >> text=megállítva");
+  assert.equal((await timer()).left, left);
+  await page.click("aside >> [aria-label=Folytatás]");
+
+  // Két nyitott lap közül csak az egyik könyveli el a kört.
+  const twin = await page.context().newPage();
+  await twin.goto(url);
+  await endIn(page, 2500);
+  await page.waitForSelector("aside >> text=Vége a körnek");
+  await twin.waitForSelector("aside >> text=Vége a körnek");
+  assert.deepEqual(await focus(), { rounds: 1, min: 25 });
+  await twin.close();
+  const over = await timer();
+  await page.evaluate((t) => localStorage.setItem("zv_pomodoro", JSON.stringify({ ...t, at: t.at - 9 * 3600e3 })), over);
+  await page.reload();
+  await page.waitForSelector("aside >> text=ma 1 kör, 25 perc");
+  await page.evaluate((t) => localStorage.setItem("zv_pomodoro", JSON.stringify(t)), over);
+  await page.reload();
+  await page.click("aside >> text=Szünet, 5 perc");
+  assert.match(await page.innerText("aside [role=timer]"), /^0[45]:/);
+  await endIn(page, -1000);
+  await page.waitForSelector("aside >> text=Vége a szünetnek");
+
+  // A negyedik kör után (100 perc) hosszú szünet jön.
+  for (let i = 2; i <= 4; i++) {
+    await page.click("aside >> text=Új kör");
+    await endIn(page, -1000);
+    await page.waitForSelector(`aside >> text=Szünet, ${i === 4 ? 20 : 5} perc`);
+  }
+  assert.deepEqual(await focus(), { rounds: 4, min: 100 });
+
+  // Órákkal később megnyitva nem számol, csak leáll.
+  await page.click("aside >> text=Új kör");
+  await endIn(page, -3 * 3600e3);
+  await page.waitForSelector("aside >> text=ma 4 kör, 100 perc");
+  assert.equal(await timer(), null);
+  assert.equal((await focus()).rounds, 4);
+  await page.context().close();
+});
+
+await step("pomodoro telefonon: a sáv nem takarja a kártya gombját", async () => {
+  const page = await open({ viewport: { width: 360, height: 640 } });
+  await page.click("main >> text=Pomodoro, 25 perc");
+  await go(page, "kartyak");
+  for (const over of [false, true]) {
+    if (over) {
+      await page.evaluate(() => { const t = JSON.parse(localStorage.getItem("zv_pomodoro")); localStorage.setItem("zv_pomodoro", JSON.stringify({ ...t, end: Date.now() - 1000 })); });
+      await page.reload();
+      await page.waitForSelector("[data-dock=over]");
+    }
+    const [dock, btn] = [await page.locator("[data-dock]").boundingBox(), await page.locator("main button", { hasText: /^Válasz$/ }).boundingBox()];
+    assert.ok(btn.y + btn.height <= dock.y, `a gomb alja ${btn.y + btn.height}, a sáv teteje ${dock.y}`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  }
+  await page.context().close();
+});
+
 await step("haladás mentése fájlba, majd betöltése másik böngészőbe", async () => {
   const a = await open();
   await go(a, "lecke/G1.1");

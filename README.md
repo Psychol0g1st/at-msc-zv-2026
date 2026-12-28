@@ -18,6 +18,7 @@ Közös felkészülési repó a Debreceni Egyetem Informatikai Kar Adattudomány
 | Kártyák | 450 kártya FSRS-6 ütemezéssel: 250 az alappakliban, 200 a mélyítőben |
 | Játékok | Hét kísérlet (küszöb, lépéshossz, túltanulás, K-közép, PCA, hozzáférés, rendelkezésre állás), 30 válogató és 22 sorrendjáték |
 | Felelet | Tételhúzás, vázlat, felelet, bizottsági kérdések, értékelés |
+| Pomodoro | 25 vagy 50 perces kör szünettel, minden oldalról látszik. Számolja a napi köröket |
 | Összehasonlítás, Fogalomtár, Ütemterv | Eltakarható táblázatok, kereshető fogalmak, napi terv |
 
 A haladás a böngészőben marad. Másik gépre a Beállítások oldalon lehet átvinni fájlban.

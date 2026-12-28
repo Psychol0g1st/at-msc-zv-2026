@@ -4,7 +4,7 @@ import { dayKey } from "./util";
 
 /*
  * A tárolt alak a korábbi oldal bővítése: ugyanaz a kulcs, ugyanazok a mezők, így a régi haladás és a
- * progress.json is megmarad. Új mezők: subtopics[].opened / quiz / qa, days, games, settings, lastLesson.
+ * progress.json is megmarad. Új mezők: subtopics[].opened / quiz / qa, days, games, focus, settings, lastLesson.
  */
 const KEY = "at_msc_zv_2026_state_v1";
 const BACKUP = `${KEY}_backup`;
@@ -52,7 +52,8 @@ export type State = {
   history: OralEntry[];
   days: Record<string, { fresh: number; review: number }>;
   games: Record<string, GameState>;
-  settings: { view: View; deck: "base" | "all" };
+  focus: Record<string, { rounds: number; min: number }>; // befejezett pomodorók naponta
+  settings: { view: View; deck: "base" | "all"; pomodoro: 25 | 50; chime: boolean };
   lastLesson?: string;
 };
 
@@ -89,7 +90,8 @@ function normalize(p: Loose): State {
     history: Array.isArray(p.history) ? p.history : [],
     days: obj(p.days),
     games: obj(p.games),
-    settings: { view: "both", deck: "base", ...obj(p.settings) },
+    focus: obj(p.focus),
+    settings: { view: "both", deck: "base", pomodoro: 25, chime: true, ...obj(p.settings) },
   };
 }
 
