@@ -1,0 +1,109 @@
+# Mintalecke (E4.4). Ehhez igazodjon a többi lecke hangneme és mélysége.
+topic: E4
+subtopics:
+  - id: E4.4
+    question: |-
+      Miért hazudhat egy 99,5%-os pontosság, és mivel mérjük a modellt, ha az egyik osztály ritka?
+    minutes: 9
+    pretest:
+      q: |-
+        Egy betegséget 1000 emberből 5-nél találunk meg. Írsz egy programot, amely mindenkire azt mondja: egészséges. Hány százalékban lesz igaza, és mire jó ez a program?
+      a: |-
+        995 emberről mond igazat, tehát 99,5%-os a pontossága. Közben egyetlen beteget sem talál meg, vagyis arra, amiért készült, semmire sem jó.
+    plain: |-
+      Képzelj el egy szűrővizsgálatot, ahol 1000 emberből 5 beteg. Ha a modell mindenkit egészségesnek mond, a **pontosság** (accuracy, a helyes válaszok aránya) 99,5%. A szám szép, a modell haszontalan. Ilyenkor beszélünk **kiegyensúlyozatlan osztályokról** (skewed classes): az egyik osztály annyira ritka, hogy a pontosságot szinte teljesen a gyakori osztály adja.
+
+      A megoldás az, hogy külön megszámoljuk a négyféle esetet. TP: beteg, és betegnek mondtuk. FP: egészséges, de betegnek mondtuk (téves riasztás). FN: beteg, de egészségesnek mondtuk (kihagyott eset). TN: egészséges, és annak is mondtuk. Ebből a táblázatból két külön kérdésre kapunk választ.
+
+      - **Precizitás** (precision): akit betegnek mondtunk, azok közül hány valóban beteg? \( P = \frac{TP}{TP+FP} \)
+      - **Felidézés** (recall): a valódi betegek közül hányat találtunk meg? \( R = \frac{TP}{TP+FN} \)
+
+      A kettő egymás ellen dolgozik, és a **küszöb** állítja be az arányukat. A logisztikus regresszió valószínűséget ad, és mi döntjük el, honnantól mondunk pozitívat. Ha 0,5 helyett 0,9-et kérünk, ritkábban riasztunk: kevesebb a téves riasztás, viszont több beteg marad észrevétlen. Rákszűrésnél ezért levisszük a küszöböt, mert a kihagyott beteg a drágább hiba. Ha minden riasztás költséges beavatkozást indít, inkább feljebb visszük.
+
+      Két modellt egyetlen számmal könnyebb összehasonlítani. Erre való az **\(F_1\)-mérték**, a precizitás és a felidézés harmonikus átlaga: \( F_1 = \frac{2PR}{P+R} \). A harmonikus átlag a kisebbik értékhez húz, ezért csak akkor nagy, ha mindkettő nagy. A sima átlag a „mindenki beteg” modellnek is 50% körüli értéket adna.
+
+      A **ROC-görbe** úgy készül, hogy végigtoljuk a küszöböt, és minden állásnál felrajzoljuk, mennyi valódi pozitívat találtunk meg mennyi téves riasztás árán. A görbe alatti terület, az **AUC** annak a valószínűsége, hogy a modell egy véletlen beteget magasabbra pontoz, mint egy véletlen egészségest: 0,5 a pénzfeldobás, 1 a tökéletes. Nagyon ritka pozitív osztálynál a precizitás–felidézés görbe többet mutat, mert a rengeteg TN nem szépíti meg.
+
+      A mérésen túl a tanításon is segíthetünk: a ritka osztályt túlmintavételezzük (például SMOTE, amely a meglévő ritka pontok közé készít újakat), a gyakorit ritkítjuk, vagy a költségfüggvényben nagyobb súlyt adunk a ritka osztály hibáinak.
+    example:
+      title: |-
+        Két szűrőprogram ugyanazon az 1000 emberen
+      body: |-
+        10 beteg van az 1000 emberből.
+
+        | | „A” modell | „B” modell |
+        |---|---|---|
+        | TP | 4 | 9 |
+        | FP | 1 | 21 |
+        | FN | 6 | 1 |
+        | TN | 989 | 969 |
+        | Pontosság | 99,3% | 97,8% |
+        | Precizitás | 4/5 = 0,80 | 9/30 = 0,30 |
+        | Felidézés | 4/10 = 0,40 | 9/10 = 0,90 |
+        | \(F_1\) | 0,53 | 0,45 |
+
+        A pontosság és az \(F_1\) is „A”-t mutatja jobbnak, pedig „A” a 10 betegből 6-ot hazaküld. Szűrővizsgálatra „B” való: 30 riasztásából 21 téves, de ezt egy második vizsgálat tisztázza. A mérőszám tehát segít, a döntést az határozza meg, melyik hiba kerül többe.
+    terms:
+      - { term: "Kiegyensúlyozatlan osztályok", meaning: "Az egyik osztály sokkal ritkább a másiknál, ezért a pontosság félrevezet." }
+      - { term: "Precizitás (precision)", meaning: "A pozitívnak mondottak közül ennyi valóban pozitív." }
+      - { term: "Felidézés (recall)", meaning: "A valódi pozitívokból ennyit találtunk meg." }
+      - { term: "F1-mérték", meaning: "A precizitás és a felidézés harmonikus átlaga; csak akkor nagy, ha mindkettő nagy." }
+      - { term: "ROC / AUC", meaning: "Találati arány a téves riasztások függvényében, illetve a görbe alatti terület." }
+    say_it:
+      - |-
+        Ha a pozitív osztály ritka, a pontosság félrevezető: a mindig negatívat mondó modell is 99,5%-os lehet nulla felidézés mellett.
+      - |-
+        A precizitás a riasztások megbízhatóságát, a felidézés a megtalált pozitívok arányát méri, és a döntési küszöb emelése az elsőt jellemzően növeli, a másodikat csökkenti.
+      - |-
+        Az \(F_1\) a kettő harmonikus átlaga, ezért nem lehet az egyik rovására magas.
+      - |-
+        A ROC-görbe a küszöb végigfuttatásával készül, az AUC a rangsorolás jóságát méri: 0,5 a véletlen találgatás, 1 a tökéletes; erősen kiegyensúlyozatlan adatnál a precizitás–felidézés görbe informatívabb.
+      - |-
+        Kezelni mintavételezéssel, osztálysúlyokkal és küszöbhangolással lehet.
+    pitfalls:
+      - wrong: |-
+          A precizitás és a pontosság ugyanaz.
+        right: |-
+          A pontosság (accuracy) az összes helyes válasz aránya. A precizitás (precision) csak a pozitívnak jelölt esetekre vonatkozik, a TN nem szerepel benne.
+    questions:
+      - level: 1
+        q: |-
+          Mi a precizitás és a felidézés, és mi a képletük?
+        a: |-
+          A precizitás a pozitívnak jósolt esetek között a valóban pozitívak aránya, \(TP/(TP+FP)\). A felidézés a valódi pozitívok közül a megtaláltak aránya, \(TP/(TP+FN)\).
+      - level: 2
+        q: |-
+          Miért harmonikus átlagot használ az \(F_1\), és miért nem számtanit?
+        a: |-
+          A harmonikus átlag a kisebbik értékhez van közel. A mindig pozitívat mondó modell felidézése 1, precizitása mondjuk 0,01: a számtani átlag 0,505, az \(F_1\) viszont csak körülbelül 0,02. Így látszik, hogy a modell használhatatlan.
+      - level: 3
+        q: |-
+          Csalásfelderítő rendszert vezetsz be, és az ügyfélszolgálat naponta 50 esetet tud átnézni. Mire hangolod a küszöböt?
+        a: |-
+          A kapacitás korlátos, ezért a legvalószínűbb 50 eset precizitása számít: olyan küszöböt választok, amely mellett körülbelül napi 50 riasztás jön. E mellett figyelem a felidézést, mert az mutatja, mennyi csalás marad kint. Ha az elszalasztott csalás kára nagyobb az átnézés költségénél, bővíteni kell a kapacitást, és lejjebb vinni a küszöböt.
+    quiz:
+      - q: |-
+          Egy logisztikus regresszió küszöbét 0,5-ről 0,8-ra emeled. Mi történik jellemzően?
+        options:
+          - |-
+            Nő a felidézés, csökken a precizitás.
+          - |-
+            Nő a precizitás, csökken a felidézés.
+          - |-
+            Mindkettő nő, mert szigorúbb a modell.
+        correct: 1
+        why: |-
+          Magasabb küszöbnél ritkábban mondunk pozitívat: kevesebb a téves riasztás, de több valódi pozitívat hagyunk ki. A „szigorúbb, tehát minden jobb” azért téves, mert maga a modell nem változott, csak a döntési határ.
+      - q: |-
+          A modell AUC-értéke 0,5. Mit jelent ez?
+        options:
+          - |-
+            Az esetek felét helyesen osztályozza, tehát közepes modell.
+          - |-
+            A pozitívok felét találja meg.
+          - |-
+            A rangsorolása nem jobb a véletlennél.
+        correct: 2
+        why: |-
+          Az AUC annak a valószínűsége, hogy egy véletlen pozitív magasabb pontot kap egy véletlen negatívnál. 0,5 esetén ez pénzfeldobás. A „felét helyesen osztályozza” a pontosságra vonatkozna, az AUC pedig küszöbtől független.
+    related: [E3.6, E4.1, E4.2]

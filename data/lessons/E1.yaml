@@ -1,0 +1,753 @@
+topic: E1
+big_picture: |-
+  Ez a tétel arra a kérdésre válaszol, mit védünk egy informatikai rendszerben, ki ellen, és mivel. Először a célok jönnek: bizalmasság, sértetlenség, rendelkezésre állás, és a kockázat fogalma, amellyel eldöntöd, mennyit érdemes költeni (E1.1). Utána az, hogy ezeket milyen feladatokkal és eszközökkel éred el (E1.2). A harmadik és negyedik rész a támadó oldala: milyen kártékony programokat használ (E1.3), és milyen úton jut be (E1.4). A végén a legfontosabb védelmi kérdés: ha valaki már bent van a rendszerben, mit tehet meg. Ez a hozzáférés-szabályozás egy rendszeren belül (E1.5), majd sok gép és szervezet között (E1.6).
+oral_outline:
+  - min: 1.5
+    say: |-
+      Célok: CIA hármas, kiegészítő célok, a védelem négy tulajdonsága, kockázat és alapelvek.
+  - min: 1.5
+    say: |-
+      A kiberbiztonság célja (RTO, RPO, megfelelés), a NIST hat funkciója és a fő eszközök: tűzfal, IDS/IPS, titkosítás, hash, aláírás.
+  - min: 1
+    say: |-
+      Kártevők két szempont szerint: terjedés (vírus, féreg, trójai) és büntető rutin; észlelési módszerek.
+  - min: 2
+    say: |-
+      Támadási felület és vektor, majd a támadástípusok egy-egy védekezéssel: social engineering, hálózati, webes, jelszó, szoftveres.
+  - min: 2
+    say: |-
+      Hozzáférés-szabályozás: referencia-monitor, hozzáférési mátrix, DAC, MAC (Bell–LaPadula, Biba), RBAC, ABAC, CBAC.
+  - min: 2
+    say: |-
+      Elosztott rendszerek: push és pull modell, Kerberos három lépése, SAML, OAuth 2.0, OpenID Connect, végül SOP/CORS, ABE és zero trust.
+subtopics:
+  - id: E1.1
+    question: |-
+      Mit jelent az, hogy egy rendszer biztonságos, és mennyit érdemes a védelmére költeni?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy cégnél a bérlistát senki illetéktelen nem látta, senki nem írta át, de fizetés napján a szerver nem indul el. Biztonsági probléma ez?
+      a: |-
+        Igen. Sérült a rendelkezésre állás: az arra jogosult nem éri el az adatot akkor, amikor szüksége van rá. A biztonság a titokban tartásnál több mindent jelent.
+    plain: |-
+      Anna a Borsa Kft. könyvelője, ő kezeli a bérlistát. Háromféle baj érheti: illetéktelen elolvassa, valaki átír benne egy bankszámlaszámot, vagy fizetés napján nem nyílik meg. Mindhárom bajhoz tartozik egy védendő cél, együtt ez a **CIA hármas**, a biztonság három alapcélja.
+
+      - **Bizalmasság** (confidentiality): csak a jogosult ismerheti meg az adatot. Tárolás, feldolgozás és továbbítás közben is védeni kell, például titkosítással és hozzáférés-szabályozással.
+      - **Sértetlenség** (integrity): két értelme van. Az **adatintegritás** azt jelenti, hogy az adatot jogosulatlanul nem módosították, vagy ha mégis, az kiderül (hash; MAC, azaz kulccsal számolt ellenőrző érték; digitális aláírás). A **rendszerintegritás** azt jelenti, hogy a gép az elvárt módon működik, nincs benne rootkit vagy átírt firmware.
+      - **Rendelkezésre állás** (availability): a jogosultak a szükséges időben elérik a szolgáltatást. Ezt például a szolgáltatási szerződésben (SLA) vállalt százalékkal mérik.
+
+      Kiegészítő célok is vannak. **Hitelesség** (authenticity): a fél vagy az adat az, aminek mondja magát. **Letagadhatatlanság** (non-repudiation): a küldő utólag nem tagadhatja le, amit tett, mert bizonyíték van rá, például digitális aláírás és időbélyeg. **Elszámoltathatóság** (accountability): a naplókból visszakövethető, ki mit csinált. **Garancia** (assurance): okunk van bízni abban, hogy a védelem tényleg működik, mert tesztelték, auditálták, tanúsították (például Common Criteria).
+
+      A célok egymásra épülnek. Ha kártevő fut a gépen, a titkos adat sem titkos. Ha kiszivárog egy jelszó, az integritást védő zár is kinyílik. A rendelkezésre állás és az elszámoltathatóság mindkettőtől függ: ellopott jelszóval vagy feltört rendszerben a hozzáférés-védelem és a naplózás is kijátszható. A túl szigorú védelem viszont rontja a rendelkezésre állást és a használhatóságot, ezért egyensúlyt keresünk.
+
+      Az **informatikai biztonság** a rendszer olyan állapota, amely a védőnek elég jó, és amelyben a védelemnek négy tulajdonsága van. **Zárt**: minden releváns fenyegetéssel számol. **Teljes körű**: a rendszer minden elemére kiterjed. **Folytonos**: a változó körülmények között is fennáll. **Kockázatarányos**: hosszabb távon a védelem költsége arányban van a lehetséges kárral. Az **információbiztonság** tágabb: a papíron vagy szóban tárolt információt is védi. A **kiberbiztonság** ennek a hálózatba kötött rendszerekre és a kritikus infrastruktúrákra vonatkozó része.
+
+      A kockázathoz néhány szó kell. A **vagyon** (asset) az, amit védesz. A **fenyegetés** az, ami kárt okozhat: támadó, kártevő, tűz, emberi hiba. A **sebezhetőség** a rendszer gyengesége. Az **exploit** az a kód, amely kihasználja. A **zero-day** olyan sebezhetőség, amelyet a gyártó még nem ismer vagy nem javított ki.
+
+      \[ \text{kockázat} = \text{valószínűség} \times \text{hatás} \]
+
+      Egy kockázattal négy dolgot tehetsz: elkerülöd (nem indítod el a szolgáltatást), csökkented (kontrollt vezetsz be), áthárítod (biztosítás, kiszervezés) vagy tudatosan elfogadod. A **kontroll** jellege szerint adminisztratív (szabályzat, oktatás), technikai (tűzfal) vagy fizikai (beléptetés), feladata szerint megelőző, észlelő vagy helyreállító.
+
+      Végül az alapelvek: **legkisebb jogosultság** (csak a feladathoz kellő jog), **mélységi védelem** (több független réteg), **feladatok szétválasztása** (aki rögzíti az utalást, nem ő hagyja jóvá), **alapértelmezett tiltás**, **minden hozzáférés ellenőrzése**, és a **Kerckhoffs-elv**: a biztonság a kulcs titkosságán múljon, az algoritmus lehet nyilvános.
+    example:
+      title: |-
+        Megéri-e a Borsa Kft.-nek védekezni a zsarolóvírus ellen?
+      body: |-
+        A cég becslése: évente 0,2 valószínűséggel éri zsarolóvírus, és ez 30 millió Ft kárt okozna.
+
+        Kockázat most: \( 0{,}2 \times 30 = 6 \) millió Ft évente (várható kár).
+
+        **A terv:** oktatás és offline mentés, évi 1,5 millió Ft. Az oktatás a valószínűséget 0,1-re viszi le (megelőző kontroll), a mentés a kárt 8 millió Ft-ra (helyreállító kontroll).
+
+        Új kockázat: \( 0{,}1 \times 8 = 0{,}8 \) millió Ft.
+
+        Nyereség: \( 6 - 0{,}8 - 1{,}5 = 3{,}7 \) millió Ft évente, tehát megéri.
+
+        **Másik ajánlat:** éjjel-nappali külső felügyelet évi 9 millió Ft-ért. Még ha nullára vinné is a kockázatot, 6 millió kárt előzne meg 9 millióért. Ez nem kockázatarányos.
+
+        A megmaradt 0,8 millió Ft-ot a cég elfogadhatja, vagy biztosítással átháríthatja. Az ellopott adatok nyilvánosságra hozatala ellen viszont a mentés nem segít: az a bizalmasság sérülése, ahhoz külön kontroll kell.
+    terms:
+      - { term: "CIA hármas", meaning: "Bizalmasság, sértetlenség, rendelkezésre állás: a biztonság három alapcélja." }
+      - { term: "Letagadhatatlanság", meaning: "A küldő utólag nem tagadhatja le a műveletét, mert bizonyíték van rá." }
+      - { term: "Elszámoltathatóság", meaning: "Minden tevékenység visszakövethető ahhoz, aki végezte; alapja a naplózás." }
+      - { term: "Sebezhetőség", meaning: "A rendszer gyengesége, amelyet egy fenyegetés kihasználhat." }
+      - { term: "Kockázat", meaning: "A kár valószínűségének és nagyságának szorzata." }
+      - { term: "Mélységi védelem", meaning: "Több független védelmi réteg, hogy egy kijátszása ne legyen elég." }
+      - { term: "Kerckhoffs-elv", meaning: "A biztonság a kulcson múljon, ne az algoritmus titkosságán." }
+    say_it:
+      - |-
+        A CIA hármas a bizalmasság, a sértetlenség és a rendelkezésre állás; a sértetlenség adat- és rendszerintegritást is jelent.
+      - |-
+        Az informatikai biztonság a védő számára kielégítő állapot, amelyben a védelem zárt, teljes körű, folytonos és a kockázatokkal arányos.
+      - |-
+        Az információbiztonság bármilyen formában tárolt információt véd, a kiberbiztonság ennek a hálózatba kötött rendszerekre vonatkozó része.
+      - |-
+        A kockázat a valószínűség és a hatás szorzata, kezelése elkerülés, csökkentés, áthárítás vagy elfogadás.
+      - |-
+        A kiegészítő célok a hitelesség, a letagadhatatlanság, az elszámoltathatóság és a garancia.
+    pitfalls:
+      - wrong: |-
+          A zárt és a teljes körű védelem ugyanazt jelenti.
+        right: |-
+          A zárt a fenyegetésekre vonatkozik (minden releváns veszéllyel számol), a teljes körű a rendszerelemekre (minden elemet véd).
+      - wrong: |-
+          A hash önmagában megvédi az adatot a szándékos módosítástól.
+        right: |-
+          Aki átírja az adatot, a hash-t is újraszámolhatja. Kell, hogy a referencia-hash védett helyen legyen, vagy kulcsot használó MAC, illetve digitális aláírás.
+    questions:
+      - level: 1
+        q: |-
+          Az informatikai biztonság definíciója szerint milyen négy tulajdonsága van a megfelelő védelemnek? Magyarázd el mindegyiket.
+        a: |-
+          Zárt: minden releváns fenyegetést figyelembe vesz. Teljes körű: a rendszer minden elemére kiterjed. Folytonos: változó körülmények között is megvalósul. Kockázatarányos: hosszú távon a költsége arányos a lehetséges kárral.
+      - level: 2
+        q: |-
+          Hogyan függ egymástól a bizalmasság és a sértetlenség?
+        a: |-
+          Kölcsönösen. Ha a rendszer integritása sérült, például kártevő fut rajta, a titkos adatok sem tekinthetők titkosnak. Ha viszont kiszivárog egy jelszó, vagyis sérül a bizalmasság, az integritást védő mechanizmusok megkerülhetők.
+      - level: 3
+        q: |-
+          Egy kórházban a betegadatokat csak háromlépcsős azonosítás után lehet megnyitni, és ez sürgősségi esetben percekig tart. Hogyan értékeled?
+        a: |-
+          A bizalmasság javult, de a rendelkezésre állás romlott, és itt a késés emberéletbe kerülhet. A védelem akkor jó, ha kockázatarányos. Megoldás lehet a gyorsabb hitelesítés (például kártya) vagy vészhelyzeti hozzáférés, amelyet szigorúan naplóznak és utólag ellenőriznek, így az elszámoltathatóság megmarad.
+    quiz:
+      - q: |-
+          Egy támadó túlterheli a Borsa Kft. webáruházát, így a vásárlók nem érik el. Mi sérült elsősorban?
+        options:
+          - |-
+            A sértetlenség.
+          - |-
+            A rendelkezésre állás.
+          - |-
+            A bizalmasság.
+        correct: 1
+        why: |-
+          A jogosultak nem érik el a szolgáltatást, ez a rendelkezésre állás. A sértetlenség akkor sérülne, ha az adat vagy a rendszer jogosulatlanul módosulna, túlterhelésnél ez nem történik meg.
+      - q: |-
+          Melyik példa a Kerckhoffs-elv betartása?
+        options:
+          - |-
+            A cég titokban tartott, saját titkosító algoritmust használ.
+          - |-
+            A forráskódot elzárják, a kulcsot beleírják a programba.
+          - |-
+            Nyilvános, sokat vizsgált algoritmust használnak titkos kulccsal.
+        correct: 2
+        why: |-
+          Az elv szerint a biztonság a kulcson múljon. A saját titkos algoritmus kísértő, mert a támadó nem ismeri, de ha egyszer visszafejtik, az egész védelem elvész, és addig senki nem ellenőrizte a hibáit.
+    related: [E2.5, E2.6, E2.8]
+
+  - id: E1.2
+    question: |-
+      Mit akar elérni egy cég a kiberbiztonsággal, milyen feladatokra bontja, és milyen eszközökkel dolgozik?
+    minutes: 11
+    pretest:
+      q: |-
+        A szervered ma délben tönkrement. Milyen két kérdést tesz fel először a főnököd?
+      a: |-
+        Mikorra fog újra működni, és mennyi adat veszett el. A szakma ezt két célértékkel tervezi előre: RTO és RPO.
+    plain: |-
+      A Borsa Kft. nem „tökéletes biztonságot” akar, mert olyan nincs. A kiberbiztonság célja a CIA biztosítása, a kockázat elfogadható szintre csökkentése, az üzletmenet folytonossága és a gyors helyreállítás, valamint a jogszabályi megfelelés (GDPR, NIS2). A folytonosságot terv írja le: **BCP** (hogyan megy tovább a működés) és **DRP** (hogyan állítjuk helyre az informatikát katasztrófa után). Két célérték kell hozzá. Az **RTO** azt mondja meg, legfeljebb mennyi ideig állhat le a szolgáltatás. Az **RPO** azt, hogy időben mérve legfeljebb mennyi adat veszhet el.
+
+      A teendőket a **NIST Cybersecurity Framework 2.0** hat funkcióba rendezi:
+
+      1. **Irányítás** (govern): ki felel a biztonságért, mi a szabályzat.
+      2. **Azonosítás** (identify): mink van, és mi fenyegeti.
+      3. **Védelem** (protect): megelőző intézkedések.
+      4. **Észlelés** (detect): észrevesszük-e, ha baj van.
+      5. **Reagálás** (respond): mit teszünk incidenskor.
+      6. **Helyreállítás** (recover): hogyan állunk vissza.
+
+      A szakterület nagy. A **CyBOK** (a kiberbiztonság tudásgyűjteménye) alapján ide tartozik a rendszerbiztonság (folyamatok elkülönítése, memóriavédelem, TPM biztonsági chip, biztonságos rendszerindítás), a webes biztonság, a mobilbiztonság (engedélyek, elszigetelt futtatás, azaz sandbox), a biztonságos szoftverfejlesztés (kódelemzés; fuzzing, vagyis véletlenszerű bemenetekkel tesztelés), a hálózatbiztonság, a kriptográfia, az emberi tényező és az incidenskezelés.
+
+      Most az eszközök. A **tűzfal** szabályok alapján átengedi vagy eldobja a forgalmat. A *csomagszűrő* az IP-címet, a portot és a protokollt nézi. Az *állapottartó* azt is követi, melyik kapcsolathoz tartozik a csomag. Az *alkalmazásszintű* (proxy, webnél WAF) a tartalomba is belenéz.
+
+      Az **IDS** behatolást észlel és riaszt, az **IPS** blokkol is. Az *aláírásalapú* ismert mintákat keres: kevés a téves riasztás, de az új támadást nem ismeri fel. Az *anomáliaalapú* a normálistól való eltérést figyeli: az ismeretlent is elkaphatja, de többször riaszt tévesen.
+
+      A **titkosítás** kulccsal olvashatatlanná alakítja az üzenetet. *Szimmetrikus* esetben (AES) ugyanaz a kulcs zár és nyit: gyors, de a kulcsot biztonságosan el kell juttatni a másik félhez. *Aszimmetrikus* esetben (RSA, ECC) kulcspár van, a nyilvánosból a titkos gyakorlatilag nem számolható ki, így a kulcscsere megoldódik. A gyakorlatban a kettőt együtt használják: aszimmetrikussal egyeztetnek kulcsot, szimmetrikussal titkosítják az adatot.
+
+      A **hash-függvény** tetszőleges hosszú bemenetből fix hosszú lenyomatot készít. Egyirányú és ütközésálló (gyakorlatilag nem lehet két azonos lenyomatú üzenetet találni). Integritás-ellenőrzésre és jelszótárolásra való, jelszónál sóval és szándékosan lassú változatban. A **digitális aláírás** hitelességet, sértetlenséget és letagadhatatlanságot ad. A **PKI** (nyilvános kulcsú infrastruktúra) tanúsító hatósága (CA) tanúsítványban köti a nyilvános kulcsot egy személyhez vagy géphez.
+
+      További eszközök: **MFA** (különböző fajtájú hitelesítési tényezők, például jelszó és telefon), vírusirtó és **EDR** (végpontvédelem), **SIEM** (naplók központi gyűjtése és összekapcsolása), **VPN** (titkosított alagút), **szegmentáció** és **DMZ** (a kívülről elérhető szerverek külön hálózatrészben), frissítés, **penetrációs teszt** (megbízott támadás), **honeypot** (csalirendszer), **3-2-1 mentés** (3 példány, 2 különböző adathordozó, 1 máshol) és a felhasználók oktatása.
+    example:
+      title: |-
+        Teljesíti-e a Borsa Kft. a saját RTO és RPO célját?
+      body: |-
+        A cég célja: **RPO = 4 óra**, **RTO = 8 óra**. A mentés naponta egyszer, este 22:00-kor fut.
+
+        Másnap 15:00-kor elromlik a szerver.
+
+        - Az utolsó mentés 17 órája készült (22:00-tól 15:00-ig), tehát 17 órányi rendelés elvész. Az RPO 4 óra, a cél **nem teljesül**. Legalább 4 óránként kell menteni.
+        - A visszaállítás 10 órát tart, a szolgáltatás másnap 01:00-kor indul újra. Az RTO 8 óra, ez **sem teljesül**. Gyorsabb visszaállítás vagy tartalék szerver kell.
+
+        Az ügyfeleknek vállalt 99,9%-os éves rendelkezésre állás ennyi kiesést enged: \( 0{,}001 \times 8760 = 8{,}76 \) óra. Ez az egyetlen 10 órás leállás már túllépi.
+
+        A NIST funkciói szerint: a célértékek kijelölése irányítás, a gyakoribb mentés védelem, a hibát jelző monitorozás észlelés, a visszaállítás helyreállítás.
+    terms:
+      - { term: "RTO", meaning: "Legfeljebb ennyi ideig állhat le a szolgáltatás." }
+      - { term: "RPO", meaning: "Legfeljebb ennyi idő alatt keletkezett adat veszhet el." }
+      - { term: "Tűzfal", meaning: "Szabályok alapján engedi vagy tiltja a hálózati forgalmat." }
+      - { term: "IDS / IPS", meaning: "Behatolást észlelő és riasztó, illetve azt blokkoló rendszer." }
+      - { term: "Hash-függvény", meaning: "Egyirányú, ütközésálló függvény, amely fix hosszú lenyomatot készít." }
+      - { term: "PKI, CA", meaning: "Tanúsítványrendszer; a CA igazolja, kié egy nyilvános kulcs." }
+      - { term: "SIEM", meaning: "A naplók központi gyűjtése és az összefüggések elemzése." }
+    say_it:
+      - |-
+        A kiberbiztonság célja a CIA biztosítása, a kockázat elfogadható szintre csökkentése, az üzletmenet folytonossága, a gyors helyreállítás és a jogszabályi megfelelés.
+      - |-
+        Az RTO a megengedett leghosszabb kiesés, az RPO az időben mért legnagyobb elfogadható adatvesztés.
+      - |-
+        A NIST CSF 2.0 hat funkciója: irányítás, azonosítás, védelem, észlelés, reagálás, helyreállítás.
+      - |-
+        Az aláírásalapú észlelés kevés téves riasztást ad, de az új támadást nem ismeri fel; az anomáliaalapú az ismeretlent is észlelheti, több téves riasztás árán.
+      - |-
+        A szimmetrikus titkosítás gyors, de meg kell osztani a kulcsot; az aszimmetrikus megoldja a kulcscserét.
+    pitfalls:
+      - wrong: |-
+          Az IDS megállítja a támadást.
+        right: |-
+          Az IDS észlel és riaszt. Blokkolni az IPS tud.
+      - wrong: |-
+          A hash egyfajta titkosítás, csak vissza kell fejteni.
+        right: |-
+          A titkosítás kulccsal visszaállítható. A hash egyirányú, nincs hozzá visszafejtő kulcs, ellenőrizni úgy lehet, hogy újraszámolod és összehasonlítod.
+    questions:
+      - level: 1
+        q: |-
+          Mi a tűzfalak három fő fajtája, és mi alapján döntenek?
+        a: |-
+          A csomagszűrő IP-cím, port és protokoll alapján dönt. Az állapottartó a kapcsolat állapotát is követi. Az alkalmazásszintű (proxy, WAF) a tartalmat is megvizsgálja.
+      - level: 2
+        q: |-
+          Mikor választasz aláírásalapú, és mikor anomáliaalapú behatolásészlelést?
+        a: |-
+          Az aláírásalapú ismert támadások ellen megbízható és kevés zajt kelt. Az anomáliaalapú akkor kell, ha új, még ismeretlen támadástól tartok, de vállalnom kell a több téves riasztást és a normál működés megtanítását. A gyakorlatban a kettőt együtt érdemes használni.
+      - level: 3
+        q: |-
+          Egy webáruház tűzfala csak a 443-as portot engedi be. Miért törhető fel mégis SQL injectionnel, és mit tennél?
+        a: |-
+          A csomagszűrő tűzfal a címet és a portot látja, a támadás viszont a megengedett HTTPS-kérés tartalmában utazik. A hiba a programban van, ezért paraméterezett lekérdezés kell. Kiegészítő rétegként WAF vizsgálhatja a kérések tartalmát, ez a mélységi védelem.
+    quiz:
+      - q: |-
+          Óránként mentesz, a visszaállítás 6 órát tart. Mi következik ebből?
+        options:
+          - |-
+            Az adatvesztés legfeljebb körülbelül 1 óra, a kiesés körülbelül 6 óra.
+          - |-
+            Az adatvesztés legfeljebb körülbelül 6 óra, a kiesés körülbelül 1 óra.
+          - |-
+            Az adatvesztés nulla, mert van mentés, a kiesés 6 óra.
+        correct: 0
+        why: |-
+          A mentés gyakorisága szabja meg, mennyi adat veszhet el (ezt veted össze az RPO-val), a visszaállítás ideje pedig a kiesést (RTO). A „nulla adatvesztés” azért téves, mert az utolsó mentés óta keletkezett adat nincs meg.
+      - q: |-
+          Melyik eszköz nyújt egyszerre hitelességet, sértetlenséget és letagadhatatlanságot?
+        options:
+          - |-
+            A szimmetrikus titkosítás.
+          - |-
+            A digitális aláírás.
+          - |-
+            Az egyszerű hash-lenyomat.
+          - |-
+            A csomagszűrő tűzfal.
+        correct: 1
+        why: |-
+          Az aláírást csak a titkos kulcs birtokosa tudja elkészíteni, a nyilvános kulccsal bárki ellenőrizheti. A hash sértetlenség-ellenőrzésre jó, de bárki kiszámolhatja. A közös szimmetrikus kulcsot mindkét fél ismeri, így harmadik fél előtt nem bizonyítható, melyikük írt.
+    related: [E2.3, E2.6, G2.5, G2.7]
+
+  - id: E1.3
+    question: |-
+      Milyen kártékony programok léteznek, hogyan jutnak be, mit csinálnak, és hogyan vesszük észre őket?
+    minutes: 8
+    pretest:
+      q: |-
+        Letöltesz egy ingyenes PDF-átalakítót. Működik is, de közben a háttérben elküldi a jelszavaidat valakinek. Vírus ez?
+      a: |-
+        Szigorúan véve nem. Hasznosnak álcázott program rejtett funkcióval, vagyis trójai, amely kémprogramként viselkedik. A vírus más programokhoz tapadva sokszorozza magát.
+    plain: |-
+      Anna kap egy e-mailt „számla” csatolmánnyal, megnyitja, és innentől a gépe nem csak neki dolgozik. Az ilyen programot **kártékony programnak** (malware) hívjuk: beépül egy rendszerbe, és veszélyezteti az adatok és programok bizalmasságát, integritását vagy rendelkezésre állását. Közvetett kárt is okozhat, mert pénzt, időt és embert köt le.
+
+      Minden kártevőről két külön kérdést tehetsz fel: **hogyan jut el hozzád**, és **mit csinál ott**. Az első a terjedés módja, a második a **büntető rutin** (payload). Egy program mindkét szempont szerint kap címkét.
+
+      **Terjedés szerint:**
+
+      - **Vírus**: gazdaprogramhoz vagy dokumentumhoz tapad, és akkor terjed, amikor azt lefuttatják. Kell hozzá a felhasználó. Hogy a vírusirtó ne ismerje fel, a *polimorf* vírus minden példányát másképp kódolja, a *metamorf* a saját kódját is átírja.
+      - **Féreg**: önálló program, amely a hálózaton magától terjed, sebezhetőségeket kihasználva. Nem kell hozzá kattintás. Ilyen volt a WannaCry.
+      - **Trójai**: hasznosnak látszik, de rejtett kártékony funkciója van. Nem szaporodik, te magad telepíted.
+
+      **Büntető rutin szerint:**
+
+      - **Zsarolóvírus** (ransomware): titkosítja az adatokat, és pénzt kér a visszafejtésért.
+      - **Kémprogram** és **keylogger**: titokban adatot, illetve billentyűleütést (jelszót) gyűjt.
+      - **Rootkit**: elrejti magát és más kártevőket, és tartós rendszergazdai hozzáférést ad.
+      - **Backdoor** (hátsó ajtó): rejtett bejárat, amely megkerüli a normál bejelentkezést.
+      - **Botnet**: sok fertőzött gép, amelyet egy vezérlőszerver (**C&C**) irányít, például túlterheléses támadásra vagy spamküldésre.
+      - **Logikai bomba**: akkor lép működésbe, amikor egy feltétel teljesül, például eljön egy dátum.
+
+      Külön érdemes említeni a **fájl nélküli kártevőt**: csak a memóriában fut, és a rendszer saját, jogszerű eszközeit használja, ezért nincs fájl, amelyet a vírusirtó átvizsgálhatna.
+
+      **Fertőzési utak:** adathalász e-mail, fertőzött weboldal (drive-by download: elég meglátogatni), USB-eszköz, és az ellátási lánc, amikor egy megbízható szállító frissítésébe csempészik a kódot.
+
+      **Észlelés** négyféleképpen:
+
+      1. *Aláírásalapú*: ismert mintákat keres. Pontos, de az újat nem látja.
+      2. *Heurisztikus*: gyanús kódszerkezetet keres.
+      3. *Viselkedésalapú*: futás közben figyel, például ha egy program sorra titkosítja a fájlokat.
+      4. *Sandbox*: elszigetelt környezetben futtatja le, és megnézi, mit tesz.
+
+      A zsarolóvírus elleni alapvédelem az offline mentés, mert azt a kártevő nem éri el. A mai támadók azonban gyakran titkosítás előtt **el is lopják** az adatokat, és nyilvánosságra hozatallal is fenyegetnek (kettős zsarolás). A mentés visszaadja a fájlokat, a kiszivárgást nem akadályozza meg.
+    example:
+      title: |-
+        Viktor egy fertőzése a Borsa Kft.-nél, lépésről lépésre
+      body: |-
+        1. Viktor e-mailben küld Annának egy „számlaolvasó” programot. Anna telepíti, a számla meg is jelenik. **Trójai**, a fertőzési út adathalász e-mail.
+        2. A program rejtett bejáratot nyit Viktornak. **Backdoor**.
+        3. Viktor billentyűfigyelőt tesz fel, és amikor Béla, a rendszergazda belép Anna gépén, megszerzi a jelszavát. **Keylogger**, a bizalmasság sérül.
+        4. A rendszergazdai joggal elrejti a saját folyamatait. **Rootkit**, a rendszerintegritás sérül.
+        5. A kártevő egy javítatlan sebezhetőségen át magától átterjed a többi gépre. **Féreg** módjára terjed.
+        6. Viktor kimásolja az ügyféladatokat, majd titkosít mindent. **Zsarolóvírus**, a rendelkezésre állás és a bizalmasság is sérül.
+
+        Vizsgán ezt érdemes kimondani: egy valódi támadás több kategóriát kombinál. A mentés a 6. lépés titkosítását orvosolja. A kimásolt adatot nem hozza vissza, azt az 1–5. lépés megállításával lehetett volna megelőzni (oktatás, legkisebb jogosultság, frissítés, viselkedésalapú észlelés).
+    terms:
+      - { term: "Malware", meaning: "Kártékony program, amely a bizalmasságot, integritást vagy rendelkezésre állást veszélyezteti." }
+      - { term: "Büntető rutin (payload)", meaning: "A kártevő azon része, amely a tényleges kárt okozza." }
+      - { term: "Féreg", meaning: "Önálló kártevő, amely a hálózaton magától terjed sebezhetőségeken át." }
+      - { term: "Trójai", meaning: "Hasznosnak álcázott program rejtett kártékony funkcióval." }
+      - { term: "Rootkit", meaning: "Elrejti a kártevőket, és tartós rendszergazdai hozzáférést ad." }
+      - { term: "C&C szerver", meaning: "A botnet fertőzött gépeit távolról irányító vezérlőszerver." }
+    say_it:
+      - |-
+        A kártevőket terjedési módjuk és büntető rutinjuk szerint osztályozzuk, ez két független szempont.
+      - |-
+        A vírus gazdaprogramhoz kapcsolódik és felhasználói közreműködéssel terjed, a féreg önállóan, hálózaton, sebezhetőségeken át, a trójai pedig nem szaporodik, a felhasználó telepíti.
+      - |-
+        Az észlelés lehet aláírásalapú, heurisztikus, viselkedésalapú, illetve sandboxban végzett futtatás.
+      - |-
+        Zsarolóvírus ellen offline mentés kell, de a kettős zsarolás miatt az adatszivárgást is meg kell előzni.
+    pitfalls:
+      - wrong: |-
+          Minden kártevő vírus.
+        right: |-
+          A vírus a malware egyik fajtája: amelyik gazdaprogramhoz tapadva sokszorozza magát. A féreg és a trójai más terjedési mód.
+      - wrong: |-
+          A zsarolóvírus és a féreg kizárja egymást.
+        right: |-
+          Az egyik a büntető rutin, a másik a terjedés módja. A WannaCry féregként terjedt, és zsarolóvírusként viselkedett.
+    questions:
+      - level: 1
+        q: |-
+          Mi a vírus, a féreg és a trójai közötti különbség?
+        a: |-
+          A vírus gazdaprogramhoz vagy dokumentumhoz kapcsolódik, és annak futtatásakor terjed. A féreg önálló, a hálózaton automatikusan terjed sebezhetőségeket kihasználva. A trójai hasznosnak álcázott program, nem szaporodik, a felhasználó telepíti.
+      - level: 2
+        q: |-
+          Miért kevés ma az aláírásalapú észlelés?
+        a: |-
+          Csak ismert mintát talál meg. A polimorf és metamorf vírus változtatja a kinézetét, a fájl nélküli kártevő nem hagy vizsgálható fájlt, a zero-day sebezhetőséget kihasználó kártevőhöz pedig még nincs minta. Ezért kell heurisztikus, viselkedésalapú vizsgálat és sandbox is.
+      - level: 3
+        q: |-
+          Egy gépről indulva percek alatt az egész irodai hálózat megfertőződött, pedig senki nem kattintott semmire. Milyen kártevőre gyanakszol, és mit teszel?
+        a: |-
+          Féregre, mert felhasználói közreműködés nélkül, hálózaton terjedt. Először elszigetelem a fertőzött gépeket és hálózatrészeket, hogy ne terjedjen tovább, majd befoltozom a kihasznált sebezhetőséget, és tiszta mentésből állítom helyre a gépeket. Utólag a szegmentációt és a frissítési rendet javítom.
+    quiz:
+      - q: |-
+          Egy elbocsátott programozó kódja minden hónap végén ellenőrzi, szerepel-e még a neve a bérlistán, és ha nem, adatokat töröl. Mi ez?
+        options:
+          - |-
+            Féreg.
+          - |-
+            Rootkit.
+          - |-
+            Logikai bomba.
+          - |-
+            Kémprogram.
+        correct: 2
+        why: |-
+          Egy feltétel teljesülésekor aktiválódik, ez a logikai bomba. A rootkit is rejtve marad, de annak célja a rejtés és a tartós hozzáférés, nem a feltételhez kötött akció.
+      - q: |-
+          Melyik kártevőt nehéz megtalálni pusztán a lemezen lévő fájlok átvizsgálásával?
+        options:
+          - |-
+            A fájl nélküli kártevőt.
+          - |-
+            A makróvírust egy dokumentumban.
+          - |-
+            A letöltött trójai telepítőt.
+        correct: 0
+        why: |-
+          Csak a memóriában fut, és legitim rendszereszközöket használ, ezért a viselkedését kell figyelni. A makróvírus és a trójai telepítő fájlban van, azt a vizsgálat legalább látja.
+    related: [E2.6, G2.4, G2.5]
+
+  - id: E1.4
+    question: |-
+      Milyen utakon jut be egy támadó, és melyik támadás ellen mi véd?
+    minutes: 12
+    pretest:
+      q: |-
+        Egy irodaházba kártya kell a belépéshez. Valaki két kávéval a kezében megkér, hogy tartsd neki az ajtót. Informatikai támadás ez?
+      a: |-
+        Lehet az. Ez a tailgating: a támadó jogosult ember mögött jut be, és a technikai védelmet az ember udvariasságán keresztül kerüli meg.
+    plain: |-
+      Viktor be akar jutni a Borsa Kft.-hez. Először körülnéz: hol lehet egyáltalán próbálkozni? Az összes lehetséges belépési pont együtt a **támadási felület** (attack surface): digitális (szerverek, fiókok), fizikai (ajtók, eszközök) és emberi (dolgozók). Az a konkrét útvonal, amelyet végül használ, a **támadási vektor** (attack vector): gyenge vagy ellopott jelszó, adathalászat, kártevő, javítatlan szoftver, hibás beállítás, belső ember, ellátási lánc. A védő dolga a felület **csökkentése**: a felesleges szolgáltatások, portok és fiókok megszüntetése.
+
+      A vektor lehet **aktív** (módosít vagy kárt okoz, például zsarolóvírus) vagy **passzív** (csak figyel, például lehallgatás). A passzívat nehezebb észrevenni, mert semmi nem romlik el.
+
+      **Social engineering**: az ember megtévesztése. Adathalászat (phishing), ennek célzott változata a spear phishing; kitalált ürügy (pretexting: „az IT-től hívom”); csali (fertőzött pendrive a parkolóban); tailgating (bejutás valaki mögött).
+
+      **Hálózati támadások:**
+
+      - **lehallgatás**: a forgalom figyelése;
+      - **közbeékelődés** (MITM): a támadó két fél közé áll, olvas vagy módosít, például hamis ARP- vagy DNS-válaszokkal;
+      - **visszajátszás**: egy régi, érvényes üzenet újraküldése. Véd ellene az egyszer használt szám (nonce) és az időbélyeg;
+      - **szolgáltatásmegtagadás** (DoS, sok gépről DDoS): túlterhelés. SYN floodnál a támadó sok TCP-kapcsolatot elkezd, de nem fejez be. Erősítéses támadásnál a támadó egy harmadik szervernek küld kis kérést, feladóként az áldozat címét hamisítva, és a nagy válasz az áldozatra zúdul.
+
+      **Webes támadások:**
+
+      - **SQL injection**: a beírt szöveg a lekérdezés részévé válik. Védelem: paraméterezett lekérdezés.
+      - **XSS**: a támadó szkriptje a te böngésződben fut, az oldal nevében. Lehet az oldalon eltárolt, a linkből visszatükrözött vagy tisztán a böngészőben keletkező. Védelem: kimeneti kódolás és CSP (a böngészőnek megadott szabály, honnan futhat szkript).
+      - **CSRF**: egy idegen oldal a te bejelentkezett munkameneteddel küld kérést. Védelem: CSRF-token, amelyet az idegen oldal nem ismer.
+
+      **Jelszavak ellen:** nyers erő (minden kombináció), szótáras támadás, **szivárványtábla** (előre kiszámolt hash-ek; a felhasználónként egyedi véletlen adat, a **só**, hatástalanítja), **credential stuffing** (máshonnan kiszivárgott jelszópárok kipróbálása), **password spraying** (néhány gyakori jelszó sok fiókon).
+
+      **Szoftveres támadások:** **puffertúlcsordulás**: a program nem ellenőrzi a bemenet hosszát, és a felesleg felülírhatja a visszatérési címet. Védelem: ASLR (véletlen memóriacímek), DEP (az adatterület nem futtatható), stack canary (őrérték, amelynek sérülése jelzi a felülírást). **Jogosultság-kiterjesztés**: sima felhasználóból rendszergazda lesz.
+
+      **Egyéb:** **oldalcsatorna-támadás** (időzítésből vagy áramfelvételből következtet titokra), ellátási lánc elleni támadás, belső támadó, és az **APT**: célzott, fejlett támadás, amely sokáig rejtve marad.
+    example:
+      title: |-
+        Viktor támadása a Borsa Kft. ellen
+      body: |-
+        1. **Felderítés.** A felület: webáruház, VPN második tényező nélkül, egy elfelejtett tesztszerver, 200 e-mail-fiók.
+        2. **Password spraying.** A fiókok 5 hibás próba után zárolnak. Viktor mind a 200 fiókon 3 gyakori jelszót próbál: ez \( 200 \times 3 = 600 \) kísérlet, de egyetlen fiók sem záródik le. Az egyik jelszó talál.
+        3. **Belépés** a VPN-en. Itt az MFA megállította volna.
+        4. **Jogosultság-kiterjesztés** a javítatlan tesztszerveren. Ezt frissítés vagy a szerver lekapcsolása előzte volna meg.
+        5. **Hetekig figyel** (APT-szerű viselkedés). A SIEM észrevehette volna a szokatlan éjszakai belépéseket.
+
+        Közben egy másik úton is próbálkozik. A webáruház admin-bejelentkezésénél jelszónak ezt írja: `' OR '1'='1`. A program a beírt szöveget a lekérdezésbe fűzi, és ez lesz belőle:
+
+        ```sql
+        SELECT * FROM users WHERE name='admin' AND pw='' OR '1'='1'
+        ```
+
+        Az `AND` erősebben köt, mint az `OR`, a `'1'='1'` pedig mindig igaz, ezért a feltétel minden sorra teljesül, és Viktor jelszó nélkül bejut. Paraméterezett lekérdezésnél a beírt szöveg adat marad, nem lesz belőle parancs.
+    terms:
+      - { term: "Támadási felület", meaning: "Az összes lehetséges belépési pont együtt." }
+      - { term: "Támadási vektor", meaning: "Egy konkrét útvonal, amelyen a támadó bejut." }
+      - { term: "Social engineering", meaning: "Az ember megtévesztése információ vagy hozzáférés megszerzéséért." }
+      - { term: "MITM", meaning: "A támadó a két fél közé áll, olvassa vagy módosítja a forgalmat." }
+      - { term: "DoS / DDoS", meaning: "Túlterhelés, hogy a jogosultak ne érjék el a szolgáltatást." }
+      - { term: "SQL injection", meaning: "A szűretlen bemenet a lekérdezés részeként hajtódik végre." }
+      - { term: "XSS / CSRF", meaning: "Idegen szkript fut a böngészőben, illetve hamis kérés megy a te munkameneteddel." }
+      - { term: "APT", meaning: "Fejlett, célzott támadás, amely sokáig rejtve marad." }
+    say_it:
+      - |-
+        A támadási vektor egy konkrét behatolási útvonal, a támadási felület az összes vektor összessége, és alapelv a felület csökkentése.
+      - |-
+        Az aktív vektor módosítja vagy károsítja a rendszert, a passzív csak információt szerez, ezért nehezebb észlelni.
+      - |-
+        SQL injection ellen paraméterezett lekérdezés, XSS ellen kimeneti kódolás és CSP, CSRF ellen CSRF-token véd.
+      - |-
+        Visszajátszás ellen nonce és időbélyeg, szivárványtábla ellen sózás véd.
+      - |-
+        A puffertúlcsordulás a határellenőrzés hiányából fakad, a kihasználását ASLR, DEP és stack canary nehezíti.
+    pitfalls:
+      - wrong: |-
+          Az XSS és a CSRF ugyanaz, mindkettő a böngészőn keresztül támad.
+        right: |-
+          XSS-nél a támadó kódja fut az oldal nevében. CSRF-nél nem kell kódot bejuttatni az oldalra: a böngésző a te sütiddel küld el egy kérést, amelyet más oldal kezdeményezett.
+      - wrong: |-
+          A HTTPS véd az SQL injection ellen.
+        right: |-
+          A HTTPS a továbbítás közbeni lehallgatást és módosítást gátolja. A rosszindulatú bemenet a titkosított csatornán is megérkezik a programhoz.
+    questions:
+      - level: 1
+        q: |-
+          Mi a különbség a támadási felület és a támadási vektor között?
+        a: |-
+          A vektor egy konkrét útvonal, például egy adathalász e-mail vagy egy javítatlan szerver. A felület az összes belépési pont, vagyis az összes vektor együtt: digitális, fizikai és emberi.
+      - level: 2
+        q: |-
+          Miben különbözik a credential stuffing a password spraying-től?
+        a: |-
+          Credential stuffingnál a támadó máshonnan kiszivárgott, konkrét felhasználónév–jelszó párokat próbál ki, és a jelszó-újrahasználatra épít. Sprayingnél néhány gyakori jelszót próbál sok fiókon, hogy egyik fiók se záródjon le. Mindkettő ellen segít az MFA.
+      - level: 3
+        q: |-
+          A bankod oldala sütivel tartja a bejelentkezést. Egy másik lapon megnyitsz egy kártékony oldalt, és az átutalást kezdeményez a nevedben. Miért sikerülhet, és mi véd ellene?
+        a: |-
+          Ez CSRF. A böngésző a bank sütijét a bankhoz menő kéréshez akkor is csatolhatja, ha más oldal indította, így a bank azt hiszi, te kérted. Védelem a CSRF-token, amelyet a kártékony oldal a Same-Origin Policy miatt nem tud kiolvasni, továbbá a süti SameSite beállítása és a fontos műveletek újbóli megerősítése.
+    quiz:
+      - q: |-
+          Melyik passzív támadás?
+        options:
+          - |-
+            A hálózati forgalom lehallgatása.
+          - |-
+            SYN flood egy webszerver ellen.
+          - |-
+            Fájlok titkosítása zsarolóvírussal.
+        correct: 0
+        why: |-
+          A lehallgatás csak információt szerez, nem változtat semmin, ezért nehéz észrevenni. A SYN flood és a titkosítás beavatkozik a működésbe, tehát aktív.
+      - q: |-
+          Egy támadó rögzít egy érvényes „utalj 10 000 Ft-ot” üzenetet, és később változtatás nélkül újraküldi. Mi véd ellene?
+        options:
+          - |-
+            Kimeneti kódolás a weboldalon.
+          - |-
+            Erősebb titkosítás ugyanazzal az üzenettel.
+          - |-
+            Stack canary a szerverprogramban.
+          - |-
+            Egyszer használatos szám vagy időbélyeg az üzenetben.
+        correct: 3
+        why: |-
+          Ez visszajátszás: a szerver a nonce-ból vagy az időbélyegből látja, hogy az üzenetet már feldolgozta, vagy az elavult. Az erősebb titkosítás nem segít, mert a támadónak nem kell elolvasnia az üzenetet, csak újraküldenie.
+    related: [E2.2, E2.6, E4.8, G2.7]
+
+  - id: E1.5
+    question: |-
+      Ha valaki már bejelentkezett, ki és milyen szabály szerint dönti el, mit tehet meg?
+    minutes: 13
+    pretest:
+      q: |-
+        Egy elemző titkos anyagokkal dolgozik, és olyan programot futtat, amelyben nem bízol teljesen. Milyen tilalommal akadályoznád meg, hogy a program kivigye a titkot?
+      a: |-
+        Amíg titkos szinten dolgozik, se ő, se a programja ne írhasson alacsonyabb szintű helyre. Ez a Bell–LaPadula modell „no write down” szabálya.
+    plain: |-
+      A Borsa Kft.-nél Anna be tudott jelentkezni. Megnyithatja a bérlistát? Törölheti? A **hozzáférés-szabályozás** azt biztosítja, hogy az **alanyok** (felhasználók, folyamatok) csak az engedélyezett **műveleteket** végezzék az **objektumokon** (fájl, adatbázis). Négy lépés: azonosítás (ki vagy), hitelesítés (bizonyítsd), jogosultságkezelés (mit tehetsz), naplózás (mit tettél).
+
+      A döntést a **referencia-monitor** hozza: egy portás, akin minden kérés átmegy. Nem lehet megkerülni, nem lehet átírni, és elég kicsi ahhoz, hogy a helyességét ellenőrizni lehessen.
+
+      A jogokat egy **hozzáférési mátrix** írja le: sorai az alanyok, oszlopai az objektumok, a cellákban a jogok. Ha oszloponként tárolod, az objektum mellett áll a lista, hogy ki mit tehet vele: ez az **ACL**. Ha soronként, az alanynál van, mihez mi joga van: ez a **képességlista** (capability list).
+
+      **DAC** (diszkrecionális): a tulajdonos dönt, és tovább is adhatja a jogot (Unix rwx, Windows ACL). Kényelmes, de nem követi, hová vándorol az adat. A **trójai faló probléma**: az általad indított program az összes jogoddal fut, és lemásolhatja a titkos fájlodat oda, ahol más is látja.
+
+      **MAC** (kötelező): központi szabályzat dönt **címkék** alapján, a felhasználó nem írhatja felül. Az objektumnak minősítése, az alanynak jogosultsági szintje van. Két klasszikus modell:
+
+      - **Bell–LaPadula** a titkot védi: *no read up* (nem olvashatsz magasabb szintűt), *no write down* (nem írhatsz alacsonyabbra).
+      - **Biba** a megbízhatóságot védi, pont fordítva: *no read down* (ne olvass kevésbé megbízhatót), *no write up* (ne írj megbízhatóbbat).
+
+      A BLP megengedi a felfelé írást, így alacsony szintről vakon felül lehet írni vagy tele lehet szemetelni egy titkos fájlt: az integritást nem védi. Példa MAC-re a SELinux. Erős, de merev.
+
+      **RBAC** (szerepköralapú): a jogokat **szerepkörökhöz** kötik (könyvelő), a felhasználó a szerepkört kapja meg. Lehet hierarchia (a főkönyvelő örökli a könyvelő jogait) és feladatszétválasztás: **statikus** (SSD), amikor ugyanaz az ember nem kaphatja meg mindkét szerepkört, és **dinamikus** (DSD), amikor megkaphatja, de egy munkamenetben nem aktiválhatja egyszerre. Könnyű karbantartani, de ha minden apró eltéréshez új szerepkör készül, jön a **szerepkör-robbanás**.
+
+      **ABAC** (attribútumalapú): a döntés szabály az alany, az objektum, a művelet és a **környezet** tulajdonságai felett: orvos, a saját osztályának betege, munkaidőben. Az XACML szabvány négy szereplője: a **PEP** elkapja és kikényszeríti, a **PDP** dönt, a **PAP** a szabályokat kezeli, a **PIP** adja a hiányzó attribútumokat.
+
+      **CBAC** (kódalapú): a jogot a futó **kód** kapja az eredete vagy aláírója alapján. **Veremvizsgálatnál** az egész hívási láncnak rendelkeznie kell a joggal, így egy megbízhatatlan kód nem végeztetheti el a műveletet egy megbízható „megbízottal” (**confused deputy** probléma). Java és .NET példák, ma már történetiek: a SecurityManagert a Java 17 elavultnak jelölte, a Java 24 véglegesen letiltotta; a .NET kódalapú védelme a .NET Core-ban már nem élt, a .NET 5-től elavult. Ma inkább konténerrel, virtuális géppel, operációs rendszerbeli sandboxszal szigetelünk. A CBAC rövidítést más értelemben is használják: kontextusalapú vagy képességalapú (Capability-Based) szabályozás.
+    example:
+      title: |-
+        Anna a Bell–LaPadula és a Biba alatt
+      body: |-
+        **BLP.** Szintek: nyilvános, bizalmas, titkos, szigorúan titkos (növekvő sorrendben). Anna jogosultsági szintje **titkos**.
+
+        | Fájl (minősítés) | Olvashat? | Írhat? |
+        |---|---|---|
+        | hírlevél (nyilvános) | igen | nem |
+        | bérlista (bizalmas) | igen | nem |
+        | felvásárlási terv (titkos) | igen | igen |
+        | tulajdonosi jegyzőkönyv (szigorúan titkos) | nem | igen, vakon |
+
+        Ha egy trójai fut Anna titkos munkamenetében, a hírlevélbe akkor sem másolhatja ki a titkot.
+
+        **Biba.** Integritási szintek: alacsony, közepes, magas. Anna programja **közepes**.
+
+        | Fájl (integritás) | Olvashat? | Írhat? |
+        |---|---|---|
+        | netről letöltött makró (alacsony) | nem | igen |
+        | saját munkafüzet (közepes) | igen | igen |
+        | rendszerbeállítás (magas) | igen | nem |
+
+        Anna programja nem veszi be a megbízhatatlan makrót, és nem ronthatja el a rendszert. A saját szinten mindkét modellben szabad olvasni és írni, a tiltások iránya viszont éppen fordított.
+    terms:
+      - { term: "Referencia-monitor", meaning: "Minden hozzáférést ellenőrző, megkerülhetetlen, manipulálhatatlan, kicsi komponens." }
+      - { term: "ACL / képességlista", meaning: "A jogok listája az objektumnál, illetve az alanynál tárolva." }
+      - { term: "DAC", meaning: "A jogokról az objektum tulajdonosa dönt." }
+      - { term: "MAC", meaning: "Központi szabályzat dönt biztonsági címkék alapján." }
+      - { term: "RBAC", meaning: "A jogok szerepkörökhöz, a szerepkörök felhasználókhoz tartoznak." }
+      - { term: "ABAC", meaning: "Az alany, objektum, művelet és környezet attribútumai alapján dönt." }
+      - { term: "CBAC", meaning: "A futó kód kap jogot eredete vagy aláírója alapján." }
+      - { term: "Confused deputy", meaning: "Megbízható program, amelyet rávesznek, hogy a saját jogával más kérését teljesítse." }
+    say_it:
+      - |-
+        A referencia-monitor minden hozzáférési kérést közvetít, nem kerülhető meg és nem manipulálható.
+      - |-
+        DAC-nál a tulajdonos dönt, MAC-nál központi szabályzat címkék alapján, RBAC-nál a szerepkör, ABAC-nál attribútumok feletti szabályok, CBAC-nál a kód eredete vagy aláírója a döntés alapja.
+      - |-
+        A Bell–LaPadula modell a bizalmasságot védi (no read up, no write down), a Biba az integritást (no read down, no write up).
+      - |-
+        A hozzáférési mátrix oszloponként tárolva ACL, soronként tárolva képességlista.
+      - |-
+        A DAC nem szabályozza az információáramlást, ezért ki van téve a trójai faló problémának.
+    pitfalls:
+      - wrong: |-
+          A hozzáférés-szabályozásban a MAC is üzenethitelesítő kódot jelent.
+        right: |-
+          A hozzáférés-szabályozásban a MAC a Mandatory Access Control. A Message Authentication Code a sértetlenség eszköze, csak a rövidítés azonos.
+      - wrong: |-
+          A Bell–LaPadula modellben felfelé sem írni, sem olvasni nem szabad.
+        right: |-
+          Felfelé olvasni tilos, írni szabad. A tiltás a lefelé írásra vonatkozik, hogy a titok ne szivárogjon alacsonyabb szintre.
+    questions:
+      - level: 1
+        q: |-
+          Mi a referencia-monitor, és milyen tulajdonságokat várunk tőle?
+        a: |-
+          Az a komponens, amely minden hozzáférési kérést közvetít és a szabályzat alapján elbírál. Nem kerülhető meg, nem manipulálható, és elég kicsi ahhoz, hogy a helyessége ellenőrizhető legyen.
+      - level: 2
+        q: |-
+          Hasonlítsd össze az RBAC-ot és az ABAC-ot.
+        a: |-
+          RBAC-nál a jog a szerepkörből jön, ami egyszerűen kezelhető és áttekinthető, de finom feltételekhez sok szerepkör kell. ABAC-nál szabályok értékelik az alany, az objektum, a művelet és a környezet attribútumait, ez finomabb és rugalmasabb, viszont nehezebb átlátni és ellenőrizni, ki mihez fér hozzá.
+      - level: 3
+        q: |-
+          Egy kórházban az orvos csak a saját osztálya betegeit láthatja, és csak szolgálatban. 20 osztály van. Melyik modellt választod, és miért?
+        a: |-
+          ABAC-ot, vagy RBAC-ot attribútumos feltételekkel. Tiszta RBAC-ban osztályonként külön orvos szerepkör kellene, az időfeltétel pedig nem fejezhető ki jól, ami szerepkör-robbanáshoz vezet. ABAC-ban egy szabály elég: a szerep orvos, az orvos osztálya megegyezik a beteg osztályával, és az orvos éppen szolgálatban van.
+    quiz:
+      - q: |-
+          Biba modellben egy alacsony integritású folyamat írni akar egy magas integritású konfigurációs fájlt. Mi történik?
+        options:
+          - |-
+            Engedi, mert az írás felfelé szabad.
+          - |-
+            Tiltja, mert „no write up”.
+          - |-
+            Engedi, ha a fájl tulajdonosa hozzájárul.
+        correct: 1
+        why: |-
+          A Biba a megbízható adatot óvja a kevésbé megbízható forrástól. A „felfelé írás szabad” a Bell–LaPadula szabálya. A tulajdonos hozzájárulása DAC-logika, MAC-nál nem írhatja felül a szabályzatot.
+      - q: |-
+          Melyik tárolási forma mutatja meg azonnal, hogy egy adott fájlhoz ki férhet hozzá?
+        options:
+          - |-
+            A képességlista.
+          - |-
+            A szerepkör-hierarchia.
+          - |-
+            Az ACL.
+        correct: 2
+        why: |-
+          Az ACL a mátrix egy oszlopa, az objektum mellett tárolva. A képességlista egy alany sorát adja: abból az látszik gyorsan, mihez fér hozzá egy felhasználó, a fájl felől nézve viszont mindenkit végig kellene nézni.
+    related: [E2.1, E2.4, G2.7]
+
+  - id: E1.6
+    question: |-
+      Hogyan dől el a hozzáférés, ha a felhasználó, a szolgáltatás és a döntéshozó külön gépeken, akár külön cégeknél van?
+    minutes: 14
+    pretest:
+      q: |-
+        Egy fotónyomtató oldal hozzá akar férni a felhőben tárolt képeidhez. Odaadod neki a felhőfiókod jelszavát? Ha nem, mit adnál helyette?
+      a: |-
+        Jelszót nem jó adni, mert azzal mindent megtehetne, és csak jelszócserével vehetnéd vissza. Jobb egy korlátozott, lejáró engedély: csak a képek olvasására, rövid időre. Ezt valósítja meg az OAuth 2.0.
+    plain: |-
+      Egy gépen a referencia-monitor mindent lát. Elosztott rendszerben nincs ilyen központ: az erőforrások más gépeken és más cégeknél vannak, a kérések nem megbízható hálózaton utaznak, nehéz eldönteni, kiben bízzunk, nehéz visszavonni egy jogot, és sok felhasználót kell kiszolgálni.
+
+      Két alapminta van. **Push**: a kliens viszi magával az aláírt igazolást (token, tanúsítvány), mint egy koncertjegyet. Jól skálázódik, de a már kiadott jegyet nehéz visszavonni. **Pull**: a szolgáltatás minden kérésnél megkérdez egy központi döntési pontot, mint a portás, aki felhívja a recepciót. Naprakész, de lassabb. A **bearer token** olyan jegy, amelyet bárki használhat, akinél van, mint a készpénzt.
+
+      **Kerberos**: hitelesítés és **egyszeri bejelentkezés** (SSO) szimmetrikus kulcsokkal. Középen a **KDC** (kulcsszétosztó központ) áll, amely ismeri a felhasználók jelszavából származtatott kulcsokat és a szolgáltatások titkos kulcsait. Két része van: az **AS** (hitelesítő szerver) és a **TGS** (jegymegadó szerver).
+
+      1. A kliens az AS-nél kap egy **TGT**-t (jegymegadó jegy). A TGT-t a TGS kulcsával, a hozzá tartozó ideiglenes **munkamenetkulcsot** pedig a felhasználó jelszavából képzett kulccsal titkosítják. A jelszó nem megy át a hálózaton.
+      2. A TGT-vel és egy friss időbélyeges **hitelesítővel** a TGS-től szolgáltatásjegyet kér egy adott szerverhez.
+      3. A szolgáltatásjegyet bemutatja a szervernek, amely a saját kulcsával ellenőrzi.
+
+      A TGT nagyjából 8–10 óráig sokszor használható, ezért a támadó el akarja lopni (**pass-the-ticket**). A rövid érvényesség szűkíti a kár időablakát. Az időbélyeg a lehallgatott üzenet visszajátszása ellen véd, ehhez az órákat szinkronizálni kell. A **kölcsönös hitelesítés** pedig azt bizonyítja a kliensnek, hogy valódi szerverrel beszél. Az ellopott jegyet ezek önmagukban nem teszik használhatatlanná, ezért a jegyet tároló gépet is védeni kell. A KDC egyetlen hibapont: ha leáll, nincs új jegy, ha feltörik, minden fiók veszélybe kerül.
+
+      **Föderált identitás** (több cég elfogadja egymás azonosítását):
+
+      - **SAML**: az identitásszolgáltató XML-ben aláírt **állítást** (assertion) ad rólad a szolgáltatónak. Tipikus vállalati SSO.
+      - **OAuth 2.0**: **jogosultság átadása**. Te (erőforrás-tulajdonos) megengeded egy alkalmazásnak (kliens), hogy a nevedben elérje az adataidat az erőforrásszerveren. A jogosultságkiadó szerver hitelesít, majd szűk **hatókörű** (scope), lejáró tokent ad. A jelszavad nem jut el az alkalmazáshoz. Az alkalmazás a token előtt gyakran egy rövid életű engedélykódot (authorization code) kap; a **PKCE** kiegészítés miatt az ellopott kódot más nem tudja tokenre váltani (mobilappoknál ez különösen fontos).
+      - **OpenID Connect**: az OAuth fölé épülő **hitelesítés**. Aláírt **ID tokent** (JWT formátum) ad arról, ki vagy.
+
+      A weben a böngésző is véd. A **Same-Origin Policy** szerint egy szkript csak a saját **originje** (protokoll, hoszt, port) adatait érheti el. A **CORS** ennek a szerver által engedélyezett kivétele.
+
+      További megoldások: a **PKI** tanúsítványai identitáshoz kötik a kulcsot (és jogot is köthetnek). Az **ABE** (attribútumalapú titkosítás) magával a kriptográfiával kényszeríti ki a hozzáférést: **CP-ABE** esetén a szabály a titkosított üzenetben van, **KP-ABE** esetén a kulcsban. A **zero trust** elve szerint attól, hogy valaki a belső hálózaton van, még nem bízunk benne: minden kérést ellenőrizni kell.
+    example:
+      title: |-
+        Anna megnyit egy fájlt Kerberosszal
+      body: |-
+        Szereplők: Anna gépe (kliens), a KDC (AS és TGS), és az Irattár fájlszerver. Anna kulcsa a jelszavából készül, a TGS-nek és az Irattárnak saját titkos kulcsa van.
+
+        1. **8:00, Anna → AS:** „Anna vagyok, jegyet kérek.”
+        2. **AS → Anna:** TGT (benne: Anna, S1, lejár 18:00), a TGS kulcsával titkosítva. Mellé az S1 munkamenetkulcs, Anna kulcsával titkosítva. Csak a valódi Anna tudja visszafejteni.
+        3. **9:15, Anna → TGS:** a TGT, egy S1-gyel titkosított hitelesítő (Anna, 9:15), és: „az Irattárhoz kérek jegyet”.
+        4. **TGS → Anna:** szolgáltatásjegy (Anna, S2) az Irattár kulcsával titkosítva, valamint S2 az S1-gyel titkosítva.
+        5. **Anna → Irattár:** a jegy és friss hitelesítő S2-vel.
+        6. **Irattár → Anna:** S2-vel titkosított válasz, ezzel a szerver is igazolja magát.
+
+        Anna jelszót egyszer írt be, és a jelszó nem ment át a hálózaton. Ha Viktor 11:00-kor kimásolja Anna memóriájából a TGT-t és S1-et, 18:00-ig Anna nevében kérhet jegyeket, jelszó nélkül. Ez a pass-the-ticket.
+    terms:
+      - { term: "KDC", meaning: "A Kerberos központja, részei a hitelesítő (AS) és a jegymegadó (TGS) szerver." }
+      - { term: "TGT", meaning: "Jegymegadó jegy, amellyel lejáratáig szolgáltatásjegyek kérhetők." }
+      - { term: "Bearer token", meaning: "Jogosultságot adó token, amelyet bárki használhat, aki birtokolja." }
+      - { term: "SAML", meaning: "XML-alapú szabvány aláírt állításokra a felhasználóról." }
+      - { term: "OAuth 2.0", meaning: "Jogosultság átadása alkalmazásnak korlátozott tokennel, jelszó nélkül." }
+      - { term: "OpenID Connect", meaning: "Hitelesítési réteg az OAuth 2.0 felett, aláírt ID tokennel." }
+      - { term: "Same-Origin Policy", meaning: "A szkript csak a saját protokoll–hoszt–port hármasának adatait érheti el." }
+      - { term: "Zero trust", meaning: "A hálózati hely nem ad bizalmat, minden kérést ellenőrizni kell." }
+    say_it:
+      - |-
+        Elosztott rendszerben nincs központi referencia-monitor; a jogosultságot vagy a kliens viszi magával (push), vagy a szolgáltatás kérdez egy döntési pontot (pull).
+      - |-
+        A Kerberos KDC-jének AS része TGT-t ad, a TGS a TGT alapján szolgáltatásjegyet, a szerver pedig a saját kulcsával ellenőrzi a jegyet.
+      - |-
+        Az OAuth 2.0 jogosultság-delegálási keretrendszer, hitelesítést a rá épülő OpenID Connect ad ID tokennel.
+      - |-
+        A SAML identitásszolgáltatója aláírt XML-állítást ad a felhasználóról a szolgáltatónak.
+      - |-
+        A CP-ABE a titkosított üzenetbe, a KP-ABE a kulcsba teszi a hozzáférési szabályt.
+      - |-
+        Zero trust esetén a hálózati hely önmagában nem ad bizalmat.
+    pitfalls:
+      - wrong: |-
+          Az OAuth bejelentkeztet, tehát megmondja, ki a felhasználó.
+        right: |-
+          Az OAuth hozzáférési tokent ad valamilyen műveletre. A felhasználó személyét az OpenID Connect ID tokenje igazolja.
+      - wrong: |-
+          Kerberosban a kliens a jelszavát küldi el a szervernek.
+        right: |-
+          A jelszóból a kliens gépe kulcsot képez, és azzal nyitja ki az AS válaszát. A jelszó nem utazik a hálózaton, a szolgáltatás csak jegyet lát.
+    questions:
+      - level: 1
+        q: |-
+          Mondd el a Kerberos három lépését.
+        a: |-
+          A kliens az AS-től TGT-t és munkamenetkulcsot kap. A TGT-vel és egy időbélyeges hitelesítővel a TGS-től szolgáltatásjegyet kér. A jegyet bemutatja a szervernek, amely a saját kulcsával ellenőrzi.
+      - level: 2
+        q: |-
+          Mi a push és a pull modell előnye és hátránya?
+        a: |-
+          Push esetén a kliens viszi az aláírt tokent, a szolgáltatás helyben ellenőriz, ez skálázható, de a visszavonás nehéz, mert a token lejáratig érvényes. Pull esetén a szolgáltatás a döntési pontot kérdezi, így a jog azonnal visszavonható, de minden kérés lassabb, és a döntési pont szűk keresztmetszet lehet.
+      - level: 3
+        q: |-
+          Egy elbocsátott dolgozó fiókját letiltották, mégis eléri még órákig a fájlszervert. Mi történhetett Kerberos mellett, és mit tennél?
+        a: |-
+          A letiltás előtt kapott jegyei a lejáratukig érvényesek, a fájlszerver pedig csak a jegyet ellenőrzi a saját kulcsával, nem kérdezi meg a KDC-t. Ez a push modell ára. Segít a rövidebb jegy-élettartam, a nyitott munkamenetek lezárása a szerveren, és érzékeny rendszernél kérésenkénti központi ellenőrzés.
+    quiz:
+      - q: |-
+          Egy naptáralkalmazás hozzáférést kap a naptárad olvasásához, a jelszavadat nem ismeri meg. Melyik mechanizmus ez?
+        options:
+          - |-
+            Same-Origin Policy.
+          - |-
+            SAML-állítás a személyazonosságodról.
+          - |-
+            Kerberos kölcsönös hitelesítés.
+          - |-
+            OAuth 2.0 jogosultság-delegálás szűkített hatókörrel.
+        correct: 3
+        why: |-
+          A naptár olvasására szóló, lejáró token az OAuth lényege. A SAML-állítás azt mondja meg, ki vagy, nem korlátozott hozzáférést ad a naptáradhoz. A Same-Origin Policy a böngészőben korlátozza a szkripteket, jogot nem delegál.
+      - q: |-
+          Milyen kulccsal titkosítják a szolgáltatásjegyet Kerberosban?
+        options:
+          - |-
+            A felhasználó jelszavából képzett kulccsal.
+          - |-
+            A célszolgáltatás titkos kulcsával.
+          - |-
+            A TGS saját kulcsával.
+        correct: 1
+        why: |-
+          Így a szerver a saját kulcsával nyitja ki, a kliens pedig nem tudja módosítani. A TGS kulcsával a TGT-t, a felhasználó kulcsával az első munkamenetkulcsot titkosítják.
+    related: [E2.3, E2.4, E1.5]

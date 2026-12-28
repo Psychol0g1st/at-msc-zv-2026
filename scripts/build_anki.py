@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build deterministic Anki .apkg deck from data/cards.json using genanki.
+"""Anki-pakli (.apkg) építése a data/cards/*.yaml kártyákból.
 
-Usage:
+A kártyák HTML-alakját a web/build-data.mjs állítja elő (build/cards.json), ezért előbb azt kell futtatni:
+    (cd web && npm run data)
     uv run --with genanki python3 scripts/build_anki.py
     python3 scripts/build_anki.py --out-dir _site
 """
@@ -12,7 +13,6 @@ import hashlib
 import html
 import json
 import pathlib
-import re
 import sys
 
 try:
@@ -26,19 +26,37 @@ except ImportError:
     raise SystemExit(1)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CARDS_PATH = ROOT / "data" / "cards.json"
-ALLOWED_TAG_RE = re.compile(r"</?(?:b|i|br|code|strong|em|ul|li|p)\s*/?>", re.I)
+CARDS_PATH = ROOT / "build" / "cards.json"
 
 MODEL_ID = 1849203741
 BASE_DECK_ID = 1849204000
 
+# A pakli- és mezőnevek állandók: ezekből ismeri fel az Anki a már betöltött kártyákat.
+DECK_NAMES = {
+    "E1": "Információbiztonság, hozzáférés-szabályozás",
+    "E2": "Hitelesítés, MAPE-K, szabványok",
+    "E3": "Regresszió, regularizáció, neurális hálók",
+    "E4": "Diagnosztika, SVM, klaszter, ajánló, Map-Reduce",
+    "E5": "Optimalizálási módszerek",
+    "E6": "Többdimenziós statisztika",
+    "G1": "Felhőalapok, IaaS/PaaS/SaaS, SLA",
+    "G2": "Felhő megvalósítás, DR, biztonság",
+    "G3": "Adatvizualizáció alapjai",
+    "G4": "Nagy adat viz., EDA, dashboard",
+    "G5": "Adatvédelem, GDPR, ePrivacy",
+    "G6": "Etika, Infotv., EUB, Big Data, IoT",
+    "G7": "MI-könyvtárak és futtatókörnyezetek",
+}
+
 TYPE_LABELS = {
-    "def": "Definíció",
+    "def": "Fogalom",
     "formula": "Képlet",
     "compare": "Összehasonlítás",
-    "law": "Jog / Szabvány",
-    "trap": "Szóbeli csapda",
-    "update": "2025–2026 frissítés",
+    "law": "Jog, szabvány",
+    "trap": "Csapda",
+    "update": "Friss változás",
+    "why": "Miért?",
+    "apply": "Alkalmazás",
 }
 
 CSS = """
@@ -69,12 +87,12 @@ CSS = """
   padding: 2px 8px;
   border-radius: 999px;
   font-weight: 600;
-  background: #e0e7ff;
-  color: #1e3a8a;
+  background: #dfece6;
+  color: #0b5d47;
 }
 .badge-type { background: #fef3c7; color: #92400e; }
 .badge-diff { background: #f3f4f6; color: #374151; }
-.nightMode .badge { background: #312e81; color: #e0e7ff; }
+.nightMode .badge { background: #1f342c; color: #6fcaa8; }
 .nightMode .badge-type { background: #78350f; color: #fef3c7; }
 .nightMode .badge-diff { background: #374151; color: #e5e7eb; }
 .front {
@@ -98,15 +116,15 @@ hr#answer {
 .note-box {
   margin-top: 12px;
   padding: 10px 12px;
-  border-left: 3px solid #6366f1;
-  background: #eef2ff;
+  border-left: 3px solid #0b5d47;
+  background: #f4f6f5;
   border-radius: 4px;
   font-size: 14px;
 }
 .nightMode .note-box {
-  background: #1e1b4b;
+  background: #19201d;
   color: #e0e7ff;
-  border-left-color: #818cf8;
+  border-left-color: #6fcaa8;
 }
 """
 
@@ -140,7 +158,7 @@ MODEL = genanki.Model(
 <hr id="answer">
 <div class="back">{{Back}}</div>
 {{#Note}}
-<div class="note-box"><strong>Megjegyzés / vizsgatipp:</strong> {{Note}}</div>
+<div class="note-box">{{Note}}</div>
 {{/Note}}
 """,
         }
@@ -158,25 +176,9 @@ def deck_id_for(topic: str) -> int:
     return BASE_DECK_ID + (int(digest, 16) % 1000000)
 
 
-def validate_cards(data: dict) -> None:
-    valid_topics = set(data.get("topicNames", {}).keys())
-    seen_ids: set[str] = set()
-    for c in data["cards"]:
-        cid = c.get("id", "")
-        if not cid or cid in seen_ids:
-            raise ValueError(f"Missing or duplicate card id: {cid!r}")
-        seen_ids.add(cid)
-        if c.get("topic") not in valid_topics:
-            raise ValueError(f"Unknown topic {c.get('topic')!r} on card {cid}")
-        if c.get("type", "def") not in TYPE_LABELS:
-            raise ValueError(f"Unknown type {c.get('type')!r} on card {cid}")
-        for field in ("front", "back", "note"):
-            raw = c.get(field, "")
-            stripped = ALLOWED_TAG_RE.sub("", raw)
-            if "<" in stripped or ">" in stripped:
-                raise ValueError(
-                    f"Unescaped '<' or '>' in {cid}.{field} — use &lt; / &gt;: {raw}"
-                )
+def note_html(card: dict) -> str:
+    example = f"<p><b>Például</b></p>{card['example']}" if card.get("example") else ""
+    return card.get("explain", "") + example
 
 
 def main() -> None:
@@ -189,16 +191,18 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    data = json.loads(CARDS_PATH.read_text(encoding="utf-8"))
-    validate_cards(data)
-    cards = data["cards"]
+    if not CARDS_PATH.exists():
+        raise SystemExit("Hiányzik a build/cards.json. Előbb: cd web && npm run data")
+    cards = json.loads(CARDS_PATH.read_text(encoding="utf-8"))["cards"]
+    if len({c["id"] for c in cards}) != len(cards):
+        raise SystemExit("Ismétlődő kártya-azonosító")
 
     decks: dict[str, genanki.Deck] = {}
     for c in cards:
         cid = c["id"]
         topic = c["topic"]
         part_name = "I. Elméleti" if topic.startswith("E") else "II. Gyakorlati"
-        topic_short = data.get("topicNames", {}).get(topic, topic)
+        topic_short = DECK_NAMES[topic]
         deck_name = f"AT MSc ZV 2026::{part_name}::{topic} – {topic_short}"
 
         if deck_name not in decks:
@@ -207,7 +211,7 @@ def main() -> None:
         ctype = c.get("type", "def")
         diff = int(c.get("difficulty", 1))
         diff_stars = "★" * diff + "☆" * (3 - diff)
-        tags = ["at_msc_zv_2026", topic.lower(), ctype]
+        tags = ["at_msc_zv_2026", topic.lower(), c["sub"].lower().replace(".", "_"), ctype, "alap" if c["tier"] == 1 else "melyito"]
         for t in c.get("tags", []):
             clean = str(t).strip().replace(" ", "_")
             if clean and clean not in tags:
@@ -218,12 +222,12 @@ def main() -> None:
             fields=[
                 html.escape(cid),
                 html.escape(topic),
-                html.escape(c.get("subtopic", "")),
+                html.escape(f"{c['sub']} {c['subtitle']}"),
                 html.escape(TYPE_LABELS.get(ctype, ctype)),
                 diff_stars,
                 c["front"],
                 c["back"],
-                c.get("note", ""),
+                note_html(c),
             ],
             guid=stable_guid(cid),
             tags=tags,

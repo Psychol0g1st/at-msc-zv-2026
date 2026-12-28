@@ -28,36 +28,35 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install genanki
-        run: pip install --no-cache-dir genanki
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
 
-      - name: Validate JSON files and check for secrets
+      - name: Install dependencies
         run: |
-          python3 - <<'PY'
-          import json, pathlib
-          for p in sorted(pathlib.Path("data").glob("*.json")):
-              raw = p.read_text(encoding="utf-8")
-              if "aldn_" in raw:
-                  raise SystemExit(f"Potential secret detected in {p}")
-              json.loads(raw)
-              print(f"OK JSON: {p}")
-          PY
+          pip install --no-cache-dir genanki pyyaml
+          npm ci --prefix web
 
-      - name: Build Anki .apkg and static study hub
+      - name: Check for secrets and private source text
         run: |
+          if git grep -nI "aldn_[A-Za-z0-9]" -- . ; then echo "Hozzáférési kulcsnak látszó szöveg a repóban"; exit 1; fi
+          if git ls-files | grep -E '^(sources|data/source)/|\.pdf$|^progress\.json$' ; then echo "Privát fájl a repóban"; exit 1; fi
+
+      - name: Validate lessons and cards
+        run: python3 scripts/validate_content.py
+
+      - name: Build study site and Anki deck
+        run: |
+          npm run build:public --prefix web
           python3 scripts/build_anki.py --out-dir _site
-          python3 scripts/build_site.py --out-dir _site
+          touch _site/.nojekyll
 
-      - name: Validate generated inline JavaScript
-        run: |
-          python3 - <<'PY'
-          import pathlib, re
-          html = pathlib.Path("_site/index.html").read_text(encoding="utf-8")
-          m = re.search(r"<script>\s*(.*)\s*</script>\s*</body>", html, re.S)
-          assert m, "inline script not found"
-          pathlib.Path("/tmp/hub_check.js").write_text(m.group(1), encoding="utf-8")
-          PY
-          node --check /tmp/hub_check.js
+      - name: Browser smoke test
+        working-directory: web
+        run: node smoke.mjs ../_site/index.html
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

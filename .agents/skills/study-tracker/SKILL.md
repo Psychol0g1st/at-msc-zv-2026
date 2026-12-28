@@ -24,4 +24,4 @@ description: >-
    - Elsőbbség: lejárt `nextDue` + `red` tételek.
    - Keverés (interleaving): ne csak egyetlen blokkból (pl. csak jogból) álljon a nap; keverj elméleti (E) és gyakorlati (G) témát.
    - A 17 napos hajrában az **utolsó 48 órában** ne kezdj új nagy levezetést: csak `red`/`amber` kalibráció, összehasonlító táblázatok és rövid szóbeli próbák.
-3. Minden jelentősebb frissítés után futtasd a `scripts/build_site.py`-t, hogy a `study-hub/index.html` beágyazott alapadata is szinkronban maradjon.
+3. A tanulóoldal ugyanezt a szerkezetet menti (Beállítások, „Haladás mentése fájlba”), és a `progress.json` oda be is tölthető. Az oldal saját mezőit (`cardStates`, `days`, `settings`, `subtopics[].quiz`, `subtopics[].qa`) ne töröld.

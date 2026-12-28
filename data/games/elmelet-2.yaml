@@ -1,0 +1,518 @@
+sort:
+  - id: model-hiba-diagnozis
+    title: Mit árulnak el a hibák?
+    subs: [E4.1, E4.2, E4.3]
+    question: Melyik diagnózis következik a számokból és a körülményekből?
+    options: [Nagy torzítás, Nagy variancia, Adatszivárgás, Jó illeszkedés]
+    items:
+      - text: |-
+          Eszter 200 röntgenképen tanít egy nagy hálót. A tanítóképeken 0,5%, a félretett, más betegektől származó képeken 19% a hiba.
+        answer: Nagy variancia
+        why: |-
+          A hiba a tanítóadaton kicsi, új betegeken sokszorosa: a háló a tanítóképeket tanulta meg. A két rész betegei különbözők, és a mért hiba nem szép, hanem rossz, tehát nem szivárgás.
+      - text: |-
+          Péter egyetlen jellemzőből, egyenessel becsüli a lakásárakat. A relatív hiba a tanítóadaton 22%, a validáción 23%, a cél 8%.
+        answer: Nagy torzítás
+        why: |-
+          A két hiba közel van egymáshoz, de mindkettő messze a cél fölött: a modell túl egyszerű. A kis rés önmagában még nem jelent jó modellt.
+      - text: |-
+          Gábor a teljes ügyféltáblán választotta ki a célváltozóval legjobban korreláló 20 jellemzőt, és csak utána bontott. A validációs hiba 3%, az új ügyfeleken 24%.
+        answer: Adatszivárgás
+        why: |-
+          A kiválasztás a validációs minták címkéit is látta, ezért a mért 3% hamis. Túltanulásnál már a validációs hiba is nagy lenne.
+      - text: |-
+          Nóra levélszűrőjének hibája a tanítóleveleken 4%, a validáción 4,6%, a végén egyszer lemért tesztleveleken 4,8%. A vállalt határ 5%.
+        answer: Jó illeszkedés
+        why: |-
+          Kicsi a rés, a cél teljesül, és a független teszt is megerősíti. Semmi nem utal arra, hogy a modell merev volna vagy a mérés csalna.
+      - text: |-
+          Márk kilencedfokú polinomot illeszt 30 zajos mérési pontra. A tanítóhiba szinte nulla, a validációs hiba a másodfokú modellének hatszorosa.
+        answer: Nagy variancia
+        why: |-
+          A hajlékony görbe a zajt is követi, ezért a tanítópontokon hibátlan, máshol rossz. A validáció itt őszintén jelzi a bajt, nincs szivárgás.
+      - text: |-
+          Egy csapat 1000-ről 10 000 mintára bővítette az adatot, a tanító- és a validációs hiba mégis 18% körül maradt. Az elvárás 6%.
+        answer: Nagy torzítás
+        why: |-
+          A két görbe magas platón összeért: a modell képessége a korlát, nem az adat mennyisége. Nagy varianciánál a több adat csökkentette volna a validációs hibát.
+      - text: |-
+          Egy bőrgyógyászati modellnél ugyanazoknak a betegeknek a fotói a tanító- és a validációs részbe is bekerültek. A mért hiba 2%, új betegeken 21%.
+        answer: Adatszivárgás
+        why: |-
+          A modell a beteget ismerheti fel a betegség helyett, ezért a validáció hamisan jó. A validációs szám alapján a túltanulás nem látszana.
+      - text: |-
+          Anna modellje a tanítóadaton 7%, az időben későbbi, a fejlesztés során nem látott hónapokon 7,5% hibát ad. A megrendelő 10%-ot fogad el.
+        answer: Jó illeszkedés
+        why: |-
+          A jövőbeli adaton is alig nő a hiba, és a cél alatt marad. A tanítóhiba nem nulla, de ez nem baj, amíg az elvárás teljesül.
+      - text: |-
+          Dávid nagyon nagy lambdával tanít. A modell minden ügyfélre majdnem ugyanazt a valószínűséget adja, a tanítóhiba 31%, a validációs 32%.
+        answer: Nagy torzítás
+        why: |-
+          Az erős regularizáció ellapítja a modellt, ezért már a tanítóadaton is rossz. A kis rés itt nem jó jel.
+      - text: |-
+          Réka a holnapi bolti forgalmat jósolja, és jellemzőnek a teljes hónap átlagforgalmát is beteszi. Validáción 2% a hiba, bevezetés után 27%.
+        answer: Adatszivárgás
+        why: |-
+          A havi átlag a jövő napjait, köztük magát a jósolandó értéket is tartalmazza, ami élesben nem áll rendelkezésre. Ezért volt csalóan jó a validáció.
+      - text: |-
+          Tímea 500 mintán 2% tanító- és 17% validációs hibát mér. A két érték közti rés az adat növelésével lassan szűkül.
+        answer: Nagy variancia
+        why: |-
+          Nagy rés kis tanítóhibával: a modell még nem általánosít, de a több adat segít. Alultanulásnál a tanítóhiba is magas lenne.
+      - text: |-
+          Bence ötszörös keresztvalidációt futtat tiszta előfeldolgozással: a tanítóhiba átlaga 9%, a validációsé 9,4%. A megrendelő 10%-ot kér.
+        answer: Jó illeszkedés
+        why: |-
+          A két hiba közel van, és a cél teljesül. A 9% nem nulla, de a követelmény alatt van, ezért nem nevezhető alultanulásnak.
+
+  - id: osztalyozas-metrika
+    title: Melyik mérőszám számít?
+    subs: [E4.4]
+    question: Melyik egyetlen mérőszám felel meg legjobban a leírt igénynek?
+    options: [Pontosság, Precizitás, Felidézés, F1, AUC]
+    items:
+      - text: |-
+          Egy bank csalásgyanúnál azonnal letiltja a kártyát. A vezető arra kíváncsi, hogy a letiltások mekkora része volt valóban indokolt.
+        answer: Precizitás
+        why: |-
+          A nevező a riasztások száma: a pozitívnak mondottak közül hány valódi. A felidézés azt mutatná, az összes csalásból mennyit fogtak meg.
+      - text: |-
+          Reptéri kapunál a téves riasztás egy perc kézi ellenőrzés, egy átcsúszott fegyver viszont katasztrófa. A biztonsági vezető egy számot figyel.
+        answer: Felidézés
+        why: |-
+          A kihagyott eset a drága, tehát az számít, a valódi veszélyek mekkora részét kapják el. A riasztások megbízhatósága itt másodlagos.
+      - text: |-
+          Két hitelkockázati modell pontszámot ad. A küszöböt csak később, negyedévente változó kockázatvállalás szerint állítják be, de a modellt most kell kiválasztani.
+        answer: AUC
+        why: |-
+          Küszöb még nincs, ezért a rangsorolás jóságát kell mérni az összes küszöbre. Az F1 csak rögzített küszöbnél értelmes.
+      - text: |-
+          A kórlapok 2%-ában szerepel egy mellékhatás. Két igen/nem választ adó program közül választanak, a kihagyás és a téves jelzés egyaránt számít.
+        answer: F1
+        why: |-
+          Ritka osztálynál a helyes válaszok aránya csal, és mindkét hibatípust egy számban kell mérni. Pontszám nélkül nincs végigtolható küszöb, így a görbe alatti területnek itt nincs értelme.
+      - text: |-
+          Gyümölcsválogató gép almát és körtét különít el. Fele-fele arányban érkeznek, és a félresorolás mindkét irányban ugyanannyiba kerül.
+        answer: Pontosság
+        why: |-
+          Kiegyensúlyozott osztályoknál, azonos hibaköltséggel az összes helyes döntés aránya a lényeg. Nincs kitüntetett pozitív osztály, amelyre az F1 épülne.
+      - text: |-
+          Egy levelező a kéretlennek ítélt üzenetet visszaállíthatatlanul törli. A fejlesztő azt akarja, hogy törlésre szinte soha ne kerüljön rendes levél.
+        answer: Precizitás
+        why: |-
+          A téves pozitív a drága hiba, ezért a törlésre jelöltek között kell kevés rendes levélnek lennie. A felidézés a bent maradt szemetet büntetné.
+      - text: |-
+          Egy autógyár vállalja, hogy sok hibátlan kocsit is visszahív, csak hibás fékű ne maradjon az utakon. A hatóságnak egy számot kell jelentenie.
+        answer: Felidézés
+        why: |-
+          Az a kérdés, a hibás autók mekkora hányada került elő. A fölösleges visszahívást a gyár tudatosan vállalja.
+      - text: |-
+          Orsolya azt kérdezi: ha véletlenül kiválaszt egy lemorzsolódó és egy maradó előfizetőt, mekkora eséllyel kap a lemorzsolódó magasabb pontszámot?
+        answer: AUC
+        why: |-
+          Ez a görbe alatti terület valószínűségi jelentése. Küszöbtől független, ellentétben a másik négy számmal.
+      - text: |-
+          Egy szoftver a szerződések 1%-ában lévő kockázatos záradékot jelöli, rögzített küszöbbel. A mindent és a semmit jelölő beállítás is rossz értéket kapjon.
+        answer: F1
+        why: |-
+          A semmit jelölő a helyes válaszok arányában 99%-os, a mindent jelölő minden záradékot megtalál. Csak a precizitás és a felidézés harmonikus átlaga bünteti mindkettőt.
+      - text: |-
+          Kézzel írt számjegyeket ismer fel egy modell. A tíz számjegy nagyjából egyforma gyakori, és bármelyik tévesztés ugyanakkora kárt okoz.
+        answer: Pontosság
+        why: |-
+          Nincs ritka osztály és nincs drágább hibafajta, ezért a helyesen felismert jegyek aránya pontosan azt méri, ami számít.
+      - text: |-
+          Egy szerkesztőség naponta csak tíz cikket tud ellenőrizni, ezért a modell a tíz leggyanúsabbat küldi be. Azt nézik, hány bizonyul valóban álhírnek.
+        answer: Precizitás
+        why: |-
+          A beküldöttek közti találati arányról van szó. Az összes álhír megtalálása napi tíz eset mellett nem reális cél.
+
+  - id: klaszterezo-valasztas
+    title: Melyik klaszterező?
+    subs: [E4.6]
+    question: Melyik módszert választod a helyzethez?
+    options: [K-means, Hierarchikus klaszterezés, DBSCAN, Gauss-keverékmodell]
+    items:
+      - text: |-
+          Egy pólógyártó 200 000 testméretből pontosan négy méretet akar, mindegyikhez egy átlagalakot a szabásmintához. Minden vevő egy méretet kap, valószínűség nem kell.
+        answer: K-means
+        why: |-
+          Adott a csoportok száma, egyértelmű besorolás és középpont kell, nagy adaton. A keverékmodell lágy hozzárendelése itt fölösleges, a fa pedig túl nagy memóriát kérne.
+      - text: |-
+          Egy biológus 60 baktériumtörzs rokonságát ábrázolná: melyek állnak legközelebb, és ezek mely nagyobb ágakba olvadnak össze.
+        answer: Hierarchikus klaszterezés
+        why: |-
+          A kérdés maga az egymásba ágyazott szerkezet, ezt dendrogram mutatja. A többi módszer egyetlen lapos felosztást ad.
+      - text: |-
+          Egy hőkamera észlelési pontjain egy tűzfront keskeny, kanyargó sávként látszik, körülötte magányos téves jelzések, amelyeket ki kell szűrni. A tüzek száma ismeretlen.
+        answer: DBSCAN
+        why: |-
+          Sűrű, szabálytalan alakzat, zaj és ismeretlen darabszám: ez sűrűségalapú feladat. A középpont körüli módszerek a sávot feldarabolnák, a zajt pedig besorolnák.
+      - text: |-
+          Egy bank vevőcsoportjai átfedik egymást, és a vezető minden határeseti ügyfélről azt kéri: mekkora eséllyel tartozik az egyik, és mekkorával a másik csoportba.
+        answer: Gauss-keverékmodell
+        why: |-
+          Valószínűségi tagságot kell megadni. A középpontos és a sűrűségalapú módszer minden pontot legfeljebb egyetlen csoportba tesz.
+      - text: |-
+          Egy képtömörítő a fotó egymillió pixelszínét 16 színre cseréli: minden pixel a hozzá legközelebbi képviselő színt kapja.
+        answer: K-means
+        why: |-
+          A 16 középpont a paletta, a besorolás a legközelebbi középpont, a darabszám előre adott. Zajpont vagy hierarchia nem kell.
+      - text: |-
+          Egy levéltáros egyetlen futásból akar 3, 8 és 20 csoportot is kapni a kéziratokból, úgy, hogy a finomabb felosztás a durvábbat részletezze.
+        answer: Hierarchikus klaszterezés
+        why: |-
+          A fát más-más magasságban elvágva egymásba illeszkedő felosztásokat kapsz. Más K-val újrafuttatott módszernél ez nincs garantálva.
+      - text: |-
+          Két madárfaj szárnyhossza és testtömege erősen együtt mozog, a pontfelhők ferdén elnyúltak és összeérnek. A kutató egyedenként tagsági valószínűséget kér.
+        answer: Gauss-keverékmodell
+        why: |-
+          Ellipszis alakú, átfedő csoportok, lágy besorolással. A K-means nagyjából gömb alakot feltételez, és csak egy címkét ad.
+      - text: |-
+          Egy csillagász két egymásba hajló, ív alakú csillagfolyamot lát, köztük szórt, sehová nem tartozó csillagokkal. Nem tudja, hány folyam van összesen.
+        answer: DBSCAN
+        why: |-
+          Az ívek követéséhez és a magányos csillagok zajnak jelöléséhez sűrűség kell. A keverékmodell ellipsziseket keresne, és előre kérné a darabszámot.
+      - text: |-
+          Egy futárcég öt raktárat telepít nagyjából kerek, hasonló méretű címfoltok közé, úgy, hogy a címek raktáruktól mért négyzetes távolsága kicsi legyen.
+        answer: K-means
+        why: |-
+          A célfüggvény éppen a középponttól mért átlagos négyzetes távolság, a darabszám adott. A sűrűségalapú módszer nem ad raktárhelyet.
+      - text: |-
+          Egy webáruház 80 termékből menüt épít: egymásba ágyazott főcsoportok és alcsoportok kellenek, és a menü mélységét csak később döntik el.
+        answer: Hierarchikus klaszterezés
+        why: |-
+          Az összevonások fája adja a menü szintjeit, a vágás helye utólag választható. A többi módszer egy szintet ad.
+      - text: |-
+          Egy mérnök tudja, hogy adatai három eltérő szórású normális eloszlásból keverednek, és mindhárom átlagát, kovarianciáját és részarányát becsülni akarja.
+        answer: Gauss-keverékmodell
+        why: |-
+          Az eloszlások paraméterei a cél, nem csak a címke. A középpontos módszer sem kovarianciát, sem részarányt nem becsül.
+
+  - id: ajanlo-tipus
+    title: Honnan jön az ajánlás?
+    subs: [E4.9]
+    question: Melyik fajta ajánlórendszer működik itt?
+    options: [Tartalomalapú ajánlás, Kollaboratív szűrés, Hibrid rendszer]
+    items:
+      - text: |-
+          Egy állásportál a más felhasználók adatait nem használhatja. Petra friss, még senki által meg nem nézett hirdetést kap, mert Python és Szeged szerepel benne.
+        answer: Tartalomalapú ajánlás
+        why: |-
+          Csak a hirdetés jellemzői és Petra saját előzményei számítanak. Mások viselkedése nélkül sem vegyes, sem közösségi módszerről nincs szó.
+      - text: |-
+          Egy piactér a termékekről csak cikkszámot tárol, azt viszont tudja, ki mit vett. Zsolt a hozzá hasonlóan vásárlók kosaraiból kap ötleteket.
+        answer: Kollaboratív szűrés
+        why: |-
+          Termékjellemző nincs, csak a sok vásárló mintázata. Tartalmi oldal nélkül vegyes rendszer sem lehet.
+      - text: |-
+          Egy filmoldal az új tagnak a megjelölt kedvenc műfajai alapján ajánl, ötven pontozás után pedig a hasonló ízlésű tagok értékelései döntenek.
+        answer: Hibrid rendszer
+        why: |-
+          Két módszer között vált a rendelkezésre álló adat szerint. Egyik fele sem írja le egymagában a rendszert.
+      - text: |-
+          Egy receptalkalmazásnak egyelőre egyetlen használója van, Tamás. Minden recept hozzávalói ismertek, és ő húszat már pontozott.
+        answer: Tartalomalapú ajánlás
+        why: |-
+          Egy felhasználóval nincs kitől tanulni, a hozzávalókból viszont megtanulható az ízlése.
+      - text: |-
+          Zoli eddig csak krimiket pontozott, mégis egy természetfilmet kap, mert akik ugyanazokat a krimiket szerették, ezt is magasra értékelték.
+        answer: Kollaboratív szűrés
+        why: |-
+          Az ajánlás mások értékeléseiből jön, a film tulajdonságai nem játszanak szerepet. Ezért lehet ennyire meglepő.
+      - text: |-
+          Egy könyvesboltban a végső pontszám 0,4 részben a könyv témájának Vera korábbi kedvenceivel való egyezéséből, 0,6 részben a többi vevő értékeléseiből jön.
+        answer: Hibrid rendszer
+        why: |-
+          A termékjellemzőket és a közösség értékeléseit súlyozva egyesíti.
+      - text: |-
+          Egy zeneszolgáltató minden dal tempóját és hangszerelését méri. Lili csak a kedvenceihez hasonló hangzást kap, és unja, hogy mindig ugyanaz jön.
+        answer: Tartalomalapú ajánlás
+        why: |-
+          Dalok mért tulajdonságaiból ajánl, ami túlspecializálódáshoz vezet. Más hallgatók ízlése adna változatosságot, de az itt hiányzik.
+      - text: |-
+          Egy oldal semmit sem tud a filmek műfajáról. A hiányos felhasználó–film értékelési táblázatot két keskeny mátrix szorzatával közelíti.
+        answer: Kollaboratív szűrés
+        why: |-
+          A jellemzővektorokat maga tanulja az értékelésekből. Külső tartalmi adat nem kerül a modellbe.
+      - text: |-
+          Egy filmoldal a közösségi értékelésekre épülő mátrixfelbontásba a rendező és a műfaj adatait is beépíti, így a tegnap feltöltött filmek is kapnak jóslatot.
+        answer: Hibrid rendszer
+        why: |-
+          Értékelési mintázat és tartalmi jellemző egy modellben. Tisztán közösségi módszer az értékelés nélküli filmről nem tudna mit mondani.
+
+  - id: optimalizalo-valasztas
+    title: Melyik optimalizáló módszer?
+    subs: [E5.3, E5.6, E5.8]
+    question: Melyik módszer illik a helyzethez vagy a leírt viselkedéshez?
+    options: [Gradiens módszer, Newton-módszer, BFGS / L-BFGS, Konjugált gradiens, Gauss–Newton / LM, SGD]
+    items:
+      - text: |-
+          Kata elnyújtott kvadratikus völgyben pontos vonalmenti keresést végez. Az egyik koordináta minden lépésben előjelet vált, a hiba lépésenként ugyanolyan arányban csökken.
+        answer: Gradiens módszer
+        why: |-
+          Ez a cikcakk és a lineáris konvergencia: csak a helyi lejtést követi. A konjugált irányok két változónál két lépésben célba érnének.
+      - text: |-
+          Egy háromváltozós sima függvény második deriváltjai kézzel könnyen felírhatók. A minimum közeléből indulva néhány lépésben tíz tizedesjegy pontosság kell.
+        answer: Newton-módszer
+        why: |-
+          Olcsó Hesse-mátrix, kevés változó és jó kezdőpont mellett a négyzetes konvergencia a legjobb. A közelítő görbülettel dolgozó módszer csak szuperlineáris.
+      - text: |-
+          Egy hővezetési feladat egymillió ismeretlenes, ritka, szimmetrikus pozitív definit egyenletrendszer. A mátrix csak vektorral való szorzásként érhető el.
+        answer: Konjugált gradiens
+        why: |-
+          Lépésenként egyetlen mátrix–vektor szorzást és néhány vektort kér. A Hesse-mátrixot felbontó módszerhez magára a mátrixra volna szükség.
+      - text: |-
+          Egy gyógyszerész vérszintmérésekre exponenciális lecsengést illeszt a négyzetes eltérések minimalizálásával. Csak a maradékok Jacobi-mátrixát akarja kiszámolni, második deriváltat nem.
+        answer: Gauss–Newton / LM
+        why: |-
+          Négyzetösszegnél a Jacobi-mátrixból közelíthető a görbület. Az általános kvázi-Newton-módszer nem használná ki ezt a szerkezetet, a Newton második deriváltat kérne.
+      - text: |-
+          Egy ajánlómodell 80 millió kattintáson tanul. A paramétereket minden néhány száz véletlenül kiválasztott kattintás után frissítik.
+        answer: SGD
+        why: |-
+          A gradienst kis véletlen csomagból becsli, így egy lépés nagyon olcsó. A teljes adaton számoló módszerek lépése itt túl drága.
+      - text: |-
+          Gábor 500 000 változós, sima, zajmentes feladatnál az utolsó tíz lépés és gradiensváltozás párjaiból akarja pótolni a görbületet.
+        answer: BFGS / L-BFGS
+        why: |-
+          A korlátozott memóriájú kvázi-Newton-módszer éppen ezeket a párokat tárolja. A konjugált gradiens is kevés memóriát kér, de nem gyűjt ilyen párokat.
+      - text: |-
+          Egy programozó kétváltozós, pozitív definit kvadratikus függvényen egyetlen lépéssel ér a minimumba, bármilyen ferdén is elnyújtott a völgy.
+        answer: Newton-módszer
+        why: |-
+          A másodrendű modell maga a függvény, ezért egy lépés elég. A konjugált irányokkal és a kvázi-Newton-frissítéssel két lépés kellene.
+      - text: |-
+          Laci egy \(100\times100\)-as, szimmetrikus pozitív definit egyenletrendszert old meg. Négy különböző sajátérték van, és négy, egymást nem rontó irány mentén haladva kész.
+        answer: Konjugált gradiens
+        why: |-
+          A konjugált irányok száma legfeljebb a különböző sajátértékek száma. A legmeredekebb lejtés ugyanazokat az irányokat járná újra.
+      - text: |-
+          Szenzormérések egyenként érkeznek és nem tárolhatók. A modellnek minden új mérés után azonnal, annak hibája alapján kell igazodnia.
+        answer: SGD
+        why: |-
+          Online helyzetben egy minta gradiensével lépsz. Teljes gradienst nem lehet számolni, mert a korábbi adat nincs meg.
+      - text: |-
+          Egy 8 paraméteres robotkar kalibrálásánál 400 mérés eltéréseinek négyzetösszege a cél. Rossz kezdőértéknél csillapításra is szükség van.
+        answer: Gauss–Newton / LM
+        why: |-
+          Nemlineáris legkisebb négyzetek, csillapított Gauss–Newton-lépéssel. Az egyszerű Newton-módszer a második deriváltakat is kérné.
+      - text: |-
+          Egy 50 változós szimuláció kalibrálásához csak gradiens számolható. Dóra mégis Newtonhoz hasonló, gyorsuló befejezést szeretne, pozitív definit görbületbecsléssel.
+        answer: BFGS / L-BFGS
+        why: |-
+          A lépések során épülő mátrixközelítés szuperlineáris konvergenciát ad. A tiszta lejtéskövetés lineáris marad, a Newton második deriváltat kérne.
+      - text: |-
+          Egy oktató a legegyszerűbb eljárást mutatja: minden lépés a teljes adaton számolt gradienssel ellentétes irányba visz, a korábbi irányokból semmit nem tart meg.
+        answer: Gradiens módszer
+        why: |-
+          Teljes adat, memória és görbületinformáció nélkül. A mintánkénti változat véletlen részhalmazt használna, a konjugált irányok pedig az előző irányra építenek.
+
+  - id: tobbvaltozos-modszer
+    title: Melyik többváltozós módszer?
+    subs: [E6.3, E6.4, E6.7]
+    question: Melyik módszer felel a feltett kérdésre?
+    options: [PCA, Faktoranalízis, CCA, MDS, LDA]
+    items:
+      - text: |-
+          Egy kutató 12 erősen korreláló testméretet két korrelálatlan mutatóba sűrítene úgy, hogy a személyek közti teljes szóródásból a lehető legtöbb megmaradjon.
+        answer: PCA
+        why: |-
+          A teljes variancia megőrzése a cél, modell és címke nélkül. A rejtett okokat feltevő modell a közös varianciát magyarázná.
+      - text: |-
+          Egy pszichológus szerint 20 kérdőívtétel korrelációit néhány nem mérhető személyiségvonás okozza, és minden tételnek saját, egyedi hibája is van.
+        answer: Faktoranalízis
+        why: |-
+          Látens okok és külön egyedi hibatag: ez modell a korrelációkra. A főkomponensek nem választanak szét közös és egyedi részt.
+      - text: |-
+          Egy edzőnek sportolónként 5 edzésadata és 4 versenyeredménye van. A két adatcsoport legerősebben együtt mozgó súlyozott összegeit keresi.
+        answer: CCA
+        why: |-
+          Két változócsoport között maximalizál korrelációt. Egy csoporton belüli tömörítés nem nézné a kettő kapcsolatát.
+      - text: |-
+          Egy szociológus csak azt tudja, hogy a válaszadók 15 párt programját páronként mennyire látták eltérőnek. Ebből akar síkbeli térképet.
+        answer: MDS
+        why: |-
+          A bemenet különbözőségmátrix, változók nélkül. A többi módszernek megfigyelésenkénti mérések kellenek.
+      - text: |-
+          Egy borászat 13 kémiai mérésből, ismert fajtacímkék mellett két olyan tengelyt keres, amelyen a három fajta a leginkább elkülönül.
+        answer: LDA
+        why: |-
+          A címkét használja, és a csoportok szétválasztása a cél. A legnagyobb szóródás iránya nem feltétlenül választja el a fajtákat.
+      - text: |-
+          Péter képek 4096 pixelértékét 50 számra tömöríti úgy, hogy a képek a lehető legkisebb négyzetes hibával állíthatók vissza.
+        answer: PCA
+        why: |-
+          A vetítési hiba minimalizálása a főkomponensek alapfeladata. Címke és második változócsoport nincs, látens okokat sem keres.
+      - text: |-
+          Egy marketinges arra kíváncsi, milyen rejtett attitűdök adják az elégedettségi kérdések közös szórását, és az egyes kérdésekben mekkora az egyedi zaj.
+        answer: Faktoranalízis
+        why: |-
+          Kommunalitást és egyediséget kér, vagyis a variancia felosztását közös és saját részre. A teljes varianciát átrendező módszer ezt nem adja meg.
+      - text: |-
+          Egy táplálkozáskutató hat étrendi változó és öt vérképérték lineáris kapcsolatának erősségét méri, egyik csoportot sem tekintve kitüntetett magyarázónak.
+        answer: CCA
+        why: |-
+          Két csoport szimmetrikus kapcsolata, páronként korreláló vetületekkel. A csoportosztályozás itt fel sem merül, mert nincs címke.
+      - text: |-
+          Egy nyelvész 30 nyelvjárás páronkénti szókincsbeli eltérését ismeri, egyenkénti mérőszámai nincsenek. Ábrán akarja látni, melyik melyikhez áll közel.
+        answer: MDS
+        why: |-
+          Távolságokból állít elő koordinátákat. Adatmátrix nélkül sem vetíteni, sem faktorokat becsülni nem lehet a szokásos úton.
+      - text: |-
+          Egy bank visszafizetett és bedőlt hitelekből olyan súlyozott pontszámot keres, amelyen a két csoport átlaga a belső szóráshoz képest a legtávolabb esik.
+        answer: LDA
+        why: |-
+          Ez Fisher feltétele: a csoportok közti eltérés a csoporton belüli szóráshoz mérve. Egy címke nélküli tömörítés ezt nem veszi figyelembe.
+      - text: |-
+          Zsófi regresszió előtt az egymással szinte azonos magyarázó változóit korrelálatlan új változókra cseréli, az eredményváltozóra rá sem nézve.
+        answer: PCA
+        why: |-
+          A multikollinearitás kezelése korrelálatlan komponensekkel, címke nélkül. A két csoportot összekötő módszer az eredményváltozót is használná.
+
+  - id: osztalyozo-valasztas
+    title: Melyik osztályozó?
+    subs: [E6.6]
+    question: Melyik osztályozó illik leginkább a helyzethez?
+    options: [LDA, QDA, k-NN, Logisztikus regresszió]
+    items:
+      - text: |-
+          Az egészségeseknél két laborérték alig, a betegeknél erősen együtt mozog. Mindkét csoport jól közelíthető normális eloszlással, és több ezer minta van.
+        answer: QDA
+        why: |-
+          Eltérő kovarianciamátrixok görbült határt adnak, és van elég adat a becslésükhöz. A közös mátrixot feltevő módszer ezt elmosná.
+      - text: |-
+          Két csoport mérései normálisak, a szórásuk és az együttmozgásuk megegyezik, és csoportonként csak harminc minta áll rendelkezésre.
+        answer: LDA
+        why: |-
+          A feltevések teljesülnek, és kevés adatnál a közös kovarianciát feltevő modell a takarékos. A logisztikus regresszió több adatot kívánna.
+      - text: |-
+          Az új cserépdarabot egy múzeumban a hozzá leginkább hasonló öt, már azonosított darab többsége alapján sorolják be.
+        answer: k-NN
+        why: |-
+          Szomszédok szavaznak, eloszlás és illesztett határ nélkül.
+      - text: |-
+          Egy kórház több ezer beteg adatából, sok igen/nem és erősen ferde jellemzővel becsül kockázatot. Az orvos az egyes tényezők hatását is olvasni akarja.
+        answer: Logisztikus regresszió
+        why: |-
+          A jellemzők eloszlásáról nem tesz fel semmit, és együtthatói a log-esélyre hatnak. A normalitást feltevő módszerek itt sérülnének.
+      - text: |-
+          Két géptípus alkatrészméreteinek átlaga szinte azonos, de az egyik szórása sokkal nagyobb. Mindkettő normális, és Bálint a sűrűségek alapján döntene.
+        answer: QDA
+        why: |-
+          Az információ a szórások különbségében van, ez kvadratikus határt ad. Lineáris határ azonos átlagoknál gyakorlatilag nem választ szét.
+      - text: |-
+          Kétdimenziós adatokban a két osztály spirálisan egymásba tekeredik. Sűrűn mintavételezett, sok pont van, és eloszlásról nem tudunk semmit.
+        answer: k-NN
+        why: |-
+          Tetszőleges alakú határt követ, ha sűrű az adat. A lineáris és a kvadratikus határ a spirált nem tudja lekövetni.
+      - text: |-
+          Három virágfajta méretei normálisak, közös kovarianciamátrixszal. Anna egyenes határokat akar, és két tengelyt, amelyen a fajták ábrázolhatók.
+        answer: LDA
+        why: |-
+          Közös mátrix mellett a határok lineárisak, és legfeljebb \(K-1=2\) diszkriminánsirány adódik. A log-esélyt modellező módszer nem ad ilyen tengelyeket.
+      - text: |-
+          Részvételi adatokat modelleznek 50 000 emberről, kategorikus magyarázókkal. Valószínűség és együtthatók kellenek, a jellemzők eloszlásáról semmit nem akarnak feltenni.
+        answer: Logisztikus regresszió
+        why: |-
+          Csak a log-esélyhányados linearitását teszi fel, és sok adattal jól becsülhető. A szomszédalapú módszer nem ad együtthatókat.
+      - text: |-
+          Egy rendszerbe naponta érkeznek új, címkézett esetek. Semmilyen modellt nem akarnak újrailleszteni, az sem baj, ha minden döntésnél végignézik a teljes adatot.
+        answer: k-NN
+        why: |-
+          Lusta tanuló: a tanítás az adat eltárolása, a munka a döntés pillanatában történik. A többi módszernek paramétert kellene újrabecsülnie.
+      - text: |-
+          Jövedelemadatokban extrém kiugró értékek vannak, a harang alak nyilvánvalóan sérül. Sok a tanulóadat, és egyenes határ is elegendő.
+        answer: Logisztikus regresszió
+        why: |-
+          Lineáris határt ad normalitás nélkül, és a kiugrókra kevésbé érzékeny. A közös kovarianciát feltevő normális modell itt torzulna.
+
+order:
+  - id: kmeans-futas
+    title: Csoportosítás K-means módszerrel
+    subs: [E4.6]
+    question: Mi történik egymás után, amikor egy elemző vásárlóit K-means módszerrel csoportosítja?
+    steps:
+      - Rögzíti \(K\) értékét, és \(K\) véletlen adatpontot választ kezdő középpontnak.
+      - Minden pontot a legközelebbi kezdő középponthoz sorol.
+      - Minden középpontot a hozzá sorolt pontok átlagába mozgat.
+      - Váltogatja az újbóli besorolást és a mozgatást, amíg semmi sem változik.
+      - Feljegyzi a megállt futás \(J\) értékét, és új kezdőpontokkal is futtat.
+      - Az összes futás közül a legkisebb \(J\) értékű csoportosítást tartja meg.
+    why: |-
+      Középpontot csak besorolt pontokból lehet átlagolni, besorolni pedig csak meglévő középponthoz. A futásokat akkor lehet összehasonlítani, ha mind megállt, mert egy futás csak lokális optimumot ad.
+  - id: pca-lepesei
+    title: Dimenziócsökkentés PCA-val
+    subs: [E4.7]
+    question: Hogyan lesz a száz jellemzőből néhány főkomponens?
+    steps:
+      - A jellemzőket az átlaguk levonásával és skálázással normálod.
+      - A normált adatokból felírod a kovarianciamátrixot.
+      - A mátrix felbontásával (SVD) meghatározod a sajátvektorokat és sajátértékeket.
+      - A sajátértékekből megkeresed a legkisebb \(k\)-t, amely 99% varianciát tart meg.
+      - Az első \(k\) sajátvektorból összeállítod a vetítőmátrixot.
+      - Az adatpontokat a vetítőmátrixszal \(k\) számra képezed le.
+    why: |-
+      A kovarianciamátrix centrált adatból számolható, a sajátvektorok ebből a mátrixból jönnek. A vetítőmátrix mérete a \(k\) választásától függ, ezért \(k\) előbb kell.
+  - id: modellfejlesztes-harom-halmaz
+    title: Modell kiválasztása és értékelése
+    subs: [E4.1, E4.2]
+    question: Hogyan választ Bori regularizált modellt úgy, hogy a végső hibabecslés tiszta maradjon?
+    steps:
+      - Az adatot tanító-, validációs és teszthalmazra bontja.
+      - A normálás számait a tanítórészen számolja, és mindhárom részt átalakítja.
+      - Több lambda értékkel illeszti a paramétereket a tanítórészen.
+      - A validációs hiba alapján kiválasztja a legjobb lambdát.
+      - A kiválasztott modellt egyszer méri le a teszthalmazon.
+    why: |-
+      Ha a normálás a bontás előtt történne, a teszt információja beszivárogna. Választani csak betanított modellek között lehet, a teszt pedig csak akkor becsül tisztán, ha a választás már lezárult.
+  - id: trust-region-iteracio
+    title: Megbízhatósági tartomány, egy iteráció
+    subs: [E5.5]
+    question: Mi történik egy iterációban az aktuális pontból indulva?
+    steps:
+      - A gradiensből és a görbületmátrixból felírod a pont körüli kvadratikus modellt.
+      - A modellt a megadott sugarú gömbön belül minimalizálva kapod a próbalépést.
+      - Kiszámolod a célfüggvény értékét a próbalépéssel elért pontban.
+      - A tényleges és a jósolt csökkenést elosztva megkapod a \(\varrho\) arányt.
+      - A \(\varrho\) alapján elfogadod vagy elveted a lépést, és beállítod a sugarat.
+    why: |-
+      A lépés a modellből jön, a tényleges csökkenés pedig csak a próbapontban mérhető. A döntés a kettő arányán múlik.
+  - id: konjugalt-gradiens-lepes
+    title: A konjugált gradiens egy lépése
+    subs: [E5.7]
+    question: Megvan az aktuális maradék és keresési irány. Mi következik egymás után?
+    steps:
+      - Összeszorzod az \(A\) mátrixot az aktuális keresési iránnyal.
+      - A szorzat segítségével kiszámolod az \(\alpha\) lépéshosszt.
+      - Az \(\alpha\) értékével frissíted a közelítő megoldást és a maradékot.
+      - Az új és a régi maradék normanégyzetéből kiszámolod \(\beta\)-t.
+      - Az új maradék ellentettje és a \(\beta\)-szoros régi irány összege lesz az új irány.
+    why: |-
+      Az \(\alpha\) nevezője a mátrix–vektor szorzatot használja, a \(\beta\) az új maradékot, az új irány pedig a \(\beta\)-t.
+  - id: klasszikus-mds-lepesei
+    title: Térkép távolságokból (klasszikus MDS)
+    subs: [E6.7]
+    question: Hogyan lesznek a városok közti távolságokból koordináták?
+    steps:
+      - A távolságokat négyzetre emeled.
+      - A négyzetes távolságok mátrixát duplán centrálod, és \(-\tfrac12\)-del szorzod.
+      - A centrált mátrixot sajátértékekre és sajátvektorokra bontod.
+      - Kiválasztod a két legnagyobb pozitív sajátértéket és a vektoraikat.
+      - A kiválasztott vektorokat a sajátértékek gyökével szorzod.
+    why: |-
+      A négyzetes távolságok centrálása állítja elő a belső szorzatok mátrixát. Ennek felbontásából olvashatók ki a koordináták.
+  - id: mapreduce-gradienslepes
+    title: Egy gradienslépés Map-Reduce-szal
+    subs: [E4.10]
+    question: Hogyan történik egy batch gradienslépés több gépen?
+    steps:
+      - A tanítóhalmazt szétosztják a mapper gépek között.
+      - Minden mapper a saját mintáin kiszámolja a gradiens részösszegeit.
+      - A részösszegek paraméterenként csoportosítva a megfelelő reducerhez kerülnek.
+      - A reducer összeadja az egy paraméterhez érkezett részösszegeket.
+      - A teljes összeg alapján frissítik a paramétervektort.
+      - A frissített paramétereket kiküldik a gépeknek a következő körhöz.
+    why: |-
+      Részösszeg csak a kiosztott adaton számolható, összeadni pedig a kulcs szerinti csoportosítás után lehet. A frissítéshez a teljes összeg kell.

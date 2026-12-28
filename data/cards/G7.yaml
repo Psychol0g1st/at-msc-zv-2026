@@ -1,0 +1,531 @@
+topic: G7
+cards:
+- id: g7-001
+  sub: G7.2
+  type: trap
+  tier: 1
+  difficulty: 1
+  tags:
+  - kernel
+  - jupyter
+  - cuda
+  front: |-
+    Milyen három különböző dolgot jelenthet a „kernel” szó az MI-programozásban?
+  back: |-
+    1. **Rendszermag** (OS kernel): a hardvert és az erőforrásokat kezeli.
+    2. **Jupyter-kernel**: a jegyzetfüzet kódját futtató folyamat.
+    3. **Számítási kernel**: a GPU-n vagy TPU-n párhuzamosan futó függvény (például CUDA-kernel).
+  explain: |-
+    Mindhárom valaminek a „magja”, de más szinten: az operációs rendszeré, a jegyzetfüzeté és egy párhuzamos számításé. A vizsgán mondd meg, melyikről beszélsz.
+- id: g7-002
+  sub: G7.4
+  type: update
+  tier: 2
+  difficulty: 2
+  tags:
+  - pandas
+  - '2026'
+  - cow
+  front: |-
+    Mi a két legfontosabb változás a pandas 3.0-ban?
+  back: |-
+    1. **Copy-on-Write kötelező**: a származtatott tábla módosítása nem írja át az eredetit.
+    2. Az alapértelmezett szövegtípus a dedikált **`str`**, PyArrow-háttérrel.
+  explain: |-
+    A Copy-on-Write kiszámíthatóvá teszi, mit módosítasz: nem kell találgatni, hogy nézetet vagy másolatot kaptál. A PyArrow-háttér akkor él, ha a PyArrow telepítve van. A verzió 2026. január 21-én jelent meg.
+  example: |-
+    `resz = df[df["kor"] > 30]`, majd `resz["kor"] = 0`: a `df` változatlan marad.
+- id: g7-003
+  sub: G7.5
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - sklearn
+  - leakage
+  front: |-
+    Miért csak a tanítóadaton szabad illeszteni (`fit`) a skálázót?
+  back: |-
+    Különben **adatszivárgás** történik: a tesztadat átlaga és szórása beleszól a tanításba, és a mért eredmény szebb a valóságosnál. A teszten csak `transform` hívható.
+  explain: |-
+    A teszthalmaz a még nem látott adatot játssza. Éles jóslásnál a jövőbeli adat átlagát sem ismernéd, ezért tanításkor sem használhatod.
+- id: g7-004
+  sub: G7.6
+  type: update
+  tier: 1
+  difficulty: 2
+  tags:
+  - keras
+  - openvino
+  - jax
+  front: |-
+    Milyen háttereken (backend) fut a Keras 3, és melyik való csak jóslásra?
+  back: |-
+    Tanításra és jóslásra: **TensorFlow, JAX, PyTorch**. Csak jóslásra (inferencia): **OpenVINO**.
+  explain: |-
+    A Keras 3 (2023) a modellt leíró felületet választja el a számolást végző motortól, ezért ugyanaz a modellkód több motoron is futhat.
+- id: g7-005
+  sub: G7.6
+  type: update
+  tier: 2
+  difficulty: 1
+  tags:
+  - tensorflow
+  - litert
+  front: |-
+    Mi a TensorFlow Lite új neve, és milyen eszközökre való?
+  back: |-
+    **LiteRT** (2024 szeptemberétől, Google AI Edge); **mobil és beágyazott** eszközökön futtatja a modelleket.
+  explain: |-
+    Kis memóriájú, kis fogyasztású eszközre karcsú futtató kell, amely csak jóslást végez. A név a „Lite runtime” rövidítése.
+- id: g7-006
+  sub: G7.7
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - dataflow
+  - beam
+  front: |-
+    Mi a kapcsolat a Google Cloud Dataflow és az Apache Beam között?
+  back: |-
+    Az **Apache Beam** a programozási modell kötegelt és folyamfeldolgozásra; a **Dataflow** a Google menedzselt, automatikusan skálázó szolgáltatása, amely a Beam-programot **futtatja**.
+  explain: |-
+    A Beam leírja, mit kell csinálni, a futtató pedig végrehajtja. Ezért ugyanaz a kód futhat Flinken, Sparkon vagy helyben is.
+- id: g7-007
+  sub: G7.1
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - library
+  - framework
+  front: |-
+    Miben különbözik a keretrendszer a függvénykönyvtártól?
+  back: |-
+    A könyvtárat **a te programod hívja**. A keretrendszer megadja az alkalmazás szerkezetét, és **ő hívja a te kódodat**.
+  explain: |-
+    A vezérlés iránya fordul meg. Könyvtárnál te döntöd el, mikor mit hívsz; keretrendszernél a saját lépéseidet illeszted be egy kész folyamatba.
+  example: |-
+    A NumPy függvényeit te hívod. A TensorFlow tanítási ciklusa hívja a te veszteségfüggvényedet.
+- id: g7-008
+  sub: G7.1
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - python
+  - gil
+  front: |-
+    Miért lehet gyors egy gépi tanulási program, ha a Python maga lassú?
+  back: |-
+    A Python csak **vezérel** (ragasztónyelv); a nehéz számolás előre lefordított **C/C++, Fortran és CUDA** kódban fut.
+  explain: |-
+    A Python interpretált, és a GIL miatt az alap CPython egyszerre egy szálon futtat Python-kódot. Ha a munka egy könyvtárhívásban történik, ez a lassúság alig számít.
+- id: g7-009
+  sub: G7.1
+  type: def
+  tier: 2
+  difficulty: 2
+  tags:
+  - layers
+  front: |-
+    Az MI-ökoszisztéma rétegei közül melyik kettő van közvetlenül a hardver fölött, a tömbkönyvtárak alatt?
+  back: |-
+    1. **Numerikus könyvtárak és kernelek** (BLAS, LAPACK, cuBLAS, cuDNN).
+    2. Fölöttük a **fordítók és futtatókörnyezetek** (CPython, Numba, XLA, TensorRT, ONNX Runtime).
+  explain: |-
+    Alulról felfelé: hardver, kernelek, fordítók és futtatók, tömbök és adatkezelés, ML-keretrendszerek, magas szintű API-k, eszközök.
+- id: g7-010
+  sub: G7.1
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - pytorch
+  front: |-
+    Miért könnyű hibát keresni és prototípust készíteni PyTorchban?
+  back: |-
+    Mert **dinamikus számítási gráfot** használ: a gráf futás közben épül, ahogy a kód sorai végrehajtódnak.
+  explain: |-
+    Bármelyik sor után kiírhatod a részeredményt, és használhatsz közönséges Python-elágazást és ciklust. Ezért domináns a kutatásban.
+- id: g7-011
+  sub: G7.1
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - onnx
+  front: |-
+    Mi az ONNX, és mire használod?
+  back: |-
+    **Keretrendszer-független modellformátum**: a modellt átviheted egyik keretrendszerből másik eszközbe vagy telepítési futtatóba.
+  explain: |-
+    Így a tanítás és a futtatás eszköze elválhat. A futtatást végezheti például az ONNX Runtime.
+  example: |-
+    PyTorchban tanított modellt ONNX-ba exportálsz, és egy szerveren ONNX Runtime-mal futtatod.
+- id: g7-012
+  sub: G7.2
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - jit
+  - aot
+  front: |-
+    Mikor fordít a JIT-, és mikor az AOT-fordító?
+  back: |-
+    **JIT**: futás közben, az első végrehajtáskor, a tényleges típusok ismeretében. **AOT**: futtatás előtt, előre.
+  explain: |-
+    A JIT specializálhat, de az első hívás lassabb. Az AOT-nál nincs futás közbeni fordítási költség és kisebb futtatókörnyezet kell, ezért telepítésnél fontos.
+  example: |-
+    JIT: Numba, `jax.jit`, `torch.compile`. AOT: Cython, TensorRT, TensorFlow Lite-konverzió.
+- id: g7-013
+  sub: G7.2
+  type: trap
+  tier: 1
+  difficulty: 1
+  tags:
+  - numpy
+  - numba
+  front: |-
+    A saját Python-ciklusod egy NumPy-tömb elemein megy végig, és lassú. Miért nem gyorsítja meg magától a NumPy, és mit teszel?
+  back: |-
+    A **NumPy nem JIT-fordító**: csak a saját műveletei futnak lefordított C-kódban. A ciklust **vektorizáld**, vagy fordítsd le **Numba** JIT-tel.
+  explain: |-
+    A ciklusban az értelmező elemenként dolgozik, akármilyen tárolóból veszi az elemet. A Numba a ciklust magát fordítja gépi kódra.
+- id: g7-014
+  sub: G7.2
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - xla
+  - fusion
+  front: |-
+    Miért gyorsít az XLA műveletösszevonása (operator fusion)?
+  back: |-
+    Kevesebb, nagyobb kernel keletkezik, így **kevesebbet kell adatot mozgatni** a memória és a számolóegység között.
+  explain: |-
+    A gyorsítón gyakran a memóriaforgalom a szűk keresztmetszet, nem a számolás. Ha a részeredményt nem kell kiírni és visszaolvasni, idő marad meg.
+- id: g7-015
+  sub: G7.2
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - gpu
+  - tpu
+  front: |-
+    Miben különbözik a TPU a GPU-tól?
+  back: |-
+    A **TPU** a Google neurális hálók mátrixszorzásaira tervezett **ASIC**-je, XLA-n át programozzuk. A **GPU** általánosabb, sok ezer egyszerű magos, SIMT-végrehajtású processzor.
+  explain: |-
+    A célchip kevesebbféle feladatra jó, de a mátrixszorzást szisztolikus egységgel nagyon hatékonyan végzi.
+- id: g7-016
+  sub: G7.3
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - numpy
+  - ndarray
+  front: |-
+    Milyen tulajdonságai vannak a NumPy `ndarray` tömbnek a Python-listával szemben?
+  back: |-
+    **Homogén** (egy `dtype`), **rögzített méretű**, **összefüggő memóriában** tárolt, **N dimenziós**.
+  explain: |-
+    Ezek teszik gyorssá: az egyforma, egymás melletti elemeken egy lefordított ciklus típusellenőrzés nélkül végigfuthat.
+- id: g7-017
+  sub: G7.3
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags:
+  - numpy
+  - broadcasting
+  front: |-
+    Mi lesz az eredmény alakja, ha egy `(3, 1)` és egy `(4,)` alakú NumPy-tömböt összeadsz, és miért?
+  back: |-
+    **`(3, 4)`**: hátulról összevetve 1 és 4 (az egyik 1, tehát jó), a hiányzó dimenzió 1-nek számít a 3 mellett.
+  explain: |-
+    Broadcasting: minden dimenziópár egyenlő, vagy az egyik 1. Az 1 hosszú dimenzió gondolatban megismétlődik a másik méretére.
+  example: |-
+    `np.ones((3, 1)) + np.ones(4)` egy 3 soros, 4 oszlopos, csupa 2-es tömb.
+- id: g7-018
+  sub: G7.3
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - numpy
+  - view
+  front: |-
+    `r = a[1:4]`, majd `r[0] = 99`. Mi történik az `a` tömbbel, és miért?
+  back: |-
+    Az `a[1]` is **99 lesz**, mert a szeletelés **nézetet** ad, nem másolatot.
+  explain: |-
+    A nézet ugyanarra a memóriára mutat, ezért nem kell adatot másolni. Független példányhoz `.copy()` kell. A logikai maszk és az indextömb viszont másolatot ad.
+- id: g7-019
+  sub: G7.3
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - numpy
+  - vectorization
+  front: |-
+    Miért nagyságrendekkel gyorsabb a vektorizált NumPy-művelet a Python-ciklusnál?
+  back: |-
+    A vektorizált műveletben a ciklus **lefordított C-kódban** fut, azonos típusú, egymás mellett tárolt elemeken; nincs elemenkénti értelmezés és típusellenőrzés.
+  explain: |-
+    A Python-ciklus minden körben utasítást értelmez és objektumokat kezel. A tömbnél a típus egyszer dől el az egész adatra.
+  example: |-
+    `bmi = suly / magassag ** 2` egy sorban számolja ki mindenki indexét.
+- id: g7-020
+  sub: G7.3
+  type: compare
+  tier: 2
+  difficulty: 1
+  tags:
+  - scipy
+  front: |-
+    Mi a munkamegosztás a NumPy és a SciPy között?
+  back: |-
+    A **NumPy** adja a tömböt és az alapműveleteket; a ráépülő **SciPy** a kész tudományos algoritmusokat (optimalizálás, integrálás, interpoláció, ritka mátrixok, statisztika, jelfeldolgozás).
+  explain: |-
+    A SciPy függvényei NumPy-tömböket kapnak és adnak vissza.
+  example: |-
+    Függvény minimumát a `scipy.optimize.minimize` keresi meg.
+- id: g7-021
+  sub: G7.4
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - pandas
+  - loc
+  front: |-
+    Mi a különbség a pandas `loc` és `iloc` kijelölése között?
+  back: |-
+    A `loc` **címke** szerint, az `iloc` **egész számú pozíció** szerint jelöl ki.
+  explain: |-
+    Az `i` az integerre utal. Szűrés vagy rendezés után a sorcímke és a sorszám eltérhet, ilyenkor a kettő mást ad.
+  example: |-
+    Ha a sorcímkék 10, 20, 30, akkor `df.loc[10]` és `df.iloc[0]` ugyanazt a sort adja.
+- id: g7-022
+  sub: G7.4
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - matplotlib
+  front: |-
+    A Matplotlib objektummodelljében mi a `Figure`, és mi az `Axes`?
+  back: |-
+    A **`Figure`** a teljes ábra; az **`Axes`** egy koordináta-rendszer (rajzterület) az ábrán belül. Egy `Figure` több `Axes`-t is tartalmazhat.
+  explain: |-
+    A `fig, ax = plt.subplots()` mindkettőt létrehozza: az adatot az `ax` metódusaival rajzolod, az egész képet a `fig` menti.
+- id: g7-023
+  sub: G7.4
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - jupyter
+  front: |-
+    Egy jegyzetfüzet nálad jól fut, a kollégánál hibázik. Melyik jellegzetes Jupyter-buktatót gyanítod először?
+  back: |-
+    A **rejtett állapotot**: a cellákat tetszőleges sorrendben futtattad, és a kernel memóriájában olyan változó maradt, amelyet a füzet már nem hoz létre.
+  explain: |-
+    A kernel a futtatások között megőrzi a változókat. Átadás előtt indítsd újra, és futtass le mindent sorban.
+- id: g7-024
+  sub: G7.4
+  type: def
+  tier: 2
+  difficulty: 1
+  tags:
+  - pandas
+  - groupby
+  front: |-
+    Milyen három lépést végez a pandas `groupby` alapú összesítése?
+  back: |-
+    **Szétválasztás** csoportokra, **alkalmazás** (számítás csoportonként), **összevonás** egy eredménnyé.
+  explain: |-
+    Angolul split, apply, combine. Ugyanez az elv az SQL `GROUP BY` mögött is.
+  example: |-
+    `df.groupby("varos")["eladas"].sum()` városonként egy összeget ad.
+- id: g7-025
+  sub: G7.5
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - sklearn
+  - pipeline
+  - cv
+  front: |-
+    Miért véd a `Pipeline` a szivárgástól keresztvalidáció közben is?
+  back: |-
+    Mert minden körben az előfeldolgozó lépéseket **újra, csak az adott tanítórészen** illeszti; a validációs részt csak átalakítja.
+  explain: |-
+    Ha a skálázást a keresztvalidáció előtt végzed el az egész tanítóadaton, a validációs rész már beleszólt az átlagba. A csővezeték ezt a lépést a körön belülre viszi.
+- id: g7-026
+  sub: G7.5
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - sklearn
+  - estimator
+  front: |-
+    A scikit-learn egységes API-jában mit csinál a `fit`, a `transform` és a `predict`?
+  back: |-
+    `fit`: **tanul** az adatból. `transform`: **átalakítja** az adatot. `predict`: **jóslatot** ad.
+  explain: |-
+    Az egységes felület miatt a modellek cserélhetők: a többi kód nem változik. A negyedik gyakori metódus a `score` (kiértékelés).
+- id: g7-027
+  sub: G7.5
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - sklearn
+  - leakage
+  - scaling
+  front: |-
+    Tanítóadat: 10, 20, 30; tesztérték: 100. Melyik átlaggal és szórással skálázod helyesen a 100-at a `StandardScaler` szerint, és mi lesz az eredmény?
+  back: |-
+    Csak a tanítóadatéval: átlag **20**, szórás kb. 8,16, az eredmény kb. **9,80**.
+  explain: |-
+    A `StandardScaler` \( z = (x - \mu) / \sigma \) alakban számol, a tanításkor rögzített értékekkel. A szórást \( n = 3 \)-mal osztva számolja: \( \sqrt{200/3} \approx 8{,}16 \). A nagy z-érték helyesen jelzi, hogy a tesztpont messze van a tanítóadattól.
+  example: |-
+    Ha a 100-at is beleszámolnád, az átlag 40, a szórás kb. 35,36, az eredmény kb. 1,70 lenne: a pont megtévesztően átlagosnak látszana.
+- id: g7-028
+  sub: G7.5
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - sklearn
+  - gridsearch
+  front: |-
+    `GridSearchCV`: a `C` hiperparaméter 3 értéke, `cv=5`. Hány tanítás fut a keresés alatt, a végső újraillesztés előtt?
+  back: |-
+    **15** (3 érték · 5 keresztvalidációs kör).
+  explain: |-
+    Minden értéket mind az 5 felosztáson ki kell próbálni. Alapbeállításban ezután a legjobb értékkel még egyszer illeszt a teljes tanítóadaton, ez a 16. tanítás.
+- id: g7-029
+  sub: G7.6
+  type: trap
+  tier: 1
+  difficulty: 1
+  tags:
+  - keras
+  - compile
+  front: |-
+    Mit állít be a Keras `model.compile`, és melyik hívás végzi a tényleges tanítást?
+  back: |-
+    A `compile` az **optimalizálót, a veszteséget és a metrikákat** állítja be; tanítani a **`fit`** tanít.
+  explain: |-
+    A név csalóka: itt nem gépi kódra fordításról van szó, hanem a tanítás beállításáról. A `fit` kapja az adatot, az epochok számát és a kötegméretet.
+- id: g7-030
+  sub: G7.6
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - tensorflow
+  - autodiff
+  front: |-
+    Mire való a `tf.GradientTape`?
+  back: |-
+    **Automatikus deriválásra**: feljegyzi a műveleteket, majd kiszámolja a gradienst.
+  explain: |-
+    A tanításhoz a veszteség súlyok szerinti deriváltjai kellenek. A szalag a műveletek sorrendjét őrzi, amelyen a láncszabály visszafelé végigmehet.
+  example: |-
+    `y = x ** 2`, `x = 3` esetén a gradiens 6.
+- id: g7-031
+  sub: G7.6
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - keras
+  - sequential
+  front: |-
+    Mikor kell a Keras funkcionális API-ja a `Sequential` helyett?
+  back: |-
+    Ha a modell **nem egyetlen rétegsor**: több bemenete vagy kimenete van, vagy elágazik.
+  explain: |-
+    A `Sequential` minden rétege pontosan az előző kimenetét kapja. A funkcionális API-ban te mondod meg, melyik réteg mire kapcsolódik.
+  example: |-
+    Termékképet és árat együtt feldolgozó modellnek két bemenete van.
+- id: g7-032
+  sub: G7.7
+  type: compare
+  tier: 2
+  difficulty: 1
+  tags:
+  - beam
+  front: |-
+    Apache Beamben mi a `PCollection`, és mi a `PTransform`?
+  back: |-
+    A **`PCollection`** elosztott adathalmaz (az adat); a **`PTransform`** átalakítás (a művelet), amely `PCollection`-ből újat készít.
+  explain: |-
+    A `Pipeline` e kettő láncolata. Átalakítás például a `ParDo` (elemenkénti feldolgozás) és a `GroupByKey` (kulcs szerinti gyűjtés).
+- id: g7-033
+  sub: G7.7
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - beam
+  - windowing
+  front: |-
+    Miért van szükség ablakozásra folyamatos adatfeldolgozásnál?
+  back: |-
+    Mert a folyamnak **nincs vége**, így az összesítést véges időszakokra bontva lehet csak elvégezni.
+  explain: |-
+    Kötegelt feldolgozásnál megvárhatod az utolsó elemet. Folyamnál ilyen nincs, ezért például percenkénti ablakonként adsz eredményt.
+  example: |-
+    Percenként megszámolod, melyik terméket nézték a legtöbben.
+- id: g7-034
+  sub: G7.8
+  type: apply
+  tier: 1
+  difficulty: 1
+  tags:
+  - workflow
+  front: |-
+    Új táblázatos adatot kaptál. Mit teszel a beolvasás és az előfeldolgozás között, milyen eszközzel?
+  back: |-
+    **Feltáró elemzést**: eloszlások, hiányzó értékek, hibák megnézése **Jupyterben, Matplotlibbel vagy Seabornnal**.
+  explain: |-
+    A feltárásból derül ki, mit kell pótolni, kódolni vagy skálázni, és van-e osztályaránytalanság.
+- id: g7-035
+  sub: G7.8
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - mlops
+  front: |-
+    Miért kell a telepített modellt felügyelni, ha a kódja nem változik?
+  back: |-
+    Mert az **éles adat eltávolodhat a tanítóadattól**, és a modell hiba jelzése nélkül romlik.
+  explain: |-
+    A modell a múlt mintáit tanulta meg. Ha a vásárlói szokások vagy az adatforrás változik, a program ugyanúgy fut, csak rosszabbul jósol. Az MLOps-eszközök (például MLflow) a verziókat és a mérőszámokat követik.
+- id: g7-036
+  sub: G7.8
+  type: def
+  tier: 2
+  difficulty: 1
+  tags:
+  - deployment
+  front: |-
+    Milyen eszközökkel telepíthető a kész modell a tipikus munkafolyamatban?
+  back: |-
+    **TensorFlow Serving**, **ONNX Runtime** vagy **konténer** (például Docker).
+  explain: |-
+    A telepítés azt jelenti, hogy más rendszer kérhet jóslatot a modelltől. A konténer a kódot a pontos függőségeivel együtt csomagolja, így máshol is ugyanúgy fut.

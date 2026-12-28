@@ -1,0 +1,679 @@
+topic: G4
+big_picture: |-
+  A tétel arra a kérdésre válaszol, hogyan lesz a sok és bonyolult adatból olyan kép, amelyből valaki megért valamit és dönteni tud. Először a méret a gond: millió pont egymásra rajzolva csak egy folt (G4.1). Aztán a szélesség: száz jellemzőt nem lehet egy lapra tenni, ezért csökkentjük a dimenziók számát (G4.2). Ha már látunk valamit, három dologra használhatjuk a képet. Mi magunk ismerjük meg vele az adatot (feltáró elemzés, G4.3), másoknak adunk folyamatos áttekintést (dashboard, G4.4), vagy egy konkrét üzenetet viszünk el a döntéshozóhoz (storytelling, G4.5). A végén az eszközök jönnek: melyik könyvtárat vagy programot mire érdemes elővenni (G4.6).
+oral_outline:
+  - { min: 1.5, say: "Nagy adat megjelenítése: túlrajzolás, lassúság, képpontkorlát; aggregálás, átlátszóság, mintavétel, részletek igény szerint, Datashader." }
+  - { min: 2.5, say: "Dimenziócsökkentés: kiválasztás és kinyerés; PCA lépései; t-SNE és UMAP, értelmezési csapdák; autoenkóder." }
+  - { min: 2, say: "Feltáró adatelemzés: Tukey, Anscombe kvartettje, tipikus ábrák, dobozdiagram és az 1,5 IQR szabály, iteratív folyamat." }
+  - { min: 1.5, say: "Dashboard: Few definíciója, három típus, tervezési lépések a közönségtől a tesztelésig, gyakori hibák." }
+  - { min: 1.5, say: "Storytelling: adat, vizualizáció, narratíva; Knaflic hat lépése; szerző és olvasó által vezérelt történet, etika." }
+  - { min: 1, say: "Eszközök: Python-könyvtárak, ggplot2 és a grafikák nyelvtana, D3.js, BI-eszközök, választási szempontok." }
+subtopics:
+  - id: G4.1
+    question: |-
+      Mit teszel, ha annyi az adat, hogy a szórásdiagramod egyetlen sötét folt?
+    minutes: 7
+    pretest:
+      q: |-
+        Egymillió pontot rajzolsz ki egy 800×600 képpontos ábrára. Mi látszik majd, és szerinted miért?
+      a: |-
+        Nagy, egyszínű folt. A képen 480 000 képpont van, a pontból több mint kétszer annyi, ráadásul egy jelölő több képpontot is lefed, így a pontok egymásra kerülnek, és nem látod, hol van belőlük sok.
+    plain: |-
+      Tegyük fel, hogy egy webáruház minden rendelését egy ponttal jelölöd: vízszintesen a kosár értéke, függőlegesen a szállítási idő. Ezer rendelésnél ez szép ábra. Egymilliónál a pontok eltakarják egymást, és nem tudod megmondani, hogy egy sötét helyen tíz vagy tízezer rendelés van. Ez a **túlrajzolás** (overplotting). Nagy adatnál ehhez jön még három korlát: az ábra lassan rajzolódik ki, a képernyőn csak néhány millió képpont van, és az ember figyelme is véges. Végül gond az is, ha minden rekordnak sok dimenziója, vagyis sok mért tulajdonsága van.
+
+      A legfontosabb ötlet: ne az egyes pontokat mutasd, hanem azt, hogy hol mennyi van. Ez az **aggregálás**. Egy változónál ilyen a hisztogram. Kettőnél a síkot kis négyzetekre vagy hatszögekre osztod (hexbin, hőtérkép), és a szín mutatja a darabszámot. A sűrűségbecslés (KDE) ebből sima felületet csinál, amelyet kontúrvonalakkal rajzolsz ki.
+
+      Egyszerűbb fogások is vannak. Az **átlátszóság** (alpha blending) halvánnyá teszi a pontokat, így a sűrű részek sötétebbek. A **mintavétel** csak egy részt rajzol ki, véletlenszerűen vagy rétegzetten (hogy a kis csoportok se maradjanak ki). A **szűrés** csak a kérdéshez tartozó adatot hagyja meg.
+
+      Interaktív felületen nem kell mindent egyszerre megmutatni: előbb áttekintést adsz, aztán a néző kérésére részleteket. A **fókusz + kontextus** nagyítva mutatja a kiválasztott részt, de a környezet is látszik. A többszintű részletezettség (level of detail) a nagyítás mértékéhez igazítja a finomságot, a progresszív megjelenítés pedig előbb durva képet ad, majd finomítja. Keim **képpontorientált technikái** minden adatértéket egyetlen képponttal jelölnek, így milliónyi érték fér el egy képernyőn.
+
+      A technika is segít: a videokártya rajzol a böngészőben (WebGL, például deck.gl), a szerver rajzolja meg a kész képet (Datashader, akár milliárdnyi pontból), vagy előre összesített adatkockákból (OLAP) kérdezel.
+
+      Sok dimenzió ábrázolására használható a **párhuzamos koordináták** módszere (minden tulajdonság egy függőleges tengely, egy rekord egy törtvonal), a szórásdiagram-mátrix (minden változópárról egy kis ábra), a kis többszörösök (sok egyforma kis ábra egymás mellett), a glifák (például csillagdiagram) és a dimenziócsökkentés.
+
+      Keim **vizuális analitikai mantrája** fogja össze: először elemezz, mutasd a fontosat, nagyíts, szűrj és elemezz tovább, részletek igény szerint. A gép végzi a számolást, az ember néz és kérdez, a kettő együtt működik.
+    example:
+      title: |-
+        Miért nem elég az átlátszóság egymillió pontnál
+      body: |-
+        Ha egy pont átlátszatlansága \( \alpha = 0{,}1 \), akkor \(n\) egymásra eső pont együtt \( 1-(1-\alpha)^n \) erősségű.
+
+        | egymáson lévő pontok | sötétség |
+        |---|---|
+        | 1 | 0,10 |
+        | 10 | 0,65 |
+        | 30 | 0,96 |
+        | 1000 | 1,00 |
+
+        30 és 1000 pont között szemmel alig látsz különbséget, a kép telítődik. Egymillió rendelésnél ezért átváltasz hexbinre: 40 × 30 = 1200 cella, átlagosan \( 1\,000\,000 / 1200 \approx 833 \) rendelés cellánként. A szín a darabszámot mutatja, és ha logaritmikus színskálát választasz, a ritka, 5 rendeléses cella és a zsúfolt, 20 000-es is elkülönül. A legérdekesebb cellára kattintva aztán megnyithatod a konkrét rendeléseket.
+    terms:
+      - { term: "Túlrajzolás (overplotting)", meaning: "A jelölők eltakarják egymást, ezért nem látszik a sűrűség." }
+      - { term: "Aggregálás", meaning: "Az egyes pontok helyett csoportonkénti darabszámot vagy sűrűséget ábrázolunk." }
+      - { term: "Hexbin", meaning: "A síkot hatszögekre osztjuk, és a szín mutatja a beléjük eső pontok számát." }
+      - { term: "Datashader", meaning: "Python-eszköz, amely szerveroldalon képpé összesíti a nagyon sok pontot." }
+      - { term: "Párhuzamos koordináták", meaning: "Minden dimenzió egy függőleges tengely, egy rekord egy törtvonal." }
+    say_it:
+      - |-
+        Nagy adatnál a fő gondok a túlrajzolás, a lassú megjelenítés, a képernyő képpontjainak és az emberi figyelemnek a korlátja, valamint a sok dimenzió.
+      - |-
+        Túlrajzolás ellen aggregálunk (hisztogram, hexbin, hőtérkép, sűrűségbecslés), átlátszóságot használunk, mintát veszünk vagy szűrünk.
+      - |-
+        Interaktív rendszerben előbb áttekintést adunk, és a részleteket igény szerint mutatjuk, többszintű és progresszív megjelenítéssel.
+      - |-
+        Keim vizuális analitikai mantrája: először elemezz, mutasd a fontosat, nagyíts, szűrj és elemezz tovább, részletek igény szerint.
+    pitfalls:
+      - wrong: |-
+          Az átlátszóság bármennyi pontnál megoldja a túlrajzolást.
+        right: |-
+          Néhány tíz egymásra eső pont után a kép telítődik. Nagyon sok adatnál a darabszámot kell összesíteni és színnel mutatni.
+      - wrong: |-
+          Az egyszerű véletlen mintavétel mindent megőriz, csak kevesebb ponttal.
+        right: |-
+          A ritka csoportok és a kiugró értékek könnyen kimaradnak. Ilyenkor rétegzett mintát veszünk, vagy a teljes adatot aggregáljuk.
+    questions:
+      - level: 1
+        q: |-
+          Sorold fel, milyen korlátokba ütközik a nagy mennyiségű adat megjelenítése.
+        a: |-
+          A pontok eltakarják egymást, a kirajzolás lassú, a képernyőn csak néhány millió képpont van, az ember figyelme is korlátozott, és a sok dimenziót nem lehet egyszerre ábrázolni.
+      - level: 2
+        q: |-
+          Miben más a mintavételezés és az aggregálás?
+        a: |-
+          A mintavételezés a rekordok egy részét rajzolja ki, az egyes pontok megmaradnak, de ritka esetek elveszhetnek. Az aggregálás minden rekordot felhasznál, viszont csoportokat mutat, ezért az egyedi pontok nem látszanak. A kettő kombinálható: távolról összesített képet adsz, nagyításkor az egyedi pontokat.
+      - level: 3
+        q: |-
+          Napi 200 millió GPS-pontot kell térképen böngészhetővé tenned. Hogyan építed fel a megjelenítést?
+        a: |-
+          A böngészőbe nem küldöm el az összes pontot. Szerveroldalon raszterizálok (például Datashaderrel) vagy előre összesített rácsot tárolok több felbontásban. Távolról sűrűségtérképet mutatok, nagyításkor finomabb szintet, a legközelebbi nézetben egyedi pontokat. A felületen időre is lehet szűrni, és a durva képet azonnal adom, majd finomítom.
+    quiz:
+      - q: |-
+          Egy 2 millió pontos szórásdiagram egyetlen folt. Melyik lépés mutatja meg legjobban, hol sűrű az adat?
+        options:
+          - |-
+            Nagyobb jelölők rajzolása
+          - |-
+            Hexbin ábra darabszám szerinti színezéssel
+          - |-
+            Minden pont más színt kap
+        correct: 1
+        why: |-
+          A hexbin cellánként megszámolja a pontokat, így a sűrűség akkor is látszik, ha millió pont van. A nagyobb jelölő még több takarást okoz, a pontonkénti szín pedig zajt ad, sűrűséget nem.
+      - q: |-
+          Mit csinál a progresszív megjelenítés?
+        options:
+          - |-
+            Időben animálja az adat változását.
+          - |-
+            Csak a legfrissebb rekordokat rajzolja ki.
+          - |-
+            Előbb közelítő képet ad, majd fokozatosan pontosítja.
+        correct: 2
+        why: |-
+          A cél, hogy a felhasználó ne várjon a teljes számításra: a durva eredmény már ad támpontot. Az animáció az időbeli változást mutatja, a legfrissebb rekordok kiválasztása pedig szűrés.
+    related: [G3.7, G4.2]
+  - id: G4.2
+    question: |-
+      Hogyan fér rá egy kétdimenziós ábrára egy adathalmaz, amelynek 50 jellemzője van, és mit hihetsz el az eredményből?
+    minutes: 13
+    pretest:
+      q: |-
+        Egy gömb alakú Föld térképét síkba kell teríteni. Megmaradhat-e egyszerre minden távolság pontosan? Mi következik ebből egy 50 dimenziós adatra?
+      a: |-
+        Nem maradhat meg, valami mindig torzul. Ugyanígy a dimenziócsökkentés is csak bizonyos tulajdonságokat tud megőrizni, például a nagy léptékű szórást vagy a közeli szomszédokat, ezért tudni kell, melyik módszer mit tart meg.
+    plain: |-
+      Van 1000 ügyfeled, mindegyikről 50 adat. Ezt nem tudod lerajzolni. A **dimenziócsökkentés** rekordonként kevesebb számba sűríti az adatot (ábrázoláshoz 2–3-ba) úgy, hogy a lényeges szerkezet (csoportok, távolságok, szomszédságok) megmaradjon. Előtte skálázni kell a jellemzőket, különben a forintban mért, nagy számok elnyomják az életkort. A módszert az adat jellege, a minták száma és a cél (egyszerűbb modell vagy ábra) alapján választjuk.
+
+      Két alapút van. A **jellemzőkiválasztás** (feature selection) az eredeti oszlopok közül tart meg néhányat, ezért az eredmény érthető marad. A **szűrő** módszer statisztikai mérőszámmal pontoz, modelltől függetlenül. A **burkoló** módszer modellt tanít, és annak teljesítménye alapján válogat, például a rekurzív jellemzőelhagyás (RFE) sorra kidobja a legkevésbé fontosat. A **beágyazott** módszernél a válogatás a tanítás része: az L1-regularizáció (lasso) a gyengén releváns jellemzők súlyát nullára viszi.
+
+      A **jellemzőkinyerés** (feature extraction) az eredeti oszlopok kombinálásával készít új, mesterséges jellemzőket, komponenseket.
+
+      **Lineáris módszerek.** A **PCA** (főkomponens-analízis) megkeresi azt az irányt, amerre az adat a legjobban szóródik, aztán erre merőlegesen a következőt. Lépései: standardizálás, kovarianciamátrix, sajátértékek és sajátvektorok, végül a \(k\) legnagyobb megtartása. A sajátvektor az új tengely iránya, a sajátérték az arra jutó variancia. A \(k\)-t a kumulált magyarázott variancia alapján választjuk, például 95%-nál. Gyors, determinisztikus, a globális szerkezetet őrzi, és a tengelyek a súlyokból értelmezhetők (biplot). Az **LDA** (lineáris diszkriminanciaanalízis) felügyelt: ismeri az osztálycímkéket, és az osztályokat akarja szétválasztani. Az **MDS** (többdimenziós skálázás) a páronkénti távolságokat igyekszik megtartani (a klasszikus változata lineáris).
+
+      **Nemlineáris (sokaságtanuló) módszerek.** Ha az adat egy feltekert papírhoz hasonlóan görbül a térben, egyenes vetítésnél a tekercs rétegei egymásra csúsznak. Az **Isomap** a távolságot a felület mentén méri (geodetikus távolság egy legközelebbi szomszédokból épített gráfon), majd MDS-t futtat. A **t-SNE** a távolságokból azt számolja ki, mekkora eséllyel szomszédja egy pont a másiknak: a sok dimenzióban Gauss-, a síkon vastagabb szélű Student-t-eloszlással, ami enyhíti a zsúfoltságot. A kétféle valószínűség eltérését (KL-divergencia) minimalizálja. Fő paramétere a **perplexitás** (kb. 5–50), nagyjából az, hány szomszédra figyeljen. A helyi szomszédságot kiválóan őrzi, de lassú és véletlenszerű, és **a klaszterek mérete és egymástól mért távolsága nem értelmezhető**. A **UMAP** szomszédsági gráfot épít, és azt rendezi el a síkon. Gyorsabb, a globális szerkezetből is többet tart meg, új pontot is le tud képezni; paraméterei `n_neighbors` és `min_dist`. A foltok közti távolságot itt is óvatosan olvasd.
+
+      Az **autoenkóder** neurális háló, amely a bemenetét próbálja visszaállítani. A közepén szűk **palacknyak** réteg van: ami azon átfér, az a tömörített leírás. Lineáris aktivációval (négyzetes hibát minimalizálva) a PCA-éval azonos alteret tanul meg, nemlineárissal ennél többre képes. Variációs változata (VAE) új adatot is tud generálni.
+
+      | | PCA | t-SNE | UMAP |
+      |---|---|---|---|
+      | Típus | lineáris | nemlineáris | nemlineáris |
+      | Megőrzi | globális varianciát | helyi szomszédságot | helyit és részben globálisat |
+      | Sebesség | nagyon gyors | lassú | gyors |
+      | Új pont | egyszerű | nem támogatott (a szokásos változatban) | támogatott |
+    example:
+      title: |-
+        Hány főkomponens kell öt jellemzőhöz?
+      body: |-
+        Öt standardizált jellemződ van, a kovarianciamátrix sajátértékei: 2,6; 1,4; 0,6; 0,3; 0,1. Az összegük 5, mert minden standardizált jellemző varianciája 1.
+
+        | komponens | saját rész | kumulált |
+        |---|---|---|
+        | 1. | 2,6 / 5 = 52% | 52% |
+        | 2. | 28% | 80% |
+        | 3. | 12% | 92% |
+        | 4. | 6% | 98% |
+        | 5. | 2% | 100% |
+
+        A 95%-os szabályhoz 4 komponens kell (3-mal csak 92%). Ábrára viszont csak 2 fér, ez a variancia 80%-át mutatja. Ezt érdemes a tengelyekre írni, hogy a néző tudja: 20% nem látszik.
+
+        Ha ugyanezen az adaton a t-SNE három, egymástól távoli foltot rajzol, annyit mondhatsz, hogy az egy folton belüli pontok valószínűleg hasonlók. Azt, hogy az 1. folt „kétszer messzebb” van a 3.-tól, mint a 2.-tól, nem olvashatod le. Más véletlen kezdőértékkel az elrendezés is megváltozhat.
+    terms:
+      - { term: "Jellemzőkiválasztás", meaning: "Az eredeti jellemzők egy részét tartjuk meg, a többit elvetjük." }
+      - { term: "Jellemzőkinyerés", meaning: "Az eredeti jellemzők kombinálásával új, tömörebb jellemzőket készítünk." }
+      - { term: "PCA", meaning: "Lineáris vetítés a legnagyobb szórású, egymásra merőleges irányokra." }
+      - { term: "t-SNE", meaning: "Szomszédsági valószínűségeket őrző nemlineáris módszer, főleg ábrázolásra." }
+      - { term: "UMAP", meaning: "Szomszédsági gráfot optimalizáló, a t-SNE-nél gyorsabb nemlineáris módszer." }
+      - { term: "Perplexitás", meaning: "A t-SNE fő paramétere; nagyjából a figyelembe vett szomszédok száma." }
+      - { term: "Autoenkóder", meaning: "Kódolóból és dekódolóból álló háló; a szűk középső réteg a tömörített leírás." }
+    say_it:
+      - |-
+        A dimenziócsökkentés a sokdimenziós adatot kevesebb dimenzióba képezi le úgy, hogy a lényeges szerkezet megmaradjon; előtte a jellemzőket skálázni kell.
+      - |-
+        A jellemzőkiválasztás az eredeti jellemzők részhalmazát tartja meg (szűrő, burkoló, beágyazott módszer), a jellemzőkinyerés új, kombinált jellemzőket hoz létre.
+      - |-
+        A PCA standardizálás után a kovarianciamátrix sajátvektoraira vetít, és a kumulált magyarázott variancia alapján tart meg \(k\) komponenst.
+      - |-
+        A t-SNE a helyi szomszédságot őrzi a KL-divergencia minimalizálásával, de a klaszterek mérete és egymástól mért távolsága nem értelmezhető.
+      - |-
+        A UMAP gyorsabb a t-SNE-nél, a globális szerkezetet jobban őrzi, és új pontot is le tud képezni.
+    pitfalls:
+      - wrong: |-
+          A t-SNE ábrán két egymáshoz közeli klaszter az eredeti térben is közel van egymáshoz, a nagyobb folt pedig szórtabb csoport.
+        right: |-
+          A foltok mérete és egymástól mért távolsága nem megbízható. Csak a helyi szomszédság olvasható le, és azt is érdemes több perplexitással és kezdőértékkel ellenőrizni.
+      - wrong: |-
+          A PCA kiválasztja a legfontosabb eredeti oszlopokat.
+        right: |-
+          A PCA jellemzőkinyerés: minden komponens az eredeti oszlopok súlyozott összege. Oszlopot elhagyni jellemzőkiválasztással lehet.
+      - wrong: |-
+          A PCA és az LDA ugyanazt csinálja.
+        right: |-
+          A PCA nem használ címkét, a legnagyobb szórás irányát keresi. Az LDA felügyelt, az osztályok szétválasztását maximalizálja.
+    questions:
+      - level: 1
+        q: |-
+          Mik a PCA lépései?
+        a: |-
+          Standardizálás, a kovarianciamátrix kiszámítása, sajátértékek és sajátvektorok meghatározása, majd a legnagyobb sajátértékekhez tartozó \(k\) sajátvektorra vetítés. A \(k\)-t a kumulált magyarázott variancia alapján választjuk.
+      - level: 2
+        q: |-
+          Mi a különbség a szűrő, a burkoló és a beágyazott jellemzőkiválasztás között?
+        a: |-
+          A szűrő statisztikai mérőszámmal pontozza a jellemzőket, modell nélkül, ezért gyors. A burkoló egy modellt tanít különböző részhalmazokon, és a teljesítmény alapján dönt (például RFE), ami drágább. A beágyazott módszernél a kiválasztás a tanítás közben történik, például a lasso kinullázza a súlyokat.
+      - level: 2
+        q: |-
+          Miért használ a t-SNE alacsony dimenzióban Student-t-eloszlást?
+        a: |-
+          Síkon sokkal kevesebb hely van, mint sok dimenzióban, ezért a közepesen távoli pontok összetorlódnának. A Student-t-eloszlás vastagabb szélű, így ezek a pontok messzebbre kerülhetnek egymástól, és ez enyhíti a zsúfoltságot.
+      - level: 3
+        q: |-
+          Egy kollégád a t-SNE koordinátákra tanít osztályozót, és az új ügyfeleket is ezen akarja pontozni. Mit mondasz neki?
+        a: |-
+          A szokásos t-SNE (a scikit-learnben is) nem tanul leképező függvényt, csak a meglévő pontok helyét optimalizálja, ezért nincs `transform` új adatra. Újrafuttatva más elrendezést kaphat, és a távolságok sem megbízhatók. Modell bemenetének PCA-t, autoenkódert vagy óvatosan UMAP-ot javaslok, amelyet a tanítóadaton illesztünk, és a t-SNE maradjon ábrázolásra.
+    quiz:
+      - q: |-
+          Egy t-SNE ábrán az A klaszter kétszer akkora területű, mint a B. Mit következtethetsz ebből?
+        options:
+          - |-
+            Az A csoport szórása kétszer akkora.
+          - |-
+            Az A csoportban kétszer annyi pont van.
+          - |-
+            Ebből a csoportok szórására nem lehet következtetni.
+        correct: 2
+        why: |-
+          A t-SNE a sűrűségkülönbségeket kiegyenlíti, ezért a folt mérete nem tükrözi az eredeti szórást. A pontszámot sem a területből, hanem megszámolva kell megállapítani.
+      - q: |-
+          Melyik a jellemzőkiválasztás, és nem jellemzőkinyerés?
+        options:
+          - |-
+            Lasso, amely egyes jellemzők súlyát nullázza
+          - |-
+            PCA, amely 10 komponenst tart meg
+          - |-
+            Autoenkóder 8 neuronos palacknyakkal
+        correct: 0
+        why: |-
+          A lasso az eredeti jellemzők közül hagy el, a megmaradók jelentése változatlan. A PCA és az autoenkóder új, kombinált jellemzőket állít elő, még ha kevesebbet is.
+    related: [E6.3, E4.7, E6.7, E3.7]
+  - id: G4.3
+    question: |-
+      Miért rajzolod le az adatot, mielőtt modellt építesz rá?
+    minutes: 9
+    pretest:
+      q: |-
+        Két adatsornak azonos az átlaga, a szórása és a korrelációja. Biztos, hogy nagyjából ugyanúgy néznek ki?
+      a: |-
+        Nem. Néhány összegző szám sokféle alakzathoz tartozhat: egyenes, görbe vagy egyetlen kiugró pont is adhatja ugyanazt. Ezt csak ábrán látod meg.
+    plain: |-
+      Kapsz egy ismeretlen táblázatot. Mielőtt bármit modellezel, meg kell tudnod, mi van benne: van-e hiányzó vagy lehetetlen érték, milyen az eloszlás, mi mivel függ össze. Ez a **feltáró adatelemzés** (EDA), Tukey nevéhez fűződik (1977). Grafikus eszközökkel és összefoglaló számokkal ismered meg az adatot, előre rögzített hipotézis nélkül. Közben ellenőrzöd a modell feltevéseit (normalitás, linearitás, homoszkedaszticitás, vagyis hogy a hiba szórása mindenhol egyforma), és új hipotéziseket fogalmazol meg. Ennek párja a **megerősítő elemzés**, amely egy előre kimondott hipotézist tesztel.
+
+      Miért kell ábra? Mert az összegző statisztikák elfedhetik a szerkezetet, és a mintázatot vagy a furcsaságot szemmel sokkal gyorsabban veszed észre. A klasszikus példa **Anscombe kvartettje**: négy kis adathalmaz, mindegyikben \( \bar{x}=9 \), \( \bar{y}=7{,}5 \), a szórásnégyzetek azonosak, a korreláció \( r \approx 0{,}816 \), a regressziós egyenes \( y = 3+0{,}5x \). Az ábrájuk mégis teljesen más: az első egy zajos egyenes, a második görbe, a harmadik szabályos egyenes egy kiugró ponttal, a negyedik egy függőleges oszlop egyetlen távoli ponttal. A tanulság: **mindig ábrázold az adatot**. Modern változata a „Datasaurus”: ott egy dinoszaurusz alakú pontfelhőnek is majdnem ugyanazok a statisztikái, mint egészen más alakzatoknak.
+
+      Az ábrát a kérdés dönti el:
+
+      - **Egy változó:** hisztogram, sűrűségfüggvény, dobozdiagram, hegedűdiagram (a doboz helyett az eloszlás alakját is mutatja).
+      - **Két változó:** szórásdiagram, csoportonkénti dobozdiagram, korrelációs hőtérkép (egyszerre sok változópár korrelációját színezi).
+      - **Sok változó:** páronkénti szórásdiagram-mátrix (pair plot), párhuzamos koordináták.
+      - **Egyéb:** idősorábra, a hiányzó értékek mintázata.
+
+      A **dobozdiagram** öt számra épül: minimum, alsó kvartilis (\(Q_1\), az adat negyede ennél kisebb), medián (a középső érték), felső kvartilis (\(Q_3\)) és maximum. A doboz \(Q_1\)-től \(Q_3\)-ig tart, a szélessége az **interkvartilis terjedelem** (IQR). A bajusz legfeljebb 1,5 IQR hosszan nyúlik ki a dobozból; ami ezen túl van, azt kiugró értékként külön pontnak rajzoljuk. Ilyenkor a bajusz vége nem az adat minimuma vagy maximuma.
+
+      Az EDA nem egyszeri lépés. Wickham folyamata: importálás, tisztítás, aztán a transzformáció, a vizualizáció és a modellezés körbe-körbe, végül kommunikáció. Az ábra megmutat egy hibát, javítod, újra rajzolsz. A modell maradékai is visszaküldhetnek az elejére.
+    example:
+      title: |-
+        EDA végigvitele tíz lakáson
+      body: |-
+        Alapterület (m²): 35, 42, 48, 50, 54, 58, 62, 70, 75, 640. Ár (millió Ft) ugyanebben a sorrendben: 32, 38, 41, 45, 47, 52, 55, 63, 66, 58.
+
+        1. **Átnézés:** 10 sor, két számoszlop, hiányzó érték nincs.
+        2. **Egy változó:** a terület átlaga 113,4 m², a mediánja 56 m². A nagy eltérés gyanús.
+        3. **Dobozdiagram:** \(Q_1 = 48{,}5\), \(Q_3 = 68\), IQR = 19,5, a felső határ \(68 + 1{,}5 \cdot 19{,}5 = 97{,}25\). A 640 kiugró.
+        4. **Szórásdiagram:** kilenc pont egyenesen ül, a tizedik messze jobbra. A korreláció csak 0,33.
+        5. **Ellenőrzés:** az eredeti hirdetés szerint 64 m², elírás történt. Javítás után az átlag 55,8, a korreláció 0,997, az illesztett egyenes: ár ≈ 0,88 · terület + 0,44.
+
+        Ha a kiugró érték valódi (egy tényleg hatalmas ingatlan), nem törlöd: külön vizsgálod, vagy rá kevésbé érzékeny módszert választasz. A medián a javítás előtt és után is 56 volt: a hibára nem érzékeny.
+    terms:
+      - { term: "Feltáró adatelemzés (EDA)", meaning: "Az adat megismerése ábrákkal és összefoglaló számokkal, előzetes hipotézis nélkül." }
+      - { term: "Megerősítő elemzés", meaning: "Előre rögzített hipotézis statisztikai tesztelése." }
+      - { term: "Anscombe kvartettje", meaning: "Négy adathalmaz azonos statisztikákkal, de teljesen eltérő alakkal." }
+      - { term: "Dobozdiagram", meaning: "Ötszámos összegzés ábrája, a kiugró értékek külön pontként." }
+      - { term: "IQR", meaning: "A felső és az alsó kvartilis különbsége; az adat középső felének terjedelme." }
+    say_it:
+      - |-
+        A feltáró adatelemzés (Tukey, 1977) során grafikus eszközökkel foglaljuk össze az adat fő jellemzőit és ellenőrizzük a feltevéseket, mielőtt bonyolultabb modellezésbe kezdenénk.
+      - |-
+        Anscombe négy adathalmazának átlaga, szórásnégyzete, korrelációja és regressziós egyenese azonos, az alakjuk mégis eltér, ezért mindig ábrázolni kell az adatot.
+      - |-
+        A dobozdiagram ötszámos összegzés; a bajusz legfeljebb 1,5 IQR hosszú, az ezen túli pontok a kiugró értékek.
+      - |-
+        Az elemzés iteratív: importálás, tisztítás, majd transzformáció, vizualizáció és modellezés körforgása, végül kommunikáció.
+    pitfalls:
+      - wrong: |-
+          Ami a dobozdiagramon kiugró érték, az hiba, törölni kell.
+        right: |-
+          Az 1,5 IQR csak jelzés, hogy nézz utána. Lehet elírás, de lehet valódi, fontos eset is.
+      - wrong: |-
+          A 0,8-as korreláció erős lineáris kapcsolatot bizonyít, sőt okságot.
+        right: |-
+          A korreláció görbe kapcsolatnál vagy egyetlen kiugró pont miatt is lehet nagy, ezt az ábra mutatja meg. Okságot a korreláció nem bizonyít.
+    questions:
+      - level: 1
+        q: |-
+          Milyen ábrát használsz egy, két, illetve sok változó vizsgálatára?
+        a: |-
+          Egy változóra hisztogramot, sűrűségfüggvényt, doboz- vagy hegedűdiagramot. Kettőre szórásdiagramot, csoportosított dobozdiagramot vagy korrelációs hőtérképet. Sokra szórásdiagram-mátrixot vagy párhuzamos koordinátákat.
+      - level: 2
+        q: |-
+          Mi a különbség a feltáró és a megerősítő adatelemzés között?
+        a: |-
+          A feltáró elemzés nyitottan keresi a mintázatokat, hibákat és új hipotéziseket. A megerősítő elemzés előre rögzített hipotézist tesztel. Ugyanazon az adaton talált hipotézist ugyanott „igazolni” félrevezető, új adat kell hozzá.
+      - level: 3
+        q: |-
+          Egy lineáris regresszió jó \(R^2\)-et ad. Miért rajzolnád le mégis az adatot és a maradékokat?
+        a: |-
+          Egyetlen szám mögött görbe kapcsolat, egy befolyásos kiugró pont vagy változó szórású hiba is lehet, ahogy Anscombe példája mutatja. A maradékábrán a görbeség ívként, a heteroszkedaszticitás tölcsérként látszik. Ilyenkor transzformálok, más modellt választok, vagy utánajárok a pontnak.
+    quiz:
+      - q: |-
+          Mit bizonyít Anscombe kvartettje?
+        options:
+          - |-
+            Kis mintán a korreláció mindig megbízhatatlan.
+          - |-
+            Azonos összegző statisztikák mögött nagyon eltérő adatok lehetnek.
+          - |-
+            A regressziós egyenes csak normális eloszlásnál számolható ki.
+        correct: 1
+        why: |-
+          A négy halmaz statisztikái megegyeznek, az alakjuk nem, ezért kell ábrázolni. A mintaméretről nem szól a példa, az egyenes pedig bármilyen eloszlású adatra kiszámolható.
+      - q: |-
+          \(Q_1 = 20\), \(Q_3 = 30\). Melyik érték számít kiugrónak az 1,5 IQR szabály szerint?
+        options:
+          - |-
+            44
+          - |-
+            6
+          - |-
+            48
+        correct: 2
+        why: |-
+          Az IQR 10, a határok \(20-15=5\) és \(30+15=45\). A 48 ezen kívül esik, a 44 és a 6 még belül van.
+    related: [G4.4, E4.8, G7.4, G3.2]
+  - id: G4.4
+    question: |-
+      Mit tegyél egyetlen képernyőre, hogy valaki egy pillantással lássa, kell-e valamit tennie?
+    minutes: 8
+    pretest:
+      q: |-
+        Egy vezető elé teszel egy képernyőt, rajta nagy betűkkel: „Bevétel: 42 millió Ft”. Mit fog megkérdezni?
+      a: |-
+        Azt, hogy ez sok vagy kevés. Viszonyítás nélkül a szám nem mond semmit: kell mellé cél vagy előző időszak.
+    plain: |-
+      Gondolj az autó műszerfalára: vezetés közben egy pillantás elég, hogy lásd, mennyivel mész, és van-e baj. Az adatos **dashboard** ugyanezt akarja. Stephen Few meghatározása szerint a célok eléréséhez szükséges legfontosabb információk vizuális megjelenítése, egyetlen képernyőn elrendezve, hogy egy pillantással áttekinthető legyen. A hasonlat ott sántít, hogy egy üzleti dashboardon trendet és viszonyítást is látni kell, nem csak pillanatnyi állást.
+
+      Három típusa van:
+
+      - **operatív:** valós idejű felügyelet, például szerverek vagy gyártósor;
+      - **stratégiai:** vezetői **KPI-ok** (kulcsfontosságú teljesítménymutatók) és hosszú távú trendek;
+      - **analitikus:** feltárásra, lefúrásra (egy összesített számból a részletek megnyitása).
+
+      A tervezés lépései sorrendben:
+
+      1. Ki a közönség, és milyen kérdésre keres választ?
+      2. Melyik KPI-ok válaszolnak erre?
+      3. Honnan jön az adat, és milyen gyakran frissül?
+      4. Elrendezés: a legfontosabb elem bal felülre kerül, mert az olvasás F vagy Z alakban halad; rácsba rendezed, és a mérettel, hellyel jelzed, mi fontosabb.
+      5. Diagramok: KPI-kártya viszonyítással (célérték, előző időszak), **sparkline** (tengely nélküli apró trendvonal a szám mellett), **bullet graph** (keskeny sáv, rajta a célérték jele), oszlop- és vonaldiagram.
+      6. Szűrők és lefúrás megtervezése.
+      7. Tesztelés a felhasználókkal, majd javítás.
+
+      Few szerint a gyakori hibák: a tartalom több képernyőre esik szét, túl sok a díszítés, rossz a diagramválasztás (mérőórák, 3D-s kördiagram), a számok viszonyítás nélkül állnak, a színhasználat következetlen. A mérőóra sok helyet foglal egyetlen számért, a 3D pedig torzítja az arányokat.
+
+      Eszközök: Power BI, Tableau, Looker Studio, Grafana, Apache Superset, Plotly Dash, Streamlit.
+    example:
+      title: |-
+        Ügyfélszolgálati műszakvezető operatív dashboardja
+      body: |-
+        **Közönség:** a telefonos műszak vezetője. **Kérdése:** kell-e most átcsoportosítani embereket? **Frissítés:** percenként.
+
+        | KPI | most | cél | jelzés |
+        |---|---|---|---|
+        | Várakozó hívások | 14 | legfeljebb 10 | piros |
+        | Átlagos várakozás | 3 perc 20 mp | 2 perc | piros |
+        | 20 mp-en belül felvett hívás (281 / 414 felvett) | 68% | 80% | piros |
+        | Elveszett hívás (36 / 450 beérkezett) | 8% | legfeljebb 5% | piros |
+
+        **Elrendezés:** bal felül a várakozó hívások, mert erre kell azonnal reagálni; mellette a másik három kártya, mindegyik mellett a mai nap sparkline-ja. Alatta vonaldiagram: óránkénti hívásszám ma és a múlt hét azonos napján. Legalul oszlopdiagram a várakozókról témánként, lefúrással az egyes hívásokig. Egyetlen jelzőszín van, a piros, és ikon vagy felirat is kíséri, hogy színtévesztő is olvassa. A havi elégedettségi trend nem fér ide: az a vezetőség stratégiai dashboardjára való.
+    terms:
+      - { term: "Dashboard", meaning: "A célokhoz legfontosabb információk egyetlen, gyorsan áttekinthető képernyőn." }
+      - { term: "KPI", meaning: "Kulcsfontosságú teljesítménymutató, amely megmondja, jól haladunk-e a cél felé." }
+      - { term: "Lefúrás (drill-down)", meaning: "Összesített értékből a mögötte lévő részletek megnyitása." }
+      - { term: "Sparkline", meaning: "Szöveg méretű, tengely nélküli kis trendvonal." }
+      - { term: "Bullet graph", meaning: "Keskeny sávdiagram, amely az értéket a célhoz és minősítő tartományokhoz (rossz, megfelelő, jó) viszonyítja." }
+    say_it:
+      - |-
+        A dashboard Few szerint a célok eléréséhez szükséges legfontosabb információk vizuális megjelenítése egyetlen képernyőn, egy pillantással áttekinthetően.
+      - |-
+        Három típusa az operatív (valós idejű felügyelet), a stratégiai (vezetői KPI-ok, trendek) és az analitikus (feltárás, lefúrás).
+      - |-
+        A tervezés a célközönség és a kérdések meghatározásával kezdődik, utána jönnek a KPI-ok, az adatforrások, az elrendezés, a diagramok, az interakció és a tesztelés.
+      - |-
+        Minden KPI mellé viszonyítás kell, célérték vagy előző időszak; a legfontosabb elem bal felülre kerül.
+    pitfalls:
+      - wrong: |-
+          Jó dashboardon minden elérhető adat rajta van.
+        right: |-
+          Csak az kerül fel, ami a közönség kérdéseire válaszol és egy képernyőre elfér. A többi lefúrással vagy külön nézetben érhető el.
+      - wrong: |-
+          A mérőórák a műszerfalhoz hasonlítanak, ezért ez a legjobb ábra.
+        right: |-
+          Sok helyet foglalnak egy számért, és nehéz őket összehasonlítani. A bullet graph vagy a KPI-kártya sparkline-nal többet mond kisebb helyen.
+    questions:
+      - level: 1
+        q: |-
+          Milyen típusú dashboardokat ismersz?
+        a: |-
+          Operatív: valós idejű felügyelet, például szerverek. Stratégiai: vezetői KPI-ok és hosszú távú trendek. Analitikus: feltárás és lefúrás.
+      - level: 2
+        q: |-
+          Sorold végig a dashboardtervezés lépéseit, és indokold, miért a közönség az első.
+        a: |-
+          Közönség és kérdések, KPI-ok, adatforrások és frissítés, elrendezés, diagramok, szűrők és lefúrás, tesztelés. A közönség azért első, mert tőle függ, melyik mutató fontos, milyen gyakran kell frissíteni és mennyi részlet fér bele.
+      - level: 3
+        q: |-
+          Az igazgató panaszkodik, hogy a 30 grafikonos, háromoldalas dashboardot senki sem nézi. Mit csinálsz?
+        a: |-
+          Megkérdezem, milyen döntéseket hoznak belőle, és ehhez választok néhány KPI-t célértékkel. Egy képernyőre rendezem, a legfontosabbat bal felülre, a részleteket lefúrásba teszem. Eltávolítom a díszítést és a mérőórákat, egységesítem a színeket, majd a felhasználókkal tesztelem és javítom.
+    quiz:
+      - q: |-
+          Egy gyártósor hőmérsékletét és leállásait figyelő képernyő milyen dashboard?
+        options:
+          - |-
+            Stratégiai
+          - |-
+            Analitikus
+          - |-
+            Operatív
+        correct: 2
+        why: |-
+          Valós idejű felügyeletről és gyors beavatkozásról van szó. A stratégiai nézet hosszú távú vezetői trendeket mutat, az analitikus pedig utólagos feltárásra való.
+      - q: |-
+          Mi a legfőbb gond egy magányos „Havi bevétel: 42 M Ft” kártyával?
+        options:
+          - |-
+            Szám helyett mindig diagram kell.
+          - |-
+            Nincs mihez viszonyítani.
+          - |-
+            Millió forintot nem szabad rövidíteni.
+        correct: 1
+        why: |-
+          Célérték vagy előző időszak nélkül nem derül ki, jó-e a szám, és kell-e tenni valamit. A KPI-kártya szám formájában teljesen rendben van.
+    related: [G3.4, G4.5, G2.6]
+  - id: G4.5
+    question: |-
+      Hogyan lesz egy elemzésből olyan üzenet, amelyre a döntéshozó cselekszik?
+    minutes: 9
+    pretest:
+      q: |-
+        Két diacím: „Panaszok negyedévenként” vagy „A harmadik negyedévben másfélszeresére nőttek a panaszok”. Melyikből tudod meg gyorsabban, mi a teendő, és mi hiányzik még?
+      a: |-
+        A másodikból, mert a cím kimondja a lényeget. Még az hiányzik, hogy miért nőttek, és mit javasolsz.
+    plain: |-
+      Elkészültél az elemzéssel, és tíz perced van a vezetőség előtt. Ha végigvetíted az összes ábrádat, ők nem tudják, mit kellene tenniük. Az **adatalapú történetmesélés** az adatot, az ábrát és a narratívát (a magyarázó történetet) fűzi össze úgy, hogy a meglátás érthető, emlékezetes és cselekvésre ösztönző legyen.
+
+      Dykes szerint három pillére van. Az **adat** megbízható és alaposan elemzett; a történet a tényekből indul, nem egy előre eldöntött következtetésből. A **vizualizáció** láthatóvá teszi a trendet és a kiugró értéket. A **narratíva** adja a kontextust és a hangot: miért számít ez, és mit kell tenni. Adat és narratíva magyaráz, adat és vizualizáció megvilágít, narratíva és vizualizáció leköt, a három együtt ér el változást.
+
+      Knaflic (Storytelling with Data) hat lépést javasol:
+
+      1. **Értsd meg a kontextust:** ki a közönség, mit kell tudnia vagy tennie, mi a „nagy gondolat” (a mondanivaló egy mondatban).
+      2. **Válassz megfelelő ábrát.**
+      3. **Távolítsd el a zajt:** felesleges rácsvonalak, keretek, díszek. Segítenek a Gestalt-elvek (mit lát a szem összetartozónak) és a „kevesebb tinta” elve.
+      4. **Irányítsd a figyelmet** preattentív jellemzőkkel, vagyis amit a szem keresés nélkül észrevesz: például minden szürke, egyetlen dolog színes.
+      5. **Gondolkodj tervezőként:** hozzáférhetőség és esztétika.
+      6. **Mondj el egy történetet:** eleje, közepe, vége; feszültség és megoldás.
+
+      Segel és Heer (2010) hét műfajt különít el: magazinstílus, annotált ábra, felosztott poszter, folyamatábra, képregény, diasor, videó. Fontos tengely, ki vezet. A **szerző által vezérelt** történet lineáris, a készítő viszi végig az üzeneteken. Az **olvasó által vezérelt** szabad felfedezést enged. A **martinispohár-szerkezet** ötvözi a kettőt: előbb a szűk száron vezet végig, majd a végén kiszélesedik, és a néző maga böngészhet.
+
+      Gyakorlati szabályok: a cím maga a mondanivaló, az ábrára annotációt (odaírt magyarázatot) teszel, a színeket következetesen használod. Az etika is ide tartozik: nem vágod le félrevezetően a tengelyt, és nem csak a neked kedvező adatokat mutatod. Oszlopdiagramnál ezért a tengely nulláról indul, különben a kis különbség óriásinak látszik.
+    example:
+      title: |-
+        Ugyanaz az adat történet előtt és után
+      body: |-
+        | negyedév | késő szállítás | hibás termék | egyéb | összes |
+        |---|---|---|---|---|
+        | Q1 | 100 | 60 | 40 | 200 |
+        | Q2 | 105 | 58 | 37 | 200 |
+        | Q3 | 190 | 62 | 48 | 300 |
+
+        **Előtte:** „Panaszok negyedévenként” című ábra, kilenc oszlop három erős színben, jelmagyarázattal, rácsvonalakkal. A néző maga keresi, mi a lényeg.
+
+        **Utána:**
+
+        - Cím: „Q3-ban 50%-kal több panasz jött, mint Q2-ben, a többlet 85%-át a késő szállítás adja.” (A 100 többletpanaszból 85 a késés.)
+        - Vonaldiagram: a késés vastag, színes vonal, a másik kettő vékony szürke.
+        - Annotáció a Q3-as pontnál az okkal, ha azt előtte ellenőrizted, például: „itt váltottunk futárcéget”.
+        - Zárás: „Döntést kérünk: a következő negyedévtől bevonjunk-e egy második futárt a csúcsterhelésre?”
+
+        A közönség, a teendő és a „nagy gondolat” mind benne van, az eredeti számok pedig a függelékben ellenőrizhetők.
+    terms:
+      - { term: "Adatalapú történetmesélés", meaning: "Adat, vizualizáció és narratíva együtt, érthető és cselekvésre ösztönző üzenetként." }
+      - { term: "Nagy gondolat", meaning: "A teljes mondanivaló egyetlen mondatban." }
+      - { term: "Preattentív jellemző", meaning: "Amit a szem tudatos keresés nélkül észrevesz, például egy elütő szín." }
+      - { term: "Annotáció", meaning: "Az ábrára írt magyarázat az érdekes pontnál." }
+      - { term: "Martinispohár-szerkezet", meaning: "Előbb vezetett történet, a végén szabad felfedezés." }
+    say_it:
+      - |-
+        Az adatalapú történetmesélés az adatot, a vizualizációt és a narratívát ötvözi, hogy a meglátás érthető, emlékezetes és cselekvésre ösztönző legyen.
+      - |-
+        Knaflic lépései: kontextus megértése, megfelelő ábra, zaj eltávolítása, figyelem irányítása, tervezői gondolkodás, történet felépítése.
+      - |-
+        Segel és Heer narratív műfajokat írt le; a történet lehet szerző vagy olvasó által vezérelt, és a martinispohár-szerkezet a kettőt ötvözi.
+      - |-
+        A cím mondja ki a mondanivalót, és etikai követelmény, hogy ne vágjuk le félrevezetően a tengelyt, és ne válogassuk ki csak a kedvező adatokat.
+    pitfalls:
+      - wrong: |-
+          A storytelling azt jelenti, hogy a döntésemhez keresek alátámasztó ábrákat.
+        right: |-
+          A történet a tényekből indul. Ha csak a kedvező adatot mutatod, az manipuláció.
+      - wrong: |-
+          Minél több szín és effekt, annál figyelemfelkeltőbb az ábra.
+        right: |-
+          Ha minden kiemelt, semmi sem az. A figyelmet egy elütő szín irányítja a szürke háttér előtt.
+    questions:
+      - level: 1
+        q: |-
+          Mi az adatalapú történetmesélés három pillére, és melyik mit ad hozzá?
+        a: |-
+          Az adat a megbízható tényalapot, a vizualizáció a mintázatok azonnali felismerését, a narratíva a kontextust, a jelentőséget és a javasolt cselekvést.
+      - level: 2
+        q: |-
+          Mi a különbség a szerző és az olvasó által vezérelt narratíva között?
+        a: |-
+          A szerző által vezérelt lineáris, a készítő határozza meg a sorrendet és az üzeneteket, például egy videó. Az olvasó által vezérelt interaktív, a néző szűr és fedez fel. A martinispohár-szerkezet előbb vezet, majd kinyitja a felfedezést.
+      - level: 3
+        q: |-
+          Az eladás 98-ról 100 egységre nőtt, és a főnököd azt kéri, a tengely 97-nél induljon, hogy „látványos” legyen. Mit teszel?
+        a: |-
+          Oszlopdiagramnál nem vállalom, mert az oszlop hossza az értéket kódolja: a 97 feletti rész 1-ről 3-ra, vagyis háromszorosára nőne, miközben a valós növekedés körülbelül 2%. Nulláról induló tengelyt használok, és a címben kiírom a 2%-ot. Ha a kis változás üzletileg fontos, a különbséget ábrázolom külön, egyértelmű felirattal.
+    quiz:
+      - q: |-
+          Egy vonaldiagramon nyolc termék vonala mind más élénk színű, pedig a mondanivaló egyetlen termék visszaesése. Mit javasolsz?
+        options:
+          - |-
+            Minden vonalat vastagítani és sűrű rácsot rajzolni
+          - |-
+            Azt az egyet színezni, a többit szürkíteni
+          - |-
+            3D-s nézetbe tenni, hogy a vonalak elváljanak
+        correct: 1
+        why: |-
+          Az egyetlen elütő szín preattentív módon odavonja a szemet, a szürke vonalak megmaradnak viszonyításnak. A vastag rácsvonal zaj, a 3D pedig torzít.
+      - q: |-
+          Mi jellemzi a martinispohár-szerkezetet?
+        options:
+          - |-
+            Előbb vezetett történet, utána szabad felfedezés
+          - |-
+            Előbb szabad felfedezés, utána összegzés
+          - |-
+            Végig lineáris diasor interakció nélkül
+        correct: 0
+        why: |-
+          A pohár szára a szerző által vezérelt rész, a kiszélesedő tölcsér az olvasó felfedezése. A fordított sorrendnél a néző kontextus nélkül indulna.
+    related: [G3.1, G3.7, G4.4]
+  - id: G4.6
+    question: |-
+      Melyik eszközt veszed elő, ha statikus ábra, interaktív webes nézet vagy céges riport kell?
+    minutes: 7
+    pretest:
+      q: |-
+        Egy szakdolgozatba kell ábra, illetve a főnököd kattintgatható céges riportot kér. Ugyanazt a programot használnád?
+      a: |-
+        Valószínűleg nem. A dolgozathoz pontosan beállítható, nyomtatható ábra kell (kódból, például Matplotlib), a riporthoz egérrel összerakható, megosztható felület (például Power BI vagy Tableau).
+    plain: |-
+      Nincs egyetlen legjobb eszköz. Azt kell megnézni, hogy statikus vagy interaktív ábra kell, ki a közönség, mekkora az adat, mennyire kell testre szabni, és mihez kell csatlakozni. A másik szempont, hogy kódot írsz-e, vagy egérrel raksz össze mindent.
+
+      **Python.** A **Matplotlib** az alap: alacsony szintű, mindent beállíthatsz, publikációs minőséget ad, cserébe sokat kell írni. A **Seaborn** erre épül, statisztikai ábrákat ad pár sorból, és közvetlenül pandas-táblát fogad. A **Plotly** interaktív, webes ábrákat készít, a **Dash** ezekből alkalmazást; a **Bokeh** szintén interaktív webes könyvtár. Az **Altair** deklaratív: azt írod le, melyik oszlop mit jelöljön, nem azt, hogyan rajzolja ki (a Vega-Lite nyelvtanára épül). Nagy adathoz való a **HoloViews** és a **Datashader**.
+
+      **R.** A **ggplot2** a **grafikák nyelvtanát** (grammar of graphics, Wilkinson) követi: az ábra rétegekből épül fel. Megmondod az adatot, az esztétikai leképezést (melyik oszlop legyen x, y, szín), a geometriát (pont, oszlop, vonal), a statisztikát, a skálát, a koordináta-rendszert és a facettinget (kis ábrákra bontás). Interaktív alkalmazáshoz a **Shiny** való.
+
+      **JavaScript.** A **D3.js** az adatot közvetlenül a weboldal elemeihez (SVG-alakzatokhoz) köti, ezért a legrugalmasabb, de a legtöbb munkát is ez kéri. Kevesebb kódot kér a Vega és a Vega-Lite, a Chart.js és az ECharts; nagy térképes adatra a deck.gl való.
+
+      **BI- (üzleti intelligencia) és felügyeleti eszközök**, húzd-és-ejtsd felülettel:
+
+      - **Tableau:** sokféle adatforrás, intuitív, erős vizuális elemzés;
+      - **Power BI:** szorosan illeszkedik a Microsoft világába (Excel, Azure), vállalati riportolásra;
+      - **Qlik Sense / QlikView:** memóriában dolgozik, és asszociatív: ha kiválasztasz egy elemet, a hozzá kapcsolódó adatok kiemelve látszanak, a nem kapcsolódók elszürkülnek;
+      - **Looker Studio:** ingyenes, felhős, Google-forrásokhoz (Analytics, BigQuery, Sheets);
+      - **Apache Superset:** nyílt forrású;
+      - **Grafana:** idősorok, monitorozás; **Kibana:** naplók.
+
+      **Speciális feladatokra:** hálózatokhoz Gephi és Cytoscape, térképhez QGIS, Kepler.gl, Folium vagy Leaflet. Az elemzés kerete gyakran a **Jupyter** jegyzetfüzet, ahol kód, ábra és szöveg egy helyen van.
+    example:
+      title: |-
+        Egy projekt, négy igény, négy eszköz
+      body: |-
+        Egy futárcég adatain dolgozol.
+
+        | igény | eszköz | miért |
+        |---|---|---|
+        | Szállítási idők gyors megismerése | Seaborn, Jupyterben | egy sorból hisztogram vagy dobozdiagram pandas-táblából |
+        | 50 millió GPS-pont sűrűsége | Datashader | szerveroldalon raszterizál, nem a böngésző |
+        | Heti vezetői riport Excel- és Azure-adatból | Power BI | illeszkedik a meglévő rendszerhez, kód nélkül frissül |
+        | Szerverek válaszideje percenként | Grafana | idősorokra és riasztásra való |
+
+        Az első igény kódban ennyi:
+
+        ```python
+        import seaborn as sns
+        sns.boxplot(data=df, x="kerulet", y="perc")
+        ```
+
+        Ha ebből cikkbe kerülő ábra lesz, a feliratokat és a méretet Matplotlib-parancsokkal igazítod, mert a Seaborn arra épül.
+    terms:
+      - { term: "Grafikák nyelvtana", meaning: "Az ábra rétegekből áll: adat, leképezés, geometria, statisztika, skála, koordináták, facet." }
+      - { term: "Deklaratív könyvtár", meaning: "Azt írod le, mit mutasson az ábra, a rajzolás lépéseit a könyvtár végzi." }
+      - { term: "D3.js", meaning: "JavaScript-könyvtár, amely az adatot a weboldal elemeihez köti." }
+      - { term: "BI-eszköz", meaning: "Üzleti intelligencia platform, húzd-és-ejtsd felületen készíthető riportokhoz." }
+      - { term: "Asszociatív felfedezés", meaning: "Egy elem kiválasztásakor a kapcsolódó és a nem kapcsolódó adatok is azonnal elkülönülnek." }
+    say_it:
+      - |-
+        Pythonban a Matplotlib az alacsony szintű alap, a Seaborn statisztikai ábrákat ad fölötte, a Plotly és a Bokeh interaktív, az Altair deklaratív, a Datashader nagy adatra való.
+      - |-
+        A ggplot2 a grafikák nyelvtanát követi: az ábra adatból, esztétikai leképezésből, geometriából, statisztikából, skálából, koordináta-rendszerből és facettingből épül rétegesen.
+      - |-
+        A D3.js az adatokat a weboldal SVG-elemeihez köti, ezért a legrugalmasabb.
+      - |-
+        BI-eszközök a Tableau, a Power BI, a Qlik és a Looker Studio; az eszközt az interaktivitás igénye, a célközönség, az adatméret, a testreszabhatóság és az integráció alapján választjuk.
+    pitfalls:
+      - wrong: |-
+          A Seaborn a Matplotlib helyett van, a kettő független.
+        right: |-
+          A Seaborn a Matplotlibre épül. Magas szintű statisztikai ábrát ad, a finomhangolás Matplotlib-hívásokkal megy.
+      - wrong: |-
+          A D3.js egy kész diagramtípusokat adó gyári könyvtár.
+        right: |-
+          A D3 alacsony szintű: az adatot elemekhez köti, az ábrát te építed fel. Kész diagramokhoz például Chart.js vagy ECharts kényelmesebb.
+    questions:
+      - level: 1
+        q: |-
+          Nevezz meg Python-, R- és JavaScript-eszközt vizualizációra.
+        a: |-
+          Pythonban Matplotlib, Seaborn, Plotly, Bokeh, Altair, Datashader. R-ben ggplot2 és Shiny. JavaScriptben D3.js, Vega-Lite, Chart.js, ECharts, deck.gl.
+      - level: 2
+        q: |-
+          Mit jelent a grafikák nyelvtana, és miért hasznos?
+        a: |-
+          Az ábrát független rétegekből írjuk le: adat, esztétikai leképezés, geometria, statisztika, skála, koordináta-rendszer, facetting. Így nem kész diagramtípusokat kell memorizálni, egy réteg cseréjével új ábra lesz ugyanabból a leírásból.
+      - level: 3
+        q: |-
+          Egy kis cég, ahol senki sem programoz, Google Sheetsben és Analyticsben tartja az adatait, és megosztható riportot szeretne költség nélkül. Mit javasolsz, és mikor váltanál?
+        a: |-
+          Looker Studiót, mert ingyenes, felhőalapú és közvetlenül csatlakozik a Google-forrásokhoz, kód nélkül. Váltanék, ha Microsoft-környezetre térnek át (Power BI), bonyolultabb vizuális elemzés kell (Tableau), vagy egyedi interaktív alkalmazás (Dash, Streamlit), amihez már fejlesztő is kell.
+    quiz:
+      - q: |-
+          Teljesen egyedi, interaktív webes ábrát kell készítened, amelyre nincs kész diagramtípus. Melyik a legrugalmasabb?
+        options:
+          - |-
+            Chart.js
+          - |-
+            Power BI
+          - |-
+            D3.js
+        correct: 2
+        why: |-
+          A D3 közvetlenül a weboldal elemeihez köti az adatot, így bármi felépíthető. A Chart.js és a Power BI kész ábratípusokra épít, ezért gyorsabb velük dolgozni, de kötöttebbek.
+      - q: |-
+          Melyik eszköz asszociatív, memóriában feldolgozó felfedezéséről ismert?
+        options:
+          - |-
+            Grafana
+          - |-
+            Qlik Sense
+          - |-
+            Kibana
+        correct: 1
+        why: |-
+          A Qlikben egy elem kiválasztása megmutatja, mi kapcsolódik hozzá és mi nem. A Grafana idősorok monitorozására, a Kibana naplók elemzésére való.
+    related: [G7.4, G4.1, G3.5]

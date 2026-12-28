@@ -1,0 +1,445 @@
+topic: G2
+cards:
+- id: g2-007
+  sub: G2.1
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - cloud-models
+  front: |-
+    Miben különbözik a nyilvános és a privát felhő költségszerkezete és skálázhatósága?
+  back: |-
+    **Nyilvános:** használatarányos (**OpEx**), azonnal és szinte korlátlanul bővíthető.
+    **Privát:** jellemzően előre fizetett beruházás (**CapEx**), a kapacitást a saját hardver korlátozza.
+  explain: |-
+    Nyilvános felhőben a szolgáltató vette meg előre a vasat, te a használatot fizeted. Privátban a csúcsterhelésre neked kell megvenned a kapacitást.
+- id: g2-008
+  sub: G2.1
+  type: def
+  tier: 1
+  difficulty: 2
+  tags:
+  - hybrid
+  front: |-
+    Egy hibrid felhő kiépítésénél milyen négy dolgot kell megoldani a két környezet között?
+  back: |-
+    **Kapcsolat** (VPN vagy dedikált vonal), **egységes identitáskezelés**, **egységes felügyelet**, **adatszinkronizálás**.
+  explain: |-
+    Ezek nélkül csak két külön rendszered van. Emellett el kell dönteni, melyik terhelés hol fusson; a hordozhatóságot konténerek és Kubernetes segítik.
+- id: g2-009
+  sub: G2.1
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - cloud-models
+  front: |-
+    Egy terheléshez az év 10 hónapjában 2, 2 hónapjában 10 szerver kell. Ha a csúcsra veszel saját gépeket, mekkora lesz a kihasználtságuk, és mi következik ebből?
+  back: |-
+    \( (10\cdot 2 + 2\cdot 10)/120 = 40/120 \approx \) **33%**. Az ingadozó terhelés a **nyilvános** (vagy hibrid, csúcsra felhős) megoldás mellett szól.
+  explain: |-
+    A saját vasat a csúcsra kell megvenni, és az év nagy részében áll. Saját üzemeltetés csak akkor olcsóbb, ha egy szerverhónapja a felhős ár harmada alatt van.
+- id: g2-010
+  sub: G2.1
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - lock-in
+  front: |-
+    Miért növeli a menedzselt szolgáltatások használata a szolgáltatófüggőséget?
+  back: |-
+    Mert az alkalmazás egy szolgáltató **egyedi API-jaira és szolgáltatásaira** épül, amelyeket máshol nem kapsz meg, ezért a migráció **átírással** jár.
+  explain: |-
+    Az üzemeltetési munkát spórolod meg, a váltás szabadságát adod érte. Konténerek, Kubernetes és szabványos felületek csökkentik a függést.
+- id: g2-001
+  sub: G2.2
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - vpc
+  - sg
+  - nacl
+  front: |-
+    Mi a különbség AWS-ben a biztonsági csoport (Security Group) és a hálózati ACL (Network ACL) között?
+  back: |-
+    **Security Group:** **állapottartó**, példányszintű, csak engedő szabályok.
+    **Network ACL:** **állapotmentes**, alhálózatszintű, engedő és tiltó szabályok is, a visszatérő forgalmat külön kell engedni.
+  explain: |-
+    Az állapottartó szűrő megjegyzi a kapcsolatot, ezért a választ átengedi; az állapotmentes minden csomagot külön ítél meg. A felosztás AWS-specifikus: Azure-ben az NSG állapottartó, és alhálózatra is rakható.
+- id: g2-011
+  sub: G2.2
+  type: trap
+  tier: 1
+  difficulty: 3
+  tags:
+  - nacl
+  front: |-
+    Az alhálózat hálózati ACL-je beengedi a 443-as portot, kimenő engedő szabály nincs. Mi történik a HTTPS-kéréssel?
+  back: |-
+    A kérés bejut, a **válasz elakad**, mert az ACL állapotmentes. Kifelé engedni kell a kliens **ideiglenes portjait** (1024–65535).
+  explain: |-
+    A válasz nem a 443-as portra megy, hanem arra a magas portra, amelyet a kliens a kapcsolathoz választott. A biztonsági csoportnál ilyen szabály nem kell.
+- id: g2-002
+  sub: G2.2
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - igw
+  - subnet
+  front: |-
+    Mi a szerepe az internetátjárónak (Internet Gateway) egy virtuális hálózatban?
+  back: |-
+    Az **internethez köti** a virtuális hálózatot. Attól **nyilvános** egy alhálózat, hogy az útválasztó táblája az internetátjáró felé irányít.
+  explain: |-
+    A nyilvános jelleg tehát az útválasztásból jön. Egy gép eléréséhez emellett nyilvános IP-cím (vagy terheléselosztó) és engedő tűzfalszabály is kell.
+- id: g2-012
+  sub: G2.2
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - nat
+  - subnet
+  front: |-
+    Miért adsz a privát alhálózat gépeinek NAT-átjárót, ahelyett hogy nyilvános alhálózatba tennéd őket?
+  back: |-
+    A NAT-tal a gépek **kifelé indíthatnak** kapcsolatot (pl. frissítés), de **kívülről nem lehet** feléjük kapcsolatot kezdeményezni.
+  explain: |-
+    Az adatbázisnak le kell töltenie a javításokat, de senkinek nem kell az internetről elérnie. Így kisebb a támadási felület.
+- id: g2-013
+  sub: G2.2
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - storage
+  front: |-
+    A webshop több millió termékfotóját HTTP-n akarja kiszolgálni, a régieket olcsón tárolva. Melyik tárolótípust választod, és miért?
+  back: |-
+    **Objektumtárat** (pl. S3, Azure Blob): gyakorlatilag korlátlan, **HTTP API-n** érhető el, és **tárolási osztályai** vannak (forró, hideg, archív).
+  explain: |-
+    A blokktár egy gép virtuális lemeze, a fájltár megosztott hálózati mappa. Sok, egyszer feltöltött és sokszor olvasott fájlhoz az objektumtár való.
+- id: g2-014
+  sub: G2.3
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - finops
+  - tagging
+  front: |-
+    Mi teszi átláthatóvá a felhőköltségeket?
+  back: |-
+    **Költségelemző eszközök**, az erőforrások **címkézése** (projekt, tulajdonos, környezet), valamint **költségkeretek és riasztások**.
+  explain: |-
+    Címke nélkül csak azt látod, hogy sokat költesz, azt nem, hogy ki és mire. A riasztás szól, de magától nem állít le semmit.
+- id: g2-015
+  sub: G2.3
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - reserved
+  - spot
+  front: |-
+    Milyen terhelésre való a foglalt kapacitás, és milyenre a spot példány?
+  back: |-
+    **Foglalt:** **tartós, egyenletes** terhelés, elkötelezettségért kedvezmény.
+    **Spot:** **megszakítható** kötegelt feladat, nagyon olcsó, de a gép bármikor visszavehető.
+  explain: |-
+    A foglalást akkor is fizeted, ha nem használod. A spotnál a kockázatot vállalod át: a feladatnak újraindíthatónak kell lennie.
+- id: g2-016
+  sub: G2.3
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - optimization
+  front: |-
+    Egy 100 Ft/órás tesztgép folyamatosan fut (730 óra/hó). Mennyit takarítasz meg havonta, ha csak 220 órát működik?
+  back: |-
+    \( (730-220)\cdot 100 = \) **51 000 Ft** havonta, ez az eredeti költség kb. **70%-a**.
+  explain: |-
+    73 000 Ft helyett 22 000 Ft. A nem éles környezetek éjszakai és hétvégi leállítása ezért az egyik legkönnyebb megtakarítás.
+- id: g2-017
+  sub: G2.3
+  type: def
+  tier: 2
+  difficulty: 1
+  tags:
+  - finops
+  front: |-
+    Mi a FinOps, és milyen három fázisban működik?
+  back: |-
+    A pénzügyi és műszaki csapatok **közös, folyamatos költségmenedzsmentje**: **tájékoztatás → optimalizálás → működtetés**.
+  explain: |-
+    Körforgás: előbb látni kell a költést, aztán csökkenteni, végül szabályokkal és felelősökkel fenntartani, különben visszanő.
+- id: g2-004
+  sub: G2.4
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags:
+  - rto
+  - rpo
+  front: |-
+    Mi a különbség az RTO és az RPO között?
+  back: |-
+    **RTO:** a leállástól a helyreállításig megengedett legnagyobb **idő**.
+    **RPO:** a legfeljebb elveszíthető **adatmennyiség**, időben mérve.
+  explain: |-
+    Az RTO előre néz (mikor megy újra), az RPO hátra (milyen régi állapotra tudsz visszamenni). Az RPO a mentés vagy replikáció gyakoriságát szabja meg.
+- id: g2-003
+  sub: G2.4
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - dr
+  front: |-
+    Nevezd meg a négy katasztrófa-helyreállítási (DR) stratégiát növekvő költség szerint.
+  back: |-
+    1. **Mentés és visszaállítás** (órák)
+    2. **Pilot light** (néhányszor tíz perc)
+    3. **Warm standby** (percek)
+    4. **Aktív–aktív** (közel nulla kiesés)
+  explain: |-
+    Minél több minden fut előre a tartalék helyen, annál kisebb az RTO/RPO, és annál nagyobb a folyamatos díj.
+- id: g2-018
+  sub: G2.4
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - dr
+  front: |-
+    Mi a különbség a pilot light és a warm standby között?
+  back: |-
+    **Pilot light:** csak a **kritikus mag** fut (pl. adatbázis-replika), a többit átálláskor kell elindítani.
+    **Warm standby:** **kicsinyített, de működő teljes** másolat fut, csak fel kell méretezni.
+  explain: |-
+    Az őrláng magában nem fűt: a pilot light még nem tud kérést kiszolgálni. A warm standby már tud, ezért gyorsabb és drágább.
+- id: g2-019
+  sub: G2.4
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - dr
+  - bia
+  front: |-
+    Egy rendszer RTO-ja 1 óra, RPO-ja 5 perc. A mentés-visszaállítás 8 órás, a pilot light 40 perces, a warm standby 5 perces helyreállítást ad. Melyiket választod?
+  back: |-
+    A **pilot light**-ot: ez a **legolcsóbb, amely teljesíti** a célokat, ha az adatbázis folyamatosan replikál.
+  explain: |-
+    A DR-stratégiát a BIA-ból jövő RTO/RPO választja ki. A warm standby is jó volna, de fölöslegesen drágább; a törlés ellen mindegyik mellé mentés kell.
+- id: g2-020
+  sub: G2.4
+  type: def
+  tier: 2
+  difficulty: 2
+  tags:
+  - risk
+  front: |-
+    Mit határoz meg az üzleti hatáselemzés (BIA), és miben más a kockázati nyilvántartás?
+  back: |-
+    A **BIA** rendszerenként megadja a **kritikusságot, az RTO-t és az RPO-t**. A **nyilvántartás** a kockázatok jegyzéke **valószínűséggel, hatással** és felelőssel.
+  explain: |-
+    A BIA azt kérdezi: mekkora baj, ha ez a rendszer kiesik. A nyilvántartás azt: mi okozhatja a bajt, és mennyire valószínű.
+- id: g2-005
+  sub: G2.5
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - backup
+  - '321'
+  front: |-
+    Mit ír elő a 3-2-1 biztonsági mentési szabály?
+  back: |-
+    **3** másolat az adatból, **2** különböző adathordozón, ebből **1** telephelyen kívül.
+  explain: |-
+    A három példányba az éles adat is beleszámít. A két adathordozó a közös meghibásodás, a külső példány a telephelyi katasztrófa ellen véd.
+- id: g2-021
+  sub: G2.5
+  type: def
+  tier: 2
+  difficulty: 2
+  tags:
+  - backup
+  - '321'
+  front: |-
+    Mit ad a 3-2-1 szabályhoz a bővített 3-2-1-1-0?
+  back: |-
+    **+1** **offline vagy módosíthatatlan** példány, és **0** hiba a **visszaállítási teszten**.
+  explain: |-
+    A zsarolóvírus az elérhető mentéseket is titkosítja vagy törli, ezért kell elzárt példány. A nulla hiba azt jelenti, hogy a visszaállítást kipróbáltad.
+- id: g2-022
+  sub: G2.5
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags:
+  - backup
+  front: |-
+    Mit ment az inkrementális és mit a differenciális mentés?
+  back: |-
+    **Inkrementális:** az utolsó **bármilyen** mentés óta változott adatot.
+    **Differenciális:** az utolsó **teljes** mentés óta változott adatot.
+  explain: |-
+    Az inkrementális kisebb, de visszaállításhoz a teljes mentés és a teljes lánc kell. A differenciális napról napra nő, viszont csak a teljes és a legutolsó darab szükséges.
+  example: |-
+    Vasárnapi teljes mentés után a csütörtöki állapothoz: inkrementálisnál 5 darab, differenciálisnál 2.
+- id: g2-023
+  sub: G2.5
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags:
+  - replication
+  front: |-
+    Az adatbázis folyamatosan replikál egy másik zónába. Miért kell mégis mentés?
+  back: |-
+    A **replikáció nem mentés**: a **törlést és a sérülést is átmásolja**, így nincs korábbi állapot, amelyhez visszatérhetnél.
+  explain: |-
+    A replika a gép vagy zóna kiesése ellen véd (rendelkezésre állás). Hibás törlés vagy zsarolóvírus ellen időponthoz kötött, elkülönített másolat kell.
+- id: g2-024
+  sub: G2.5
+  type: why
+  tier: 2
+  difficulty: 2
+  tags:
+  - immutable
+  - ransomware
+  front: |-
+    Miért véd a módosíthatatlan (WORM, object lock) mentés a zsarolóvírus ellen?
+  back: |-
+    Mert a megőrzési idő alatt **nem törölhető és nem írható felül**, akkor sem, ha a támadó **megszerzi a hozzáférést**.
+  explain: |-
+    A zsarolóvírus először jellemzően a mentéseket próbálja tönkretenni. A megőrzési időnek elég hosszúnak kell lennie, mert a fertőzés késve derülhet ki.
+- id: g2-006
+  sub: G2.6
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - monitoring
+  - otel
+  front: |-
+    Mi a megfigyelhetőség három fő adatforrása?
+  back: |-
+    **Metrikák** (idősoros számértékek), **naplók** (időbélyeges események), **nyomkövetés** (egy kérés útja az elosztott komponenseken át).
+  explain: |-
+    A metrika jelzi, hogy baj van, a nyomkövetés megmutatja, hol, a napló megmondja, mi. Nyílt szabvány hozzájuk az OpenTelemetry.
+- id: g2-025
+  sub: G2.6
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - monitoring
+  - sre
+  front: |-
+    Melyik a Google SRE négy „aranyjele”?
+  back: |-
+    **Késleltetés, forgalom, hibák, telítettség.**
+  explain: |-
+    Az első három azt mutatja, mit tapasztal a felhasználó és mekkora a terhelés, a telítettség azt, mennyire van közel a szűk erőforrás a határához.
+- id: g2-026
+  sub: G2.6
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags:
+  - observability
+  front: |-
+    Miben több a megfigyelhetőség (observability) a hagyományos monitorozásnál?
+  back: |-
+    A monitorozás **előre definiált** jeleket figyel. A megfigyelhető rendszer **belső állapota a kimeneteiből kikövetkeztethető**, előre nem tervezett kérdésekre is.
+  explain: |-
+    Elosztott rendszerben a hibák nagy része nem látható előre, ezért kellenek olyan részletes, összekapcsolható adatok, amelyekből utólag is lehet kérdezni.
+- id: g2-027
+  sub: G2.6
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags:
+  - monitoring
+  front: |-
+    A webgépek CPU-ja 40%, a válaszidő mégis a nyolcszorosára nőtt. Mivel derítenéd ki, melyik lépés lassú?
+  back: |-
+    **Elosztott nyomkövetéssel**: egy kérés lépésenkénti idői megmutatják a lassú komponenst. Utána annak a **naplóit és telítettségét** nézem.
+  explain: |-
+    Az alacsony CPU nem jelent egészséges rendszert: a kérés várhat adatbázis-kapcsolatra, lemezre vagy külső szolgáltatásra.
+- id: g2-028
+  sub: G2.7
+  type: def
+  tier: 1
+  difficulty: 1
+  tags:
+  - shared-responsibility
+  front: |-
+    Hogyan oszlik meg a felelősség a szolgáltató és az ügyfél között a felhőbiztonságban?
+  back: |-
+    **Szolgáltató:** a felhő **biztonságáért** (fizikai védelem, hipervizor, hálózat). **Ügyfél:** a felhőben lévőkért (**adatok, hozzáférés, konfiguráció**, IaaS-nál az OS).
+  explain: |-
+    Azért felelsz, amit te tudsz beállítani. Egy nyilvánosra állított tároló az ügyfél hibája.
+- id: g2-029
+  sub: G2.7
+  type: why
+  tier: 1
+  difficulty: 2
+  tags:
+  - misconfiguration
+  - cspm
+  front: |-
+    Miért Infrastructure as Code, biztonsági alapkonfiguráció és CSPM a válasz a felhő leggyakoribb biztonsági hibájára?
+  back: |-
+    A leggyakoribb a **hibás konfiguráció**. Az alapkonfiguráció előírja a jó beállítást, az IaC **kézi hiba nélkül** alkalmazza, a CSPM **folyamatosan keresi az eltérést**.
+  explain: |-
+    Sok erőforrásnál a kézi beállítás előbb-utóbb elcsúszik. Előírni, automatikusan létrehozni, majd ellenőrizni kell.
+- id: g2-030
+  sub: G2.7
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags:
+  - iam
+  front: |-
+    Egy program hozzáférési kulcsa kiszivárog. Melyik IAM-elv korlátozza leginkább a kárt, és mit jelent?
+  back: |-
+    A **legkisebb jogosultság elve**: minden felhasználó és program **csak a feladatához szükséges jogot** kapja.
+  explain: |-
+    A lopott kulcs annyit ér, amennyi jog tartozik hozzá. A kulcsot ezután visszavonod; tartós kulcs helyett ideiglenes hozzáférést adó szerepkör a jobb.
+- id: g2-031
+  sub: G2.7
+  type: trap
+  tier: 2
+  difficulty: 3
+  tags:
+  - encryption
+  front: |-
+    A tároló tároláskor titkosított, de véletlenül nyilvános olvasási jogot kapott. Védi a titkosítás az adatot a letöltőtől?
+  back: |-
+    **Nem.** A szolgáltatás az **engedélyezett kérésre visszafejtve** adja ki az adatot; itt a **jogosultság** a hiba.
+  explain: |-
+    A tároláskori titkosítás (az alapértelmezett, szolgáltató által kezelt kulccsal) az adathordozó illetéktelen kiolvasása ellen véd. A nyilvános hozzáférést tiltó beállítás és a CSPM fogja meg ezt a hibát.
+- id: g2-032
+  sub: G2.7
+  type: law
+  tier: 2
+  difficulty: 2
+  tags:
+  - compliance
+  - iso
+  front: |-
+    Mit fed le az ISO/IEC 27017, és mit az ISO/IEC 27018?
+  back: |-
+    **27017:** **felhőbiztonsági kontrollok**.
+    **27018:** **személyes adatok védelme** nyilvános felhőben.
+  explain: |-
+    Mindkettő az ISO 27000-es családhoz tartozik: az egyik általában a felhő védelméről, a másik a felhőben kezelt személyes adatokról szól.

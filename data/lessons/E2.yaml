@@ -1,0 +1,935 @@
+topic: E2
+big_picture: |-
+  Ez a tétel arról szól, honnan tudja egy rendszer, hogy tényleg te vagy az, és mit tesz, ha valaki mégis bejut. Először tisztázzuk a fogalmakat: azonosítás, hitelesítés, jogosultság. Utána azt, mivel bizonyíthatja magát egy ember (jelszó, telefon, ujjlenyomat), és milyen kriptográfia áll a háttérben. Ha a szolgáltatások sok gépen futnak, külön protokollok kellenek: Kerberos, SAML, OAuth, OpenID Connect. A belépés után is tudni kell, ki mit csinált, ezért jön a nyomonkövethetőség. Mivel tökéletes védelem nincs, a támadást észlelni és kezelni kell, ezt a munkát a MAPE-K ciklus fogja körforgásba. Végül a jogszabályok és szabványok megmondják, mindebből mi kötelező és milyen határidővel.
+oral_outline:
+  - { min: 1, say: "Azonosítás, hitelesítés, jogosultságkezelés, naplózás; frissesség és kölcsönös hitelesítés." }
+  - { min: 2, say: "Faktorok: jelszó és tárolása, biometria, tokenek, FIDO2, e-személyi, MFA." }
+  - { min: 1, say: "Szimmetrikus és aszimmetrikus kriptográfia, digitális aláírás, PKI, JWT." }
+  - { min: 2, say: "Elosztott hitelesítés: Dolev–Yao, Kerberos lépései, SAML, OAuth 2.0 és OpenID Connect." }
+  - { min: 1, say: "Nyomonkövethetőség: digitális nyomok, audit, a naplók védelme." }
+  - { min: 2, say: "Incidenskezelés életciklusa, alapgyakoriság-tévedés, MAPE-K ciklus példával." }
+  - { min: 1, say: "GDPR, NIS2 és a magyar kiberbiztonsági törvény határidőkkel; ISO 27001 és NIST keretrendszerek." }
+subtopics:
+  - id: E2.1
+    question: |-
+      Hogyan győződik meg egy rendszer arról, hogy tényleg az vagy, akinek mondod magad?
+    minutes: 6
+    pretest:
+      q: |-
+        Valaki lehallgatja, amikor bemondod a titkos jelszót az ajtónál, és holnap ő mondja be ugyanazt. Hogyan lehetne ez ellen védekezni?
+      a: |-
+        Úgy, hogy ne ugyanaz a válasz legyen mindig jó. Az őr mond egy új véletlen számot, és te a titkodból meg ebből a számból adsz választ. A tegnapi válasz ma már nem ér semmit.
+    plain: |-
+      Amikor bejelentkezel valahova, három külön kérdés dől el egymás után.
+
+      1. **Azonosítás** (identification): kinek mondod magad? Beírod a felhasználóneved, az e-mail-címed vagy az ügyfélszámod, esetleg odaérinted a kártyád. Ez még csak állítás.
+      2. **Hitelesítés** (authentication): tudod-e bizonyítani? Jelszót adsz, ujjlenyomatot, kódot a telefonodról.
+      3. **Jogosultságkezelés** (authorization): mit szabad neked? Megnézheted a saját bérpapírod, de a másét nem.
+
+      Ehhez jön a **naplózás** (accounting): a rendszer feljegyzi, mit csináltál. A hitelesítés, a jogosultságkezelés és a naplózás együtt az angol kezdőbetűk után az **AAA**.
+
+      Kétféle dolgot hitelesíthetünk. **Entitáshitelesítéskor** egy élő kapcsolat másik végén lévő felet ellenőrzöd: most, itt ki beszél? **Adateredet-hitelesítéskor** egy üzenetről akarod tudni, ki küldte, és nem írták-e át útközben. Erre való a MAC (titkos kulccsal számolt ellenőrző érték) vagy a digitális aláírás.
+
+      Az sem mindegy, hogy csak te igazolod magad, vagy a másik fél is. Ha egy hamis banki oldal csak bekéri a jelszavad, te nem tudod, kinek adtad. **Kölcsönös hitelesítésnél** a szerver is bizonyítja a kilétét, ami véd a hamis oldal és a hamis Wi-Fi-pont ellen.
+
+      A lehallgató a korábban elküldött bizonyítékot később újra elküldheti, ez a **visszajátszás** (replay). Ellene **frissesség** kell: **nonce** (egyszer használatos véletlen szám), időbélyeg vagy számláló. A **kihívás–válasz** módszernél a szerver küld egy friss véletlen kihívást, te pedig a titkodból kiszámolod a választ. Maga a titok nem megy át a hálózaton.
+
+      A digitális személyazonosságnak **életciklusa** van: regisztráció és identitásigazolás (tényleg te vagy az az ember), a hitelesítő adat kiadása, használat, megújítás, visszavonás. A szigorúságot szintekkel írják le. A NIST (az amerikai szabványügyi intézet) külön méri, mennyire alaposan igazolták a személyedet (IAL), és mennyire erős a bejelentkezés (AAL). Az uniós eIDAS rendelet három szintet használ: alacsony, jelentős, magas.
+    example:
+      title: |-
+        Anna belép a céges rendszerbe kihívás–válasszal
+      body: |-
+        Anna eszköze és a szerver ismer egy közös titkos kulcsot.
+
+        1. Anna beírja, hogy `anna.kovacs` (azonosítás).
+        2. A szerver friss véletlen számot küld: `7314`.
+        3. Anna eszköze a kulcsból és a `7314`-ből kiszámol egy választ, és visszaküldi.
+        4. A szerver ugyanezt kiszámolja. Ha egyezik, Anna hitelesítve van.
+        5. A szerver megnézi, hogy Anna a pénzügyi mappát olvashatja, de nem törölheti (jogosultság), és naplózza a belépést.
+
+        Márk lehallgatta a forgalmat, látta a `7314`-et és a választ. Másnap megpróbál Annaként belépni. A szerver most a `2958` számot küldi. A felvett válasz a `7314`-hez tartozik, ezért a szerver elutasítja. A kulcsot Márk nem látta, így új választ sem tud számolni.
+    terms:
+      - { term: "Hitelesítés (authentication)", meaning: "Annak ellenőrzése, hogy egy entitás valóban az, akinek állítja magát." }
+      - { term: "Jogosultságkezelés (authorization)", meaning: "Annak eldöntése, mit tehet a már hitelesített fél." }
+      - { term: "Kölcsönös hitelesítés", meaning: "Mindkét fél igazolja magát a másiknak." }
+      - { term: "Nonce", meaning: "Egyszer használatos véletlen érték, a visszajátszás ellen." }
+      - { term: "Kihívás–válasz", meaning: "A titok helyett a véletlen kihívásra számolt válasz utazik." }
+      - { term: "Adateredet-hitelesítés", meaning: "Egy üzenet forrásának és sértetlenségének igazolása." }
+    say_it:
+      - |-
+        A hitelesítés annak ellenőrzése, hogy egy entitás valóban az, akinek állítja magát.
+      - |-
+        Az azonosítás az identitás állítása, a hitelesítés ennek bizonyítása, a jogosultságkezelés pedig annak eldöntése, mit tehet a fél; a naplózással együtt ez az AAA.
+      - |-
+        Az entitáshitelesítés egy fél kilétét ellenőrzi élő kapcsolatban, az adateredet-hitelesítés egy üzenet forrását és sértetlenségét igazolja MAC-kel vagy digitális aláírással.
+      - |-
+        A visszajátszás ellen frissesség kell: nonce, időbélyeg vagy számláló; a kihívás–válasznál a titok nem megy át a hálózaton.
+      - |-
+        Az identitás életciklusa: regisztráció és identitásigazolás, kiadás, használat, megújítás, visszavonás.
+    pitfalls:
+      - wrong: |-
+          Az azonosítás mindig felhasználónévvel történik, és az már hitelesítés is.
+        right: |-
+          Azonosítani e-mail-címmel, ügyfélszámmal, kártyával vagy tanúsítvánnyal is lehet, és ez csak állítás. A bizonyítás a hitelesítés.
+      - wrong: |-
+          Ha a jelszót titkosítva küldöm, a visszajátszás nem lehetséges.
+        right: |-
+          Ha minden alkalommal ugyanaz a titkosított adat megy át, a támadó azt változtatás nélkül újraküldheti. Friss elem (nonce, időbélyeg, számláló) kell bele.
+    questions:
+      - level: 1
+        q: |-
+          Mi a különbség az azonosítás, a hitelesítés és a jogosultságkezelés között?
+        a: |-
+          Az azonosításnál állítom, ki vagyok. A hitelesítésnél ezt bizonyítom. A jogosultságkezelés a hitelesítés után dönti el, mit tehetek. A negyedik elem a naplózás, amely rögzíti, mit tettem.
+      - level: 2
+        q: |-
+          Miben más az entitáshitelesítés, mint az adateredet-hitelesítés?
+        a: |-
+          Az entitáshitelesítés egy élő kapcsolat másik felét ellenőrzi, tehát az számít, hogy most ki van ott. Az adateredet-hitelesítés egy üzenethez kötődik: ki hozta létre, és nem módosult-e. Ezt MAC vagy digitális aláírás adja, és később, a kapcsolat lezárása után is ellenőrizhető.
+      - level: 3
+        q: |-
+          Egy kapunyitó mindig ugyanazt a rádiójelet küldi, titkosítva. Mi a gond, és hogyan javítanád?
+        a: |-
+          A támadó felveszi a jelet, és később lejátssza, a titkosítás megfejtése nélkül is. Javításként a jelbe friss elem kell: a kapu nonce-ot küld, és a távirányító a közös kulccsal erre válaszol, vagy a távirányító növekvő számlálót tesz a jelbe. A vevő a régi számlálójú vagy rossz válaszú jelet elutasítja.
+    quiz:
+      - q: |-
+          A bankautomatába bedugod a kártyát, majd beírod a PIN-t. Melyik lépés a jogosultságkezelés?
+        options:
+          - |-
+            A kártya bedugása.
+          - |-
+            A PIN ellenőrzése.
+          - |-
+            Annak eldöntése, mennyit vehetsz fel.
+        correct: 2
+        why: |-
+          A jogosultságkezelés azt dönti el, mit tehetsz, például a napi limitet. A kártya bedugása azonosítás, a PIN ellenőrzése (a kártya birtoklásával együtt) hitelesítés.
+      - q: |-
+          Mi ellen véd elsősorban a kölcsönös hitelesítés?
+        options:
+          - |-
+            A magát valódinak mutató hamis szerver ellen.
+          - |-
+            A gyenge jelszó kitalálása ellen.
+          - |-
+            A naplók törlése ellen.
+        correct: 0
+        why: |-
+          A szerver is bizonyítja a kilétét, így a hamis oldal vagy hozzáférési pont lebukik. A gyenge jelszón ez nem segít, mert azt a támadó a valódi szerveren is kipróbálhatja.
+    related: [E1.5, E1.6]
+  - id: E2.2
+    question: |-
+      Mivel bizonyíthatja magát egy ember, és melyik módszer mennyire törhető?
+    minutes: 12
+    pretest:
+      q: |-
+        Egy weboldal két jelszót kér egymás után. Biztonságosabb ettől annyira, mintha jelszót és a telefonodra küldött jóváhagyást kérne?
+      a: |-
+        Nem. Mindkét jelszót ugyanúgy lehet ellopni, például ugyanazon a hamis oldalon. A telefon egy másik fajta bizonyíték, azt a jelszó ismerete nem adja meg.
+    plain: |-
+      A bizonyítékokat három fő **faktorra** osztjuk.
+
+      - **Tudásalapú**: amit tudsz (jelszó, PIN, előre megadott kérdésekre adott válaszok).
+      - **Birtoklásalapú**: ami nálad van (kulcs, intelligens kártya, telefon). Ezek a **tokenek**.
+      - **Biometrikus**: ami vagy. Kiegészítésként szóba jön a hely és a viselkedés.
+
+      A biztonsági kérdéseket (KBA, például „mi az első kutyád neve”) a NIST SP 800-63B-4 (2025. július 31.) kifejezetten tiltja.
+
+      A **jelszó** olcsó, de kitalálható, sokan több helyen is használják, és adathalászattal ellopható. A szerver nem magát a jelszót tárolja, hanem a **hash-ét** (visszafelé nem számolható ujjlenyomatát). A jelszóhoz előbb **sót** fűz, ami felhasználónként egyedi véletlen érték: így az azonos jelszavak sem látszanak egyformának, és az előre kiszámolt **szivárványtáblák** használhatatlanok. A hash-függvény szándékosan **lassú** (bcrypt, scrypt, Argon2), hogy az ellopott adatbázison a próbálgatás sokáig tartson. A NIST ajánlása: a hossz fontosabb a bonyolultságnál, a kiszivárgott jelszavakat tiltólista szűrje, ne legyen kötelező időszakos csere (csak ha a jelszó kompromittálódott), és engedjék a jelszókezelőt.
+
+      A **biometria** lehet testi (ujjlenyomat, arc, írisz, retina, DNS) vagy viselkedési (aláírás, hang, gépelési ritmus, járás). Regisztráláskor **sablon** készül, később a friss mintát ehhez hasonlítják. Az egyezés sosem tökéletes, ezért küszöb dönt. Két hibát véthet: idegent beenged (**FAR**), vagy téged utasít el (**FRR**). Szigorúbb küszöbbel a FAR csökken, az FRR nő. Ahol a kettő egyenlő, az az **EER**, minél kisebb, annál jobb. Gumiujj és fénykép ellen **élőségvizsgálat** véd. Az arcodat nem cserélheted le, és ez különleges személyes adat, ezért jó, ha a sablon a saját eszközöd biztonsági chipjében marad.
+
+      A **tokenek** közül a **HOTP** számlálóból, a **TOTP** az időből (30 másodpercenként) számol egyszer használatos kódot, mindkettő közös titokkal. Az SMS-kód gyenge (SIM-csere, lehallgatás). A **FIDO2/WebAuthn** (passkey) nyilvános kulcsú kihívás–válasz: a kulcspár egy adott weboldalhoz kötött, a hamis oldalon nem működik, és a szerveren nincs ellopható titok.
+
+      A magyar **e-személyi** 2016 óta chipes. A chip olvasásához a **CAN** (kártyahozzáférési szám) vagy a hátoldali háromsoros **MRZ** (géppel olvasható zóna) adataiból képzett kulcs kell. Funkciói: **ePass** (úti okmány), **eID** (elektronikus azonosítás PIN-nel) és korábban **eSign** (minősített aláírás; a chip ekkor aláíró eszközként működött, amit az eIDAS **QSCD**-nek, régi magyar nevén BALE-nak hív). Az eSign új igénylése 2024. szeptember 1-jén megszűnt, a szolgáltatást 2026. augusztus 31-ével kivezették. Magáncélra a DÁP (Digitális Állampolgárság Program) alkalmazás ingyenes eAláírása váltotta fel, céges célra piaci minősített szolgáltató kell. A kártya és a PIN együtt két faktor.
+
+      Az **adaptív** hitelesítés figyeli a viselkedést, az eszközt és a helyet, és szokatlan esetben további faktort kér. Az **MFA** (többfaktoros hitelesítés) legalább két **különböző típusú** faktor. Ellopott jelszó ellen nagyon hatékony, de kijátszható valós idejű adathalász proxyval (**AiTM**, a támadó a te és a valódi oldal közé áll), SIM-cserével és **MFA-fáradtsággal** (addig bombáz jóváhagyási kérésekkel, míg ráböksz). Ellenszer a FIDO2 és a számegyeztetéses jóváhagyás.
+    example:
+      title: |-
+        Miért számít, hogy lassú a hash
+      body: |-
+        Ellopják egy oldal jelszóadatbázisát. A vizsgált jelszó 8 kisbetű, tehát \( 26^8 \approx 2{,}09 \cdot 10^{11} \) lehetőség van. A sebességek feltételezett, kerek számok.
+
+        - **Gyors hash**, \(10^{10}\) próba másodpercenként: az összes lehetőség \( 2{,}09 \cdot 10^{11} / 10^{10} \approx 21 \) másodperc.
+        - **Lassú hash**, \(10^{4}\) próba másodpercenként: \( 2{,}09 \cdot 10^{7} \) másodperc, vagyis kb. 242 nap.
+        - **12 kisbetű** lassú hash-sel: \( 26^4 = 456\,976 \)-szor több lehetőség, ez nagyjából 300 ezer év.
+
+        A lassúság milliószorosára nyújtja a törést, a plusz négy betű újabb közel félmilliószorosára. A só külön haszna: a támadó nem törheti egyszerre az összes felhasználó jelszavát, mindegyikét külön kell próbálgatnia. A *gyakori* jelszón ez sem segít, mert azt elsőként próbálja ki, ezért kell a tiltólista.
+    terms:
+      - { term: "Só (salt)", meaning: "Felhasználónként egyedi véletlen érték, amelyet a jelszóval együtt hash-elnek." }
+      - { term: "FAR / FRR / EER", meaning: "Idegen elfogadása; jogosult elutasítása; a küszöb, ahol a kettő aránya egyenlő." }
+      - { term: "TOTP", meaning: "Közös titokból és az időből számolt egyszer használatos kód." }
+      - { term: "FIDO2 / passkey", meaning: "Weboldalhoz kötött kulcspárral végzett kihívás–válasz, adathalászat ellen ellenálló." }
+      - { term: "MFA", meaning: "Legalább két különböző típusú faktor együttes használata." }
+      - { term: "AiTM", meaning: "A támadó a felhasználó és a valódi oldal közé áll, és valós időben továbbít." }
+      - { term: "QSCD", meaning: "Minősített elektronikus aláírás-létrehozó eszköz az eIDAS szerint; régi magyar neve BALE." }
+    say_it:
+      - |-
+        Három fő faktor van: tudásalapú, birtoklásalapú és biometrikus; MFA akkor van, ha legalább két különböző típust használunk.
+      - |-
+        A jelszavakat sózott, lassú hash-sel tároljuk: a só a szivárványtáblák ellen, a lassúság az offline törés ellen véd.
+      - |-
+        A biometriánál a küszöb szigorítása csökkenti a téves elfogadást és növeli a téves elutasítást; a kettő metszéspontja az EER.
+      - |-
+        A FIDO2 adathalászat ellen ellenálló, mert a kulcspár az adott originhez kötött, és a szerver csak a nyilvános kulcsot tárolja.
+      - |-
+        Az e-személyi eSign funkciója 2026. augusztus 31-ével megszűnt, az eID és az ePass továbbra is aktív; magáncélra a DÁP eAláírás a helyettesítő.
+    pitfalls:
+      - wrong: |-
+          Jelszó és biztonsági kérdés együtt kétfaktoros hitelesítés.
+        right: |-
+          Mindkettő tudásalapú, tehát egy faktor. A biztonsági kérdéseket a NIST ráadásul tiltja.
+      - wrong: |-
+          Bármilyen MFA megvéd az adathalászattól.
+        right: |-
+          Az SMS- vagy TOTP-kódot a valós idejű adathalász proxy továbbadhatja a valódi oldalnak. Az originhez kötött FIDO2 ezt megakadályozza.
+    questions:
+      - level: 1
+        q: |-
+          Sorolj egy-egy példát a három hitelesítési faktorra, és mondd meg, mi az MFA.
+        a: |-
+          Tudás: jelszó vagy PIN. Birtoklás: intelligens kártya, hardveres kulcs, telefon. Biometria: ujjlenyomat, írisz, vagy viselkedési jellemzőként gépelési ritmus. Az MFA legalább két különböző típusú faktort kér.
+      - level: 2
+        q: |-
+          Mit old meg a só, és mit a lassú hash-függvény?
+        a: |-
+          A só minden felhasználónál más, ezért az előre kiszámolt táblák nem használhatók, és az azonos jelszavak sem ismerhetők fel. A lassú hash egy-egy próbát tesz drágává, így az ellopott adatbázison a próbálgatás nagyságrendekkel tovább tart. Az egyik nem helyettesíti a másikat.
+      - level: 3
+        q: |-
+          Beléptetőkaput tervezel ujjlenyomattal egy szerverterembe. Hova állítod a küszöböt, és mit teszel még hozzá?
+        a: |-
+          Itt az idegen beengedése a drágább hiba, ezért szigorú küszöböt választok: alacsony FAR, cserébe magasabb FRR. A tévesen elutasított dolgozónak tartalék út kell. Hozzáteszek élőségvizsgálatot és egy második faktort, például kártyát. A sablont helyben, biztonságos hardverben tárolom.
+      - level: 3
+        q: |-
+          A cégednél MFA van SMS-kóddal, mégis feltörtek egy fiókot. Hogyan történhetett, és mit javasolsz?
+        a: |-
+          Lehetett SIM-csere, amikor a támadó a saját kártyájára irányíttatta a számot, vagy valós idejű adathalász proxy, amely a begépelt kódot azonnal továbbadta. Javaslatom FIDO2 kulcs vagy passkey, mert az a hamis oldalon nem működik. Átmenetileg alkalmazásos jóváhagyás számegyeztetéssel is javít.
+    quiz:
+      - q: |-
+          Egy ujjlenyomat-olvasó küszöbét szigorítod. Mi történik?
+        options:
+          - |-
+            Nő a FAR, csökken az FRR.
+          - |-
+            Csökken a FAR, nő az FRR.
+          - |-
+            Mindkettő csökken.
+        correct: 1
+        why: |-
+          Szigorúbb egyezést követelve ritkábban engedünk be idegent, de gyakrabban utasítjuk el a jogosultat is. Mindkét hiba egyszerre csak jobb érzékelővel vagy algoritmussal csökkenthető, a küszöb állításával nem.
+      - q: |-
+          Melyik páros számít valódi kétfaktoros hitelesítésnek?
+        options:
+          - |-
+            Jelszó és PIN.
+          - |-
+            Ujjlenyomat és arcfelismerés.
+          - |-
+            Intelligens kártya és PIN.
+        correct: 2
+        why: |-
+          A kártya birtoklás, a PIN tudás, tehát két különböző típus. A másik két páros azonos típuson belüli: két tudásalapú, illetve két biometrikus elem.
+    related: [E2.1, E2.3, G5.2]
+  - id: E2.3
+    question: |-
+      Hogyan bizonyítja a matematika, hogy egy üzenet attól jött, akitől mondja, és nem írták át?
+    minutes: 9
+    pretest:
+      q: |-
+        Száz embernek páronként külön titkos kulcsra van szüksége, hogy bizalmasan levelezzen. Szerinted nagyjából hány kulcs ez: 100, 500 vagy 5000 körül?
+      a: |-
+        5000 körül, pontosan 4950, mert ennyi pár alakítható ki 100 emberből. Ezért fontos, hogy létezik nyilvános kulcsú kriptográfia, ahol mindenkinek elég egy saját kulcspár.
+    plain: |-
+      **Szimmetrikus titkosításnál** a titkosító és a visszafejtő kulcs ugyanaz (vagy egymásból könnyen kiszámolható). A küldő a **nyílt üzenetet** a közös kulccsal és egy algoritmussal, például AES-sel, **titkosított üzenetté** alakítja, elküldi, a címzett pedig ugyanazzal a kulccsal visszafejti. Gyors, de két gondja van: a kulcsot előre biztonságosan meg kell osztani, és \( n \) résztvevő páronkénti kapcsolatához \( \frac{n(n-1)}{2} \) kulcs kell. Hitelesítésre is jó: ilyen a **HMAC** (hash és titkos kulcs együtt ad ellenőrző értéket) vagy a közös titokkal végzett kihívás–válasz, amelyre a Kerberos is épül.
+
+      **Aszimmetrikus (nyilvános kulcsú) titkosításnál** két összetartozó kulcs van. A **nyilvános kulcsot** bárkinek odaadhatod: ezzel neked titkosítanak, és ezzel ellenőrzik az aláírásodat. A **titkos kulcs** csak nálad van: ezzel fejted vissza az üzenetet, és ezzel írsz alá. A titkos adatok ismerete nélkül az egyiket a másikból gyakorlatilag nem lehet kiszámolni. Lassabb, ezért a gyakorlatban **hibrid** megoldást használnak. Így működik a TLS (a https alatti protokoll) is: nyilvános kulcsú kulcscserével (Diffie–Hellman) megegyeznek egy közös kulcsban, az adatot pedig szimmetrikusan titkosítják.
+
+      A **digitális aláírás** három dolgot ad. **Hitelesség**: ki hozta létre. **Sértetlenség**: azóta nem módosult. **Letagadhatatlanság**: az aláíró később nem tagadhatja le. Az aláíró kiszámolja az üzenet lenyomatát (hash), és a titkos kulcsával aláírást képez belőle. Az ellenőrző újraszámolja a lenyomatot, és a nyilvános kulccsal megnézi, illik-e hozzá az aláírás. Az üzenet ettől még olvasható marad.
+
+      De honnan tudod, hogy a nyilvános kulcs tényleg a bankodé? Erre való a **PKI** (nyilvános kulcsú infrastruktúra). A **tanúsító hatóság** (CA) a saját aláírásával igazolja, hogy egy kulcs egy adott identitáshoz tartozik. Ez a **tanúsítvány** (X.509). A CA-t egy másik CA igazolhatja, a lánc végén olyan gyökértanúsítvány áll, amelyben a géped eleve megbízik. A visszavont tanúsítványokat visszavonási lista (CRL) vagy online lekérdezés (OCSP) jelzi.
+
+      A **JWT** (JSON Web Token) aláírt „igazolás” webes rendszereknek. Három, ponttal elválasztott, base64url-kódolású része van: **fejléc** (milyen algoritmus), **tartalom** (állítások, angolul claims: `iss` kiállító, `sub` felhasználó, `aud` címzett, `exp` lejárat) és **aláírás** (HMAC vagy RSA/ECDSA). Az aláírás a hitelességet és a sértetlenséget védi, de a tartalmat alapesetben bárki elolvashatja, mert a base64url csak kódolás. HMAC esetén a közös kulcs bármelyik birtokosa készíthette a tokent. Tipikus hibák: a szerver nem ellenőrzi az aláírást vagy a lejáratot, vagy elfogadja az `alg: none` („nincs aláírás”) értéket.
+    example:
+      title: |-
+        Mit ellenőriz a szerver egy JWT-nél
+      body: |-
+        Egy webshop a belépés után ezt a tokent adja Annának (dekódolva):
+
+        ```
+        fejléc:   { "alg": "RS256" }
+        tartalom: { "iss": "login.bolt.hu", "sub": "anna",
+                    "aud": "api.bolt.hu", "role": "vevo",
+                    "exp": "14:00" }
+        aláírás:  (a belépő szerver titkos kulcsával)
+        ```
+
+        (Az `exp` a valóságban másodpercben megadott időbélyeg, itt órával írtuk.) Az API minden kérésnél megnézi:
+
+        1. Az algoritmus az, amit ő vár (RS256), nem amit a token „kér”.
+        2. Az aláírás stimmel a kiállító nyilvános kulcsával.
+        3. Az `iss` az ismert kiállító, az `aud` ő maga.
+        4. Az `exp` még nem járt le.
+
+        Anna átírja a `"vevo"` szót `"admin"`-ra. A tartalom megváltozott, az aláírás nem illik hozzá, a kérés elutasítva. Ha 14:05-kor küldi az eredeti, érintetlen tokent, a 4. ponton bukik el. Ha valaki ellopja a tokent 13:30-kor, 14:00-ig használni tudja, ezért rövid a lejárat.
+    terms:
+      - { term: "Szimmetrikus titkosítás", meaning: "Ugyanaz a kulcs titkosít és fejt vissza; gyors, de a kulcsot meg kell osztani." }
+      - { term: "Aszimmetrikus titkosítás", meaning: "Nyilvános és titkos kulcspár; az egyikből a másik gyakorlatilag nem számolható." }
+      - { term: "Digitális aláírás", meaning: "Titkos kulccsal készül, nyilvánossal ellenőrizhető; hitelesség, sértetlenség, letagadhatatlanság." }
+      - { term: "Tanúsítvány (X.509)", meaning: "A CA aláírásával igazolt kapcsolat egy nyilvános kulcs és egy identitás között." }
+      - { term: "JWT", meaning: "Fejléc, tartalom és aláírás; aláírt, de alapesetben nem titkosított állításcsomag." }
+      - { term: "CRL / OCSP", meaning: "Visszavont tanúsítványok listája, illetve egy tanúsítvány állapotának online lekérdezése." }
+    say_it:
+      - |-
+        Szimmetrikus titkosításnál a titkosító és a visszafejtő kulcs azonos vagy egymásból könnyen kiszámolható; aszimmetrikusnál különbözik, és a titkos paraméterek nélkül nehezen számolható egymásból.
+      - |-
+        A digitális aláírás a hitelességet, a sértetlenséget és a letagadhatatlanságot biztosítja: a titkos kulccsal készül, a nyilvánossal ellenőrizhető, és nem titkosít.
+      - |-
+        A PKI-ban a tanúsító hatóság által aláírt X.509 tanúsítvány köti a nyilvános kulcsot az identitáshoz, a bizalom a gyökértanúsítványból indul.
+      - |-
+        A gyakorlatban hibrid megoldást használunk: aszimmetrikus kulcscsere után szimmetrikus titkosítás, ahogy a TLS-ben.
+      - |-
+        A JWT aláírása hitelességet és integritást ad, a tartalma viszont alapértelmezésben olvasható, ezért titkot nem teszünk bele.
+    pitfalls:
+      - wrong: |-
+          Az aláírás azt jelenti, hogy az üzenetet a titkos kulccsal titkosítják, így senki nem olvashatja el.
+        right: |-
+          Az aláírás nem rejti el az üzenetet, csak azt bizonyítja, ki írta alá, és hogy nem módosult. Bizalmassághoz a címzett nyilvános kulcsával (vagy közös kulccsal) külön titkosítani kell.
+      - wrong: |-
+          A JWT titkos, mert olvashatatlan karaktersornak néz ki.
+        right: |-
+          A base64url kódolás, nem titkosítás. A tartalom kulcs nélkül visszaolvasható. Ha titok kell bele, titkosított változat (JWE) szükséges.
+    questions:
+      - level: 1
+        q: |-
+          Mit biztosít a digitális aláírás, és melyik kulccsal mit csinálunk?
+        a: |-
+          Hitelességet, sértetlenséget és letagadhatatlanságot. Az aláíró a saját titkos kulcsával ír alá (az üzenet lenyomatát), az ellenőrző az aláíró nyilvános kulcsával és az újraszámolt lenyomattal ellenőriz.
+      - level: 2
+        q: |-
+          Miben jobb és miben rosszabb a szimmetrikus kriptográfia az aszimmetrikusnál?
+        a: |-
+          Jóval gyorsabb, viszont a közös kulcsot előre biztonságosan el kell juttatni, és a páronkénti kulcsok száma a résztvevők négyzetével nő. Az aszimmetrikusnál a nyilvános kulcs szabadon terjeszthető, és letagadhatatlan aláírást ad, de lassabb. Ezért a kettőt együtt használják.
+      - level: 3
+        q: |-
+          Miért nem elég a letagadhatatlansághoz egy HMAC?
+        a: |-
+          A HMAC kulcsát legalább két fél ismeri. A címzett bizonyos lehet benne, hogy az üzenetet nem egy kívülálló gyártotta, de egy bíró előtt nem tudja igazolni, hogy a küldő készítette, hiszen ő maga is elkészíthette volna. Digitális aláírásnál a titkos kulcs csak az aláírónál van.
+      - level: 3
+        q: |-
+          Egy API a token fejlécéből olvassa ki, milyen algoritmussal ellenőrizzen. Miért veszélyes ez?
+        a: |-
+          A fejlécet a támadó írja. Beírhat `none` értéket, és ha a szerver elfogadja, aláírás nélkül bármit állíthat. Egy másik változat: RS256 helyett HS256-ot ír, és a nyilvános kulcsot használja HMAC-titokként, mert azt ismeri. A szervernek előre rögzítenie kell az elfogadott algoritmust.
+    quiz:
+      - q: |-
+          Mi olvasható ki egy szokásos, aláírt JWT-ből kulcs nélkül?
+        options:
+          - |-
+            A fejléc és a tartalom is.
+          - |-
+            Semmi, amíg nincs meg a titkos kulcs.
+          - |-
+            Csak a fejléc, a tartalom rejtett.
+        correct: 0
+        why: |-
+          A fejléc és a tartalom csak base64url-kódolt. A kulcs az aláírás készítéséhez és ellenőrzéséhez kell. A „semmi” a titkosítással keveri az aláírást.
+      - q: |-
+          Ki igazolja a PKI-ban, hogy egy nyilvános kulcs egy adott weboldalé?
+        options:
+          - |-
+            Maga a weboldal a titkos kulcsával.
+          - |-
+            A böngésző az első látogatáskor.
+          - |-
+            Egy tanúsító hatóság az aláírásával.
+        correct: 2
+        why: |-
+          A CA aláírt tanúsítványa köti a kulcsot az identitáshoz, a böngésző ezt a bizalmi láncot ellenőrzi. A weboldal saját állítása nem bizonyítana semmit, mert azt a hamis oldal is megtenné.
+    related: [E2.1, E2.4]
+  - id: E2.4
+    question: |-
+      Hogyan lehet egyszer bejelentkezni és sok szolgáltatást használni úgy, hogy a jelszavad ne járja körbe a hálózatot?
+    minutes: 14
+    pretest:
+      q: |-
+        Egy fényképnyomtató alkalmazás el akarja érni a felhőben tárolt képeidet. Hogyan lehetne ez úgy, hogy ne add meg neki a jelszavad?
+      a: |-
+        A képtárhely oldalán jelentkezel be, ott engedélyezed, hogy az alkalmazás a képeket olvashassa, és az alkalmazás csak egy korlátozott, lejáró belépőt kap. Ezt csinálja az OAuth.
+    plain: |-
+      Elosztott rendszerben a felek hálózaton beszélnek, amelyben nem bízhatsz. Ezt írja le a **Dolev–Yao modell**: a támadó uralja a hálózatot (lehallgat, módosít, visszajátszik, hamisít), de a kriptográfiát nem tudja feltörni. A megoldás kriptográfiai protokoll és megbízható harmadik fél.
+
+      A **Needham–Schroeder** protokollban (1978) egy megbízható szerver ad közös munkamenetkulcsot A-nak és B-nek, a frissességet nonce-ok biztosítják. Gyenge pontja, hogy B nem tudja, friss-e a kapott kulcs, ezért egy régi, kiszivárgott kulcsot visszajátszhatnak neki (Denning–Sacco támadás). Időbélyeggel javították, ebből lett a Kerberos. A nyilvános kulcsú változatában Lowe 17 év után talált közbeékelődéses támadást, ezért a protokollokat formálisan ellenőrizni kell.
+
+      A **Kerberos** szimmetrikus kriptográfiára épül. A hitelesítést egy központi, megbízható **kulcsszétosztó központ** (KDC) végzi, két részből: a **hitelesítő szerver** (AS) ismeri a kliensek jelszavából képzett kulcsokat és az alkalmazásszerverek titkos kulcsait, a **jegymegadó szerver** (TGS) szolgáltatásjegyeket ad. Anna a fájlszervert akarja elérni:
+
+      1. Anna gépe az AS-nek: „Anna vagyok, jegyet kérek.” Jelszót nem küld.
+      2. Az AS visszaküld egy munkamenetkulcsot Anna jelszavából képzett kulccsal titkosítva, és egy **jegymegadó jegyet** (TGT), amelyet csak a TGS tud kibontani.
+      3. Anna gépe a TGS-nek elküldi a TGT-t, egy friss időbélyeges **hitelesítőt** (authenticator) és a kért szolgáltatás nevét.
+      4. A TGS **szolgáltatásjegyet** és új, Anna–fájlszerver munkamenetkulcsot ad.
+      5. Anna a jegyet új időbélyeges hitelesítővel bemutatja a fájlszervernek, amely a saját kulcsával ellenőrzi.
+      6. Ha Anna kéri, a fájlszerver is igazolja magát (kölcsönös hitelesítés).
+
+      A TGT kb. 8–10 óráig többször használható, ebből lesz az **egyszeri bejelentkezés** (SSO). Előny, hogy a jelszó nem megy át a hálózaton. Hátrány, hogy a KDC egyetlen hibapont, az órákat szinkronban kell tartani, a lehallgatott válaszon offline jelszópróbálgatás lehetséges, és az ellopott TGT lejáratig használható.
+
+      A weben a **SAML 2.0** XML-alapú SSO: a **szolgáltató** (SP) a böngésződet az **identitásszolgáltatóhoz** (IdP) irányítja, az hitelesít, és aláírt **állítást** (assertion) küld vissza. Egyetemi és vállalati föderációk használják (például eduGAIN).
+
+      Az **OAuth 2.0** jogosultság-delegálás, nem hitelesítés: jelszó átadása nélkül engedsz egy alkalmazásnak korlátozott (**scope**) hozzáférést. Az alkalmazás ehhez **access tokent** kap. Az **OpenID Connect** (OIDC) erre épülő hitelesítési réteg: a kliens aláírt **ID tokent** (JWT) is kap, abból tudja, ki vagy.
+
+      További megoldások: a TLS (szervertanúsítvány; mikroszolgáltatások között kölcsönös TLS klienstanúsítvánnyal), a RADIUS/802.1X (hálózati belépés, például eduroam), és a magyar közigazgatásban a Központi Azonosítási Ügynök (KAÜ), mögötte Ügyfélkapu+ (jelszó és második faktor), eID és DÁP. Az egyfaktoros Ügyfélkapu 2025. január 16-án megszűnt. A szabályokat a Dáptv. (2023. évi CIII. tv.) tartalmazza; ez váltotta fel 2024. szeptember 1-jén az Eüsztv.-t (2015. évi CCXXII. tv.).
+    example:
+      title: |-
+        OAuth 2.0 + PKCE + OpenID Connect lépésről lépésre
+      body: |-
+        Szereplők: **Anna** (erőforrás-tulajdonos), a **FotóKönyv alkalmazás** (kliens), a tárhely bejelentkező oldala (**jogosultságkiadó szerver**), a képtár (**erőforrásszerver**).
+
+        1. FotóKönyv véletlen titkot sorsol (`code_verifier`), és kiszámolja a lenyomatát (`code_challenge`). Ez a **PKCE**.
+        2. Anna böngészőjét a jogosultságkiadó szerverhez irányítja: a kérésben ott a lenyomat és a kért scope (`openid`, képek olvasása).
+        3. Anna **ott** írja be a jelszavát, és jóváhagyja a hozzáférést. FotóKönyv a jelszót nem látja.
+        4. A szerver rövid életű **authorization code**-dal küldi vissza a böngészőt az alkalmazáshoz.
+        5. FotóKönyv elküldi a kódot és az eredeti `code_verifier`-t.
+        6. A szerver hash-eli a verifiert, összeveti az 1. lépés lenyomatával. Ha egyezik, **access tokent** ad, és az `openid` scope miatt **ID tokent** is (ez az OIDC).
+        7. Az access tokennel FotóKönyv lekéri a képeket a képtárból. Az ID tokenből tudja, hogy Anna lépett be.
+
+        Ha egy kártékony alkalmazás a 4. lépésben elfogja a kódot, nem ér vele semmit: a verifiert nem ismeri, a lenyomatból pedig nem lehet visszaszámolni.
+    terms:
+      - { term: "Dolev–Yao modell", meaning: "A támadó uralja a hálózatot, de a kriptográfiát nem töri fel." }
+      - { term: "KDC (AS és TGS)", meaning: "Kerberos központ: az AS a TGT-t, a TGS a szolgáltatásjegyet adja." }
+      - { term: "TGT", meaning: "Jegymegadó jegy, amellyel lejáratáig szolgáltatásjegyek kérhetők." }
+      - { term: "OAuth 2.0", meaning: "Jogosultság-delegálás: korlátozott hozzáférés jelszóátadás nélkül." }
+      - { term: "OpenID Connect", meaning: "Hitelesítési réteg az OAuth fölött, aláírt ID tokennel." }
+      - { term: "PKCE", meaning: "Egyszeri titok, amely az authorization code-ot az azt kérő klienshez köti." }
+      - { term: "SAML 2.0", meaning: "XML-alapú webes egyszeri bejelentkezés aláírt állítással." }
+    say_it:
+      - |-
+        A Kerberos szimmetrikus kriptográfiára épülő protokoll, amelyben egy központi kulcsszétosztó központ hitelesít: az AS TGT-t, a TGS szolgáltatásjegyet ad, a kliens pedig a jegyet hitelesítővel mutatja be a szolgáltatásnak.
+      - |-
+        A Kerberos előnye az SSO és hogy a jelszó nem megy át a hálózaton; hátránya az egyetlen hibapont, az óraszinkron igénye és az offline jelszótörés lehetősége.
+      - |-
+        Az OAuth 2.0 jogosultság-delegálási keretrendszer, nem hitelesítés; a hitelesítést a rá épülő OpenID Connect adja az ID tokennel.
+      - |-
+        SAML-nél az identitásszolgáltató hitelesíti a felhasználót, és aláírt állítást küld a szolgáltatónak.
+      - |-
+        A Needham–Schroeder gyengesége a frissesség hiánya volt, ezt időbélyeggel javította a Kerberos; Lowe támadása mutatta meg, hogy a protokollokat formálisan kell ellenőrizni.
+    pitfalls:
+      - wrong: |-
+          A „Belépés Google-fiókkal” az OAuth, tehát az OAuth hitelesítési protokoll.
+        right: |-
+          Az OAuth csak hozzáférést ad át. A belépést az OpenID Connect teszi szabályosan lehetővé, az aláírt ID tokennel.
+      - wrong: |-
+          Kerberosnál a kliens a jelszavát küldi el a KDC-nek.
+        right: |-
+          A jelszó nem megy át. A kliens a jelszavából képzett kulccsal bontja ki az AS válaszát.
+    questions:
+      - level: 1
+        q: |-
+          Írd le a Kerberos menetét a szereplőkkel.
+        a: |-
+          A kliens az AS-től TGT-t és munkamenetkulcsot kap, a kulcsot a jelszavából képzett kulccsal tudja kibontani. A TGT-vel és egy hitelesítővel a TGS-től szolgáltatásjegyet kér. A jegyet új hitelesítővel bemutatja a szolgáltatásnak, amely a saját kulcsával ellenőrzi, és igény szerint maga is igazolja magát.
+      - level: 2
+        q: |-
+          Mi a különbség a SAML, az OAuth 2.0 és az OpenID Connect között?
+        a: |-
+          A SAML XML-alapú SSO, ahol az IdP aláírt állítást ad a szolgáltatónak. Az OAuth 2.0 jogosultságot delegál access tokennel, a felhasználó kilétéről szabványosan nem mond semmit. Az OIDC az OAuth fölé tesz hitelesítést, aláírt JWT formájú ID tokennel.
+      - level: 3
+        q: |-
+          Miért kell óraszinkron a Kerberoshoz, és mi történik, ha egy gép órája elcsúszik?
+        a: |-
+          A hitelesítő időbélyeget tartalmaz, és a szerver csak a friss hitelesítőt fogadja el, hogy a lehallgatott üzenetet ne lehessen visszajátszani. Ha az óra a megengedettnél jobban eltér, a szerver elavultnak látja a kérést, és a belépés meghiúsul, hiába jó a jelszó.
+      - level: 3
+        q: |-
+          Egy mobilalkalmazásba nem lehet biztonságosan titkos kulcsot beépíteni. Hogyan véded meg az OAuth folyamatot?
+        a: |-
+          Authorization code folyamatot használok PKCE-vel. Az alkalmazás minden belépéshez új véletlen verifiert sorsol, és előre csak a lenyomatát küldi el. A kódot csak az tudja tokenre váltani, aki a verifiert ismeri, ezért az elfogott kód használhatatlan. Beépített titok nem kell.
+    quiz:
+      - q: |-
+          Kerberosnál melyik szereplő adja a fájlszerverhez szóló jegyet?
+        options:
+          - |-
+            A hitelesítő szerver (AS).
+          - |-
+            A jegymegadó szerver (TGS).
+          - |-
+            Maga a fájlszerver.
+        correct: 1
+        why: |-
+          Az AS a belépéskor a TGT-t adja, a TGT birtokában a TGS adja a szolgáltatásjegyeket. A fájlszerver csak ellenőrzi a jegyet a saját kulcsával.
+      - q: |-
+          Mi ellen véd a PKCE?
+        options:
+          - |-
+            A gyenge felhasználói jelszó ellen.
+          - |-
+            Az access token lejárata ellen.
+          - |-
+            Az elfogott authorization code felhasználása ellen.
+        correct: 2
+        why: |-
+          A kód csak a hozzá tartozó verifierrel váltható tokenre. A jelszó erősségéhez a PKCE-nek nincs köze, mert a jelszót a jogosultságkiadó szervernél adod meg.
+    related: [E2.1, E2.3, E1.6]
+  - id: E2.5
+    question: |-
+      Ha valami rossz történt, miből derül ki, ki csinálta, és hihetünk-e ennek a bizonyítéknak?
+    minutes: 8
+    pretest:
+      q: |-
+        Egy rendszergazda törli a bérlistát, majd törli a naplóból is, hogy ő tette. Hogyan lehetne ezt megakadályozni vagy legalább észrevenni?
+      a: |-
+        A napló másolatát azonnal olyan helyre kell küldeni, amelyhez ő nem fér hozzá, vagy úgy kell tárolni, hogy csak hozzáírni lehessen. Ha a bejegyzések egymásra hivatkoznak, a törlés is kiderül.
+    plain: |-
+      **Nyomonkövethetőség**: egy szereplő műveletei egyértelműen visszavezethetők rá, így felelősségre vonható. Két dolog kell hozzá: tudni, ki ő (hitelesítés), és megbízhatóan feljegyezni, mit tett (naplózás). Haszna: elrettent, letagadhatatlanságot ad, segíti az incidensek kivizsgálását és a jogi bizonyítást.
+
+      **Digitális nyom** minden adat, amely tanúskodik arról, hogy valami megtörtént. **Explicit** nyom az, amit kifejezetten erre rögzítettek: időbélyeges naplóbejegyzés. **Implicit** nyom a működés mellékterméke: fájlmaradvány, ideiglenes fájl, böngészési előzmény, metaadat. A **digitális kriminalisztika** (informatikai törvényszéki elemzés) ezekből azonosítja és rekonstruálja azt az eseménysort, amely a rendszer mostani állapotához vezetett. Vizsgálhat háttértárat, memóriát, hálózati forgalmat, alkalmazást, felhőt.
+
+      Az **audit** vizsgálat, három fajtája van. A **megfelelőségi audit** rendszeres: betartja-e a szervezet a szabályokat (például ISO 27001). A **technikai audit** a naplófájlokat (operációs rendszer, hálózati eszközök, alkalmazások) elemzi támadás jelei után kutatva. Az **incidens által kiváltott vizsgálat** a sebezhetőséget vagy a felelőst keresi. Mindegyiknél a bizonyítékok minősége dönt.
+
+      Hogy mi kerüljön naplóba, a rendszergazdák a **naplózási szabályzatban** (audit policy) állítják be: ki, mit, mikor, honnan és milyen eredménnyel. Ilyenek a sikeres és sikertelen bejelentkezések, jogosultságváltozások, rendszergazdai műveletek, érzékeny adatok elérése. Ha keveset naplózol, hiányzik a bizonyíték; ha túl sokat, kezelhetetlen, és több személyes adatot gyűjtesz.
+
+      A támadó, ha elég jogot szerez, megpróbálja törölni a saját nyomait. A máshová már elküldött bizonyítékot viszont nem tudja átírni. Ezért a védelem:
+
+      - **központi naplószerver** (syslog, lehetőleg titkosított csatornán);
+      - **WORM-tárolás**: csak hozzáfűzni lehet;
+      - **hash-lánc**: minden bejegyzés tartalmazza az előző hash-ét, így a módosítás kiderül;
+      - digitális aláírás, megbízható időbélyeg, időszinkron (NTP);
+      - akár fizikailag elzárt vagy elosztott tárolás;
+      - **feladatszétválasztás**: a rendszergazda se törölhesse a saját nyomait.
+
+      A naplók óriásiak és tele vannak érdektelen bejegyzéssel, ezért gép dolgozza fel őket: a **SIEM** (biztonsági eseménykezelő platform) összekapcsolja a kapcsolódó eseményeket, idővonalat épít, gépi tanulás keresi a szokatlant. Bírósághoz **bizonyítási lánc** (chain of custody) is kell: ki, mikor, hogyan kezelte a bizonyítékot.
+
+      A napló személyes adatot is tartalmaz, ezért vonatkozik rá a GDPR: csak a célra használd, ne őrizd a szükségesnél tovább, korlátozd a hozzáférést. Elosztott naplóra példa a **Certificate Transparency**: a nyilvánosan megbízott TLS-tanúsítványok csak hozzáfűzhető, Merkle-fa (egymásra épülő hash-ek fája) alapú nyilvános naplóba kerülnek, így a hibásan kiadottak lebuknak. Elosztott napló a blokklánc is.
+    example:
+      title: |-
+        Hash-lánc: Márk megpróbálja Annára kenni a dolgot
+      body: |-
+        Minden sorhoz eltároljuk az „előző hash + sor szövege” SHA-256 lenyomatának első 6 karakterét (az induló érték `000000`; a rövidítés csak az átláthatóságért van).
+
+        | Bejegyzés | Hash |
+        |---|---|
+        | 09:02 anna belépett | `fbe4ea` |
+        | 09:05 mark törölte a bérlistát | `d5e8d9` |
+        | 09:07 eszter belépett | `fecef2` |
+
+        Márk a második sorban a `mark` nevet `anna`-ra írja. A sor új hash-e `4a4276`, de a harmadik sor az eredeti `d5e8d9` értékre épült, tehát a lánc eltörik.
+
+        Ha Márk a harmadik sor hash-ét is újraszámolja (`8f1ca7` lesz), a helyi napló megint ellentmondásmentes. Itt segít a központi szerver: ő korábban már megkapta az `fecef2` értéket. A hash-lánc akkor erős, ha a végét rendszeresen olyan helyre is elmentik, amelyet a támadó nem ér el.
+    terms:
+      - { term: "Nyomonkövethetőség", meaning: "A műveletek egyértelműen az őket végző entitáshoz köthetők." }
+      - { term: "Explicit / implicit nyom", meaning: "Célzottan rögzített naplóbejegyzés, illetve a működés mellékterméke." }
+      - { term: "Audit policy", meaning: "Beállítás arról, mely események kerüljenek naplóba." }
+      - { term: "Hash-lánc", meaning: "Minden bejegyzés az előző lenyomatát is tartalmazza, a módosítás kiderül." }
+      - { term: "WORM-tárolás", meaning: "Egyszer írható, utólag nem módosítható tároló." }
+      - { term: "Bizonyítási lánc (chain of custody)", meaning: "Dokumentáció arról, ki, mikor, hogyan kezelte a bizonyítékot." }
+    say_it:
+      - |-
+        A nyomonkövethetőség azt jelenti, hogy egy entitás műveletei egyértelműen visszavezethetők rá, feltétele a hitelesítés és a megbízható naplózás.
+      - |-
+        Explicit digitális nyom a célzottan rögzített időbélyeges naplóbejegyzés, implicit a működés mellékterméke, például fájlmaradvány vagy metaadat.
+      - |-
+        A digitális kriminalisztika a rendszer megfigyelhető állapotához vezető eseménysort azonosítja és rekonstruálja a digitális nyomok alapján.
+      - |-
+        A naplókat központi szerverrel, csak hozzáfűzhető tárolással, hash-lánccal, aláírással, időszinkronnal és feladatszétválasztással védjük.
+      - |-
+        A naplók személyes adatot tartalmaznak, ezért a GDPR elvei rájuk is vonatkoznak.
+    pitfalls:
+      - wrong: |-
+          Ha mindent naplózunk, biztonságban vagyunk.
+        right: |-
+          A túl sok napló kezelhetetlen, a lényeg elvész, és több személyes adatot kell védeni. A naplózandó eseményeket szabályzat jelöli ki, és a naplót elemezni is kell.
+      - wrong: |-
+          A hash-lánc megakadályozza a napló módosítását.
+        right: |-
+          Nem akadályozza meg, hanem kimutathatóvá teszi. Ha a támadó az egész láncot újraszámolhatja, csak a máshol elmentett hash leplezi le.
+    questions:
+      - level: 1
+        q: |-
+          Milyen fajta auditokat ismersz?
+        a: |-
+          Rendszeres megfelelőségi audit (megfelel-e a szervezet a szabályozásnak, például ISO 27001), technikai audit (naplófájlok elemzése támadás jelei után) és incidens által kiváltott vizsgálat (a sebezhetőség vagy a felelős azonosítása).
+      - level: 2
+        q: |-
+          Mi a különbség az explicit és az implicit digitális nyom között? Mondj példát.
+        a: |-
+          Az explicit nyomot kifejezetten bizonyításra rögzítik, például egy időbélyeges bejelentkezési bejegyzés. Az implicit nyom mellékesen marad meg, például egy törölt fájl maradványa vagy a dokumentum metaadata. Az utóbbi akkor is segíthet, ha a naplót törölték.
+      - level: 3
+        q: |-
+          Feltörtek egy szervert. Hogyan gyűjtöd be a bizonyítékot úgy, hogy bíróságon is megállja?
+        a: |-
+          A bizonyíték megőrzésével különítem el a gépet, és nem telepítek vagy írok rá feleslegesen. Másolatot készítek a memóriáról és a háttértárról, a másolat hash-ét rögzítem, és a másolaton dolgozom. Dokumentálom a bizonyítási láncot: ki, mikor, mit vett át. A központi naplókból az időszinkronra támaszkodva idővonalat építek.
+    quiz:
+      - q: |-
+          Melyik implicit digitális nyom?
+        options:
+          - |-
+            Egy sikertelen belépés naplóbejegyzése.
+          - |-
+            Egy megnyitott dokumentum ideiglenes fájlja.
+          - |-
+            Egy rendszergazdai művelet naplóbejegyzése.
+        correct: 1
+        why: |-
+          Az ideiglenes fájl a működés mellékterméke, nem bizonyítási céllal jött létre. A két naplós válasz célzottan rögzített, tehát explicit nyom.
+      - q: |-
+          Miért küldjük a naplót azonnal központi szerverre?
+        options:
+          - |-
+            Mert a feltört gépen a támadó utólag törölhetné.
+          - |-
+            Mert így a naplóban nem lesz személyes adat.
+          - |-
+            Mert így nincs szükség auditra.
+        correct: 0
+        why: |-
+          A máshol tárolt bejegyzést a feltört gépről nem lehet visszamenőleg átírni. A személyes adat a központi szerveren is személyes adat, és az auditot a napló csak segíti, nem váltja ki.
+    related: [E2.6, E2.3, G5.4]
+  - id: E2.6
+    question: |-
+      Ha úgysem lehet mindent kivédeni, hogyan vesszük észre a támadást, és mit teszünk utána?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy riasztórendszer a támadások 99%-át észreveszi, és a normál eseményeknek csak 1%-ára riaszt tévesen. Ha most riaszt, szerinted nagy eséllyel tényleg támadás van?
+      a: |-
+        Nem feltétlenül. Ha a támadás nagyon ritka, a sok normál esemény 1%-a is jóval több téves riasztást ad, mint ahány valódi támadás van.
+    plain: |-
+      Az infrastruktúrát teljesen megvédeni lehetetlen. Ezért a megelőzés mellett az **észlelésre** és a gyors **reagálásra** is készülni kell, abból kiindulva, hogy a támadó egyszer bejut (assume breach). Ezt tárgyalja a CyBOK (a kiberbiztonság összefoglaló tudástára) Security Operations and Incident Management területe, a keretet pedig a MAPE-K ciklus adja.
+
+      Három szó, amit ne keverj: az **esemény** bármilyen megfigyelhető történés, a **riasztás** gyanúsnak jelölt esemény, az **incidens** pedig a biztonságot ténylegesen sérti. A folyamatos megfigyelést a **SOC** (biztonsági műveleti központ) végzi, az incidenseket a **CSIRT** vagy **CERT** (incidenskezelő csoport) kezeli.
+
+      A **biztonságos üzemeltetés** a napi rutin: vagyonleltár, keményített alapbeállítás, javítások és sebezhetőségek kezelése, változáskezelés, legkisebb jogosultság és a rendszergazdai fiókok kezelése, tesztelt mentés és helyreállítás (BCP/DRP, üzletmenet-folytonossági és katasztrófa-helyreállítási terv), naplózás és monitorozás, hálózati szegmentáció, oktatás, audit.
+
+      Az észlelőt a TP, FP, FN, TN számokkal (valódi és téves pozitív, illetve negatív), a **detektálási aránnyal** (a támadások hány százalékát veszi észre) és a **precizitással** (a riasztások hány százaléka valódi) értékeljük. Itt jön az **alapgyakoriság-tévedés** (base-rate fallacy): mivel a támadás ritka, kis téves riasztási arány mellett is a riasztások zöme téves. Ettől lesz **riasztásfáradtság**, ezért kell a riasztásokat összekapcsolni és rangsorolni.
+
+      Az incidenskezelés a CyBOK szerint három fő tevékenység.
+
+      1. **Előkészítés**: szabályzatok és eljárások, jogi kötelezettségek (például GDPR-bejelentés, NIS2) beépítése, CSIRT felállítása, eszközök, forgatókönyvek, gyakorlatok.
+      2. **Kezelés**: **elemzés** (mi és mikor sérült, mekkora a kár), **enyhítés** (hálózati hozzáférés blokkolása, szolgáltatás leállítása, gép elszigetelése, a bizonyítékok megőrzésével), **jelentés** (szükség esetén hatóságnak és érintetteknek).
+      3. **Utókövetés**: a kompromittálódás teljes mértékének ellenőrzése, tisztítás és helyreállítás, annak megértése, honnan és miért jött a támadás, a csapat teljesítményének mérése, a tanulságok beépítése a képzésbe.
+
+      Ugyanez finomabb bontásban a **SANS** (amerikai biztonsági képző intézet) hat lépése: előkészítés, észlelés és elemzés, elszigetelés, felszámolás (kártevő eltávolítása, rés befoltozása), helyreállítás tiszta mentésből, tanulságok. A **NIST SP 800-61 Rev. 2** ugyanezt négy szakaszba vonja: az elszigetelés, felszámolás és helyreállítás egy szakasz. A 2025-ös **Rev. 3** már nem külön ciklusként kezeli, hanem a NIST CSF 2.0 hat funkciójába ágyazza (irányítás, azonosítás, védelem, észlelés, reagálás, helyreállítás), a kockázatkezelés folyamatos részeként.
+
+      A határidők: **GDPR** szerint a hatóságnak 72 óra (33. cikk), magas kockázatnál az érintetteknek indokolatlan késedelem nélkül (34. cikk, itt nincs 72 órás korlát). **NIS2** és a magyar kiberbiztonsági törvény szerint 24 órán belül korai figyelmeztetés, 72 órán belül bejelentés, majd a bejelentéstől számított 1 hónapon belül zárójelentés.
+    example:
+      title: |-
+        Miért téves a riasztások többsége
+      body: |-
+        100 000 eseményből 1 támadás, 99 999 ártalmatlan. A detektálási arány 99%, a téves riasztási arány 1%.
+
+        - Valódi riasztás (várható érték): \( 1 \cdot 0{,}99 = 0{,}99 \), tehát kb. 1.
+        - Téves riasztás: \( 99\,999 \cdot 0{,}01 \approx 1000 \).
+        - Precizitás: \( \frac{0{,}99}{0{,}99 + 999{,}99} \approx 0{,}001 \), vagyis kb. 0,1%.
+
+        Körülbelül ezer riasztásból egy valódi. Ha a téves riasztási arányt tizedére, 0,1%-ra szorítjuk, kb. 100 téves riasztás marad, és a precizitás kb. 1% lesz. A detektálási arány 99%-ról 100%-ra emelése szinte semmit nem változtatna. Ritka jelenségnél tehát a téves riasztások arányát kell leszorítani, illetve több jelet összekapcsolni, mielőtt embernek szólunk.
+    terms:
+      - { term: "Esemény, riasztás, incidens", meaning: "Történés; gyanúsnak jelölt esemény; a biztonságot ténylegesen sértő esemény." }
+      - { term: "SOC", meaning: "Biztonsági műveleti központ, folyamatos monitorozást végez." }
+      - { term: "CSIRT / CERT", meaning: "Incidenskezelő csoport." }
+      - { term: "Alapgyakoriság-tévedés", meaning: "Ritka támadásnál jó észlelő mellett is a riasztások zöme téves." }
+      - { term: "Enyhítés", meaning: "Sürgősségi intézkedés a kár megállítására, a bizonyítékok megőrzésével." }
+      - { term: "BCP / DRP", meaning: "Üzletmenet-folytonossági és katasztrófa-helyreállítási terv." }
+    say_it:
+      - |-
+        Mivel a teljes körű védelem lehetetlen, a megelőzés mellett az észlelésre és a gyors reagálásra is fel kell készülni.
+      - |-
+        A CyBOK szerint az incidenskezelés három fő tevékenysége az előkészítés, a kezelés (elemzés, enyhítés, jelentés) és az utókövetés.
+      - |-
+        Az alapgyakoriság-tévedés miatt ritka támadásoknál alacsony téves riasztási arány mellett is nagyon alacsony a precizitás, ami riasztásfáradtsághoz vezet.
+      - |-
+        A GDPR szerint a hatóságnak 72 óra a bejelentési határidő, az érintetteket magas kockázatnál indokolatlan késedelem nélkül kell tájékoztatni.
+      - |-
+        A NIS2 szerint 24 órán belül korai figyelmeztetés, 72 órán belül bejelentés, a bejelentéstől számított egy hónapon belül pedig zárójelentés szükséges.
+    pitfalls:
+      - wrong: |-
+          Az érintetteket is 72 órán belül kell értesíteni.
+        right: |-
+          A 72 óra a hatóságra vonatkozik (GDPR 33. cikk). Az érintetteket magas kockázatnál indokolatlan késedelem nélkül kell tájékoztatni (34. cikk).
+      - wrong: |-
+          99%-os detektálás mellett a riasztás 99% eséllyel valódi.
+        right: |-
+          A 99% azt mondja meg, a támadások hány százaléka vált ki riasztást. Hogy egy riasztás mekkora eséllyel valódi, az a precizitás, amely ritka támadásnál akár csak 0,1% körül lehet.
+    questions:
+      - level: 1
+        q: |-
+          Sorold fel a SANS incidenskezelési lépéseit.
+        a: |-
+          Előkészítés, észlelés és elemzés, elszigetelés, felszámolás, helyreállítás, tanulságok levonása. A NIST Rev. 2 az elszigetelést, a felszámolást és a helyreállítást egy szakaszként kezeli, a CyBOK pedig előkészítésre, kezelésre és utókövetésre osztja az egészet.
+      - level: 2
+        q: |-
+          Mi a különbség az elszigetelés, a felszámolás és a helyreállítás között?
+        a: |-
+          Az elszigetelés a terjedést állítja meg, például leválasztja a gépet a hálózatról. A felszámolás megszünteti az okot: eltávolítja a kártevőt, befoltozza a rést. A helyreállítás visszaadja a működést tiszta mentésből, és figyeli, visszatér-e a támadás.
+      - level: 3
+        q: |-
+          Zsarolóvírust észlelsz egy irodai gépen. Mit teszel az első órában?
+        a: |-
+          Riasztom az incidenskezelő csapatot a forgatókönyv szerint. A gépet leválasztom a hálózatról, de a bizonyítékokat megőrzöm, nem telepítem újra. Megnézem, mi és mikor sérült, terjed-e, és épek-e a mentések. Elindítom a jelentési határidők követését: ha személyes adat érintett, a GDPR 72 órája, ha a szervezet a NIS2 hatálya alá esik, a 24 órás korai figyelmeztetés.
+      - level: 3
+        q: |-
+          A SOC naponta ezer riasztást kap, és az elemzők elkezdték átugrani őket. Mit javasolsz?
+        a: |-
+          Ez riasztásfáradtság. Csökkentem a téves riasztásokat: hangolom a szabályokat, a SIEM-ben összevonom az egy incidenshez tartozó jelzéseket, kontextust adok hozzájuk (vagyonleltár, sebezhetőségek), és kockázat szerint rangsorolom. Az egyértelmű eseteket forgatókönyvvel automatizálom. Méréssel követem a precizitást, és ellenőrzöm, hogy a szűrés ne nyeljen el valódi támadást.
+    quiz:
+      - q: |-
+          Egy dolgozó háromszor elrontja a jelszavát, a rendszer ezt gyanúsnak jelöli, de kiderül, hogy csak elfelejtette. Mi történt?
+        options:
+          - |-
+            Incidens.
+          - |-
+            Téves riasztás.
+          - |-
+            Elmulasztott észlelés (FN).
+        correct: 1
+        why: |-
+          Volt esemény, és lett belőle riasztás, de a biztonság nem sérült, tehát nem incidens. FN az volna, ha valódi támadás maradt volna észrevétlen.
+      - q: |-
+          Melyik határidő szerepel a NIS2-ben a korai figyelmeztetésre?
+        options:
+          - |-
+            24 óra.
+          - |-
+            72 óra.
+          - |-
+            1 hónap.
+        correct: 0
+        why: |-
+          24 órán belül korai figyelmeztetés megy, 72 órán belül a bejelentés, a bejelentéstől számított 1 hónapon belül a zárójelentés. A 72 óra a GDPR hatósági határideje is, ezért könnyű összekeverni.
+    related: [E2.7, E2.8, G5.6]
+  - id: E2.7
+    question: |-
+      Hogyan lehet a védekezést körforgássá szervezni, amely figyel, gondolkodik, dönt és beavatkozik?
+    minutes: 11
+    pretest:
+      q: |-
+        Egy termosztát méri a hőmérsékletet, összeveti a beállítottal, és be- vagy kikapcsolja a fűtést. Milyen lépések kellenének, ha ugyanígy egy hálózatot akarnánk védeni?
+      a: |-
+        Figyelni kell a hálózatot, eldönteni, hogy a látott dolog baj-e, kiválasztani, mit teszünk, majd megtenni. Közben kell egy tudás arról, mi számít normálisnak és mi támadásnak.
+    plain: |-
+      A **MAPE-K** az IBM autonóm számítástechnikai modellje önszabályozó (például önvédő) rendszerekre: a **Monitor – Analyze – Plan – Execute** ciklus egy közös **Knowledge** (tudásbázis) körül. A CyBOK ezzel írja le a biztonsági műveleteket és a SOC működését. A rendszerből **érzékelők** hozzák az adatot, a **beavatkozók** hatnak vissza rá.
+
+      **Monitor: mit látunk?** Cél a támadási kísérletek valós idejű észlelése folyamatos adatfolyamból. Hálózati források: csomagok (PCAP), forgalmi összesítések (NetFlow/IPFIX: ki kivel, mennyit), a hálózati infrastruktúra adatai (BGP útvonalak, DNS-lekérések). Gazdagépi források: alkalmazásnaplók (webszerver, `auth.log`), fájlok és dokumentumok, rendszer- és kernelnaplók (`kern.log`, Windows eseménynapló), végponti telemetria (**EDR**, a gépen futó figyelő program). Ezekből az érzékelők riasztásokat adnak.
+
+      **Analyze: baj ez?** A jó eseményeket el kell választani a támadásra utalóktól. A **visszaélés-észlelés** (misuse detection) ismert rosszindulatú mintákat, aláírásokat keres: kevés a téves riasztás, de az ismeretlen támadást nem látja. Az **anomáliaészlelés** a normális viselkedést modellezi, és az eltérést jelzi: az újat is észreveheti, de több a téves riasztás. A **gépi tanulás** mindkettőhöz használható, és ötvözheti is őket. Az **IDS** (behatolásérzékelő) riasztásait a **SIEM** fogadja, elemzi, összekapcsolja, és incidenst képez belőlük.
+
+      **Plan: mit tegyünk?** A magját a SIEM-platformok adják. Feladatok: adatgyűjtés az érzékelőktől jól védett csatornán (mert a támadó azt is célozhatja), **normalizálás** egységes adatszerkezetbe, **riasztáskorreláció** (kevesebb riasztás, több kontextus: vagyonleltár, sebezhetőségek; téves riasztások kiszűrése), priorizálás és döntés a válaszról.
+
+      **Execute: beavatkozás.** Az **IDPS** (behatolásészlelő és -megelőző rendszer) a forgalom útjában (**inline**) ül, az észlelést tűzfallal párosítja, és a rosszindulatú csomagot eldobja, elutasítja vagy bontja a kapcsolatot, **vonali sebességgel**, vagyis a forgalom lassítása nélkül, azonnal. Ilyen a webalkalmazások előtti **WAF**. További lépések: tűzfalszabály, gép izolálása, fiók zárolása, DDoS-szűrés (elárasztásos támadás ellen). A forgatókönyvek automatizálása a **SOAR**.
+
+      **Knowledge: miből dolgozunk?** Vagyonleltár és konfigurációk, aláírások, kompromittálódási jelek (**IoC**), szabályzatok, és külső források:
+
+      - **CTI-platformok** (fenyegetés-felderítés, például MISP): megosztott képet adnak a támadásokról (STIX formátum, TAXII protokoll, MITRE ATT&CK technikák);
+      - **honeypot**: csali gép, amelyhez jogos felhasználónak nincs dolga, ezért minden érintése rosszindulatúnak számít;
+      - **CERT/ISAC**: nemzeti (például NKI) és ágazati szervezetek riasztásai, jó gyakorlatai;
+      - sebezhetőségi adatok: **CVE** az ismert sebezhetőség egyedi azonosítója (CVE-2021-44228, Log4Shell), **CVSS** a súlyossági pontszám 0–10 között (támadási vektor, komplexitás, szükséges jogosultság, CIA-hatás alapján), **CWE** a gyengeségtípusok osztályozása (SQL injection, puffertúlcsordulás).
+    example:
+      title: |-
+        Jelszópróbálgatás egy szerveren, végig a cikluson
+      body: |-
+        A számok kitalált példaértékek.
+
+        1. **Monitor**: a szerver `auth.log` fájlja 5 perc alatt 600 sikertelen belépést mutat egy IP-címről, a NetFlow ugyanonnan sok rövid kapcsolatot.
+        2. **Analyze**: szabály illik rá („brute force”: sok hibás belépés egy forrásból). Ez visszaélés-észlelés. Utána a 601. próbálkozás sikerül, hajnali 3-kor, egy könyvelő fiókjába, ami nála szokatlan: anomália.
+        3. **Plan**: a SIEM a több száz riasztást egy incidensbe vonja. A vagyonleltár szerint a gépen bérszámfejtési adat van, a prioritás magas. Döntés: IP tiltása, fiók zárolása, gép elszigetelése.
+        4. **Execute**: a SOAR forgatókönyv tűzfalszabályt vesz fel és zárolja a fiókot, az elemző izolálja a gépet.
+        5. **Knowledge**: a támadó IP-címe bekerül az IoC-k közé, a szabály szigorodik (tiltás már 20 hibás próbálkozás után), az eset megosztható a CTI-platformon.
+
+        A következő ciklus már a frissített tudással indul.
+    terms:
+      - { term: "MAPE-K", meaning: "Monitor, Analyze, Plan, Execute ciklus közös tudásbázissal." }
+      - { term: "Visszaélés-észlelés", meaning: "Ismert támadási minták keresése; ismeretlent nem talál." }
+      - { term: "Anomáliaészlelés", meaning: "A normális viselkedéstől való eltérés jelzése; több téves riasztás." }
+      - { term: "SIEM", meaning: "Riasztásokat és naplókat gyűjtő, normalizáló, összekapcsoló platform." }
+      - { term: "SOAR", meaning: "A válaszlépések forgatókönyv szerinti automatizálása." }
+      - { term: "IDS / IDPS", meaning: "Behatolásérzékelő; az IDPS a forgalom útjában blokkolni is tud." }
+      - { term: "Honeypot", meaning: "Csalirendszer, amelynek minden használata gyanús." }
+      - { term: "CVE / CVSS / CWE", meaning: "Sebezhetőség azonosítója; súlyossági pontszáma; a gyengeség típusa." }
+    say_it:
+      - |-
+        A MAPE-K az IBM autonóm számítástechnikai modellje: Monitor, Analyze, Plan, Execute ciklus egy közös tudásbázis körül, amellyel a CyBOK a biztonsági műveleteket írja le.
+      - |-
+        A Monitor fázis hálózati és gazdagép-adatforrásokból dolgozik, az Analyze visszaélés- és anomáliaészlelést, illetve gépi tanulást használ.
+      - |-
+        A Plan fázis magja a SIEM: biztonságos adatgyűjtés, normalizálás, riasztáskorreláció, priorizálás és döntés.
+      - |-
+        Az Execute fázisban az IDPS inline, vonali sebességgel blokkol; további lépés a tűzfalszabály, az izolálás és a fiókzárolás, SOAR-ral automatizálva.
+      - |-
+        A CVE azonosító, a CVSS 0–10 közötti súlyossági pontszám, a CWE a gyengeségtípusok osztályozása.
+    pitfalls:
+      - wrong: |-
+          Az IDS és az IDPS ugyanaz.
+        right: |-
+          Az IDS észlel és riaszt. Az IDPS a forgalom útjában ül, és maga is blokkol, ezért egy téves döntése jogos forgalmat is megállíthat.
+      - wrong: |-
+          A CVSS-pontszám a sebezhetőség azonosítója.
+        right: |-
+          Az azonosító a CVE. A CVSS a súlyosságot pontozza, a CWE azt mondja meg, milyen típusú hibáról van szó.
+    questions:
+      - level: 1
+        q: |-
+          Mi a MAPE-K öt eleme, és mi a szerepük?
+        a: |-
+          A Monitor adatot gyűjt, az Analyze eldönti, utal-e támadásra, a Plan korrelál, rangsorol és kiválasztja a választ, az Execute végrehajtja. A Knowledge a közös tudásbázis, amelyet mind a négy használ.
+      - level: 2
+        q: |-
+          Hasonlítsd össze a visszaélés-észlelést és az anomáliaészlelést.
+        a: |-
+          Az első ismert támadási mintákat keres, pontos és kevés téves riasztást ad, de az új támadást nem látja. A második a normálistól való eltérést jelzi, ezért új támadást is észrevehet, viszont a szokatlan, de ártalmatlan viselkedés is riasztást okoz. A gyakorlatban együtt használják.
+      - level: 3
+        q: |-
+          Miért nem kötsz minden észlelést automatikus blokkolásra?
+        a: |-
+          Az észlelés hibázhat, és az inline blokkolás téves riasztásnál jogos forgalmat vagy üzleti szolgáltatást állít le. A támadó akár szándékosan is kiválthat tiltást. Automatikusan azt blokkolom, ahol a jel nagyon megbízható és a lépés visszafordítható, a többit ember hagyja jóvá.
+      - level: 3
+        q: |-
+          Új, kritikus CVE jelenik meg. Hogyan megy végig a MAPE-K cikluson?
+        a: |-
+          A Knowledge bővül a CVE-vel, a CVSS-pontszámmal és a támadás jeleivel. A Monitor és az Analyze a leltár szerint érintett rendszereken keresi a kihasználás nyomát. A Plan a kitettség és a súlyosság alapján sorrendet állít. Az Execute javít, átmenetileg WAF- vagy tűzfalszabállyal véd, szükség esetén izolál.
+    quiz:
+      - q: |-
+          Egy eddig sosem látott módszerrel lopnak adatot. Melyik technikának van a legtöbb esélye észrevenni?
+        options:
+          - |-
+            Aláírásalapú visszaélés-észlelés.
+          - |-
+            A CVE-lista lekérdezése.
+          - |-
+            Anomáliaészlelés.
+        correct: 2
+        why: |-
+          Az ismeretlen módszerre még nincs aláírás és nem feltétlenül van CVE-bejegyzés, viszont a szokatlan adatforgalom eltér a normálistól. Ennek ára a több téves riasztás.
+      - q: |-
+          A CyBOK felosztásában a MAPE-K melyik fázisának a magját adják a SIEM-platformok?
+        options:
+          - |-
+            Plan.
+          - |-
+            Execute.
+          - |-
+            Monitor.
+        correct: 0
+        why: |-
+          A normalizálás, a korreláció, a priorizálás és a döntés a Plan része, ezt a SIEM végzi. Az Execute a döntés végrehajtása (IDPS, tűzfal, SOAR), a Monitor az adatok keletkezése az érzékelőknél.
+    related: [E2.6, E4.8, E1.4]
+  - id: E2.8
+    question: |-
+      Mit kötelező megtenni a törvény szerint, milyen határidővel és mekkora bírság terhe mellett, és mit segítenek a szabványok?
+    minutes: 12
+    pretest:
+      q: |-
+        Egy kórházból betegadatok szivárognak ki egy támadás során. Szerinted egy törvény vonatkozik rá, vagy több is egyszerre?
+      a: |-
+        Több is. A személyes adatok miatt az adatvédelmi szabály (GDPR), a kórház fontos szolgáltatása miatt a kiberbiztonsági szabály (NIS2 és a magyar törvény) is.
+    plain: |-
+      Három dolgot válassz szét: mi **kötelező** (jogszabály), mi ad **keretet** a teljesítéshez (szabvány), és kit érint.
+
+      A **GDPR** ((EU) 2016/679) a személyes adatokat védi. Biztonsági szempontból fontos: az integritás és bizalmasság elve, a **beépített adatvédelem** (25. cikk), az **adatkezelés biztonsága** (32. cikk: álnevesítés, titkosítás, ellenálló képesség, helyreállítás, rendszeres tesztelés), az incidens bejelentése a hatóságnak 72 órán belül, magas kockázatnál az érintettek értesítése. A bírság legfeljebb 20 millió euró vagy a forgalom 4%-a. Ez a legmagasabb sáv; magának a 25–34. cikk szerinti biztonsági és bejelentési kötelezettségeknek a megsértésére az alacsonyabb, 10 millió euró vagy 2% a plafon. Vállalkozásnál a két érték közül a magasabb a felső határ.
+
+      A **NIS2** ((EU) 2022/2555) az **alapvető** és **fontos** szervezetek (energia, közlekedés, egészségügy, digitális infrastruktúra, közigazgatás, gyártás stb.) kiberbiztonságát szabályozza. Kötelez kockázatkezelési intézkedésekre (incidenskezelés, üzletmenet-folytonosság, ellátási lánc, kriptográfia, MFA, hozzáférés-szabályozás, oktatás), 24 órás, 72 órás és egy hónapos jelentésre; a vezetés személyesen felel, és képzésen kell részt vennie. A bírságplafon alapvető szervezetnél legalább 10 millió euró vagy a forgalom 2%-a, fontosnál legalább 7 millió euró vagy 1,4%-a. A „legalább” a plafonra vonatkozik: a tagállam ennél alacsonyabb felső határt nem szabhat.
+
+      A magyar átültetés a **2024. évi LXIX. törvény** Magyarország kiberbiztonságáról (2025. január 1-jétől): regisztráció, biztonsági osztályba sorolás, kiberbiztonsági audit, incidensjelentés a nemzeti kiberbiztonsági incidenskezelő központnak (NBSZ NKI). Felügyelet: SZTFH, egyes ágazatokban más hatóság (például MNB).
+
+      Az **eIDAS** (910/2014/EU) és az **eIDAS 2** ((EU) 2024/1183) az elektronikus azonosítást (alacsony, jelentős, magas szint) és a **bizalmi szolgáltatásokat** (elektronikus aláírás, bélyegző, időbélyeg) szabályozza. A minősített elektronikus aláírás a saját kezűvel egyenértékű. Az eIDAS 2 szerint minden tagállamnak biztosítania kell az uniós digitális személyazonosság-tárcát (EUDI wallet).
+
+      További jogszabályok:
+
+      - **Cybersecurity Act** ((EU) 2019/881): állandó ENISA-mandátum és uniós kiberbiztonsági tanúsítás;
+      - **CRA**, Kiberreziliencia-rendelet ((EU) 2024/2847): a digitális elemet tartalmazó termékek kötelező biztonsági követelményei; bejelentési kötelezettség 2026. szeptember 11-étől, teljes alkalmazás 2027. december 11-étől;
+      - **DORA** ((EU) 2022/2554): a pénzügyi szektor digitális működési rezilienciája, 2025. január 17-étől;
+      - **CER** irányelv a kritikus szervezetek rezilienciájáról; az **MI-rendelet** a magas kockázatú MI-rendszerekre;
+      - itthon az **Infotv.** (adatvédelem, NAIH).
+
+      A szabványok megmondják, hogyan csináld rendesen.
+
+      | Szabvány | Mire való |
+      |---|---|
+      | ISO/IEC 27001:2022 | információbiztonsági irányítási rendszer (ISMS), tanúsítható, PDCA-ciklus |
+      | 27002 | kontrollok: 2022 óta 93, négy témában (szervezeti, személyi, fizikai, technológiai) |
+      | 27005, 27035, 27701 | kockázatkezelés, incidenskezelés, adatvédelmi kiterjesztés |
+      | NIST CSF 2.0 (2024) | kiberbiztonsági keretrendszer |
+      | NIST SP 800-61 r3, 800-63, 800-53 | incidensreagálás, digitális identitás, kontrollkatalógus |
+      | Common Criteria (ISO/IEC 15408) | termékértékelés, EAL-szintek |
+      | PCI DSS, IEC 62443, ETSI EN 303 645 | bankkártyaadat, ipari rendszerek, fogyasztói IoT |
+    example:
+      title: |-
+        Zsarolóvírus egy nagy kórházban: határidők és plafonok
+      body: |-
+        Feltevés: a kórház NIS2 szerint alapvető szervezet, éves forgalma 800 millió euró. Hétfőn 8:00-kor derül ki, hogy betegadatok szivárogtak ki.
+
+        - **Kedd 8:00-ig** (24 óra): korai figyelmeztetés a NIS2 szerint.
+        - **Csütörtök 8:00-ig** (72 óra): NIS2-bejelentés, és a GDPR 33. cikk szerinti bejelentés az adatvédelmi hatóságnak.
+        - **Indokolatlan késedelem nélkül**: a betegek tájékoztatása, mert egészségügyi adatnál a kockázat jellemzően magas (34. cikk).
+        - **A bejelentéstől számított 1 hónapon belül**: NIS2 zárójelentés.
+
+        Plafonok: NIS2-nél a forgalom 2%-a 16 millió euró, ez több mint 10 millió, tehát a plafon legalább 16 millió euró. GDPR-nál a biztonsági kötelezettség (32. cikk) megsértésére szintén 16 millió (2%), a legsúlyosabb sávban (például alapelvek megsértése) a 4% 32 millió euró.
+
+        Ha 200 millió eurós forgalmú *fontos* szervezet lenne: 1,4% = 2,8 millió, ez kisebb 7 milliónál, tehát a 7 millió számít.
+    terms:
+      - { term: "Alapvető / fontos szervezet", meaning: "A NIS2 két kategóriája, eltérő bírságplafonnal." }
+      - { term: "Beépített adatvédelem", meaning: "Az adatvédelmet már a tervezéskor beépítik (GDPR 25. cikk)." }
+      - { term: "Bizalmi szolgáltatás", meaning: "eIDAS szerinti elektronikus aláírás, bélyegző, időbélyeg és hasonlók." }
+      - { term: "ISMS", meaning: "Információbiztonsági irányítási rendszer, ISO 27001 szerint tanúsítható." }
+      - { term: "CRA", meaning: "Kötelező biztonsági követelmények digitális elemet tartalmazó termékekre." }
+      - { term: "DORA", meaning: "A pénzügyi szektor digitális működési rezilienciájáról szóló uniós rendelet." }
+    say_it:
+      - |-
+        A NIS2 az alapvető és fontos szervezetekre kockázatkezelési és 24 órás, 72 órás, egy hónapos jelentési kötelezettséget ír elő, és a vezetés személyesen felel.
+      - |-
+        A NIS2 bírságplafonja alapvető szervezetnél legalább 10 millió euró vagy a forgalom 2%-a, fontosnál legalább 7 millió euró vagy 1,4%-a.
+      - |-
+        A magyar átültetés a 2024. évi LXIX. törvény Magyarország kiberbiztonságáról, 2025. január 1-jétől hatályos.
+      - |-
+        A GDPR 32. cikke az adatkezelés biztonságát írja elő, például álnevesítést, titkosítást, helyreállítási képességet és rendszeres tesztelést.
+      - |-
+        Az ISO/IEC 27001 tanúsítható irányítási rendszert ír le, a 27002 a kontrollokat részletezi: a 2022-es kiadásban 93 kontroll négy témában.
+    pitfalls:
+      - wrong: |-
+          A NIS2 bírsága legalább 10 millió euró.
+        right: |-
+          Nem a kiszabott bírság alsó határa. A tagállamnak a bírság *felső határát* kell legalább 10 millió euróban vagy a forgalom 2%-ában megállapítania (alapvető szervezetnél).
+      - wrong: |-
+          Az ISO 27002 szerint tanúsíttatjuk a céget.
+        right: |-
+          A tanúsítás az ISO/IEC 27001 szerint történik. A 27002 útmutató a kontrollokhoz.
+    questions:
+      - level: 1
+        q: |-
+          Mely szervezetekre vonatkozik a NIS2, és mi a magyar átültető törvénye?
+        a: |-
+          Az alapvető és fontos szervezetekre, például az energia, közlekedés, egészségügy, digitális infrastruktúra, közigazgatás és gyártás területén. Magyarországon a 2024. évi LXIX. törvény ülteti át, 2025. január 1-jétől.
+      - level: 2
+        q: |-
+          Miben különbözik a GDPR és a NIS2 védett tárgya?
+        a: |-
+          A GDPR a személyes adatokat és az érintettek jogait védi, bárki kezeli is az adatot. A NIS2 a fontos szolgáltatásokat nyújtó szervezetek hálózati és információs rendszereinek biztonságát szabályozza, akkor is, ha nincs személyes adat. Egy incidens egyszerre mindkettőt érintheti.
+      - level: 2
+        q: |-
+          Melyik szabály vonatkozik egy bankra, egy okoseszköz gyártójára és egy magas kockázatú MI-rendszerre?
+        a: |-
+          A bankra a DORA (digitális működési reziliencia). Az okoseszközre mint digitális elemet tartalmazó termékre a CRA. A magas kockázatú MI-rendszerre az MI-rendelet kiberbiztonsági követelményei. Személyes adatnál mindegyik mellett a GDPR is érvényes.
+      - level: 3
+        q: |-
+          Egy 50 fős informatikai cég vezetője azt mondja: megvan az ISO 27001 tanúsítványunk, a törvénnyel nincs dolgunk. Mit felelsz?
+        a: |-
+          A tanúsítvány jó alap, mert működő irányítási rendszert és kontrollokat igazol, de nem helyettesíti a jogszabályt. Meg kell vizsgálni, hogy a cég a NIS2 és a kiberbiztonsági törvény hatálya alá esik-e; ha igen, regisztráció, biztonsági osztályba sorolás, audit és határidős jelentés kötelező. A személyes adatok miatt a GDPR ettől függetlenül érvényes.
+    quiz:
+      - q: |-
+          Egy alapvető szervezet éves forgalma 2 milliárd euró. Mekkora legalább a NIS2 bírságplafonja rá nézve?
+        options:
+          - |-
+            10 millió euró.
+          - |-
+            28 millió euró.
+          - |-
+            40 millió euró.
+        correct: 2
+        why: |-
+          A 2% 40 millió euró, ez több mint 10 millió, és a magasabb érték számít. A 10 millió csak 500 millió euró alatti forgalomnál meghatározó, a 28 millió a fontos szervezet 1,4%-os kulcsa lenne.
+      - q: |-
+          Melyik szerint lehet egy szervezet információbiztonsági irányítási rendszerét tanúsíttatni?
+        options:
+          - |-
+            ISO/IEC 27001.
+          - |-
+            NIST CSF 2.0.
+          - |-
+            Common Criteria (ISO/IEC 15408).
+        correct: 0
+        why: |-
+          Az ISO/IEC 27001 követelményszabvány az ISMS-re. A NIST CSF keretrendszer, a Common Criteria pedig termékeket értékel, nem szervezeti irányítási rendszert.
+    related: [E2.6, G5.6, G5.7]

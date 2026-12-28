@@ -2,7 +2,7 @@
 
 - **Kezdés:** 2026. december 28. (hétfő)
 - **Záróvizsga:** **2027. január 13. (szerda) 8:00**
-- **Stratégia:** kevert (*interleaved*) elméleti + gyakorlati párok, első naptól aktív felidézés (nem passzív újraolvasás), Anki **FSRS Desired Retention = 0.95**, új kártyák bevitelének befejezése a **8. napra (jan. 4.)**, utolsó **48 óra csak kalibráció**.
+- **Stratégia:** kevert (*interleaved*) elméleti + gyakorlati párok, első naptól aktív felidézés (nem passzív újraolvasás), Anki **FSRS Desired Retention = 0.90**, új kártyák bevitelének befejezése a **8. napra (jan. 4.)**, utolsó **48 óra csak kalibráció**.
 
 ---
 
@@ -50,8 +50,8 @@
 
 ## Napi munkaritmus (ajánlás)
 - **Blokk (50/10 perc Pomodoro):**
-  - 10 perc: tételvázlat átnézés (Markmap / HTML hub)
+  - 10 perc: tételvázlat átnézés (tanulóoldal, Tételek)
   - 25 perc: aktív felidézés (fejből papírra vagy hangosan elmondva)
   - 15 perc: ellenőrzés `aldine_main.tex` alapján + hiányosság felírása
-- **Anki:** napi 20–35 perc (reggel vagy utazás közben), **Desired Retention = 0.95**, learning step `15m`, relearning `15m`, Maximum Interval maradjon magas (`365`).
+- **Anki:** napi 20–35 perc (reggel vagy utazás közben), **Desired Retention = 0.90**, learning step `15m`, relearning `15m`, Maximum Interval maradjon magas (`365`).
 - **Társaddal közös gyakorlás:** osszátok meg a HTML hubot vagy `.apkg`-t, és jan. 9–11. között hallgassatok meg egymástól 2–2 vak tételhúzást keresztkérdésekkel!

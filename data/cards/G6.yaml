@@ -1,0 +1,372 @@
+topic: G6
+cards:
+- id: g6-003
+  sub: G6.1
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [etika, gdpr-40]
+  front: |-
+    Milyen jogilag elismert eszközzé teszi a GDPR az ágazati önszabályozást, és mire jó ez a cégnek?
+  back: |-
+    **Magatartási kódex** (40–41. cikk): jóváhagyott, ágazatra szabott szabálycsomag. Segít **igazolni a megfelelést**, bírságnál figyelembe veszik, és adattovábbítási garancia lehet.
+  explain: |-
+    A szakma írja, a felügyeleti hatóság hagyja jóvá (több tagállamnál EDPB-véleménnyel), ezért társszabályozás. Nem lehet enyhébb a GDPR-nál. Rokona a tanúsítás (42–43. cikk).
+  example: |-
+    A felhőszolgáltatók EU Cloud Code of Conduct és CISPE kódexe (2021).
+- id: g6-007
+  sub: G6.1
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags: [etika]
+  front: |-
+    Miben különbözik a jog és az etikai kódex előírásának jellege és a megszegés következménye?
+  back: |-
+    **Jog:** amit *tenni kell*, kötelező minimum, **jogi szankció**. **Etikai kódex:** amit *tenni kellene*, magasabb mérce, jellemzően **fegyelmi** szankció (pl. kizárás).
+  explain: |-
+    A kódex nem váltja ki a jogszabályt, hanem kiegészíti, főleg ott, ahol a jog lemarad a technika mögött.
+- id: g6-008
+  sub: G6.1
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [etika, gdpr-41]
+  front: |-
+    Ki ellenőrzi a magánszektorban a GDPR szerinti magatartási kódex betartását, és mit tehet a szabályszegővel?
+  back: |-
+    **Akkreditált ellenőrző szerv** (41. cikk). A megsértőt **felfüggesztheti vagy kizárhatja** a kódexből.
+  explain: |-
+    Ettől több a kódex egy sima vállalásnál: van, aki figyeli, és van következmény.
+- id: g6-009
+  sub: G6.1
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [etika, mi]
+  front: |-
+    Melyik három tulajdonsággal írja le a megbízható MI-t a 2019-es uniós szakértői iránymutatás?
+  back: |-
+    A megbízható MI **jogszerű, etikus és robusztus**.
+  explain: |-
+    Ehhez tartozik négy etikai elv (autonómia tisztelete, károkozás megelőzése, méltányosság, megmagyarázhatóság) és hét követelmény. Önértékelésre az ALTAI-lista (2020) szolgál.
+- id: g6-010
+  sub: G6.1
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [etika]
+  front: |-
+    Egy cég látványos etikai nyilatkozatot tesz közzé, de sem ellenőrzés, sem következmény nincs mögötte. Mi ez a jelenség?
+  back: |-
+    **Ethics washing**: látszólagos, kötelezettség nélküli vállalás.
+  explain: |-
+    A kódex csak akkor ér valamit, ha gyakorlati munkamódszerré fordítják, és etikai bizottság vagy szakmai testület számon kéri.
+- id: g6-001
+  sub: G6.2
+  type: law
+  tier: 1
+  difficulty: 1
+  tags: [infotv, kozerdeku, hu]
+  front: |-
+    Legfeljebb mennyi idő alatt kell teljesíteni a közérdekű adatigénylést, és hogyan hosszabbítható?
+  back: |-
+    **15 napon belül**; terjedelmes vagy aránytalan munkát igénylő kérésnél **egyszer 15 nappal** hosszabbítható.
+  explain: |-
+    A hosszabbításról az első 15 napon belül értesíteni kell az igénylőt. Jogforrás: Infotv. (2011. évi CXII. törvény).
+- id: g6-011
+  sub: G6.2
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [infotv, kozerdeku]
+  front: |-
+    Mi választja el a közérdekű adatot a közérdekből nyilvános adattól?
+  back: |-
+    **Közérdekű:** közfeladatot ellátó szerv tevékenységéhez kötődő, **nem személyes** adat. **Közérdekből nyilvános:** ezen kívüli, jellemzően **személyes** adat, amelyet **törvény** tesz nyilvánossá.
+  example: |-
+    A minisztérium költségvetése közérdekű; a miniszter javadalmazása közérdekből nyilvános.
+  explain: |-
+    Az első főszabályként nyilvános, a másodiknál külön törvényi rendelkezés kell, mert személyt érint.
+- id: g6-012
+  sub: G6.2
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [infotv, korlat]
+  front: |-
+    Mennyi ideig nem nyilvános főszabályként a döntés megalapozását szolgáló adat?
+  back: |-
+    A keletkezésétől számított **10 évig**.
+  explain: |-
+    A döntés meghozatala után az igény már csak külön okból utasítható el, például ha a kiadás a szerv törvényes működését veszélyeztetné. A cél, hogy a döntés-előkészítés ne legyen nyomás alatt.
+- id: g6-013
+  sub: G6.2
+  type: why
+  tier: 1
+  difficulty: 2
+  tags: [infotv, jogorvoslat]
+  front: |-
+    Adatigénylési perben miért az adatkezelőnek kell bizonyítania, és mit kell bizonyítania?
+  back: |-
+    Azt, hogy a **megtagadás jogszerű és megalapozott**. Az igénylő nem látja az adatot, ezért ő nem tudná cáfolni a titkosság okát.
+  explain: |-
+    Per a megtagadástól vagy a határidő lejártától 30 napon belül indítható, a bíróság soron kívül jár el. Másik út a NAIH vizsgálata.
+- id: g6-014
+  sub: G6.2
+  type: trap
+  tier: 2
+  difficulty: 2
+  tags: [infotv, uzleti-titok]
+  front: |-
+    Egy hivatal üzleti titokra hivatkozva nem adja ki, mennyit fizetett egy vállalkozónak. Miért hibás?
+  back: |-
+    Az üzleti titok **nem korlátozhatja a közpénzek felhasználására** vonatkozó adatok megismerését.
+  explain: |-
+    Az Alaptörvény 39. cikke szerint a közpénzekre vonatkozó adatok közérdekűek. A valóban titkos műszaki részeket kitakarhatják.
+- id: g6-002
+  sub: G6.3
+  type: law
+  tier: 1
+  difficulty: 2
+  tags: [eub, google-spain]
+  front: |-
+    Mit mondott ki a Google Spain ítélet (C-131/12, 2014) a keresőmotor szerepéről és az érintett jogáról?
+  back: |-
+    A keresőmotor üzemeltetője **adatkezelő**; az érintett kérheti a nevére vonatkozó elavult, pontatlan, irreleváns vagy túlzó **találatok eltávolítását**, a nyilvánosság érdekével mérlegelve.
+  explain: |-
+    Tényállás: egy spanyol férfi nevére keresve egy régi, rendezett tartozása miatti árverés hirdetése jött elő. A forrásoldal maradhat. A jog a GDPR 17. cikkébe épült.
+- id: g6-015
+  sub: G6.3
+  type: why
+  tier: 1
+  difficulty: 2
+  tags: [eub, schrems]
+  front: |-
+    Mi volt a közös oka annak, hogy a Bíróság a Safe Harbourt és a Privacy Shieldet is érvénytelenítette?
+  back: |-
+    Az USA nem adott **lényegében azonos védelmet**: a hatósági tömeges megfigyelés aránytalan, és az uniós polgárnak **nincs hatékony jogorvoslata**.
+  explain: |-
+    Schrems I (C-362/14, 2015) a Safe Harbourt, Schrems II (C-311/18, 2020) a Privacy Shieldet döntötte meg. 2023-tól az EU–USA adatvédelmi keret működik; a Törvényszék 2025-ben helyben hagyta (Latombe), fellebbezés alatt.
+- id: g6-016
+  sub: G6.3
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [eub, schrems, scc]
+  front: |-
+    Schrems II után SCC-vel küldenél adatot egy harmadik országba. Mit kell még tenned?
+  back: |-
+    **Esetenként vizsgálni a célország jogát** (TIA), és ha az nem ad elég védelmet, **kiegészítő intézkedést** alkalmazni, például titkosítást.
+  explain: |-
+    Az SCC érvényes maradt, de a szerződés nem köti a külföldi hatóságot, ezért a papír magában kevés lehet.
+- id: g6-017
+  sub: G6.3
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [eub, breyer]
+  front: |-
+    Mikor személyes adat a dinamikus IP-cím a honlap üzemeltetőjénél a Breyer ítélet szerint?
+  back: |-
+    Ha van olyan **jogszerű eszköze**, amellyel **ésszerűen személyhez tudja kötni**, például hatóságon keresztül a szolgáltató kiegészítő adataival.
+  explain: |-
+    Nem kell, hogy az üzemeltetőnél legyen minden információ. A Breyer (C-582/14, 2016) az online azonosítókra tágította a személyes adat fogalmát.
+- id: g6-018
+  sub: G6.3
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [eub, schufa]
+  front: |-
+    A hitelről a bank dönt, de a döntést gyakorlatilag egy külső cég gépi pontszáma határozza meg. Mit mondott erre a SCHUFA ítélet?
+  back: |-
+    Ha a pontszám **döntő szerepet** játszik, **maga a pontszámítás is 22. cikk szerinti automatizált döntés**.
+  explain: |-
+    A pontszámot adó cég nem bújhat az mögé, hogy a hitelről más dönt (C-634/21, 2023).
+- id: g6-019
+  sub: G6.4
+  type: why
+  tier: 1
+  difficulty: 1
+  tags: [adatetika]
+  front: |-
+    Miért nem elég a GDPR-megfelelés ahhoz, hogy egy adatfelhasználás etikus legyen?
+  back: |-
+    A jog a **formális minimumot** nézi (jogalap, tájékoztató), az etika a **célt, a szándékot és a hatást**: legális dolog is lehet manipulatív vagy kizsákmányoló.
+  example: |-
+    Jogszerűen gyűjtött adattal szerencsejáték-függőket célozni hirdetéssel.
+  explain: |-
+    Az etika tölti ki a szürke zónát, amelyet a jog, főleg az új technológiáknál, még nem ér el.
+- id: g6-020
+  sub: G6.4
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags: [adatetika, bias]
+  front: |-
+    Miért nem szűnik meg a diszkrimináció, ha a modellből törlöd a származást és a nemet?
+  back: |-
+    **Proxy változók** (pl. irányítószám) ugyanazt hordozhatják, és a modell a **múltbeli adatok előítéletét** tanulja meg.
+  explain: |-
+    Ezért a kimenetet csoportonként mérni kell; a törlés vagy az anonimizálás magában nem véd.
+- id: g6-021
+  sub: G6.4
+  type: why
+  tier: 2
+  difficulty: 3
+  tags: [adatetika, fairness]
+  front: |-
+    Miért értékválasztás a „méltányos modell” definíciója?
+  back: |-
+    A méltányosság mérőszámai (demográfiai paritás, egyenlő esélyek, kalibráció) **eltérő alaparányoknál egyszerre nem teljesíthetők**, ezért választani kell köztük.
+  example: |-
+    Ha két csoport visszafizetési aránya 80% és 50%, egy tökéletes modell jóváhagyási aránya is 80% és 50%. Az egyenlő arány csak hibás döntések árán jön ki.
+  explain: |-
+    Nincs képlet, amely eldöntené, melyik hiba a kevésbé igazságtalan. Ezt embereknek kell vállalniuk és dokumentálniuk.
+- id: g6-022
+  sub: G6.4
+  type: def
+  tier: 2
+  difficulty: 2
+  tags: [adatetika, pbd]
+  front: |-
+    Mit jelent a beépített adatvédelem (privacy by design) Cavoukian megfogalmazásában?
+  back: |-
+    Az adatvédelem **proaktív**, **alapértelmezett**, a **tervezésbe ágyazott** és a **teljes életciklusra** kiterjed.
+  explain: |-
+    A hét elvhez tartozik még a teljes funkcionalitás (nem kell választani a funkció és a védelem között), a láthatóság és átláthatóság, valamint a felhasználó tisztelete.
+- id: g6-023
+  sub: G6.4
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [eub, magyarazhatosag]
+  front: |-
+    Milyen magyarázat jár automatizált hitelminősítésnél a Dun & Bradstreet Austria ítélet szerint?
+  back: |-
+    Olyan, amelyből az érintett **érti, mely adatait hogyan használták**, és **meg tudja támadni** a döntést. Az algoritmus puszta átadása **nem elég**.
+  explain: |-
+    C-203/22, 2025. Üzleti titok esetén a hatóság vagy a bíróság mérlegel.
+- id: g6-006
+  sub: G6.5
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [big-data, gdpr]
+  front: |-
+    A „gyűjtsünk mindent, és tartsuk meg, hátha jó lesz” szemlélet melyik három GDPR-elvbe ütközik?
+  back: |-
+    **Célhoz kötöttség**, **adattakarékosság** és **korlátozott tárolhatóság**.
+  explain: |-
+    Big Data-nál az átláthatóság is sérül, mert a bonyolult, sokszereplős feldolgozást nehéz elmagyarázni.
+- id: g6-026
+  sub: G6.5
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [big-data, anonimizalas]
+  front: |-
+    Egy „anonimizált” helyadat-halmazt más forrásokkal összekötve embereket lehet azonosítani. Mi ennek a jogi következménye?
+  back: |-
+    Az adat **újraazonosítható, tehát személyes adat**: a kezelése a **GDPR hatálya alá** esik.
+  explain: |-
+    Big Data-nál a rengeteg kiegészítő információ miatt az anonimizálás sokszor csak látszólagos.
+- id: g6-024
+  sub: G6.5
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [ai-act]
+  front: |-
+    Milyen kockázati kategóriákra bontja az MI-rendelet az MI-gyakorlatokat és rendszereket?
+  back: |-
+    **Tiltott**, **magas kockázatú**, **átláthatósági kötelezettségű** és **minimális kockázatú**.
+  example: |-
+    Tiltott: társadalmi pontozás. Magas: toborzás, hitelbírálat. Átláthatósági: chatbot.
+  explain: |-
+    A szabály a kockázathoz igazodik: minél nagyobb a lehetséges kár, annál szigorúbb a követelmény. Bírság legfeljebb 35 millió euró vagy a forgalom 7%-a.
+- id: g6-004
+  sub: G6.5
+  type: update
+  tier: 2
+  difficulty: 3
+  tags: [ai-act, omnibus, '2026']
+  front: |-
+    Mikortól alkalmazandók a magas kockázatú MI-rendszerek szabályai a 2026-os digitális omnibusz ((EU) 2026/1744) szerint?
+  back: |-
+    Önálló, **III. melléklet** szerinti rendszer: **2027. december 2.** Termékbe épített rendszer: **2028. augusztus 2.**
+  explain: |-
+    Az 50. cikk átláthatósági szabályai 2026. augusztus 2-án maradtak; a már piacon lévő generatív rendszerek 50(2) szerinti jelölésére 2026. december 2-ig tart türelmi idő.
+- id: g6-025
+  sub: G6.5
+  type: why
+  tier: 2
+  difficulty: 3
+  tags: [ai-act, omnibus, bias]
+  front: |-
+    Miért engedi meg az omnibusz új 4a. cikke különleges adatok kezelését, és milyen feltétellel?
+  back: |-
+    A **torzítás felderítéséhez és javításához**, **szigorú garanciák** mellett.
+  explain: |-
+    Azt, hogy a modell hátrányosan bánik-e egy csoporttal, csak akkor lehet mérni, ha tudjuk, ki tartozik a csoportba.
+- id: g6-027
+  sub: G6.6
+  type: why
+  tier: 1
+  difficulty: 1
+  tags: [iot, hozzajarulas]
+  front: |-
+    Miért nehéz az IoT-eszközöknél érvényes, tájékozott hozzájárulást szerezni?
+  back: |-
+    Sokszor **nincs képernyő**, a gyűjtés **folyamatos és láthatatlan**, és az eszközt **többen használják**, vendégek is érintettek.
+  explain: |-
+    Jó megoldás a rétegzett tájékoztatás (alkalmazás, QR-kód), a visszavonható beállítás és a helyi feldolgozás.
+- id: g6-005
+  sub: G6.6
+  type: update
+  tier: 1
+  difficulty: 2
+  tags: [pld, iot, '2026']
+  front: |-
+    Mikortól alkalmazandó az új uniós termékfelelősségi irányelv ((EU) 2024/2853), és mi az újdonság szoftvernél?
+  back: |-
+    **2026. december 9-től.** A **szoftver is termék** (a termékhez kapcsolt digitális szolgáltatás pedig alkatrésznek számít); a hiányzó biztonsági frissítés hibának minősülhet.
+  explain: |-
+    IoT-nál ez azt jelenti, hogy a frissítéstámogatás elmaradása kártérítési felelősséget alapozhat meg.
+- id: g6-028
+  sub: G6.6
+  type: apply
+  tier: 2
+  difficulty: 1
+  tags: [iot, biztonsag]
+  front: |-
+    Egy feltört okoskamerából a támadó mit érhet el, és melyik 2016-os eset mutatta meg a tömeges veszélyt?
+  back: |-
+    Akár **az egész otthoni hálózatot** elérheti. A **Mirai botnet** feltört kamerákból és routerekből indított **DDoS-támadást**.
+  explain: |-
+    A kis eszközök gyengén védettek: gyári alapjelszó, hiányzó frissítés és titkosítás.
+- id: g6-029
+  sub: G6.6
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [iot, cra, '2026']
+  front: |-
+    Mit ír elő a kiberreziliencia-rendelet (CRA), és mikortól alkalmazandó teljesen?
+  back: |-
+    Biztonsági követelményeket a **digitális elemet tartalmazó termékekre** (biztonságos alapbeállítás, frissítések, sebezhetőségkezelés). Teljes alkalmazás: **2027. december 11.**
+  explain: |-
+    Az aktívan kihasznált sebezhetőségek és súlyos incidensek bejelentése már 2026. szeptember 11-től kötelező.
+- id: g6-030
+  sub: G6.6
+  type: def
+  tier: 2
+  difficulty: 1
+  tags: [iot, data-act]
+  front: |-
+    Milyen jogot ad a Data Act egy összekapcsolt eszköz felhasználójának az eszköz által termelt adatokra?
+  back: |-
+    **Hozzáférhet** hozzájuk, és **megoszthatja harmadik féllel**, például független szervizzel.
+  explain: |-
+    Az adatrendelet 2025. szeptember 12-től alkalmazandó; a 2026. szeptember 12. után forgalomba hozott termékeket eleve így kell tervezni.

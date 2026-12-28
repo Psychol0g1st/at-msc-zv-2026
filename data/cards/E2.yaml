@@ -1,0 +1,472 @@
+topic: E2
+cards:
+- id: e2-007
+  sub: E2.1
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags: [auth, aaa]
+  front: |-
+    Miben különbözik az azonosítás, a hitelesítés és a jogosultságkezelés?
+  back: |-
+    Azonosítás: az identitás **állítása**. Hitelesítés: ennek **bizonyítása**. Jogosultságkezelés: annak eldöntése, **mit tehet** a hitelesített fél.
+  explain: |-
+    Ebben a sorrendben követik egymást. A naplózással (accounting) együtt a hitelesítés és a jogosultságkezelés adja az AAA-t.
+  example: |-
+    E-mail-cím beírása, majd jelszó, majd a rendszer eldönti, hogy a mappát olvashatod, de nem törölheted.
+- id: e2-008
+  sub: E2.1
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags: [auth, mac]
+  front: |-
+    Mi a különbség az entitáshitelesítés és az adateredet-hitelesítés között?
+  back: |-
+    Entitás: egy **fél kilétét** ellenőrizzük **élő kapcsolatban**. Adateredet: egy **üzenet forrását és sértetlenségét** igazoljuk (MAC vagy digitális aláírás).
+  explain: |-
+    Az egyik arra felel, ki van most a vonal végén, a másik arra, ki küldte ezt az üzenetet, és nem írták-e át.
+- id: e2-009
+  sub: E2.1
+  type: why
+  tier: 1
+  difficulty: 2
+  tags: [replay, nonce]
+  front: |-
+    Miért nem tudja a lehallgató visszajátszani egy kihívás–válasz alapú belépés üzenetét?
+  back: |-
+    Mert a szerver minden alkalommal **új, véletlen kihívást (nonce)** küld, a régi válasz az új kihíváshoz **nem illik**. A titok maga nem is megy át a hálózaton.
+  explain: |-
+    Ez a frissesség. Nonce helyett időbélyeg vagy számláló is adhatja.
+- id: e2-010
+  sub: E2.1
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [phishing]
+  front: |-
+    A felhasználók hamis banki oldalra adják meg a jelszavukat. Melyik hitelesítési elv véd ez ellen, és mit követel meg?
+  back: |-
+    **Kölcsönös hitelesítés**: nemcsak a felhasználó igazolja magát, hanem a **szerver is a felhasználónak**, így a hamis oldal lebukik.
+  explain: |-
+    Egyoldalú hitelesítésnél a felhasználó nem tudja ellenőrizni, kinek adja át a titkát. Ugyanez véd a hamis Wi-Fi hozzáférési pont ellen is.
+- id: e2-003
+  sub: E2.2
+  type: update
+  tier: 1
+  difficulty: 2
+  tags: [nist, jelszo, auth]
+  front: |-
+    Mit ajánl a NIST SP 800-63B a jelszavak cseréjére, összetételére és ellenőrzésére?
+  back: |-
+    **Nincs kötelező időszakos csere** (csak kompromittálódáskor), **a hossz fontosabb a bonyolultságnál**, a kiszivárgott jelszavakat **tiltólistával** kell szűrni, és engedni kell a jelszókezelőt.
+  explain: |-
+    A kényszerű csere és a bonyolultsági szabályok kiszámítható, gyenge mintákat szülnek. A SP 800-63B-4 (2025. július 31.) a tudásalapú biztonsági kérdéseket (KBA) kifejezetten tiltja.
+- id: e2-011
+  sub: E2.2
+  type: why
+  tier: 1
+  difficulty: 2
+  tags: [hash, salt]
+  front: |-
+    Jelszótárolásnál mi ellen véd a só, és mi ellen a lassú hash-függvény?
+  back: |-
+    **Só**: a **szivárványtáblák** és az azonos jelszavak felismerése ellen. **Lassúság** (bcrypt, scrypt, Argon2): az **offline törés** ellen.
+  explain: |-
+    A só felhasználónként egyedi, ezért nem lehet előre kiszámolni a hash-eket. A lassúság minden egyes próbálgatást megdrágít.
+  example: |-
+    8 kisbetű (kb. 209 milliárd lehetőség): feltételezett 10 milliárd próba/s mellett kb. 21 s, 10 ezer próba/s mellett kb. 242 nap.
+- id: e2-012
+  sub: E2.2
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags: [biometria, far, frr]
+  front: |-
+    Egy biometrikus rendszerben szigorítod az elfogadási küszöböt. Hogyan változik a FAR és az FRR?
+  back: |-
+    A **FAR** (idegen elfogadása) **csökken**, az **FRR** (jogosult elutasítása) **nő**. Ahol a kettő egyenlő, az az **EER**.
+  explain: |-
+    A küszöb csak a kétféle hiba arányát tolja el. Kisebb EER jelent jobb rendszert.
+- id: e2-013
+  sub: E2.2
+  type: apply
+  tier: 1
+  difficulty: 2
+  tags: [mfa, fido2, phishing]
+  front: |-
+    Valós idejű adathalász proxy (AiTM) ellen az SMS-kód nem véd. Melyik módszer véd, és miért?
+  back: |-
+    **FIDO2/WebAuthn (passkey)**: nyilvános kulcsú kihívás–válasz, a kulcspár a weboldalhoz (**originhez**) **kötött**, ezért a hamis oldalon nem működik.
+  explain: |-
+    A begépelt kódot a proxy továbbadhatja a valódi oldalnak. A FIDO2 válasza viszont az oldal címéhez kötődik, és a szerveren sincs ellopható titok, csak nyilvános kulcs.
+- id: e2-001
+  sub: E2.2
+  type: update
+  tier: 1
+  difficulty: 2
+  tags: [dap, esign, qscd, hu]
+  front: |-
+    Mi történt a magyar e-személyi `eSign` funkciójával, és magáncélra mi lépett a helyébe?
+  back: |-
+    Új igénylése **2024. szeptember 1-jén** megszűnt, a szolgáltatást **2026. augusztus 31-ével** kivezették. Magáncélra a **DÁP alkalmazás ingyenes eAláírása** lépett a helyébe.
+  explain: |-
+    Az eID és az ePass továbbra is aktív. Céges vagy szakmai célra piaci minősített szolgáltató kell; az AVDH gazdálkodó szervezeteknek 2025. október 31-én szűnt meg.
+- id: e2-014
+  sub: E2.3
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags: [kripto]
+  front: |-
+    Mi a fő különbség a szimmetrikus és az aszimmetrikus titkosítás kulcsai között, és mi ennek az ára?
+  back: |-
+    Szimmetrikus: **ugyanaz a kulcs** titkosít és fejt vissza; gyors, de a kulcsot előre meg kell osztani. Aszimmetrikus: **nyilvános és titkos kulcspár**; nem kell titkot megosztani, de lassabb.
+  explain: |-
+    Ezért a gyakorlatban (például TLS) hibrid megoldás van: aszimmetrikus kulcscsere, utána szimmetrikus titkosítás.
+- id: e2-015
+  sub: E2.3
+  type: formula
+  tier: 2
+  difficulty: 2
+  tags: [kripto]
+  front: |-
+    Hány kulcs kell, ha \( n \) résztvevő páronként külön szimmetrikus kulccsal akar beszélni?
+  back: |-
+    \( \frac{n(n-1)}{2} \)
+  explain: |-
+    Minden párnak egy kulcs kell, és ennyi pár alakítható ki. A szám a résztvevők négyzetével nő, ez a kulcselosztási probléma.
+  example: |-
+    100 résztvevőnél \( 100 \cdot 99 / 2 = 4950 \) kulcs.
+- id: e2-016
+  sub: E2.3
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags: [alairas]
+  front: |-
+    Mit biztosít a digitális aláírás, és mit nem végez el az üzenettel?
+  back: |-
+    **Hitelességet, sértetlenséget, letagadhatatlanságot** biztosít. Az üzenetet **nem titkosítja**.
+  explain: |-
+    Az aláíró a lenyomatból a titkos kulcsával képez aláírást, amit a nyilvános kulccsal bárki ellenőrizhet. A bizalmassághoz külön titkosítás kell.
+- id: e2-017
+  sub: E2.3
+  type: def
+  tier: 2
+  difficulty: 2
+  tags: [pki, ca]
+  front: |-
+    Mit köt össze az X.509 tanúsítvány, és mi garanciája a kapcsolatnak?
+  back: |-
+    Egy **nyilvános kulcsot** köt egy **identitáshoz**; a garancia a **tanúsító hatóság (CA) aláírása**, a bizalom a gyökértanúsítványból indul.
+  explain: |-
+    Enélkül a támadó a saját nyilvános kulcsát adhatná ki a bankénak. A visszavont tanúsítványokat CRL vagy OCSP jelzi.
+- id: e2-018
+  sub: E2.3
+  type: trap
+  tier: 2
+  difficulty: 2
+  tags: [jwt]
+  front: |-
+    Egy aláírt JWT-be beleírnád a felhasználó jelszavát. Miért hiba ez?
+  back: |-
+    Mert az aláírás **hitelességet és integritást** ad, **bizalmasságot nem**: a base64url-kódolt tartalmat **bárki elolvashatja**.
+  explain: |-
+    A JWT három része a fejléc, a tartalom és az aláírás. A szervernek az aláírást és a lejáratot mindig ellenőriznie kell, az `alg: none` értéket pedig el kell utasítania.
+- id: e2-019
+  sub: E2.4
+  type: def
+  tier: 1
+  difficulty: 3
+  tags: [kerberos]
+  front: |-
+    Kerberosnál melyik szereplőtől mit kap a kliens, mire egy fájlszerverhez hozzáfér?
+  back: |-
+    Az **AS**-től **TGT**-t és munkamenetkulcsot; a TGT-vel a **TGS**-től **szolgáltatásjegyet**; ezt időbélyeges **hitelesítővel** mutatja be a fájlszervernek.
+  explain: |-
+    Az AS válaszát a jelszóból képzett kulccsal lehet kibontani, így a jelszó nem megy át. A TGT kb. 8–10 óráig újra használható, ez adja az egyszeri bejelentkezést.
+- id: e2-020
+  sub: E2.4
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [oauth, oidc]
+  front: |-
+    Mire szolgál az OAuth 2.0, és mit tesz hozzá az OpenID Connect?
+  back: |-
+    OAuth 2.0: **jogosultság-delegálás** jelszóátadás nélkül (access token, korlátozott scope). OIDC: erre épülő **hitelesítés**, aláírt **ID tokennel** (JWT).
+  explain: |-
+    Az access token azt mondja meg, mit tehet az alkalmazás, az ID token azt, ki lépett be.
+- id: e2-021
+  sub: E2.4
+  type: why
+  tier: 2
+  difficulty: 3
+  tags: [oauth, pkce]
+  front: |-
+    Miért nem tud mit kezdeni a támadó az elfogott authorization code-dal, ha a kliens PKCE-t használ?
+  back: |-
+    Mert a kód csak az eredeti **code_verifier**-rel váltható tokenre. A támadó legfeljebb a verifier **lenyomatát** (code_challenge) láthatta, abból a verifier nem számolható vissza.
+  explain: |-
+    A kliens előre a lenyomatot küldi el, a titkot csak a tokenkérésnél. A szerver a kettőt összehasonlítja.
+- id: e2-022
+  sub: E2.4
+  type: why
+  tier: 2
+  difficulty: 3
+  tags: [needham-schroeder, kerberos]
+  front: |-
+    Mi volt a szimmetrikus Needham–Schroeder protokoll gyengesége, és hogyan javította a Kerberos?
+  back: |-
+    A kulcsot kapó fél (B) nem tudta ellenőrizni, **friss-e** a kulcs, így régi, kiszivárgott kulcsot **vissza lehetett játszani** (Denning–Sacco). Javítás: **időbélyeg**.
+  explain: |-
+    A nyilvános kulcsú változatban Lowe 17 év után talált közbeékelődéses támadást, ezért a protokollokat formálisan kell ellenőrizni.
+- id: e2-002
+  sub: E2.4
+  type: update
+  tier: 2
+  difficulty: 1
+  tags: [dap, ugyfelkapu, hu]
+  front: |-
+    Mikor szűnt meg az egyfaktoros Ügyfélkapu, és mivel lehet helyette belépni a KAÜ mögött?
+  back: |-
+    **2025. január 16-án** szűnt meg. Helyette: **Ügyfélkapu+** (jelszó + második faktor), **e-személyi (eID)** vagy a **DÁP** alkalmazás.
+  explain: |-
+    KAÜ: Központi Azonosítási Ügynök. A szabályokat a Dáptv. (2023. évi CIII. tv.) tartalmazza, amely 2024. szeptember 1-jén felváltotta az Eüsztv.-t (2015. évi CCXXII. tv.).
+- id: e2-023
+  sub: E2.5
+  type: def
+  tier: 1
+  difficulty: 1
+  tags: [naplozas]
+  front: |-
+    Mit jelent a nyomonkövethetőség, és melyik két dolog a feltétele?
+  back: |-
+    Egy entitás műveletei **egyértelműen visszavezethetők rá**, így elszámoltatható. Feltétele a **hitelesítés** és a **megbízható naplózás**.
+  explain: |-
+    Ha nem tudjuk, ki volt, vagy a napló átírható, a műveletet nem lehet senkihez kötni.
+- id: e2-024
+  sub: E2.5
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags: [forensics]
+  front: |-
+    Miben különbözik az explicit és az implicit digitális nyom?
+  back: |-
+    Explicit: **kifejezetten erre rögzített**, időbélyeges naplóbejegyzés. Implicit: a **működés mellékterméke**, amely igazolja, hogy valami megtörtént.
+  explain: |-
+    Az implicit nyom akkor is megmaradhat, ha a naplót törölték.
+  example: |-
+    Explicit: bejelentkezési naplósor. Implicit: ideiglenes fájl, böngészési előzmény, metaadat.
+- id: e2-025
+  sub: E2.5
+  type: why
+  tier: 1
+  difficulty: 2
+  tags: [naplozas, hash-lanc]
+  front: |-
+    Hogyan derül ki egy hash-lánccal, ha valaki utólag átírt egy naplóbejegyzést?
+  back: |-
+    Minden bejegyzés tartalmazza **az előző hash-ét**: a módosított sor hash-e megváltozik, és **nem egyezik** a következőben tárolttal.
+  explain: |-
+    Aki az egész láncot újraszámolhatja, ezt elrejtheti, ezért a napló (vagy legalább az utolsó hash) másolata máshol is legyen, például központi szerveren.
+- id: e2-026
+  sub: E2.5
+  type: apply
+  tier: 2
+  difficulty: 2
+  tags: [forensics]
+  front: |-
+    Feltört szerverről gyűjtött naplót bíróságon akarsz felhasználni. Mit kell dokumentálnod a bizonyíték kezeléséről, és mi ennek a neve?
+  back: |-
+    **Bizonyítási lánc** (chain of custody): **ki, mikor és hogyan** kezelte a bizonyítékot.
+  explain: |-
+    Ha nem követhető, ki fért hozzá, a másik fél állíthatja, hogy a bizonyítékot módosították.
+- id: e2-027
+  sub: E2.6
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags: [incidens]
+  front: |-
+    Mi a különbség az esemény, a riasztás és az incidens között?
+  back: |-
+    Esemény: **bármilyen megfigyelhető történés**. Riasztás: **gyanúsnak jelölt** esemény. Incidens: **ténylegesen sérti a biztonságot**.
+  explain: |-
+    Sok eseményből kevés riasztás lesz, és a riasztásoknak is csak egy része valódi incidens.
+- id: e2-028
+  sub: E2.6
+  type: apply
+  tier: 1
+  difficulty: 3
+  tags: [base-rate]
+  front: |-
+    100 000 eseményből 1 támadás; a detektálási arány 99%, a téves riasztási arány 1%. Nagyjából mekkora a riasztások precizitása, és miért?
+  back: |-
+    **Kb. 0,1%**: kb. **1 valódi** riasztás mellé kb. **1000 téves** jut, mert az 1% a rengeteg ártalmatlan eseményre vonatkozik.
+  explain: |-
+    Ez az alapgyakoriság-tévedés. Következménye a riasztásfáradtság, ezért kell korreláció és priorizálás.
+  example: |-
+    \( \frac{0{,}99}{0{,}99 + 999{,}99} \approx 0{,}001 \)
+- id: e2-029
+  sub: E2.6
+  type: def
+  tier: 2
+  difficulty: 2
+  tags: [incidens, cybok]
+  front: |-
+    A CyBOK szerint mi az incidenskezelés három fő tevékenysége, és mi történik a középsőben?
+  back: |-
+    **Előkészítés, kezelés, utókövetés.** A kezelés: **elemzés** (mi sérült, mekkora a kár), **enyhítés**, **jelentés**.
+  explain: |-
+    A SANS hat lépése ugyanennek a finomabb bontása. A NIST Rev. 2 négy szakaszt használ, a Rev. 3 (2025) a CSF 2.0 funkcióiba ágyazza.
+- id: e2-004
+  sub: E2.6
+  type: trap
+  tier: 1
+  difficulty: 2
+  tags: [gdpr, '33', '34', incidens]
+  front: |-
+    Mi a különbség a GDPR 33. és 34. cikke szerinti incidensközlés címzettje és határideje között?
+  back: |-
+    **33. cikk (hatóság):** **72 órán belül**. **34. cikk (érintett, magas kockázatnál):** **indokolatlan késedelem nélkül**, itt nincs 72 órás határ.
+  explain: |-
+    Az érintetteket azért kell mielőbb értesíteni, hogy védekezhessenek; ez csak magas kockázatnál kötelező.
+- id: e2-030
+  sub: E2.6
+  type: law
+  tier: 1
+  difficulty: 1
+  tags: [nis2, incidens]
+  front: |-
+    Milyen három jelentési határidőt ír elő a NIS2 egy incidensnél?
+  back: |-
+    **24 óra**: korai figyelmeztetés. **72 óra**: bejelentés. **1 hónap** a bejelentéstől: zárójelentés.
+  explain: |-
+    Először csak jelezni kell, hogy baj van, később részletezni, végül lezárni az elemzéssel. A magyar kiberbiztonsági törvény ugyanezt ülteti át.
+- id: e2-006
+  sub: E2.7
+  type: def
+  tier: 1
+  difficulty: 2
+  tags: [mapek, siem, soar]
+  front: |-
+    Mit jelölnek a MAPE-K betűi, és mi a feladata mindegyiknek a biztonsági üzemeltetésben?
+  back: |-
+    **Monitor**: adatgyűjtés érzékelőkkel. **Analyze**: támadásra utal-e. **Plan**: korreláció, priorizálás, döntés (SIEM). **Execute**: beavatkozás (IDPS, SOAR). **Knowledge**: közös tudásbázis.
+  explain: |-
+    A tétel a normalizálást és a riasztáskorrelációt a Plan fázishoz sorolja, amelynek magját a SIEM adja. A SIEM az elemzésben is részt vesz.
+- id: e2-031
+  sub: E2.7
+  type: compare
+  tier: 1
+  difficulty: 2
+  tags: [mapek, ids]
+  front: |-
+    Mi a visszaélés-észlelés és az anomáliaészlelés erőssége, illetve gyengéje?
+  back: |-
+    Visszaélés (ismert aláírások): **kevés téves riasztás**, de **ismeretlen támadást nem lát**. Anomália (eltérés a normálistól): **újat is észlel**, de **több a téves riasztás**.
+  explain: |-
+    Az egyik a rosszat írja le, a másik a normálist. Gépi tanulással kombinálhatók.
+- id: e2-032
+  sub: E2.7
+  type: why
+  tier: 2
+  difficulty: 2
+  tags: [ips, waf]
+  front: |-
+    Miért képes az IDPS azonnal megállítani egy támadást, míg egy sima érzékelő csak riaszt?
+  back: |-
+    Mert a forgalom **útjában (inline)** ül, tűzfallal párosítva: a csomagot **eldobja, elutasítja vagy bontja a kapcsolatot**.
+  explain: |-
+    Az ára, hogy téves észlelésnél jogos forgalmat is leállíthat, és vonali sebességgel kell dolgoznia.
+- id: e2-033
+  sub: E2.7
+  type: why
+  tier: 2
+  difficulty: 2
+  tags: [honeypot, cti]
+  front: |-
+    Miért tekinthető egy honeypot minden megszólítása rosszindulatúnak?
+  back: |-
+    Mert **legitim felhasználónak nincs dolga vele**: csaliként van kitéve, semmilyen valódi szolgáltatást nem végez.
+  explain: |-
+    Emiatt alig ad téves riasztást, és alkalmas új támadási technikák megismerésére, korai figyelmeztetésre.
+- id: e2-034
+  sub: E2.7
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags: [cve, cvss, cwe]
+  front: |-
+    Mit ad meg egy sebezhetőségről a CVE, a CVSS és a CWE?
+  back: |-
+    **CVE**: az ismert sebezhetőség **azonosítója**. **CVSS**: **súlyossági pontszám** (0–10). **CWE**: a **gyengeség típusa**.
+  explain: |-
+    A CWE a CVE-k fölötti osztályozás: sok konkrét sebezhetőség ugyanabba a típusba tartozik.
+  example: |-
+    CVE-2021-44228 a Log4Shell; az SQL injection CWE-típus.
+- id: e2-005
+  sub: E2.8
+  type: law
+  tier: 1
+  difficulty: 2
+  tags: [nis2]
+  front: |-
+    Mekkora a NIS2 bírságplafonja legalább az alapvető és a fontos szervezeteknél?
+  back: |-
+    **Alapvető:** legalább **10 millió euró vagy a forgalom 2%-a**. **Fontos:** legalább **7 millió euró vagy 1,4%**.
+  explain: |-
+    A tagállam a bírság felső határát nem húzhatja ezek alá; a két érték közül a magasabb számít. Ez nem a kiszabott bírság minimuma.
+  example: |-
+    800 millió euró forgalmú alapvető szervezetnél 2% = 16 millió, tehát a plafon legalább 16 millió euró.
+- id: e2-035
+  sub: E2.8
+  type: law
+  tier: 2
+  difficulty: 2
+  tags: [nis2, hu, sztfh]
+  front: |-
+    Melyik magyar törvény ülteti át a NIS2-t, és hová kell jelenteni az incidenst?
+  back: |-
+    A **2024. évi LXIX. törvény** Magyarország kiberbiztonságáról (**2025. január 1-jétől**); a jelentés az **NBSZ NKI**-hoz megy.
+  explain: |-
+    Előír még regisztrációt, biztonsági osztályba sorolást és kiberbiztonsági auditot. Felügyelet: SZTFH, egyes ágazatokban más hatóság (például MNB).
+- id: e2-036
+  sub: E2.8
+  type: compare
+  tier: 1
+  difficulty: 1
+  tags: [iso27001]
+  front: |-
+    Mi a különbség az ISO/IEC 27001 és a 27002 szerepe között?
+  back: |-
+    **27001**: az információbiztonsági irányítási rendszer (ISMS) **követelményei, tanúsítható**. **27002**: a **kontrollok** részletezése (2022: 93 kontroll, négy témában).
+  explain: |-
+    A négy téma: szervezeti, személyi, fizikai, technológiai. A 27001 PDCA-ciklusban működteti a rendszert.
+- id: e2-037
+  sub: E2.8
+  type: compare
+  tier: 2
+  difficulty: 2
+  tags: [cra, dora]
+  front: |-
+    Kikre, illetve mire vonatkozik a CRA, és mire a DORA?
+  back: |-
+    **CRA**: a **digitális elemeket tartalmazó termékek** kötelező biztonsági követelményei. **DORA**: a **pénzügyi szektor** digitális működési rezilienciája.
+  explain: |-
+    A CRA a terméket, a DORA a pénzügyi szervezet működését célozza. CRA: bejelentés 2026. szeptember 11-étől, teljes alkalmazás 2027. december 11-étől; DORA: 2025. január 17-étől.
+- id: e2-038
+  sub: E2.8
+  type: def
+  tier: 2
+  difficulty: 1
+  tags: [eidas]
+  front: |-
+    Milyen joghatású a minősített elektronikus aláírás, és melyik uniós rendelet szabályozza?
+  back: |-
+    A **saját kezű aláírással egyenértékű**; az **eIDAS** (910/2014/EU, módosítva: eIDAS 2) szabályozza.
+  explain: |-
+    Az eIDAS az elektronikus azonosítást és a bizalmi szolgáltatásokat fedi le; az eIDAS 2 hozza az uniós digitális személyazonosság-tárcát (EUDI wallet).

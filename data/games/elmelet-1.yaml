@@ -1,0 +1,544 @@
+sort:
+  - id: access-control-models
+    title: Hozzáférés-szabályozási modellek
+    subs: [E1.5]
+    question: Melyik modell szerint dől el a hozzáférés?
+    options: [DAC, MAC, RBAC, ABAC]
+    items:
+      - text: |-
+          Egy klinikán ugyanaz a dolgozó kaphat pénztárosi és ellenőri megbízást is, de egy bejelentkezésen belül a kettőt egyszerre nem használhatja.
+        answer: RBAC
+        why: |-
+          A jogok megbízásokhoz, vagyis szerepkörökhöz tartoznak, és ez a dinamikus feladatszétválasztás. ABAC-nál a kérés tulajdonságait vizsgáló szabály döntene, itt a két szerepkör együttes aktiválása tilos.
+      - text: |-
+          Egy honvédségi rendszerben Eszter titkos minősítésű jelentést írt. Meg akarja mutatni egy alacsonyabb jogosultsági szintű kollégának, de a rendszer ehhez nem enged neki jogot adni.
+        answer: MAC
+        why: |-
+          Címkék és központi szabályzat döntenek, a szerző sem írhatja felül. DAC-nál éppen Eszter, a fájl gazdája rendelkezne a jogokról.
+      - text: |-
+          Dóra a saját fotómappájához olvasási jogot ad Márknak. Ehhez nem kell rendszergazda, és holnap ugyanígy vissza is veheti.
+        answer: DAC
+        why: |-
+          A tulajdonos saját belátása szerint ad és vesz el jogot. Szerepkör vagy központi szabályzat nem játszik szerepet.
+      - text: |-
+          Két azonos beosztású banki ügyintéző közül csak az egyik nyithat meg egy aktát, mert a szabály azt nézi, hogy az ügyintéző ugyanabban a bankfiókban dolgozik-e, ahol az ügyfél számláját vezetik.
+        answer: ABAC
+        why: |-
+          Azonos beosztás mellett az alany és az objektum egy-egy tulajdonsága dönt. Tiszta szerepköralapú rendszerben a két ügyintéző ugyanazt látná.
+      - text: |-
+          Nóra a könyvelésről átkerül a HR-re. A rendszergazda leveszi a „könyvelő” csoportból, felveszi a „HR-ügyintéző” csoportba, és ezzel minden joga átáll.
+        answer: RBAC
+        why: |-
+          A jogok előre a munkakörhöz vannak kötve, a személy csak a tagságot kapja. ABAC-nál nem csoporttagsághoz kötött jogok, hanem attribútumokat kiértékelő szabályok döntenének.
+      - text: |-
+          Egy elemző szigorúan titkos munkamenetben a saját jegyzetét tenné ki a nyilvános faliújságra. A rendszer megtiltja, pedig a jegyzetet ő maga írta.
+        answer: MAC
+        why: |-
+          Ez a „no write down” szabály: magas szintről nem lehet alacsonyabbra írni. Ha a szerző dönthetne a saját jegyzetéről, az DAC volna.
+      - text: |-
+          Bence elindít egy ingyenes programot, amely átállítja Bence bizalmas fájljait bárki által olvashatóra. A rendszer engedi, hiszen Bence maga is átállíthatná őket.
+        answer: DAC
+        why: |-
+          Ez a trójai faló probléma: a program a felhasználó minden jogával fut, és a tulajdonos jogát használja ki. Kötelező címkés szabályzat mellett a felhasználó programja sem lazíthatná a védelmet.
+      - text: |-
+          Egy ápoló csak akkor nyithat meg kórlapot, ha a beteg az ő osztályán fekszik, ő éppen műszakban van, és kórházi gépről jelentkezett be.
+        answer: ABAC
+        why: |-
+          Az alany, az objektum és a környezet tulajdonságai együtt döntenek. Az „ápoló” szerepkör önmagában nem elég a hozzáféréshez.
+      - text: |-
+          A feltört webszerver rendszergazdaként fut, mégsem nyithatja meg a felhasználói mappákat, mert a központi szabályzat a folyamat típusának ezt nem engedélyezi, és ezt a mappák gazdái sem módosíthatják.
+        answer: MAC
+        why: |-
+          Ez a SELinux jellegű kötelező szabályozás: a címkékre (típusokra) írt központi szabályzat a rendszergazdaként futó folyamatra is érvényes. A tulajdonosi jogbeállítás ezt nem lazíthatja.
+      - text: |-
+          A főkönyvelő mindent elvégezhet, amit a beosztott könyvelők, és azon felül utalást is jóváhagy, pedig a könyvelői jogokat neki külön senki nem adta meg.
+        answer: RBAC
+        why: |-
+          Szerepkör-hierarchia: a magasabb szerepkör örökli az alacsonyabb jogait. Nem egy tulajdonos adta tovább a jogot, ezért nem DAC.
+      - text: |-
+          Egy Linux szerveren Péter kiadja a saját riportjára a chmod 644 parancsot, így a gép bármelyik felhasználója elolvashatja.
+        answer: DAC
+        why: |-
+          A Unix jogbitekről a fájl tulajdonosa dönt. Kötelező szabályozásnál ezt nem ő határozná meg.
+      - text: |-
+          Egy beszerző legfeljebb 500 ezer forintos, nem általa feladott rendelést hagyhat jóvá, és csak munkanapon. A rendszer ezt minden kérésnél az adatokból számolja ki.
+        answer: ABAC
+        why: |-
+          Az összeg, a feladó személye és a nap a kérés attribútumai, ezekre ír feltételt a szabály. A beosztás egyedül nem dönti el, jóváhagyható-e az adott rendelés.
+
+  - id: malware-types
+    title: Kártevőtípusok
+    subs: [E1.3]
+    question: Melyik kártevőtípust mutatja a leírás döntő vonása?
+    options: [Vírus, Féreg, Trójai, Zsarolóvírus, Rootkit, Kémprogram]
+    items:
+      - text: |-
+          Péntek éjjel, amikor senki nem ül gépnél, egy javítatlan szolgáltatáson keresztül percek alatt negyven szerveren jelenik meg ugyanaz az önálló program.
+        answer: Féreg
+        why: |-
+          Emberi közreműködés nélkül, sebezhetőségen át, hálózaton terjed. A vírushoz gazdaprogram és annak futtatása kellene.
+      - text: |-
+          Márk ingyenes képszerkesztőt tölt le. A program tényleg szerkeszti a képeket, de közben a gépről kéretlen leveleket küld. Magától nem terjed tovább.
+        answer: Trójai
+        why: |-
+          Hasznosnak látszó program rejtett kártékony funkcióval, amelyet a felhasználó maga telepít, és nem szaporodik. A vírus más fájlokba másolná magát.
+      - text: |-
+          A feladatkezelő semmi gyanúsat nem mutat, mégis forgalom megy ki a gépről. A lemezt másik rendszerről átvizsgálva olyan fájlok kerülnek elő, amelyeket a futó rendszer eltitkolt.
+        answer: Rootkit
+        why: |-
+          A döntő vonás a rejtőzés: magát az operációs rendszer válaszait hamisítja meg. Egy kémprogram is küldhet adatot, de az önmagában nem tünteti el a fájljait a rendszer elől.
+      - text: |-
+          Anna megnyit egy táblázatot. A benne lévő kód beírja magát Anna többi munkafüzetébe, és aki ezek egyikét megnyitja, annak a fájljaiba is átkerül.
+        answer: Vírus
+        why: |-
+          Dokumentumhoz tapad, sokszorozza magát, és a fájl megnyitásakor terjed (makrókártevő). A trójai nem másolja magát más fájlokba.
+      - text: |-
+          Egy könyvtári gépen egy program minden billentyűleütést feljegyez, és óránként elküldi egy idegen címre. A gép közben hibátlanul működik.
+        answer: Kémprogram
+        why: |-
+          A célja a titkos adatgyűjtés (keylogger). A leírás nem szól rejtő technikáról a rendszer elől, ami a rootkit jegye lenne.
+      - text: |-
+          Egy ügyvédi irodában az aktákat egy program éjjel olvashatatlanná alakítja. A fájlok a lemezen maradnak, de a visszaalakításhoz szükséges kulcsért pénzt kérnek.
+        answer: Zsarolóvírus
+        why: |-
+          Titkosítás és váltságdíj a büntető rutin. A terjedés módjáról a leírás semmit nem mond, ezért nem lehet féregnek vagy vírusnak minősíteni.
+      - text: |-
+          Egy útválasztótípus ezrei fertőződnek meg: minden fertőzött eszköz maga keresi az interneten a következő sebezhetőt, és átmásolja rá a kártékony kódot.
+        answer: Féreg
+        why: |-
+          Önállóan, hálózaton keresztül sokszorozódik. A trójait a felhasználónak kellene telepítenie minden eszközre.
+      - text: |-
+          Egy betörés után a támadó olyan modult tölt a rendszermagba, amely a saját folyamatait és a többi kártevőjét kiszűri minden listázásból, és tartós rendszergazdai elérést ad.
+        answer: Rootkit
+        why: |-
+          Elrejtés és tartós emelt jogosultság. Nem a saját terjedése és nem az adatgyűjtés a szerepe, ezért nem féreg és nem kémprogram.
+      - text: |-
+          Egy diák „feltört” játékot telepít magának. A játék fut, de a telepítő vele együtt titokban kriptopénzt bányászó programot is felrak.
+        answer: Trójai
+        why: |-
+          A hasznosnak vagy kívánatosnak látszó csomag rejti a kártevőt, és a felhasználó futtatja. Nem mások fájljait fertőzi, és nem terjed magától.
+      - text: |-
+          Egy régi segédprogram futtatása után a gép más futtatható fájljai pár kilobájttal nagyobbak, és bármelyiket elindítják, az újabb programokat fertőz meg.
+        answer: Vírus
+        why: |-
+          Gazdaprogramokba épül, és azok futtatásakor szaporodik tovább. A trójai egyetlen álcázott program maradna.
+      - text: |-
+          Egy féltékeny volt élettárs megfigyelő alkalmazást tesz a telefonra, amely csendben továbbítja neki a tartózkodási helyet és az üzeneteket.
+        answer: Kémprogram
+        why: |-
+          Titkos megfigyelés és adattovábbítás. Nem álcázza magát hasznos programnak, amit a telefon tulajdonosa telepítene, ezért nem trójai.
+      - text: |-
+          A cég a mentésekből helyreállt, a támadó mégis pénzt követel: ha nem fizetnek, nyilvánosságra hozza az ügyféladatokat, amelyeket a fájlok titkosítása előtt kimásolt.
+        answer: Zsarolóvírus
+        why: |-
+          Kettős zsarolás: titkosítás, majd a kimásolt adattal fenyegetés. A kémprogram csendben gyűjt, nem titkosít és nem követel.
+
+  - id: web-network-attacks
+    title: Webes és hálózati támadások
+    subs: [E1.4]
+    question: Milyen támadás történik?
+    options: ["SQL injection", "XSS", "CSRF", "Közbeékelődés", "Visszajátszás"]
+    items:
+      - text: |-
+          Egy panasz szövegébe rejtett kód az ügyintéző böngészőjében fut le, amikor megnyitja a bejelentést, és az ő nevében új rendszergazdát hoz létre.
+        answer: XSS
+        why: |-
+          A támadó kódja magán a céges oldalon fut, az ügyintéző böngészőjében. CSRF-nél idegen oldal küldené a kérést, és nem kellene kódot bejuttatni.
+      - text: |-
+          Péter be van lépve a webmailjébe. Egy másik lapon megnyitott receptoldal rejtett űrlapot küld a levelezőnek, és levéltovábbítási szabály jön létre a fiókjában.
+        answer: CSRF
+        why: |-
+          Idegen oldal indítja a kérést, a böngésző pedig mellécsatolja Péter sütijét. A levelező oldalán nem fut idegen szkript.
+      - text: |-
+          Egy támadó felveszi a garázskapu titkosított rádiójelét. Megfejteni nem tudja, de este ugyanazt kisugározva a kapu kinyílik.
+        answer: Visszajátszás
+        why: |-
+          Régi, érvényes üzenetet küld újra, megfejtés nélkül. Nem áll élőben két fél közé, hogy a forgalmat módosítsa.
+      - text: |-
+          Egy kávézó hamis Wi-Fi-pontján a támadó a vendég és a webshop közti forgalomban átírja a szállítási címet, mielőtt az a szerverre érne.
+        answer: Közbeékelődés
+        why: |-
+          A támadó a két fél között ül, és menet közben módosít. Visszajátszásnál egy korábbi üzenet menne el változatlanul még egyszer.
+      - text: |-
+          Egy jegyfoglaló oldal címsorában az „id=15” helyére a támadó „id=15 OR 1=1” szöveget ír, és egyetlen foglalás helyett mindenkiét megkapja.
+        answer: SQL injection
+        why: |-
+          A bemenet a lekérdezés feltételének része lett, és mindig igazzá tette. Nem a böngészőben fut idegen kód, hanem az adatbázis-lekérdezés torzul.
+      - text: |-
+          Anna egy levélben kapott linkre kattint, amely a bankja valódi oldalára visz. A link egyik paramétere programkódként jelenik meg a lapon, és elküldi a begépelt adatokat.
+        answer: XSS
+        why: |-
+          Visszatükrözött kód fut a valódi oldal nevében. A kapcsolatba senki nem ékelődött be, és nem csak egy kérést hamisítottak.
+      - text: |-
+          Egy hírlevél „képének” címe valójában a címzett otthoni útválasztójának jelszóbeállító kérése. A levél megnyitásakor a bejelentkezett böngésző elküldi, szkript nem fut.
+        answer: CSRF
+        why: |-
+          A böngészőt ráveszik, hogy a felhasználó munkamenetével küldjön kérést. XSS-hez a támadó kódjának kellene futnia a céloldalon.
+      - text: |-
+          Egy irodai gép hamis ARP-válaszokkal elhiteti a többiekkel, hogy ő az átjáró, ezért minden csomag rajta halad keresztül.
+        answer: Közbeékelődés
+        why: |-
+          A támadó a hálózati útvonalba helyezi magát, és olvashatja vagy módosíthatja a forgalmat. Nem régi üzenetet küld újra.
+      - text: |-
+          A bank naplójában ugyanaz az érvényesen aláírt átutalási kérés bájtra azonosan háromszor érkezik be, pedig az ügyfél egyszer adta fel.
+        answer: Visszajátszás
+        why: |-
+          Az elfogott, érvényes üzenetet ismétlik, az aláírás ezért stimmel. Nonce vagy időbélyeg hiányában a szerver nem veszi észre; CSRF-nél a böngésző új kérést állítana elő.
+      - text: |-
+          Egy webshop keresőjébe valaki aposztróffal kezdődő szöveget ír, és a találati listában más vásárlók e-mail-címei és jelszólenyomatai jelennek meg.
+        answer: SQL injection
+        why: |-
+          Az aposztróf kilép a szövegértékből, a folytatás parancsként fut az adatbázisban. XSS-nél a kód a látogató böngészőjében futna, nem az adatbázist kérdezné le.
+      - text: |-
+          Egy mobilbanki alkalmazás nem ellenőrzi a szervertanúsítványt. A támadó mindkét irányba külön titkosított kapcsolatot épít, és olvassa a forgalmat.
+        answer: Közbeékelődés
+        why: |-
+          A titkosítás a támadónál véget ér, ezért mindent lát. A hiányzó tanúsítvány-ellenőrzés teszi lehetővé, hogy a két fél közé álljon.
+      - text: |-
+          Márk lehallgatja Dóra beléptetőkártyájának válaszát. Másnap saját eszközzel ugyanazt küldi az olvasónak, amely nem küld friss kihívást, és beengedi.
+        answer: Visszajátszás
+        why: |-
+          A tegnapi válasz újraküldése működik, mert nincs frissesség. Márk nem módosít semmit egy folyamatban lévő kapcsolatban.
+      - text: |-
+          Egy fórumhozzászólásba valaki kódrészletet rejt. Aki megnyitja a témát, annak a böngészője lefuttatja, és a munkamenet-sütije a támadóhoz kerül.
+        answer: XSS
+        why: |-
+          Tárolt idegen kód fut az oldal nevében, és hozzáfér a sütihez. CSRF-nél a támadó a sütit nem olvashatja ki, csak elküldetheti vele a kérést.
+
+  - id: sso-auth-protocols
+    title: Belépési és engedélyezési protokollok
+    subs: [E2.4, E1.6]
+    question: Melyik protokollról szól, vagy melyik kell a leírt helyzethez?
+    options: ["OAuth 2.0", "OpenID Connect", "SAML", "Kerberos"]
+    items:
+      - text: |-
+          Egy naptárszervező alkalmazás megkapja a jogot, hogy Nóra felhős naptárát olvassa. Nóra kilétéről semmilyen igazolást nem kér, és nem is kap.
+        answer: OAuth 2.0
+        why: |-
+          Csak jogosultságot delegálnak, a felhasználó azonosítása nincs benne. Ahhoz a rá épülő hitelesítési réteg és ID token kellene.
+      - text: |-
+          Egy mobilos fórum a meglévő fiókoddal való belépést kínálja. Az alkalmazás aláírt, JSON formátumú igazolást kap arról, ki lépett be és mikor.
+        answer: OpenID Connect
+        why: |-
+          Az aláírt, JSON alapú azonosító token a hitelesítési rétegtől jön. A SAML XML-t használ, az OAuth egyedül nem mondja meg, ki a felhasználó.
+      - text: |-
+          Dóra az egyetemi fiókjával lép be egy külföldi folyóirat-adatbázisba. Az egyeteme aláírt, XML formátumú állítást küld róla a szolgáltatónak.
+        answer: SAML
+        why: |-
+          Az identitásszolgáltató XML-állítása a döntő jel, tipikus egyetemi föderáció. Az OIDC JSON-t (JWT-t) küldene.
+      - text: |-
+          Egy belső hálózaton Péter gépe a jelszóból képzett kulccsal bontja ki a központi szerver válaszát, a fájlszervernek pedig jelszó helyett jegyet mutat be.
+        answer: Kerberos
+        why: |-
+          Szimmetrikus kulcsok, központi kulcsszétosztó és jegyek. A többi három webes, böngészős vagy API-hozzáférésre készült.
+      - text: |-
+          Egy éjszakai mentőszolgáltatás Márk nevében csak feltölthet a felhőtárhelyére, törölni nem. Márk ezt bármikor visszavonhatja, a jelszavát pedig nem adta át.
+        answer: OAuth 2.0
+        why: |-
+          Szűk hatókörű, visszavonható delegált hozzáférés. Nem Márk bejelentkeztetése a cél, hanem egy művelet engedélyezése.
+      - text: |-
+          Egy cég külső HR-felhőjébe belépve a böngésző a céges identitásszolgáltatóhoz kerül, amely aláírt XML-dokumentumban igazolja, hogy Péter melyik osztályon dolgozik.
+        answer: SAML
+        why: |-
+          Aláírt XML-állítás jut az identitásszolgáltatótól a szolgáltatóhoz. A Kerberos jegyeit a böngészős külső felhő nem ebben a formában kapná.
+      - text: |-
+          Ha valamelyik céges gép órája tíz percet késik, a helyesen beírt jelszó ellenére sem éri el a fájlszervert, mert az időbélyeges hitelesítő elavultnak számít.
+        answer: Kerberos
+        why: |-
+          A frissen készített, időbélyeges hitelesítő a Kerberos visszajátszás elleni eszköze, ezért kell az óraszinkron.
+      - text: |-
+          Egy webshop a vásárló belépését nagy szolgáltatóra bízza. A kód beváltásakor a hozzáférési token mellé a vásárló személyét igazoló, aláírt JWT-t is kap.
+        answer: OpenID Connect
+        why: |-
+          A személyt igazoló aláírt JWT az ID token. Ha csak hozzáférési token járna, az egyszerű delegálás lenne, nem szabványos belépés.
+      - text: |-
+          Anna engedélyezi, hogy egy fotókönyv-készítő lekérje a tárhelyén lévő képeit. Az alkalmazás lejáró, csak olvasásra jogosító tokent kap, amellyel a képtárhoz fordul.
+        answer: OAuth 2.0
+        why: |-
+          Hozzáférési token korlátozott jogkörrel. A leírásban nincs Anna kilétét igazoló token, ezért nem a hitelesítési réteg a válasz.
+      - text: |-
+          Egy vállalati portál belépésekor a böngésző egy „Assertion” nevű, aláírt XML-elemet továbbít az identitásszolgáltatótól a szolgáltatás felé.
+        answer: SAML
+        why: |-
+          Az assertion a SAML XML-állítása. Az OIDC ID tokenje JSON alapú JWT.
+      - text: |-
+          Egy támadó a dolgozó gépének memóriájából kimásol egy jegymegadó jegyet és a hozzá tartozó kulcsot, majd órákig belső szerverekhez kér hozzáférést, jelszó nélkül.
+        answer: Kerberos
+        why: |-
+          Ez a pass-the-ticket: a jegymegadó jeggyel lejáratig szolgáltatásjegyek kérhetők. A jegymegadó jegy ennek a protokollnak a sajátja.
+      - text: |-
+          Egy fejlesztő eddig a hozzáférési tokenből próbálta kitalálni, ki a felhasználó. Most olyan szabványos kiegészítést kapcsol be, amely erről külön, neki címzett igazolást ad.
+        answer: OpenID Connect
+        why: |-
+          A hozzáférési token nem a kliensnek szól az azonosításról, erre való az ID token. Az OAuth-ot épp ez a réteg egészíti ki.
+
+  - id: security-regulations
+    title: Melyik szabály vonatkozik rá?
+    subs: [E2.8]
+    question: Melyik jogszabály vagy szabvány szól elsősorban a leírt helyzetről?
+    options: ["GDPR", "NIS2", "DORA", "CRA", "ISO/IEC 27001"]
+    items:
+      - text: |-
+          Egy tízfős fodrászszalon laptopját ellopják, rajta titkosítatlanul a vendégek neve, telefonszáma és hajfesték-allergiája. A tulajdonos kérdezi: kell-e 72 órán belül bejelentenie?
+        answer: GDPR
+        why: |-
+          Személyes, sőt egészségügyi adat került ki, ezért az adatvédelmi szabály szól róla, cégmérettől függetlenül. Egy kis szalon nem fontos szolgáltatást nyújtó szervezet, a NIS2 nem érinti.
+      - text: |-
+          Egy áramelosztó vezérlőrendszerét támadás éri, személyes adat nem érintett. A társaságnak 24 órán belül korai figyelmeztetést kell küldenie.
+        answer: NIS2
+        why: |-
+          Fontos szolgáltatás üzemeltetőjének incidense, személyes adat nélkül. A CRA a terméket gyártót kötelezi, nem a hálózat üzemeltetőjét.
+      - text: |-
+          Egy befektetési szolgáltatónak 2025 januárjától bizonyítania kell, hogy informatikai kiesés vagy támadás alatt is működőképes marad.
+        answer: DORA
+        why: |-
+          Pénzügyi szereplő digitális működési rezilienciája, 2025. január 17-étől alkalmazandó. A NIS2 általános szabály, a pénzügyi szektorra ez a külön rendelet szól.
+      - text: |-
+          Egy magyar cég okoskamerát gyárt és az EU-ban árusít. 2027 decemberétől a készüléknek biztonságos alapbeállítással és biztonsági frissítésekkel kell piacra kerülnie.
+        answer: CRA
+        why: |-
+          Digitális elemet tartalmazó termék kötelező biztonsági követelménye. A NIS2 a gyártó szervezet saját rendszereit érintheti, nem az eladott terméket.
+      - text: |-
+          Egy megrendelő azt kéri, hogy független tanúsító igazolja: a szoftvercégnél működő, folyamatosan javított információbiztonsági irányítási rendszer van.
+        answer: ISO/IEC 27001
+        why: |-
+          Irányítási rendszert ez a szabvány alapján lehet tanúsíttatni. A felsorolt jogszabályok kötelezettséget írnak elő, nem ilyen tanúsítványt.
+      - text: |-
+          Egy hírlevélrendszert már tervezéskor úgy kell kialakítani, hogy a feliratkozókról csak a szükséges adatot gyűjtse, mert ezt jogszabály írja elő.
+        answer: GDPR
+        why: |-
+          Beépített adatvédelem (25. cikk), személyes adatokra. A CRA a termékek biztonságát szabályozza, nem azt, mennyi személyes adatot szabad gyűjteni.
+      - text: |-
+          Egy megyei kórháznak regisztrálnia kell, biztonsági osztályba kell sorolnia rendszereit és kiberbiztonsági auditon kell átesnie, egy uniós irányelv magyar átültetése alapján.
+        answer: NIS2
+        why: |-
+          Ezt a 2024. évi LXIX. törvény írja elő, amely az irányelvet ülteti át. Az ISO-tanúsítvány önkéntes, a GDPR nem kér ilyen osztályba sorolást.
+      - text: |-
+          Egy eladott szoftverben a gyártó aktívan kihasznált sebezhetőségről szerez tudomást, és 2026. szeptember 11-től ezt be kell jelentenie.
+        answer: CRA
+        why: |-
+          A termék gyártójának bejelentési kötelezettsége. A NIS2 jelentés a szervezet saját szolgáltatását érintő jelentős incidensekre vonatkozik.
+      - text: |-
+          Egy bank informatikai vezetője kérdezi: a hálózatbiztonsági irányelv mellett melyik, közvetlenül alkalmazandó, ágazati rendelet szabja meg a digitális ellenálló képesség követelményeit?
+        answer: DORA
+        why: |-
+          A pénzügyi szektorra szóló uniós rendelet. A CRA is rendelet, de a termékekről szól, nem a bankok működéséről.
+      - text: |-
+          Egy volt ügyfél kifogásolja, hogy a róla tárolt adatok álnevesítés és hozzáférés-korlátozás nélkül, bárki által elérhető mappában voltak. Mire hivatkozhat?
+        answer: GDPR
+        why: |-
+          Az érintett a személyes adatai biztonságát kéri számon (32. cikk). A szabvány ajánlhat kontrollt, de az érintettnek nem ad jogot.
+      - text: |-
+          Egy fontos szervezetnek minősülő vegyipari gyártó vezetőit képzésre küldik, mert személyesen felelnek a kiberbiztonsági kockázatkezelési intézkedésekért.
+        answer: NIS2
+        why: |-
+          Vezetői felelősség és képzés a fontos és alapvető szervezeteknél. A vegyipari cég nem pénzügyi szereplő, ezért nem a DORA.
+      - text: |-
+          Egy kis fordítóiroda törvényi kötelezettség nélkül szeretné külső tanúsítóval igazoltatni, hogy a kockázatait rendszeresen felméri, és kontrollokkal kezeli.
+        answer: ISO/IEC 27001
+        why: |-
+          Önkéntes, tanúsítható irányítási rendszer. A fordítóiroda önként teszi, nem egy jogszabály hatálya kényszeríti.
+
+  - id: overfit-underfit-remedies
+    title: Mit teszel a rossz illeszkedés ellen?
+    subs: [E3.7]
+    question: Melyik lépés illik leginkább a helyzethez és a kikötéshez?
+    options: ["L1 büntetés", "L2 büntetés", "Korai leállítás", "Több tanítóadat", "Gazdagabb modell"]
+    items:
+      - text: |-
+          Lineáris modell 500 gén aktivitásából jósol, és túltanul. Az orvos olyan modellt kér, amely csak néhány gént használ, hogy a laborban azokat mérhesse.
+        answer: L1 büntetés
+        why: |-
+          Egyes súlyokat pontosan nullára visz, tehát géneket választ ki. Az L2 mind az 500-at megtartaná kisebb súllyal.
+      - text: |-
+          Egy neurális háló validációs hibája a 30. epochig csökken, onnan nő, miközben a tanítóhiba tovább esik. Sem a költségfüggvényhez, sem az adathoz nem akarsz nyúlni.
+        answer: Korai leállítás
+        why: |-
+          A validációs minimumnál megállsz, a költség és az adat változatlan. A büntetőtag a költséget, az új adat az adathalmazt módosítaná.
+      - text: |-
+          Egyenest illesztesz a fékútra a sebesség függvényében. A tanító- és a validációs hiba is nagy, a hibák pedig a sebességgel görbe mintát mutatnak.
+        answer: Gazdagabb modell
+        why: |-
+          Alultanulás: a modell alakja túl egyszerű, például négyzetes tag kell. Több adat vagy büntetés a görbeséget nem pótolja.
+      - text: |-
+          Normálegyenlettel illesztenél, de 80 jellemződ és 50 példád van, ezért a mátrix nem invertálható. Egy jellemzőt sem akarsz kidobni, új adat pedig nincs.
+        answer: L2 büntetés
+        why: |-
+          A λL taggal a mátrix invertálható lesz, és minden jellemző megmarad. Az L1 jellemzőket hagyna el, ráadásul a normálegyenlet nem alkalmazható rá.
+      - text: |-
+          A tanítóhiba 1%, a validációs 14%. A tanulási görbén a rés a minták számával folyamatosan szűkül, címkézett kép olcsón szerezhető, a modellt nem akarod változtatni.
+        answer: Több tanítóadat
+        why: |-
+          Nagy variancia, és a görbe mutatja, hogy az adat segít. A büntetés vagy a korai leállítás a modellt, illetve a tanítást változtatná.
+      - text: |-
+          Logisztikus regresszióval a sík közepén lévő, kör alakú tartományt kellene elkülöníteni, de a modell a tanítóadaton is alig jobb a véletlennél.
+        answer: Gazdagabb modell
+        why: |-
+          Egyenes határral a kör nem választható el, négyzetes jellemzők kellenek. A tanítóhiba is nagy, tehát ez alultanulás.
+      - text: |-
+          Tíz, erősen együtt mozgó szenzorból becsülsz, és az együtthatók vadul nagyok. A költségfüggvény módosításával fognád vissza őket úgy, hogy mind a tíz szenzor megmaradjon.
+        answer: L2 büntetés
+        why: |-
+          A négyzetes büntetés stabilizálja a korrelált súlyokat, és ritkán nulláz. Az L1 a csoportból önkényesen kihagyna szenzorokat.
+      - text: |-
+          Egy hitelbíráló modell 200 űrlapmezőt használ, és a zajt is megtanulja. A cég rövidebb űrlapot akar, a kihagyandó mezőket a tanítás válassza ki.
+        answer: L1 büntetés
+        why: |-
+          Ritka megoldást ad, vagyis automatikus jellemzőkiválasztást. Az L2 csak kicsinyíti a súlyokat, a mezők mind kellenének.
+      - text: |-
+          Egy hosszú tanítás során a validációs hiba most kezdett emelkedni. Újabb teljes futásra nincs gépidő, de a korábbi súlymentések megvannak.
+        answer: Korai leállítás
+        why: |-
+          A legjobb validációs eredményű mentett súlyokat veszed, új tanítás nélkül. Minden más javításhoz újra kellene tanítani.
+      - text: |-
+          A tanító- és a validációs hiba is 30% körül van, pedig ember 5% alatt tévedne. Tízszer annyi adattal sem változott semmi.
+        answer: Gazdagabb modell
+        why: |-
+          Nagy torzítás: a modell kifejezőereje a korlát, az adat nem segít. A büntetések tovább szűkítenék a modellt.
+      - text: |-
+          Egy spamszűrő modelljén és tanítási beállításain nem akarsz módosítani. 400 levélen tanult, új leveleken sokkal gyengébb, és 200 000 címkézett levél hever használatlanul.
+        answer: Több tanítóadat
+        why: |-
+          Túltanulás kevés példán, a modell változtatása nélkül a meglévő címkézett levelek a kézenfekvő orvosság.
+      - text: |-
+          Olyan módosítást kérsz, amely minden gradiens lépésben előbb arányosan kicsit összezsugorít minden nem konstans súlyt, majd elvégzi a szokásos korrekciót.
+        answer: L2 büntetés
+        why: |-
+          Ez a weight decay, a négyzetes büntetés deriváltjából adódik. Az L1 nem arányosan, hanem állandó mértékkel húzná nulla felé a súlyokat.
+
+  - id: model-output-loss
+    title: Melyik kimenet való a feladathoz?
+    subs: [E3.6, E3.8]
+    question: Melyik a legkézenfekvőbb kimenet (és hozzá tartozó költség) ehhez a feladathoz?
+    options: ["Lineáris regresszió", "Logisztikus regresszió", "Softmax regresszió", "Független szigmoidok"]
+    items:
+      - text: |-
+          Azt akarod megjósolni, hány percet fog késni egy vonat, az indulási késés, az időjárás és a napszak alapján.
+        answer: Lineáris regresszió
+        why: |-
+          A cél folytonos szám, ehhez lineáris kimenet és négyzetes hiba illik. Szigmoid csak 0 és 1 közé eső értéket adna.
+      - text: |-
+          Egy vasúttársaság nem a percek számát kéri, csak azt, mekkora eséllyel késik egy vonat 5 percnél többet.
+        answer: Logisztikus regresszió
+        why: |-
+          Egy igen-nem kérdés valószínűsége: egy szigmoid, kereszt-entrópia. A percek becslése folytonos cél lenne.
+      - text: |-
+          Kézzel írt számjegyeket ismersz fel: minden képen pontosan egy jegy van 0 és 9 között, és a tíz valószínűség összege 1 legyen.
+        answer: Softmax regresszió
+        why: |-
+          Egymást kizáró osztályok, egy eloszlás. Tíz külön szigmoid kimeneteinek összege nem lenne 1.
+      - text: |-
+          Egy hírportál cikkeihez témacímkéket rendelsz: ugyanaz a cikk lehet egyszerre gazdasági, sportos és belpolitikai.
+        answer: Független szigmoidok
+        why: |-
+          Többcímkés feladat, címkénként külön igen-nem döntés. A softmax az egyik címke valószínűségét a többi rovására növelné.
+      - text: |-
+          Egy orvos a beteg adataiból a holnap reggeli vércukorértéket akarja becsülni mmol/l-ben, nem azt, hogy a határérték fölött lesz-e.
+        answer: Lineáris regresszió
+        why: |-
+          Folytonos mennyiséget kell megadni. A határérték fölötti esély becslése volna a bináris osztályozás.
+      - text: |-
+          Megadod egy előfizető adatait, és azt kéred, mekkora valószínűséggel mondja le a szolgáltatást a következő hónapban.
+        answer: Logisztikus regresszió
+        why: |-
+          A válasz százalék, de a mögötte lévő cél igen-nem (lemondja vagy sem). Lineáris kimenet 0 alá vagy 1 fölé is kimehetne.
+      - text: |-
+          Egy meccs vége hazai győzelem, döntetlen vagy vendéggyőzelem. Mindháromra kell valószínűség, és együtt pontosan 100%-ot kell adniuk.
+        answer: Softmax regresszió
+        why: |-
+          Pontosan egy kimenetel következik be a háromból. Független szigmoidokkal az összeg bármi lehetne.
+      - text: |-
+          Egy mellkasröntgenen egyszerre több elváltozás is lehet (tüdőgyulladás, bordatörés, megnagyobbodott szív), de az is, hogy egyik sincs.
+        answer: Független szigmoidok
+        why: |-
+          Az elváltozások nem zárják ki egymást, mindegyik külön kérdés. A softmax mindig szétosztaná a 100%-ot, akkor is, ha nincs elváltozás.
+      - text: |-
+          Egy ingatlanos a lakás alapterületéből, korából és szobaszámából forintban akarja megbecsülni a várható eladási árat.
+        answer: Lineáris regresszió
+        why: |-
+          Folytonos célváltozó, ár. A kategóriába sorolás (olcsó vagy drága) lenne osztályozás.
+      - text: |-
+          Egy szövetminta mért jellemzőiből azt kell jelezni, rosszindulatú-e a daganat, a döntés valószínűségével együtt.
+        answer: Logisztikus regresszió
+        why: |-
+          Egyetlen igen-nem döntés, ehhez egy szigmoid kimenet elég. A softmaxot három vagy több egymást kizáró osztálynál használjuk, két osztályra éppen erre egyszerűsödik.
+      - text: |-
+          Egy ügyfélszolgálati levelet pontosan egy helyre kell továbbítani: számlázás, műszaki hiba, panasz vagy értékesítés.
+        answer: Softmax regresszió
+        why: |-
+          Négy egymást kizáró osztály. Ha egy levél több helyre is mehetne, akkor kellene osztályonként külön szigmoid.
+      - text: |-
+          Egy kamera képéről jelezni kell, van-e rajta gyalogos, kerékpáros és közlekedési tábla. Akár mindhárom is igaz lehet egyszerre.
+        answer: Független szigmoidok
+        why: |-
+          Három külön bináris döntés ugyanarról a képről. A softmax csak egyetlen tárgyat „választana”.
+
+order:
+  - id: kerberos-file-server-login
+    title: Fájlszerver megnyitása Kerberosszal
+    subs: [E1.6, E2.4]
+    question: Anna reggel belép, majd megnyit egy fájlszervert. Mi történik egymás után?
+    steps:
+      - Anna gépe jelszóküldés nélkül jegymegadó jegyet kér az AS-től.
+      - Az AS visszaadja a jegymegadó jegyet és a jelszókulccsal titkosított munkamenetkulcsot.
+      - Anna gépe a jegymegadó jeggyel és friss hitelesítővel szolgáltatásjegyet kér a TGS-től.
+      - A TGS szolgáltatásjegyet és új, Anna–fájlszerver munkamenetkulcsot ad.
+      - Anna gépe a szolgáltatásjegyet új hitelesítővel bemutatja a fájlszervernek.
+      - A fájlszerver az új munkamenetkulccsal titkosított válasszal igazolja magát.
+    why: |-
+      Minden lépés az előző eredményére épül: a TGS-hez a jegymegadó jegy, a fájlszerverhez a szolgáltatásjegy kell. A kölcsönös hitelesítés a szerver válasza a bemutatott jegyre.
+
+  - id: oauth-pkce-code-flow
+    title: OAuth authorization code folyamat PKCE-vel
+    subs: [E2.4, E1.6]
+    question: Anna engedélyezi a FotóKönyv alkalmazásnak a képei elérését. Mi a lépések sorrendje?
+    steps:
+      - FotóKönyv véletlen verifiert sorsol, és kiszámolja a lenyomatát (challenge).
+      - FotóKönyv a lenyomattal és a kért hatókörrel a jogosultságkiadó szerverhez irányítja Annát.
+      - Anna a jogosultságkiadó szervernél bejelentkezik, és jóváhagyja a hozzáférést.
+      - A szerver rövid életű authorization code-dal visszaküldi Anna böngészőjét FotóKönyvhöz.
+      - FotóKönyv a kódot az eredeti verifierrel együtt a jogosultságkiadó szervernek küldi.
+      - A szerver a verifier lenyomatát a korábbival egyezteti, és access tokent ad.
+      - FotóKönyv az access tokennel lekéri a képeket az erőforrásszerverről.
+    why: |-
+      A lenyomatot előre el kell küldeni, hogy a kód beváltásakor a verifier ellenőrizhető legyen. Kód csak a jóváhagyás után jár, token csak a kódból, képek csak tokennel.
+
+  - id: ransomware-incident-handling
+    title: Zsarolóvírus-incidens kezelése
+    subs: [E2.6]
+    question: Zsarolóvírus fertőz meg egy céget. Hogyan követik egymást a SANS incidenskezelési lépései?
+    steps:
+      - A cég forgatókönyvet ír, csapatot jelöl ki, és kipróbálja a mentéseket.
+      - Az elemzés megállapítja, hogy három gépen éppen titkosítás folyik.
+      - A három gépet leválasztják a hálózatról, a bizonyítékokat megőrizve.
+      - Eltávolítják a kártevőt, és befoltozzák a rést, amelyen bejutott.
+      - Tiszta mentésből visszaállítják a gépeket, és figyelik, visszatér-e a támadás.
+      - A csapat kiértékeli az esetet, és átírja a forgatókönyvet és a képzést.
+    why: |-
+      Előkészítés, észlelés és elemzés, elszigetelés, felszámolás, helyreállítás, tanulságok. Amíg a terjedés nincs megállítva és a rés nyitva, a visszaállított gép újra megfertőződne.
+
+  - id: backpropagation-training-step
+    title: Egy tanítási lépés backpropagationnel
+    subs: [E3.9]
+    question: Egy szigmoid háló kereszt-entrópiával tanul, és egy köteg példán tesz egy lépést. Mi történik egymás után?
+    steps:
+      - A köteg példáit előrecsatolod, és eltárolod minden réteg aktivációit.
+      - A kimeneti aktivációból kivonod a címkét, ez a kimeneti réteg hibája.
+      - A bias nélküli súlymátrix transzponáltjával és g'-vel kiszámolod a rejtett hibákat.
+      - Minden réteg hiba–aktiváció szorzatait a köteg példáin átlagolva megkapod a gradienst.
+      - Minden súlyból egyszerre levonod a gradiens alfa-szorosát.
+    why: |-
+      A hibához kell az aktiváció, a rejtett rétegek hibája a kimenetiből jön visszafelé, a teljes gradienshez minden hiba kell. A súlyok csak a kész gradienssel, egyszerre frissülnek.
+
+  - id: mapek-password-guessing
+    title: MAPE-K jelszópróbálgatásnál
+    subs: [E2.7]
+    question: Jelszópróbálgatás indul egy szerver ellen. Hogyan halad végig rajta a MAPE-K egy köre?
+    steps:
+      - A szerver naplója rengeteg sikertelen belépést rögzít egyetlen IP-címről.
+      - Egy észlelési szabály ezt jelszópróbálgatásnak minősíti, és riasztást ad.
+      - A SIEM a riasztásokat egy incidensbe vonja, és IP-tiltásról dönt.
+      - A SOAR forgatókönyv tűzfalszabállyal tiltja a címet, és zárolja a fiókot.
+      - Az eset tanulsága alapján szigorodik a szabály a közös tudásbázisban.
+    why: |-
+      Monitor, Analyze, Plan, Execute: nem lehet elemezni, amit még nem rögzítettek, és nem lehet végrehajtani, amiről még nem döntöttek. A tudásbázis frissítése a következő kört javítja.

@@ -20,7 +20,7 @@
       "columns": ["Protokoll", "Fő cél", "Kriptográfia / Formátum", "Tipikus használat"],
       "rows": [
         ["Kerberos", "SSO + kölcsönös hitelesítés", "Szimmetrikus (KDC: AS + TGS jegyek)", "Vállalati belső hálózat (Active Directory)"],
-        ["SAML 2.0", "Federált hitelesítés (SSO)", "XML, digitális aláírás (IdP → SP)", "Egyetemi/vállalati webes SSO (eduroam/eduID)"],
+        ["SAML 2.0", "Federált hitelesítés (SSO)", "XML, digitális aláírás (IdP → SP)", "Egyetemi és vállalati webes SSO (pl. eduID)"],
         ["OAuth 2.0", "Delegált jogosultságkezelés (autorizáció)", "Bearer/JWT access token (+ PKCE)", "API-hozzáférés („Bejelentkezés Google-lel” engedélyezése)"],
         ["OIDC", "Hitelesítés OAuth 2.0 felett", "JWT ID token (JWS/JWE)", "Modern web/mobil bejelentkezés"]
       ]
