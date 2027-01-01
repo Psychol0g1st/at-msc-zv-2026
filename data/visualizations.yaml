@@ -1,0 +1,605 @@
+# Saját tanulási ábrák. A témához nem tartozó ábra nem jelenik meg a leckében.
+- id: egyenes-hibaja
+  subs: [E3.2, E3.3, E5.8]
+  view: fit
+  title: |-
+    Egyenes és hibagörbe
+  lead: |-
+    Mozgasd a meredekséget. Az adattérben az egyenes és a maradékok változnak, a hibagörbén az összesített hiba helyét látod.
+  takeaway: |-
+    Az adattérben egy egyenest keresünk; a hibagörbe tengelyén az egyenes egyik paramétere áll, nem az adatpontok x-értéke.
+- id: egy-minimum-vagy-volgy
+  subs: [E3.2, E3.5, E5.1, E5.8]
+  view: rank
+  title: |-
+    Egyetlen minimum vagy egész minimumvölgy?
+  lead: |-
+    Húzd az első csúszkát 1-re. Ezután próbáld ki a 2 és 0, illetve az 1 és 1 súlyokat, és nézd meg a jóslatokat.
+  takeaway: |-
+    Teljes oszloprangnál a legkisebb négyzetes feladat megoldása egyedi. Ha az oszlopok összefüggnek, a hibafelület ettől még konvex, de bizonyos irányokban ellaposodik.
+- id: matrix-sor-oszlop
+  subs: [E3.2, E3.5, E3.8, E5.7, E6.1, E6.3, G7.3]
+  view: matrix
+  title: |-
+    Mátrixszorzás celláról cellára
+  lead: |-
+    Válassz cellát a jobb oldali eredménymátrixból. A két bal oldali mátrixban kiemeljük a hozzá használt sort és oszlopot.
+  takeaway: |-
+    A szorzat egy cellája egy skaláris szorzat. A két belső méretnek egyeznie kell.
+- id: kapcsolat-es-korrelacio
+  subs: [E3.1, E4.7, E6.1, E6.5, G4.2, G4.3]
+  view: correlation
+  title: |-
+    Kapcsolat akkor is lehet, ha a korreláció nulla
+  lead: |-
+    Változtasd a korrelációt, majd kapcsold be az U alakú kapcsolatot. Mit veszítesz, ha csak a számot látod?
+  takeaway: |-
+    A Pearson-korreláció egyenes irányú együttmozgást mér. A pontdiagram olyan kapcsolatot is megmutathat, amelyet az egyetlen szám elrejt.
+- id: haranggorbe-szelei
+  subs: [E4.8, E6.2, E6.6]
+  view: normal
+  title: |-
+    Mi számít ritkának a haranggörbén?
+  lead: |-
+    Emeld a küszöböt egy, kettő, majd három szórásra, és hasonlítsd össze a két szélen maradó arányt.
+  takeaway: |-
+    A ritkaság az eloszlásmodellhez viszonyított. Egy ritka adatpontot ellenőrizni érdemes, nem automatikusan törölni.
+- id: oszlop-tengelye
+  subs: [G3.1, G3.4, G3.5, G3.7, G4.4, G4.5]
+  view: baseline
+  title: |-
+    Ugyanaz a különbség, más vizuális benyomás
+  lead: |-
+    Kapcsold át a tengely kezdőértékét, és figyeld meg, mit változtat az adatokon és mit csak a látványon.
+  takeaway: |-
+    Hosszal kódolt értéknél a közös nulla megőrzi az arányt. A kiemelés nem változtathatja meg az adat jelentését.
+- id: cia-kovetkezmeny
+  subs: [E1.1, E1.2, E1.3, E1.4, G2.4, G2.7]
+  kind: branch
+  title: |-
+    Miben sérülhet ugyanaz az adat?
+  lead: |-
+    Egy egyetemi jegynyilvántartásban három külön következményt érdemes szétválasztani.
+  nodes: [{label: "Jegynyilvántartás", note: "Ugyanaz az adatállomány"}]
+  branches:
+    - {label: "Bizalmasság", note: "Olyan ember látja a jegyet, akinek nincs hozzá joga."}
+    - {label: "Sértetlenség", note: "A jegy jogosulatlanul megváltozik."}
+    - {label: "Rendelkezésre állás", note: "A jogosult nem kapja meg időben a jegyet."}
+  takeaway: |-
+    Egy esemény több ágat is érinthet. Ne az esemény nevét, hanem a következményét osztályozd.
+- id: engedely-utja
+  subs: [E1.5, E1.6, E2.1, E2.4, G2.7]
+  kind: flow
+  title: |-
+    A belépés nem azonos a hozzáféréssel
+  lead: |-
+    A könyvtári rendszer három külön döntést hoz, mielőtt megmutat egy rekordot.
+  nodes:
+    - {label: "Azonosítás", note: "Melyik tagságra hivatkozik az olvasó?"}
+    - {label: "Hitelesítés", note: "Igazolta, hogy hozzá tartozik?"}
+    - {label: "Engedélyezés", note: "Láthatja ezt a konkrét rekordot?"}
+    - {label: "Naplózás", note: "Rögzíthető, mire jutott a rendszer."}
+  takeaway: |-
+    Az első két lépés ugyanaz lehet két jogosultnál, a harmadik eredménye viszont eltérhet.
+- id: hitelesitesi-bizonyitek
+  subs: [E2.1, E2.2, E2.3]
+  kind: branch
+  title: |-
+    Háromféle bizonyíték
+  lead: |-
+    Nézd meg, melyik bizonyíték milyen kategóriába tartozik.
+  nodes: [{label: "Hitelesítési bizonyíték", note: "Meg tudod mutatni, hogy a fiók a tiéd?"}]
+  branches:
+    - {label: "Tudás", note: "Amit tudsz, például a jelszó."}
+    - {label: "Birtoklás", note: "Ami nálad van, például a biztonsági kulcs."}
+    - {label: "Biometria", note: "Mérhető testi jellemző, például az ujjlenyomat."}
+  takeaway: |-
+    A jelszó és egy másik memorizált kód együtt is csak tudáskategória.
+- id: alairas-ellenorzes
+  subs: [E2.2, E2.3, E2.8]
+  kind: flow
+  title: |-
+    Aláírás és ellenőrzés két oldalon
+  lead: |-
+    Egy nyilvános jegyzőkönyv attól még lehet aláírva, hogy bárki elolvashatja.
+  nodes:
+    - {label: "Tartalom", note: "Az aláíró a pontos dokumentumverziót választja ki."}
+    - {label: "Aláírás", note: "Saját kulcsával igazolást készít ehhez a tartalomhoz."}
+    - {label: "Ellenőrzés", note: "Az olvasó az ismert nyilvános kulccsal ellenőriz."}
+  takeaway: |-
+    Az aláírás a tartalomhoz kötődik; nem teszi titkossá a tartalmat.
+- id: uzemeltetesi-jel
+  subs: [E1.2, E1.3, E1.4, E2.5, E2.6, G2.4, G2.6, G5.6]
+  kind: flow
+  title: |-
+    Mérésből kivizsgált esemény
+  lead: |-
+    A felület lassulásától a beavatkozás ellenőrzéséig.
+  nodes:
+    - {label: "Jelzés", note: "A válaszidő egy ideje magas."}
+    - {label: "Összekapcsolás", note: "Kérések és változások időrendje."}
+    - {label: "Kivizsgálás", note: "Hiba, terhelés vagy biztonsági esemény?"}
+    - {label: "Ellenőrzés", note: "A beavatkozás után újramérjük a hatást."}
+  takeaway: |-
+    A jelzés okot ad a vizsgálatra, önmagában még nem állapítja meg az okot.
+- id: thermostat-hurok
+  subs: [E2.7, G1.5, G2.6]
+  kind: flow
+  title: |-
+    Szabályozási kör egy termosztáton
+  lead: |-
+    Olvasd az utolsó lépéstől újra az elsőt; a korábbi méréseket és a célt a vezérlő megőrzi.
+  nodes:
+    - {label: "Mér", note: "Most 19 °C van."}
+    - {label: "Elemez", note: "A cél 21 °C, tehát hideg van."}
+    - {label: "Tervez", note: "Indítson fűtést, várjon a hatásra."}
+    - {label: "Végrehajt", note: "Fűteni kezd, majd visszatér a méréshez."}
+  takeaway: |-
+    A beavatkozás után érkező új mérés zárja a hurkot. Enélkül nem tudjuk, hogy a lépés használt-e.
+- id: adat-cel-feladat
+  subs: [E3.1, E3.6, E4.6, E4.8, E6.6, G7.5]
+  kind: branch
+  title: |-
+    Ugyanaz az adattábla, három külön kérdés
+  lead: |-
+    A feladattípust az dönti el, milyen választ kérsz, és mit ismersz a tanításkor.
+  nodes: [{label: "Lakások adatai", note: "Alapterület és elhelyezkedés"}]
+  branches:
+    - {label: "Regresszió", note: "Ismert árakból becsüld meg egy új lakás árát."}
+    - {label: "Osztályozás", note: "Ismert címkékből jósolj kategóriát."}
+    - {label: "Klaszterezés", note: "Címkék nélkül találj hasonló lakáscsoportokat."}
+  takeaway: |-
+    Az a különbség, hogy számot, megadott kategóriát vagy felismert csoportot kérsz.
+- id: nonlinear-leiro
+  subs: [E3.4, E3.7, E4.2, G7.5]
+  kind: flow
+  title: |-
+    Hogyan lesz görbe a lineáris modellből?
+  lead: |-
+    A leírókat át lehet alakítani, mielőtt súlyt tanulnánk hozzájuk.
+  nodes:
+    - {label: "Bemenet", note: "x = 3"}
+    - {label: "Új leíró", note: "x² = 9 az x mellé."}
+    - {label: "Súlyozás", note: "1 + 2·x + 0,5·x²"}
+    - {label: "Jóslat", note: "11,5; az eredeti x szerint ez görbét rajzol."}
+  takeaway: |-
+    A súlyokban továbbra is lineáris az alak, miközben az eredeti bemenetben nem egyenes.
+- id: osztalypont-ebbol
+  subs: [E3.6, E4.4, E4.5, E6.6]
+  kind: flow
+  title: |-
+    A modelltől az igen–nem döntésig
+  lead: |-
+    Ugyanaz a modell más döntést hozhat, ha más küszöböt választasz.
+  nodes:
+    - {label: "Leírók", note: "Egy kérelem mért jellemzői."}
+    - {label: "Modell", note: "Pontszámot vagy becsült esélyt ad."}
+    - {label: "Küszöb", note: "Például 0,7-es érték felett jelzünk."}
+    - {label: "Döntés", note: "Az ügy átmegy emberi ellenőrzésre."}
+  takeaway: |-
+    A pontszám és a politika két külön dolog. Egy pontszám nem minden modellnél valószínűség.
+- id: reteg-szamolas
+  subs: [E3.8, E3.9, G7.6, G7.7]
+  kind: flow
+  title: |-
+    Egy neuron előre, majd a gradiens vissza
+  lead: |-
+    A hálóban a következő réteg az előző kimenetéből számol; tanításkor a hibát visszavezetjük a súlyokhoz.
+  nodes:
+    - {label: "Súlyozás", note: "A bemeneti számokból összeg készül."}
+    - {label: "Aktiváció", note: "A ReLU a negatív összeget nullázza."}
+    - {label: "Veszteség", note: "A jóslatot összevetjük a céllal."}
+    - {label: "Visszaterjesztés", note: "A gradiens mutatja, merre érzékeny a veszteség."}
+  takeaway: |-
+    Az előrehaladás értéket számol, a visszaterjesztés a súlyok szerinti érzékenységet; az optimalizáló ezután módosítja a súlyokat.
+- id: tanito-valid-teszt
+  subs: [E3.7, E4.1, E4.2, E4.3, G7.5, G7.8]
+  kind: flow
+  title: |-
+    Három adatcsoport, három szerep
+  lead: |-
+    Egy gyűjteményt még a tanítás előtt felosztunk. A végső eredményhez nem használjuk vissza a tesztet.
+  nodes:
+    - {label: "Tanítóadat", note: "Ebből tanulja a modell a paramétereket."}
+    - {label: "Validáció", note: "Itt választunk beállítást."}
+    - {label: "Teszt", note: "A végén ellenőrizzük a kiválasztott modellt."}
+  takeaway: |-
+    Ha egy rossz teszteredmény alapján másik modellt választasz, a teszt már a kiválasztás része lett.
+- id: gorbek-hibajelzese
+  subs: [E3.7, E4.2, E4.3]
+  kind: bars
+  title: |-
+    Jó tanítóhiba mellett is lehet rossz az általánosítás
+  lead: |-
+    Képzeletbeli hibaszázalékok ugyanazon a feladaton, két modellnél.
+  bars:
+    - {label: Egyszerű modell · tanító, value: 18}
+    - {label: Egyszerű modell · validáció, value: 20}
+    - {label: Bonyolult modell · tanító, value: 3}
+    - {label: Bonyolult modell · validáció, value: 25}
+  unit: "%"
+  takeaway: |-
+    Az egyszerű modell mindkét halmazon gyengén teljesít; a nagy különbség a bonyolult modellnél túltanulásra figyelmeztet. Egyetlen összehasonlítás okot még nem bizonyít.
+- id: ket-nevezo
+  subs: [E2.6, E4.4, E4.8, E6.6]
+  kind: branch
+  title: |-
+    Egy számláló, két külön nevező
+  lead: |-
+    Ugyanaz a nyolc megtalált valódi eset két külön mutatóban szerepel.
+  nodes: [{label: "8 valódi találat", note: "A keresett esetet jelölte a modell."}]
+  branches:
+    - {label: "Precizitás", note: "A 10 jelzésből 8 valódi. Ez 80%."}
+    - {label: "Felidézés", note: "A 20 valódi esetből 8-at találtunk meg. Ez 40%."}
+  takeaway: |-
+    Az elsőben a jelzéseket, a másodikban az összes tényleges pozitív esetet tekinted alaphalmaznak.
+- id: hasonlosag-csoport
+  subs: [E4.5, E4.6, E4.7, E4.9, E6.7, G4.2]
+  kind: flow
+  title: |-
+    A választott távolság alakítja az eredményt
+  lead: |-
+    Gondold végig egy lakáslistán, mitől legyen két rekord közeli.
+  nodes:
+    - {label: "Leírás", note: "Alapterület és szobaszám."}
+    - {label: "Közös skála", note: "Ellenőrizd, ne a mértékegység döntsön."}
+    - {label: "Távolság", note: "Számold ki a közelséget a leírókból."}
+    - {label: "Felhasználás", note: "Csoport, szomszéd vagy kis dimenziós kép."}
+  takeaway: |-
+    A kimenet a leírás és a távolság következménye. Egy másik feladathoz más közelség lehet helyes.
+- id: rendezes-ajanlo
+  subs: [E4.9]
+  kind: flow
+  title: |-
+    Mitől kerül egy film a lista elejére?
+  lead: |-
+    Egy egyszerű ajánlóban elkülöníthető a jelöltgyűjtés, a pontszám és a sorrend.
+  nodes:
+    - {label: "Jelöltek", note: "Olyan filmek, amelyek még nem voltak műsoron a nézőnél."}
+    - {label: "Becslés", note: "Korábbi nézésekből várható érdeklődés."}
+    - {label: "Sorrend", note: "A legnagyobb becsült érdeklődés kerül előre."}
+  takeaway: |-
+    A jó értékelésbecslés és a jó sorrend két külön cél. Mindig azt mérd, amit a néző a felületen tapasztal.
+- id: map-reduce-ut
+  subs: [E4.10, G4.1, G7.7]
+  kind: flow
+  title: |-
+    Egy kulcs szerint összefutó adatfolyam
+  lead: |-
+    Számoljuk meg a gyümölcsöket két külön dobozban, közös segédlista nélkül.
+  nodes:
+    - {label: "Két bemenet", note: "Első dobozban alma és körte, másodikban alma."}
+    - {label: "Map", note: "Minden darabból gyümölcsnév és 1 készül."}
+    - {label: "Csoportosítás", note: "Az alma két 1-ese egy helyre kerül."}
+    - {label: "Reduce", note: "Alma 2, körte 1."}
+  takeaway: |-
+    A részfeladatok számolhatnak párhuzamosan; a kulcsonkénti összesítéshez az azonos kulcsoknak találkozniuk kell.
+- id: optimum-korlat
+  subs: [E5.1, E5.2, E5.5]
+  kind: timeline
+  title: |-
+    A jó pont nem mindig megengedett
+  lead: |-
+    Az x tengelyen a (x − 3)² függvényt minimalizáljuk, előbb szabadon, majd x ≤ 2 feltétellel.
+  domain: [0, 4]
+  marks:
+    - {label: "x = 2", at: 2, note: "A megengedett félegyenes széle. Itt a legkisebb megengedett érték 1."}
+    - {label: "x = 3", at: 3, note: "A feltétel nélküli optimum, ahol az érték 0. Most nem megengedett."}
+  takeaway: |-
+    A feltételes minimum a határon is lehet akkor is, ha ott a derivált nem nulla.
+- id: modellezett-lepes
+  subs: [E3.3, E5.3, E5.4, E5.5, E5.6, E5.8]
+  kind: flow
+  title: |-
+    Mit csinál egy optimalizálási lépés?
+  lead: |-
+    A módszerek különböznek abban, melyik információt használják a javasolt lépéshez.
+  nodes:
+    - {label: "Mérj", note: "Érték és helyi meredekség a jelenlegi pontban."}
+    - {label: "Közelíts", note: "Opcionálisan görbület is kell."}
+    - {label: "Lépj", note: "Irány és hossz adja az új pontot."}
+    - {label: "Ellenőrizz", note: "Mennyit javult valóban a cél?"}
+  takeaway: |-
+    Newton a görbületet is használja; a megbízhatósági tartománynál a közelítés érvényességi körén belül keresünk.
+- id: mi-kell-a-lepeshez
+  subs: [E5.3, E5.4, E5.6, E5.7, E5.9]
+  kind: branch
+  title: |-
+    Miből számolható az új irány?
+  lead: |-
+    Minden megközelítés a cél csökkentését keresi, de eltérő információt használ.
+  nodes: [{label: "Jelenlegi pont", note: "Innen új irányt kell választani."}]
+  branches:
+    - {label: "Gradiens", note: "Nézd meg az első deriváltakat."}
+    - {label: "Newton", note: "A helyi görbületet is használd."}
+    - {label: "Kvázi-Newton", note: "Egymás utáni lépésekből javítsd a görbület becslését."}
+  takeaway: |-
+    Több információért több számítással vagy tárolással fizethetsz. Nem minden pontban hasznos ugyanaz a modell.
+- id: reszcsomag
+  subs: [E3.9, E5.9, G7.6, G7.7]
+  kind: branch
+  title: |-
+    Hány példa kell egy frissítéshez?
+  lead: |-
+    Nyolcelemű tanítóhalmaz esetén háromféleképp állíthatsz össze egyetlen frissítést.
+  nodes: [{label: "Nyolc tanítópélda", note: "Ugyanaz a modell, azonos kiindulás."}]
+  branches:
+    - {label: "Teljes köteg", note: "Mind a 8 példát bevonod a frissítésbe."}
+    - {label: "Egyedi példa", note: "Egyetlen példa adja az azonnali irányt."}
+    - {label: "Minibatch", note: "Például 2 vagy 4 példából átlagolsz."}
+  takeaway: |-
+    A kisebb csomag gyorsabb egyedi frissítést engedhet, de zajosabb a teljes cél gradienséhez képest.
+- id: sajatirany-vetites
+  subs: [E4.7, E6.1, E6.2, E6.3, G4.2]
+  kind: flow
+  title: |-
+    A pontfelhőtől az első főkomponensig
+  lead: |-
+    Egy sokfelé szóródó pontfelhőből olyan vonalat keresünk, amely sok eltérést megtart.
+  nodes:
+    - {label: "Központosítás", note: "Minden pontból kivonjuk az átlagot."}
+    - {label: "Irány", note: "A vetületek szórása az első irányban a legnagyobb."}
+    - {label: "Vetület", note: "Minden pontból az irány menti koordinátát őrizzük meg."}
+  takeaway: |-
+    Az első főkomponens nem átlagpont. Irány, amely mentén a vetületek a leginkább szétterülnek.
+- id: baltol-jobbig-latens
+  subs: [E4.7, E6.3, E6.4, E6.5, E6.7]
+  kind: branch
+  title: |-
+    Három eltérő kérdés ugyanahhoz az adathoz
+  lead: |-
+    Gondolj teszteredményekre, amelyek részben együtt változnak.
+  nodes: [{label: "Több jellemző", note: "Több feladatból álló teszt eredményei."}]
+  branches:
+    - {label: "PCA", note: "Melyik irány tartja meg a legtöbb varianciát?"}
+    - {label: "Faktoranalízis", note: "Milyen közös látens tényező magyarázza az együttjárást?"}
+    - {label: "CCA", note: "Melyik két összegzett irány mozog együtt két mérési blokkból?"}
+  takeaway: |-
+    Az, hogy mindegyik módszer előállíthat néhány új változót, még nem teszi őket felcserélhetővé.
+- id: szolgaltatasi-hatar
+  subs: [G1.1, G1.2, G1.3, G1.4, G2.1, G2.2, G2.7]
+  kind: branch
+  title: |-
+    Hol húzódik a szolgáltatási határ?
+  lead: |-
+    Ugyanahhoz az alkalmazáshoz különböző mélységig adhat kész környezetet a szolgáltató.
+  nodes: [{label: "Felhőszolgáltatás", note: "Több vagy kevesebb réteget üzemeltetsz saját magad."}]
+  branches:
+    - {label: "IaaS", note: "Infrastruktúrát bérelsz, az operációs rendszert te kezeled."}
+    - {label: "PaaS", note: "A platformot kapod, az alkalmazáskódot te adod."}
+    - {label: "SaaS", note: "Kész alkalmazást használsz; a fiókok és a saját adatok kezelésére továbbra is figyelsz."}
+  takeaway: |-
+    A technikai munka egy része átkerülhet a szolgáltatóhoz; ettől még maradnak saját feladatok.
+- id: kiosztas-ido
+  subs: [G1.5, G1.6, G2.4, G2.5, G2.6]
+  kind: timeline
+  title: |-
+    Adatvesztési és helyreállítási idő ugyanazon az időtengelyen
+  lead: |-
+    Egy 10:00 és 11:00 közti példa. A percek arányosan vannak elhelyezve.
+  domain: [0, 60]
+  unit: perc
+  marks:
+    - {label: "10:00", at: 0, note: "A legutóbbi használható mentés ideje."}
+    - {label: "10:15", at: 15, note: "Kiesés. A két pont között 15 percnyi írás kerülhet veszélybe."}
+    - {label: "10:45", at: 45, note: "Újra működik. A kieséstől eddig 30 perc telt el."}
+  takeaway: |-
+    Külön mérd, milyen régi állapotot kapsz vissza és mennyi ideig nem működött a szolgáltatás. A célértékek az RPO és az RTO.
+- id: felho-koltseg-pelda
+  subs: [G1.7, G2.3]
+  kind: bars
+  title: |-
+    Az óradíj mellett más is számít
+  lead: |-
+    Kitalált havi költségek azonos pénzegységben, egyetlen szolgáltatásnál.
+  bars:
+    - {label: Számítás, value: 80}
+    - {label: Tárolás, value: 25}
+    - {label: Kimenő adatforgalom, value: 50}
+  unit: egység
+  takeaway: |-
+    Az összes kiadás 155 egység. Ha csak a számítás 80 egységét hasonlítod össze, a tárolást és az adatforgalmat figyelmen kívül hagyod.
+- id: ket-izolacio
+  subs: [G1.2, G1.3, G2.1, G2.2, G2.7, G7.1]
+  kind: branch
+  title: |-
+    Kétféle elkülönítés egy fizikai gépen
+  lead: |-
+    A két technológia más réteget oszt meg, ezért eltérő a választás következménye.
+  nodes: [{label: "Fizikai gazdagép", note: "Egy szerver hardverét osztjuk meg."}]
+  branches:
+    - {label: "Virtuális gép", note: "Külön vendég operációs rendszer."}
+    - {label: "Konténer", note: "Elkülönített alkalmazáskörnyezet közös rendszermaggal."}
+  takeaway: |-
+    A konténer kisebb csomag lehet; a virtuális gép viszont külön vendég rendszert futtathat.
+- id: vizualis-tervezes
+  subs: [G3.1, G3.2, G3.3, G3.4, G3.5, G3.7, G4.3, G4.4, G4.5, G4.6, G7.4]
+  kind: flow
+  title: |-
+    A kérdéstől a vizuális jelig
+  lead: |-
+    Ugyanabból a rendeléstáblából más ábra készül, ha a trend vagy a csoportok különbsége érdekel.
+  nodes:
+    - {label: "Kérdés", note: "Melyik héten indult meg a növekedés?"}
+    - {label: "Adat", note: "Rendelési időpont és darabszám."}
+    - {label: "Előkészítés", note: "Időpontonként helyett hetenként összesítünk."}
+    - {label: "Kódolás", note: "A hét a vízszintes, a darabszám a függőleges tengelyre kerül."}
+  takeaway: |-
+    Az ábra választását a kérdés és az adat típusa vezesse, ne a vizuális effektek.
+- id: halo-vagy-fa
+  subs: [G3.5, G3.6, G4.6, G7.7]
+  kind: branch
+  title: |-
+    Hierarchia vagy hálózat?
+  lead: |-
+    Az ábra szerkezete attól függ, milyen kapcsolatot követsz.
+  nodes: [{label: "Egyetemi kapcsolatok", note: "Ugyanazok az intézeti és személyi adatok."}]
+  branches:
+    - {label: "Szervezeti fa", note: "Karonként intézetek, intézetenként csoportok."}
+    - {label: "Együttműködési hálózat", note: "Kari határt átlépnek az együtt publikálók kapcsolatai."}
+  takeaway: |-
+    Ha több irányba ágazhat a tagság, egyetlen fa kapcsolatokat rejthet el.
+- id: nagy-adat-osszesitese
+  subs: [E4.10, G3.5, G3.7, G4.1, G4.3, G4.4, G6.5]
+  kind: branch
+  title: |-
+    Egymillió pont nem fér el egymillió látható helyen
+  lead: |-
+    A túlfedés feloldására több döntés közül választhatsz.
+  nodes: [{label: "Sok egymásra eső pont", note: "A nyers szórásdiagram eltakarja a sűrűbb részeket."}]
+  branches:
+    - {label: "Mintavétel", note: "Megmaradnak az egyedi pontok, de ritka eset kieshet."}
+    - {label: "Rácsos összesítés", note: "Cellánkénti darabszámot látsz, az egyedi pontok eltűnnek."}
+    - {label: "Görgetés és szűrés", note: "Kevesebb pont látszik, a néző választhat részletet."}
+  takeaway: |-
+    Az eljárás megválasztásakor mondd ki, melyik részletet kell megőrizni.
+- id: dashboard-ritka-atlag
+  subs: [G2.6, G3.5, G4.3, G4.4, G4.5]
+  kind: bars
+  title: |-
+    Az összesített mutató elfedhet egy csoportot
+  lead: |-
+    Kitalált hibaarányok. Az A csoport 900, a B csoport 100 esetet tartalmaz.
+  bars:
+    - {label: A csoport, value: 2}
+    - {label: B csoport, value: 12}
+    - {label: Összesen, value: 3}
+  unit: "%"
+  takeaway: |-
+    A teljes arány 30/1000 = 3%. A két csoport egyformán súlyozott átlaga 7% lenne, ami más kérdésre válaszol.
+- id: szemely-adat-cel
+  subs: [G5.1, G5.2, G5.3, G5.4, G5.5, G5.8, G6.2, G6.3, G6.4, G6.5, G6.6]
+  kind: flow
+  title: |-
+    Négy kérdés egy adatkezelés előtt
+  lead: |-
+    Egy könyvtár e-mailt szeretne küldeni a lejáró kölcsönzésről.
+  nodes:
+    - {label: "Cél", note: "Időben jelezni a visszahozás határidejét."}
+    - {label: "Szükséges adat", note: "Cím és lejárati dátum."}
+    - {label: "Felelős", note: "Ki dönt a célról és ki szolgáltat neki?"}
+    - {label: "Garanciák", note: "Jogalap, hozzáférés, tájékoztatás és megőrzési idő."}
+  takeaway: |-
+    Az adat megléte még nem indok a felhasználására; minden célhoz külön vizsgáld a szükségességet és a jogszerűséget.
+- id: torles-ket-ut
+  subs: [G5.4, G5.5, G5.7, G6.2, G6.3]
+  kind: branch
+  title: |-
+    Az érintetti kérés nem mindig ugyanarra az útra kerül
+  lead: |-
+    Az érintett egy konkrét személyes adat törlését kéri.
+  nodes: [{label: "Törlési kérés", note: "Tisztázni kell, mely adat és mely cél érintett."}]
+  branches:
+    - {label: "Nincs további jogszerű cél", note: "Ha a törlés feltételei fennállnak, törölni kell."}
+    - {label: "Megőrzési kötelezettség", note: "A megőrzés oka és határideje az adott célhoz kötődik."}
+  takeaway: |-
+    A cél, a jogalap és az esetleges kivétel együtt dönti el, hogy mi legyen a kért adattal.
+- id: incidens-ket-merleg
+  subs: [E2.6, G5.6, G5.7, G6.6]
+  kind: branch
+  title: |-
+    Egy incidens, két külön értesítési kérdés
+  lead: |-
+    A nyilvántartás és a kárenyhítés mellett külön kell dönteni arról, kit kell tájékoztatni.
+  nodes: [{label: "Személyes adatok biztonsága sérült", note: "Az érintettek jogaira és szabadságaira gyakorolt hatást értékeljük."}]
+  branches:
+    - {label: "Hatóság", note: "Bejelentés, kivéve, ha valószínűsíthetően nincs ilyen kockázat."}
+    - {label: "Érintettek", note: "Magas kockázatnál főszabály szerint az érintetteket is tájékoztatni kell."}
+  takeaway: |-
+    A két kötelezettség nem ugyanahhoz a kockázati szinthez kötődik. A konkrét eset kivételeit és határidejét külön ellenőrizd.
+- id: etikai-lepesek
+  subs: [G5.1, G5.2, G6.1, G6.2, G6.3, G6.4, G6.5, G6.6]
+  kind: flow
+  title: |-
+    Átlagpontosság után nézd meg, kit érint a hiba
+  lead: |-
+    Egy hitelügyi szűrőt értékel a csapat még a bevezetés előtt.
+  nodes:
+    - {label: "Cél", note: "Az ügyek előszűrése."}
+    - {label: "Érintettek", note: "Kiket küld eltérő arányban felülvizsgálatra?"}
+    - {label: "Alternatíva", note: "Más küszöb vagy kötelező emberi ellenőrzés."}
+    - {label: "Követés", note: "A csoportonkénti hibát később is mérni kell."}
+  takeaway: |-
+    Egy jó összesített mutató nem mondja meg, hogy a tévedések hogyan oszlanak meg.
+- id: modellezesi-verem
+  subs: [G4.6, G7.1, G7.2, G7.3, G7.4, G7.5, G7.6, G7.7, G7.8]
+  kind: flow
+  title: |-
+    Egy modell futása különböző absztrakciós szinteken
+  lead: |-
+    A programozótól a tényleges műveletekig több szintet választunk szét.
+  nodes:
+    - {label: "Feladat", note: "Egy notebookban modellt illesztesz és mérést kérsz."}
+    - {label: "Könyvtár", note: "A keretrendszer műveleteket állít sorba."}
+    - {label: "Futtatás", note: "A futtató a számítási rutinoknak adja a műveleteket."}
+    - {label: "Eszköz", note: "A processzor vagy gyorsító végrehajtja."}
+  takeaway: |-
+    A notebook, a modellt tanító könyvtár és a gyorsítón futó számítási rutin három külön feladatot lát el.
+- id: elokeszites-futasa
+  subs: [E4.1, G4.3, G7.4, G7.5, G7.6, G7.7, G7.8]
+  kind: flow
+  title: |-
+    Tanításkor tanulunk, jósláskor újrahasználunk
+  lead: |-
+    Egy lakásárbecslő beérkező adatainak előkészítését követjük végig.
+  nodes:
+    - {label: "Szétválasztás", note: "Tanító és tesztadat külön kerül."}
+    - {label: "Illesztés", note: "A pótlás és a skálázás adatait a tanító részből vesszük."}
+    - {label: "Tanítás", note: "Az előkészített tanítóhalmazon illesztünk."}
+    - {label: "Későbbi jóslat", note: "Már csak alkalmazzuk a rögzített lépéseket."}
+  takeaway: |-
+    Ha az új adatokhoz külön újrailleszted a skálázást, az új értékek nem ugyanazt jelentik a modell számára.
+- id: szigmoid-kuszob
+  subs: [E3.6, E3.8, E4.4, E6.6]
+  view: sigmoid
+  title: A valószínűség és a döntési küszöb két külön beállítás
+  lead: Állítsd a pontszámot nullára, majd vidd a döntési küszöböt 0,5 alá és fölé.
+  takeaway: A szigmoid nullánál 0,5-öt ad. A becsült esély azonos marad, ha csak a döntési küszöb változik.
+- id: margoban-vagy-kivul
+  subs: [E4.5]
+  view: margin
+  title: A jól besorolt pont is sértheti a margót
+  lead: Mozgasd jobbra a döntési határt, és nézd meg, mikor jelenik meg büntetés a jobb oldali pontoknál.
+  takeaway: A lágy margó nem azonos a téves osztályozással. Egy pont lehet jó oldalon, de a margósávon belül.
+- id: foirany-utan-mi-marad
+  subs: [E4.7, E6.3, E6.4, G4.2]
+  kind: bars
+  title: Mennyi varianciát tartunk meg?
+  lead: Egy kitalált háromdimenziós adatfelhőben a rendezett sajátértékek 6, 3 és 1.
+  bars:
+    - {label: Első főkomponens, value: 60}
+    - {label: Második főkomponens, value: 30}
+    - {label: Harmadik főkomponens, value: 10}
+  unit: "%"
+  takeaway: Két irány megtartásával a teljes variancia 90%-a marad, nem a megfigyelések 90%-a. Ritka, de fontos jel ettől még elveszhet.
+- id: mds-terkep
+  subs: [E4.7, E6.7, G4.2]
+  kind: flow
+  title: Hogyan lesz távolságokból térkép?
+  lead: Három helyszín távolságait tudod, de a koordinátáikat nem.
+  nodes:
+    - {label: "Bemenet", note: "A és B között 3 km, B és C között 4 km, A és C között 5 km."}
+    - {label: "Lehetséges rajz", note: "B legyen az origó, A a vízszintes 3-nál, C a függőleges 4-nél."}
+    - {label: "Ellenőrzés", note: "Az átló 5 km, tehát a három távolság kijön."}
+  takeaway: A térkép eltolható, forgatható és tükrözhető ugyanazokkal a távolságokkal. Sok, nem pontosan ábrázolható távolságnál csak közelítés adható.
+- id: rang-valasztas-vonal
+  subs: [E5.3, E5.4, E5.6, E5.7]
+  kind: flow
+  title: Két külön döntés a lépésben
+  lead: A hegyoldalon nem csak az számít, merre nézel, hanem az is, meddig haladsz.
+  nodes:
+    - {label: "Kiindulás", note: "A célfüggvény mostani pontja."}
+    - {label: "Irányválasztás", note: "Például negatív gradiens vagy egy korábbi irányt is figyelembe vevő választás."}
+    - {label: "Vonalmenti keresés", note: "A rögzített irány mentén a távolságot választjuk meg."}
+  takeaway: A konjugált gradiens nem egyszerűen új lépéshosszt választ; a keresési irányok kapcsolatát is módosítja.
+- id: szoveg-eletut
+  subs: [G5.8, G6.3, G6.5, G6.6]
+  kind: branch
+  title: A tartalom és a körülmények külön adatok
+  lead: Ugyanahhoz az online beszélgetéshez többféle információ tartozik.
+  nodes: [{label: "Üzenetváltás", note: "Két ember egy online felületen beszélget."}]
+  branches:
+    - {label: "Tartalmi adat", note: "Mit írtak egymásnak?"}
+    - {label: "Forgalmi adat", note: "Ki kivel és mikor lépett kapcsolatba?"}
+    - {label: "Az eszközön kezelt adat", note: "Milyen azonosítót tárol vagy olvas ki a felület?"}
+  takeaway: A tartalom elrejtése nem rejti el automatikusan a kommunikáció körülményeit. Az eszközhöz való hozzáférés külön kérdés.

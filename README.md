@@ -14,15 +14,19 @@ Közös felkészülési repó a Debreceni Egyetem Informatikai Kar Adattudomány
 |---|---|
 | Ma | A következő lecke, az esedékes kártyák, a visszakérdezésre váró altételek |
 | Tételek | A 13 tétel, alatta a 98 altétel leckéje |
-| Lecke | Tipp olvasás előtt, egyszerű magyarázat kidolgozott példával, mellette az Aldine-szöveg, utána önellenőrzés |
+| Lecke | Egyszerű magyarázat, kidolgozott példa, ábrák és kísérletek, lenyitható alapfogalmak, önellenőrzés. Helyben az Aldine-szöveg is olvasható |
 | Kártyák | 450 kártya FSRS-6 ütemezéssel: 250 az alappakliban, 200 a mélyítőben |
 | Játékok | Hét kísérlet (küszöb, lépéshossz, túltanulás, K-közép, PCA, hozzáférés, rendelkezésre állás), 30 válogató és 22 sorrendjáték |
 | Felelet | Tételhúzás, vázlat, felelet, bizottsági kérdések, értékelés |
-| Pomodoro | 25 vagy 50 perces kör szünettel, minden oldalról látszik. Számolja a napi köröket |
-| Fogalomtár | Kereshető fogalmak és 473 rövidítés teljes névvel, magyar jelentéssel és rövid magyarázattal |
+| Pomodoro | 25/5 és 50/10 perces gyorsbeállítás, vagy saját tanulási és szünetidők. Számolja a napi köröket |
+| Fogalomtár | Kereshető szakfogalmak és rövidítések, külön Alapok nézet rövid magyarázattal, példával és kapcsolódó leckékkel |
 | Összehasonlítás, Ütemterv | Eltakarható táblázatok, napi terv |
 
-A haladás a böngészőben marad. Másik gépre a Beállítások oldalon lehet átvinni fájlban.
+Az **Alapok** a tétel és a lecke alatt nyitható le. A szaggatottan aláhúzott fogalmak rámutatásra vagy koppintásra magyarázatot adnak. Az **Ábrák és kísérletek** között például állítható egyenes és hibagörbe, mátrixszorzás és a normális eloszlás szélei szerepelnek. Ezek kiegészítések, nem részei az Aldine-kidolgozásnak.
+
+A haladás és az egyéni Pomodoro-idők a böngészőben maradnak. Másik gépre a Beállítások oldalon lehet átvinni őket fájlban. Az új Pomodoro-idők a következő tanulókörtől érvényesek.
+
+A leckék, a feleletvázlatok, a táblázatok és a felfedett kártyaválaszok a másolás gombbal Markdownként kerülnek a vágólapra. A képletek LaTeX-formában maradnak, a listák, táblázatok és kódblokkok szerkezete is megmarad. A helyi változatban az Aldine-szöveget külön gombbal másolhatod; az ábrák nem kerülnek a vágólapra.
 
 ## Két változat készül
 

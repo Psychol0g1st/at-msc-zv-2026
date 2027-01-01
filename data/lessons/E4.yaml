@@ -518,7 +518,7 @@ subtopics:
         q: |-
           Mi a margó és mi a támasztóvektor?
         a: |-
-          A margó a döntési határ körüli sáv, amelynek szélessége kemény margónál \(2/\|w\|\). A támasztóvektorok a határhoz legközelebbi, a margón lévő pontok, lágy margónál a margót sértők is. Egyedül ezek határozzák meg a hipersíkot.
+          A margó a döntési határ körüli sáv, amelynek szélessége kemény margónál \(2/\|w\|\). A támasztóvektorok azok a tanítópontok, amelyeknek a duális súlya pozitív. Kemény margónál a sáv szélén vannak; lágy margónál a sávba vagy a határ rossz oldalára is eshetnek.
       - level: 2
         q: |-
           Hogyan hat a C paraméter, és mi köze a lambdához?

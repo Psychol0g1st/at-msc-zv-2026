@@ -60,6 +60,13 @@ A rövidítések a `data/abbreviations.yaml` fájlban vannak, betűrendben:
 
 Ellenőrzés: `python3 scripts/validate_content.py --abbr`
 
+## Alapfogalmak és szemléltető ábrák
+
+- A `data/foundations.yaml` az előismeretek szótára. Az `id` a fogalom hivatkozásában szerepel, ezért meglévőt ne nevezd át. A `subs` csak azokat az altételeket sorolja, amelyek megértéséhez kell a fogalom. A `short` a buborék rövid szövege, az `explain` a magyarázat, az `example` egy saját, ellenőrizhető példa.
+- A `forms` a szövegben jelölhető konkrét szóalakokat adja meg. Kerüld a túl általános alakokat, például a „feltétel” szót, ha többféle feltételről lehet szó. Az első találat kap aláhúzást az adott szövegrészben, kódba és képletbe nem kerül jelölés.
+- A `data/visualizations.yaml` kapcsolja az ábrákat a leckékhez. Egy ábrához kell cím, megfigyelési feladat (`lead`) és tanulság (`takeaway`). A `kind` egy statikus ábratípust, a `view` egy interaktív komponenst választ a `web/src/visuals/` mappából. Az ábrán csak annyi adat legyen, amennyi segít megérteni a tanulságot.
+- Az Aldine-kidolgozást ne másold ide. Az alapok és az ábrák önálló kiegészítések, a publikus változatban is szerepelnek. Az építés ellenőrzi a kapcsolódó altétel-azonosítókat és a lefedettséget. A böngészős próba a képleteket, a tördelést és a fő interakciókat is ellenőrzi.
+
 ## Az oldal módosítása
 
 ```bash

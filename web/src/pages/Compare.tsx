@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { content, type Matrix } from "../lib/content";
+import { CopyMarkdown } from "../CopyMarkdown";
+import { markdown } from "../lib/markdown";
 import { cx, strip } from "../lib/util";
 import { Page, Rich, Section, Title } from "../ui";
 
@@ -40,7 +42,13 @@ export function Compare() {
       <Title lead="Ami hasonlít, azt keveri össze az ember. Takard el a cellákat, mondd ki, mi van alattuk, és csak utána kattints.">Összehasonlítás</Title>
       <button type="button" className="btn" aria-pressed={hide} onClick={() => setHide(!hide)}>{hide ? <><Eye size={17} /> Mindent mutat</> : <><EyeOff size={17} /> Cellák eltakarása</>}</button>
       {content.matrices.map((m) => (
-        <Section key={m.id} title={<Rich inline html={m.title} />}><Table key={String(hide)} m={m} hide={hide} /></Section>
+        <Section key={m.id} title={<Rich inline html={m.title} />}>
+          <Table key={String(hide)} m={m} hide={hide} />
+          {!hide && <CopyMarkdown label="Táblázat másolása" className="mt-3" getText={() => {
+            const row = (cells: string[], tag: "th" | "td") => `<tr>${cells.map((c) => `<${tag}>${c}</${tag}>`).join("")}</tr>`;
+            return `## ${markdown(m.title)}\n\n${markdown(`<table><thead>${row(m.columns, "th")}</thead><tbody>${m.rows.map((r) => row(r, "td")).join("")}</tbody></table>`)}`;
+          }} />}
+        </Section>
       ))}
     </Page>
   );

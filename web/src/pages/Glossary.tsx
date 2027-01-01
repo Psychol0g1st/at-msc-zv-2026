@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { FoundationDetails } from "../Foundations";
 import { Search } from "lucide-react";
 import { content, subById } from "../lib/content";
 import { go, href } from "../lib/router";
 import { esc, fold, strip } from "../lib/util";
 import { Page, Rich, Segmented, Title } from "../ui";
 
-type Kind = "abbr" | "lesson" | "official";
+type Kind = "abbr" | "lesson" | "official" | "foundation";
 type Entry = { term: string; def: string; kind: Kind; key: string; hay: string; topics: string[]; links: { to: string; label: string }[] };
 
 const make = (e: Omit<Entry, "key" | "hay">): Entry => {
@@ -14,6 +15,11 @@ const make = (e: Omit<Entry, "key" | "hay">): Entry => {
 };
 
 const entries: Entry[] = [
+  ...content.foundations.map((f) => make({
+    term: esc(f.term), def: esc(f.short), kind: "foundation",
+    topics: [...new Set(f.subs.map((s) => s.split(".")[0]))],
+    links: [{ to: `fogalmak/alapok/${f.id}`, label: "Részletes magyarázat és példa" }],
+  })),
   ...content.abbr.map((a) => make({
     term: esc(a.term),
     def: `<p><b>${esc(a.full)}</b>${a.hu ? `, ${esc(a.hu)}` : ""}</p><p>${a.noteH}</p>`,
@@ -29,9 +35,10 @@ const entries: Entry[] = [
 
 const MAX_LINKS = 6;
 
-export function Glossary({ only }: { only: boolean }) {
+export function Glossary({ only, foundations = false, selected }: { only: boolean; foundations?: boolean; selected?: string }) {
   const [q, setQ] = useState("");
   const [topic, setTopic] = useState("");
+  useEffect(() => { setQ(""); setTopic(""); }, [selected]);
   const pool = useMemo(() => entries.filter((e) => (!only || e.kind === "abbr") && (!topic || e.topics.includes(topic))), [only, topic]);
   const hits = useMemo(() => {
     const needle = fold(q.trim());
@@ -39,11 +46,18 @@ export function Glossary({ only }: { only: boolean }) {
     const rank = (e: Entry) => { const k = fold(e.key); return k === needle ? 0 : k.startsWith(needle) ? 1 : k.includes(needle) ? 2 : 3; };
     return pool.filter((e) => e.hay.includes(needle)).sort((a, b) => rank(a) - rank(b));
   }, [q, pool]);
+  const foundationHits = useMemo(() => {
+    const needle = fold(q.trim());
+    return content.foundations.filter((f) =>
+      (!topic || f.subs.some((id) => id.split(/[.-]/)[0].toUpperCase() === topic)) &&
+      (!needle || fold(`${f.term} ${f.forms.join(" ")} ${f.short} ${strip(f.explain)} ${strip(f.example)}`).includes(needle)),
+    ).sort((a, b) => Number(b.id === selected) - Number(a.id === selected) || a.term.localeCompare(b.term, "hu"));
+  }, [q, topic, selected]);
   return (
     <Page>
       <Title lead={`Fogalmak és rövidítések egy helyen.${content.meta.hasSource ? " A talpas betűs magyarázat az Aldine-dokumentumból való." : ""}`}>Fogalomtár</Title>
       <div className="flex flex-wrap gap-2">
-        <Segmented label="Mit mutasson?" value={only ? "abbr" : "all"} onChange={(v) => go(v === "abbr" ? "fogalmak/roviditesek" : "fogalmak")} options={[{ value: "all", label: "Minden" }, { value: "abbr", label: `Rövidítések (${content.abbr.length})` }]} />
+        <Segmented label="Mit mutasson?" value={foundations ? "foundations" : only ? "abbr" : "all"} onChange={(v) => go(v === "abbr" ? "fogalmak/roviditesek" : v === "foundations" ? "fogalmak/alapok" : "fogalmak")} options={[{ value: "all", label: "Minden" }, { value: "abbr", label: `Rövidítések (${content.abbr.length})` }, { value: "foundations", label: `Alapok (${content.foundations.length})` }]} />
         <label className="relative block w-full max-w-sm">
           <Search size={17} className="absolute left-3 top-3 text-muted" />
           <input type="search" className="field w-full pl-9" placeholder={only ? "Rövidítés vagy jelentés" : "Fogalom vagy részlet, ékezet nélkül is"} value={q} onChange={(e) => setQ(e.target.value)} />
@@ -53,8 +67,8 @@ export function Glossary({ only }: { only: boolean }) {
           {content.topics.map((t) => <option key={t.id} value={t.id}>{t.id} {t.shortTitle}</option>)}
         </select>
       </div>
-      <p className="mt-3 text-sm text-muted">{hits.length} {only ? "rövidítés" : "találat"}{hits.length > 150 && !only && ", az első 150 látszik"}</p>
-      <dl className="mt-4 border-t border-line">
+      <p className="mt-3 text-sm text-muted">{foundations ? foundationHits.length : hits.length} {only ? "rövidítés" : "találat"}{!foundations && hits.length > 150 && !only && ", az első 150 látszik"}</p>
+      {foundations ? <div className="mt-4 border-t border-line" key={selected}>{foundationHits.map((foundation) => <FoundationDetails key={foundation.id} foundation={foundation} selected={foundation.id === selected} inGlossary />)}</div> : <dl className="mt-4 border-t border-line">
         {hits.slice(0, only ? undefined : 150).map((e, i) => (
           <div key={i} className="grid gap-x-8 gap-y-1 border-b border-line py-3 md:grid-cols-[16rem_minmax(0,1fr)]">
             <dt className="font-semibold leading-snug">
@@ -67,7 +81,7 @@ export function Glossary({ only }: { only: boolean }) {
             <dd className={e.kind === "official" ? "font-serif text-[1rem]" : undefined}><Rich html={e.def} /></dd>
           </div>
         ))}
-      </dl>
+      </dl>}
     </Page>
   );
 }

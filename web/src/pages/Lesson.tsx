@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, Clock, Eye, Layers, RotateCcw, X } from "lucide-react";
 import { cardsBySub, content, LEVEL_LABEL, subById, type Lesson, type Question, type Quiz } from "../lib/content";
 import { gamesFor } from "../games/registry";
+import { CopyMarkdown } from "../CopyMarkdown";
+import { Foundations } from "../Foundations";
+import { Visualizations } from "../visuals/Visualizations";
+import { aldineMarkdown, answerMarkdown, lessonMarkdown, markdown } from "../lib/markdown";
 import { suggest } from "../lib/progress";
 import { href, useRoute } from "../lib/router";
 import { setSubStatus, subState, update, useStore, type SelfGrade, type View } from "../lib/state";
@@ -50,7 +54,10 @@ function Pretest({ lesson }: { lesson: Lesson }) {
       <h2 className="font-semibold">Mielőtt elolvasod, tippelj</h2>
       <Rich quiet={!open} html={lesson.pretest.q} className="mt-1" />
       <div className="mt-3">
-        <Reveal label="Megvan a tippem" onOpen={() => setOpen(true)}><Rich html={lesson.pretest.a} className="border-l-2 border-accent pl-4" /></Reveal>
+        <Reveal label="Megvan a tippem" onOpen={() => setOpen(true)}>
+          <Rich html={lesson.pretest.a} className="border-l-2 border-accent pl-4" />
+          <CopyMarkdown label="Válasz másolása" getText={() => answerMarkdown(lesson.pretest.q, lesson.pretest.a)} className="mt-3" />
+        </Reveal>
       </div>
     </aside>
   );
@@ -58,7 +65,7 @@ function Pretest({ lesson }: { lesson: Lesson }) {
 
 function Explanation({ lesson }: { lesson: Lesson }) {
   return (
-    <div className="max-w-[68ch]">
+    <div className="min-w-0 max-w-[68ch]">
       <Rich html={lesson.plain} />
       <div className="mt-9 border-y border-line py-6">
         <h3 className="font-serif text-lg font-semibold"><span className="font-normal text-muted">Példa: </span><Rich inline html={lesson.example.title} /></h3>
@@ -126,6 +133,7 @@ function QuizItem({ quiz, n, given, onAnswer }: { quiz: Quiz; n: number; given: 
         })}
       </div>
       <div aria-live="polite">{pick !== null && <Rich html={quiz.why} className="mt-3 border-l-2 border-accent pl-4" />}</div>
+      {pick !== null && <CopyMarkdown label="Megoldás másolása" getText={() => `${answerMarkdown(quiz.q, quiz.options[quiz.correct])}\n\n${markdown(quiz.why)}`} className="mt-3" />}
       {pick === null && given !== undefined && <p className="mt-2 text-sm text-muted">Ma már válaszoltál erre: {given ? "helyesen" : "tévesen"}.</p>}
     </fieldset>
   );
@@ -142,10 +150,13 @@ function OpenQuestion({ q, grade, onGrade }: { q: Question; grade?: SelfGrade; o
       <div className="mt-3">
         <Reveal label="Válasz megnézése" onOpen={() => setOpen(true)}>
           <Rich html={q.a} className="max-w-[68ch] border-l-2 border-accent pl-4" />
-          <div role="group" aria-label="Hogy ment?" className="mt-3 flex flex-wrap gap-2">
-            {SELF.map((s) => (
-              <button key={s.grade} type="button" aria-pressed={grade === s.grade} onClick={() => onGrade(s.grade)} className={cx("btn", grade === s.grade && "border-accent bg-tint text-accent")}>{s.label}</button>
-            ))}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <div role="group" aria-label="Hogy ment?" className="flex flex-wrap gap-2">
+              {SELF.map((s) => (
+                <button key={s.grade} type="button" aria-pressed={grade === s.grade} onClick={() => onGrade(s.grade)} className={cx("btn", grade === s.grade && "border-accent bg-tint text-accent")}>{s.label}</button>
+              ))}
+            </div>
+            <CopyMarkdown label="Válasz másolása" getText={() => answerMarkdown(q.q, q.a)} />
           </div>
         </Reveal>
       </div>
@@ -162,6 +173,7 @@ export function LessonPage({ id }: { id: string }) {
   const [said, setSaid] = useState<Set<number>>(new Set());
   const [round, setRound] = useState(0);
   const check = useRef<HTMLDivElement>(null);
+  const visual = useRef<HTMLDivElement>(null);
   const sub = subById.get(id);
 
   // Új napon tiszta lappal indul az önellenőrzés; a státusz megmarad.
@@ -204,20 +216,31 @@ export function LessonPage({ id }: { id: string }) {
           {lesson && <span className="inline-flex items-center gap-1.5"><Clock size={16} /> {lesson.minutes} perc</span>}
           <span>{index + 1}. a {topic.subs.length} altételből</span>
         </p>
+        {showText && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {lesson && <CopyMarkdown label="Lecke másolása" getText={() => lessonMarkdown(sub)} />}
+            {source && <CopyMarkdown label="Aldine-szöveg másolása" getText={() => aldineMarkdown(sub)} />}
+          </div>
+        )}
       </header>
 
       {showText ? (
         <>
           {lesson && <Pretest lesson={lesson} />}
+          <Foundations ids={[sub.id]} />
           <div className="sticky top-0 z-10 -mx-4 mt-8 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-bg px-4 py-2.5 sm:-mx-8 sm:px-8">
             {source && lesson ? (
               <Segmented label="Nézet" value={view} options={views} onChange={(v) => update((d) => { d.settings.view = v; })} />
             ) : (
               <span className="text-sm text-muted">{lesson ? (content.meta.hasSource ? "" : "Az Aldine-szöveg csak a saját gépen épített változatban olvasható.") : "Ehhez az altételhez még csak az Aldine-szöveg van meg."}</span>
             )}
-            {lesson && <button type="button" className="btn btn-quiet hidden sm:inline-flex" onClick={() => check.current?.scrollIntoView({ behavior: "smooth" })}>Ugrás az önellenőrzéshez</button>}
+            <div className="flex flex-wrap gap-1">
+              <button type="button" className="btn btn-quiet" onClick={() => visual.current?.scrollIntoView({ block: "start" })}>Ugrás az ábrákhoz</button>
+              {lesson && <button type="button" className="btn btn-quiet hidden sm:inline-flex" onClick={() => check.current?.scrollIntoView({ block: "start" })}>Ugrás az önellenőrzéshez</button>}
+            </div>
           </div>
-          <div className={cx("mt-7", view === "both" && "grid grid-cols-2 items-start gap-12")}>
+          {view === "both" && <div ref={visual} className="mt-7 scroll-mt-32"><Visualizations id={sub.id} key={sub.id} /></div>}
+          <div className={cx("mt-7 min-w-0", view === "both" && "grid grid-cols-2 items-start gap-12", view === "plain" && lesson && "grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]")}>
             {lesson && view !== "source" && <Explanation lesson={lesson} />}
             {source && view === "both" && (
               <div tabIndex={0} aria-label="Az Aldine-dokumentum szövege" className="sticky top-20 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-lg border border-line bg-surface px-7 py-6">
@@ -225,6 +248,7 @@ export function LessonPage({ id }: { id: string }) {
               </div>
             )}
             {source && view === "source" && <div className="max-w-[72ch]"><Official html={source} /></div>}
+            {view !== "both" && <div ref={visual} className="min-w-0 scroll-mt-32"><Visualizations id={sub.id} key={sub.id} className={view === "source" ? "mt-8" : undefined} /></div>}
           </div>
           {sub.abbr.length > 0 && <Abbreviations ids={sub.abbr} />}
         </>

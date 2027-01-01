@@ -1,7 +1,9 @@
-import type { MouseEvent, ReactNode } from "react";
-import { Pause, Play, Timer, X } from "lucide-react";
-import { startFocus, startRest, stop, toggle, usePomodoro } from "./lib/pomodoro";
-import { update, useStore } from "./lib/state";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Pause, Play, Settings2, Timer, X } from "lucide-react";
+import { startFocus, startRest, stop, timesFor, toggle, usePomodoro } from "./lib/pomodoro";
+import { MAX_MINUTES, validTimes, type PomodoroTimes } from "./lib/pomodoro-settings";
+import { href, useRoute } from "./lib/router";
+import { didSaveFail, update, useStore } from "./lib/state";
 import { cx, dayKey, fmtClock } from "./lib/util";
 import { Section, Segmented } from "./ui";
 
@@ -59,11 +61,14 @@ export function PomodoroSide() {
   if (!timer) {
     const done = doneText(s.focus[dayKey()]);
     return (
-      <button type="button" onClick={press(startFocus)} title="Pomodoro indítása" className="flex min-h-10 w-full items-center gap-3 rounded-md border border-line px-3 py-1.5 text-left text-sm font-semibold hover:border-accent hover:text-accent">
-        <Timer size={18} className="shrink-0" />
-        <span className="min-w-0 flex-1">Pomodoro{done && <span className="block text-xs font-normal text-muted">{done}</span>}</span>
-        <span className="font-normal tabular-nums text-muted">{s.settings.pomodoro} perc</span>
-      </button>
+      <div className="flex min-w-0 rounded-md border border-line">
+        <button type="button" onClick={press(startFocus)} title="Pomodoro indítása" className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-l-md px-2.5 py-1.5 text-left text-sm font-semibold hover:text-accent">
+          <Timer size={18} className="shrink-0" />
+          <span className="min-w-0 flex-1">Pomodoro{done && <span className="block text-xs font-normal text-muted">{done}</span>}</span>
+          <span className="whitespace-nowrap font-normal tabular-nums text-muted">{timesFor(s.settings).focus} perc</span>
+        </button>
+        <a href={href("beallitasok?pomodoro=1")} aria-label="Pomodoro beállításai" title="Pomodoro beállításai" className="grid w-10 shrink-0 place-items-center rounded-r-md border-l border-line text-muted hover:text-accent"><Settings2 size={17} /></a>
+      </div>
     );
   }
   return (
@@ -85,29 +90,79 @@ export function PomodoroDock() {
 }
 
 /** Indítógomb a Ma oldalra, ahol nincs oldalsáv. */
-export function PomodoroStart({ className }: { className?: string }) {
+export function PomodoroStart({ className, settingsLink = true }: { className?: string; settingsLink?: boolean }) {
   const { timer } = usePomodoro();
   const s = useStore();
   if (timer) return null;
   const done = doneText(s.focus[dayKey()]);
   return (
     <div className={cx("flex flex-wrap items-center gap-x-4 gap-y-2", className)}>
-      <button type="button" className="btn" onClick={press(startFocus)}><Timer size={17} /> Pomodoro, {s.settings.pomodoro} perc</button>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn" onClick={press(startFocus)}><Timer size={17} /> Pomodoro, {timesFor(s.settings).focus} perc</button>
+        {settingsLink && <a className="btn btn-quiet w-10 px-0" href={href("beallitasok?pomodoro=1")} aria-label="Pomodoro beállításai" title="Pomodoro beállításai"><Settings2 size={17} /></a>}
+      </div>
       {done && <span className="text-sm text-muted">{done}</span>}
     </div>
   );
 }
 
+const TIME_FIELDS: [keyof PomodoroTimes, string][] = [
+  ["focus", "Tanulás"], ["rest", "Rövid szünet"], ["longRest", "Hosszú szünet"], ["longAfter", "Hosszú szünet ennyi perc tanulásonként"],
+];
+
+function TimeForm({ times, save }: { times: PomodoroTimes; save: (times: PomodoroTimes) => void }) {
+  return (
+    <form className="mt-4" onSubmit={(e) => {
+      e.preventDefault();
+      const fields = new FormData(e.currentTarget);
+      const next = Object.fromEntries(TIME_FIELDS.map(([key]) => [key, Number(fields.get(key))]));
+      if (validTimes(next)) save(next);
+    }}>
+      <div className="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
+        {TIME_FIELDS.map(([key, label]) => (
+          <label key={key} className="flex flex-col justify-end gap-1 text-sm font-medium">
+            {label} (perc)
+            <input name={key} type="number" min="1" max={MAX_MINUTES} step="1" required defaultValue={times[key]} className="field min-w-0" />
+          </label>
+        ))}
+      </div>
+      <button type="submit" className="btn mt-3">Idők mentése</button>
+    </form>
+  );
+}
+
 export function PomodoroSettings() {
-  const s = useStore();
+  const { settings } = useStore();
+  const { query } = useRoute();
+  const jump = query.get("pomodoro") === "1";
+  const target = useRef<HTMLDivElement>(null);
+  const [msg, setMsg] = useState("");
+  const [formVersion, setFormVersion] = useState(0);
+  const times = timesFor(settings);
+  useEffect(() => { if (jump) target.current?.focus(); }, [jump]);
+  const saved = () => setMsg(didSaveFail() ? "A böngésző nem tudta elmenteni az időket. Erre a megnyitásra érvényesek." : "Az idők mentve.");
+
   return (
     <Section title="Pomodoro">
-      <div className="flex flex-wrap gap-3">
-        <Segmented label="Kör hossza" value={String(s.settings.pomodoro) as "25" | "50"} onChange={(v) => update((d) => { d.settings.pomodoro = v === "50" ? 50 : 25; })} options={[{ value: "25", label: "25 perc, 5 szünet" }, { value: "50", label: "50 perc, 10 szünet" }]} />
-        <Segmented label="Hang a végén" value={s.settings.chime ? "on" : "off"} onChange={(v) => update((d) => { d.settings.chime = v === "on"; })} options={[{ value: "on", label: "Hanggal" }, { value: "off", label: "Némán" }]} />
+      <div ref={target} tabIndex={-1} aria-label="Pomodoro beállításai" className="scroll-mt-12">
+        <div className="flex flex-wrap gap-3">
+          <div role="group" aria-label="Gyorsbeállítások" className="flex flex-wrap gap-2">
+            {([25, 50] as const).map((n) => <button key={n} type="button" className={cx("btn", !settings.pomodoroCustom && settings.pomodoro === n && "border-accent bg-tint text-accent")} aria-pressed={!settings.pomodoroCustom && settings.pomodoro === n} onClick={() => {
+              update((d) => { d.settings.pomodoro = n; delete d.settings.pomodoroCustom; });
+              setFormVersion((v) => v + 1);
+              saved();
+            }}>{n} perc, {n === 25 ? 5 : 10} szünet</button>)}
+          </div>
+          <Segmented label="Hang a végén" value={settings.chime ? "on" : "off"} onChange={(v) => update((d) => { d.settings.chime = v === "on"; })} options={[{ value: "on", label: "Hanggal" }, { value: "off", label: "Némán" }]} />
+        </div>
+        <TimeForm key={`${JSON.stringify(times)}-${formVersion}`} times={times} save={(next) => {
+          update((d) => { d.settings.pomodoroCustom = next; });
+          saved();
+        }} />
+        <p role="status" className="mt-2 text-sm font-semibold">{msg}</p>
+        <p className="mt-3 max-w-[65ch] text-sm text-muted">A szünetet te indítod. A hosszú szünet az aznap befejezett körök összideje alapján jár. Az új idők a következő tanulókörtől érvényesek. Próbafelelet közben az óra nem ad hangot.</p>
+        <PomodoroStart className="mt-4 lg:hidden" settingsLink={false} />
       </div>
-      <p className="mt-3 max-w-[65ch] text-sm text-muted">Száz perc tanulás után 20 perc szünet jár. A szünet nem indul el magától, így be tudod fejezni, amit elkezdtél. Próbafelelet közben az óra nem ad hangot. Az új hossz a következő körtől él.</p>
-      <PomodoroStart className="mt-4 lg:hidden" />
     </Section>
   );
 }

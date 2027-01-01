@@ -1,0 +1,762 @@
+# Az Aldine-tól független, választható előismeretek. A subs a kapcsolódó leckéket sorolja.
+- id: adat-es-informacio
+  term: Adat és információ
+  forms: [információ, információt, adat, adatot]
+  subs: [E1.1, E1.2, G3.1, G3.2, G5.1, G6.2]
+  short: |-
+    Az adat egy rögzített érték; a jelentését a környezet adja meg.
+  explain: |-
+    Az adat lehet szám, szó vagy jel. Ahhoz, hogy következtetni tudj belőle, tudnod kell, mit mértek, milyen egységben, mikor és min. Az adat megőrzése és a jelentés megőrzése két külön feladat.
+  example: |-
+    A **37** önmagában szám. Ha tudod, hogy testhőmérséklet Celsius-fokban, már van információd arról, mit mért a hőmérő.
+- id: jogosultsag
+  term: Jogosultság
+  forms: [jogosultságot, jogosultságok, hozzáférési jog, szerepkör, szerepkört]
+  subs: [E1.1, E1.5, E1.6, E2.1, E2.4, G2.7]
+  short: |-
+    Megmondja, hogy ki milyen műveletet végezhet egy erőforráson.
+  explain: |-
+    Három kérdés tartozik össze: ki kéri, mit akar csinálni, és mivel. A szerepkör több jogosultságot fog össze; a személyhez vagy munkakörhöz rendelhető.
+  example: |-
+    Egy hallgató **olvashatja** a saját eredményét, egy oktató **módosíthatja** az általa vezetett kurzus eredményeit. Attól, hogy mindketten bejelentkeztek, még nem ugyanazt tehetik.
+- id: fenyegetes-kockazat
+  term: Fenyegetés, sérülékenység és kockázat
+  forms: [fenyegetés, sérülékenység, kockázat, kockázatot, kockázatok]
+  subs: [E1.2, E1.3, E1.4, E2.6, E2.8, G2.4, G2.7, G5.6, G6.4]
+  short: |-
+    A fenyegetés bajt okozhat, a sérülékenység utat engedhet neki, a kockázat a lehetséges következményt és annak esélyét mérlegeli.
+  explain: |-
+    Ugyanaz a gyenge pont máshol eltérő kockázatot jelenthet. Nézd meg, mi történhet, mekkora az esélye, mekkora lenne a következménye, és milyen védelem működik már.
+  example: |-
+    Egy lemerülő akkumulátor gondot jelenthet. Egy asztali óránál csak az időt állítod be újra, egy orvosi eszköznél egészen más a következmény súlya.
+- id: szemelyazonossag
+  term: Azonosítás és hitelesítés
+  forms: [azonosítás, azonosítást, hitelesítés, hitelesítést]
+  subs: [E1.5, E1.6, E2.1, E2.2, E2.3, E2.4, G2.7]
+  short: |-
+    Az azonosításnál megmondod, ki vagy. A hitelesítésnél ezt igazolod.
+  explain: |-
+    Az állított név önmagában nem bizonyíték. A hitelesítés ellenőriz egy bizonyítékot, a jogosultságkezelés pedig ezután dönti el, mihez férhetsz hozzá. A három lépés külön kérdésre válaszol.
+  example: |-
+    A könyvtárban a neved megadása azonosítás. Az olvasójeggyel igazolod, melyik tagság a tiéd. Hogy kölcsönözhetsz-e egy helyben olvasható könyvet, már jogosultsági kérdés.
+- id: hitelesitesi-tenyezo
+  term: Hitelesítési tényező
+  forms: [hitelesítési tényezők, tényező, tényezőt]
+  subs: [E2.1, E2.2, E2.4]
+  short: |-
+    A személyazonosság igazolására felhasznált tudás, birtokolt tárgy vagy testi jellemző.
+  explain: |-
+    A kategória azt jelenti, milyen típusú bizonyítékot mutatsz. Több lépés még nem feltétlenül több tényező; két külön kategóriából származó bizonyíték számít két tényezőnek.
+  example: |-
+    Egy jelszó és egy második bemagolt PIN is tudás. Egy jelszó és egy nálad lévő biztonsági kulcs két külön kategória.
+- id: digitalis-alairas
+  term: Digitális aláírás
+  forms: [digitális aláírást, digitális aláírással]
+  subs: [E1.1, E2.2, E2.3, E2.4, E2.8]
+  short: |-
+    A dokumentumhoz kötött ellenőrizhető elektronikus igazolás; a tartalmat önmagában nem rejti el.
+  explain: |-
+    Az aláíró a saját aláírókulcsával készít aláírást. Az ellenőrző megvizsgálhatja, hogy az aláírás illik-e a kapott tartalomhoz és az aláíró nyilvános kulcsához. Az aláíró személyének azonosításához azt is tudni kell, kihez tartozik a kulcs.
+  example: |-
+    Egy nyilvánosan olvasható jegyzőkönyvet is alá lehet írni. Ha elfogadás után átírnak benne egy számot, az eredeti aláírás ellenőrzése már nem sikerül a módosított példányon.
+- id: naplo
+  term: Eseménynapló
+  forms: [napló, naplóban, naplózás, naplóbejegyzés]
+  subs: [E1.2, E2.5, E2.6, E2.7, G2.6, G5.6]
+  short: |-
+    Időbélyeggel rögzített események sorozata, amelyből utólag rekonstruálható, mi történt.
+  explain: |-
+    Hasznos mező az időpont, az esemény típusa, az érintett erőforrás és az eredmény. A napló azt bizonyítja, hogy mit rögzített a rendszer; egy fióknév önmagában nem bizonyítja, hogy ki ült a gépnél.
+  example: |-
+    Ha egy fizetés duplán könyvelődik, a két naplóbejegyzés rendelésazonosítója segít eldönteni, hogy egy kérés ismétlődött-e meg.
+- id: visszacsatolas
+  term: Visszacsatolás
+  forms: [visszacsatolást, visszacsatolási, szabályozási kör]
+  subs: [E2.6, E2.7, G1.5, G2.6, G4.4]
+  short: |-
+    Megméred egy beavatkozás eredményét, és a következő döntést ehhez igazítod.
+  explain: |-
+    Egy szabályozási körben van cél, mérés, döntés és beavatkozás. Fontos, hogy a hatás késhet: ha a következő mérés túl hamar születik, túl sokszor avatkozhatsz be.
+  example: |-
+    A termosztát 21 fokra van állítva. Ha 19 fokot mér, fűt. Megvárja a hatást, majd az új mérés alapján dönt a folytatásról.
+- id: szabvany
+  term: Jogszabály és szabvány
+  forms: [jogszabály, szabvány, szabványt, irányelv, rendelet]
+  subs: [E2.8, G5.1, G5.4, G5.8, G6.2, G6.3, G6.6]
+  short: |-
+    A jog előírást ad; a szabvány többnyire közös műszaki vagy szervezési eljárást ír le.
+  explain: |-
+    Egy szabvány követése általában önkéntes, de szerződés, jogi hivatkozás vagy más követelmény szerepet adhat neki. Az uniós rendelet közvetlenül alkalmazandó; az irányelv főszabály szerint a tagállamokat köti az elérendő cél tekintetében.
+  example: |-
+    Egy adatkezelési kötelezettség jogból eredhet. Egy biztonsági szabvány segíthet olyan ellenőrzési folyamatot kialakítani, amellyel teljesíted.
+- id: minta
+  term: Minta és sokaság
+  forms: [minta, mintát, mintából, sokaság, tanítóminta, megfigyelés]
+  subs: [E3.1, E3.2, E3.4, E4.1, E4.3, E4.8, E5.9, E6.1, E6.2, G3.2, G4.1, G4.3]
+  short: |-
+    A minta az a megfigyelt rész, amelyből a minket érdeklő teljes csoportra következtetünk.
+  explain: |-
+    Egy megfigyelés például egy ember vagy egy tranzakció. A minta akkor segít következtetni a sokaságra, ha a gyűjtés módja nem torzítja el lényegesen azt, amit mérni szeretnél. A sok elem önmagában nem teszi reprezentatívvá.
+  example: |-
+    Ha az egyetem összes hallgatójának közlekedésére vagy kíváncsi, és csak a biciklitárolónál kérdezel, a sok válasz ellenére is túlbecsülheted a biciklizők arányát.
+- id: valtozo
+  term: Változó, leíró és célváltozó
+  forms: [változó, változót, független változó, leíró, leírók, jellemző, célváltozó, prediktor]
+  subs: [E3.1, E3.2, E3.4, E3.6, E3.8, E4.1, E4.7, E4.9, E6.1, E6.4, E6.5, G3.2, G4.3, G7.5]
+  short: |-
+    A leíró az, amit a modell bemenetként lát; a célváltozó az, amit meg akar jósolni.
+  explain: |-
+    Táblázatos feladatnál egy sor lehet egy megfigyelés, egy oszlop egy változó. A szerep attól függ, mi a kérdés: ugyanaz az oszlop egyik elemzésben bemenet, másikban cél lehet. A „független változó” elnevezés itt nem jelenti automatikusan, hogy a bemenetek statisztikailag függetlenek.
+  example: |-
+    Lakásárbecslésnél a négyzetméter és a szobaszám a leíró, az eladási ár a célváltozó.
+- id: fuggveny
+  term: Függvény és paraméter
+  forms: [függvény, függvényt, paraméter, paraméterek, paramétert, hiperparaméter]
+  subs: [E3.2, E3.6, E3.8, E3.9, E4.1, E4.2, E4.5, E5.1, E5.2, E5.3, E5.4, E5.5, E5.8, G7.5, G7.6]
+  short: |-
+    A függvény bemenethez rendeli a kimenetet; a paraméter a viselkedését állítja be.
+  explain: |-
+    A modell jósláskor új bemenetet kap, de a megtanult paraméterei nem változnak. Tanításkor fordítva, adottak a megfigyelések, és a paramétereket állítjuk. A modell tanítását vezérlő beállítás, például a maximális mélység, hiperparaméter.
+  example: |-
+    A \(f(x)=2x+3\) képletben \(x\) a bemenet, a 2 és a 3 a paraméter. \(x=4\) esetén a kimenet 11.
+- id: linearis
+  term: Lineáris és affin
+  forms: [lineáris, linearitás, affin, lineárisan]
+  subs: [E3.2, E3.4, E3.5, E3.6, E4.5, E4.7, E5.2, E5.8, E6.3, E6.5, E6.6, G4.2]
+  short: |-
+    A közvetlen hatás összeadódik és arányosan skálázódik; az affin alak egy állandó eltolást is megenged.
+  explain: |-
+    Matematikailag a lineáris leképezés az origót az origóba küldi. Az egyenes \(ax+b\) általában affin. A regresszióban „lineáris” a paraméterekben is érthető: az \(a x^2+b\) görbe \(x\)-ben nem egyenes, de \(a,b\) szerint továbbra is lineáris modell.
+  example: |-
+    Ha az első kilométer előtt már 1000 Ft az alapdíj, és minden kilométer 300 Ft-tal növeli az árat, a képlet \(1000+300x\). Egyenes, de nem megy át az origón.
+- id: meredekseg
+  term: Meredekség és tengelymetszet
+  forms: [meredekség, meredeksége, meredekséget, tengelymetszet, eltolás]
+  subs: [E3.2, E3.3, E3.5, E3.6, E3.8, E5.1, E5.3]
+  short: |-
+    Az egyenes meredeksége az egységnyi vízszintes lépéshez tartozó változás; a tengelymetszet a nulla bemenetnél kapott érték.
+  explain: |-
+    Az \(ax+b\) egyenesnél \(a\) mondja meg, mennyit változik a kimenet, ha \(x\) eggyel nő. Negatív meredekségnél a kimenet csökken. \(b\) az egyenes magassága \(x=0\)-ban.
+  example: |-
+    \(y=3x+2\) esetén \(x=0\)-nál 2, \(x=1\)-nél 5 az érték. Egy vízszintes egységhez 3 függőleges egység tartozik.
+- id: maradek
+  term: Maradék és négyzetösszeg
+  forms: [maradék, reziduum, maradékok, négyzetösszeg, négyzetes hiba]
+  subs: [E3.2, E3.5, E4.2, E4.4, E4.9, E5.8, E6.3]
+  short: |-
+    A maradék a tényleges és a jósolt érték különbsége; a négyzetösszeg a maradékok négyzetét adja össze.
+  explain: |-
+    Regressziós ábrán ez függőleges távolság előjellel, ugyanannál a bemenetnél mérve. A négyzet megszünteti az előjelet, így a pozitív és negatív hibák nem oltják ki egymást, a nagy eltérés pedig erősebben számít.
+  example: |-
+    Ha a tényleges értékek 5 és 4, a becslések 3 és 5, a maradékok 2 és −1. A négyzetösszeg \(2^2+(-1)^2=5\).
+- id: matrix
+  term: Vektor, mátrix és dimenzió
+  forms: [vektor, vektorok, oszlopvektor, sorvektor, mátrix, mátrixot, mátrixba, mátrixban, mátrixok, dimenzió, dimenziója, tenzor]
+  subs: [E3.2, E3.4, E3.5, E3.8, E3.9, E4.5, E4.7, E4.9, E5.4, E5.6, E5.7, E5.8, E6.1, E6.2, E6.3, E6.4, E6.5, E6.6, E6.7, G4.2, G7.1, G7.2, G7.3, G7.6, G7.7]
+  short: |-
+    A vektor rendezett számlista, a mátrix sorokból és oszlopokból álló számtábla.
+  explain: |-
+    Egy \(n\times p\) adattáblában \(n\) lehet a megfigyelések, \(p\) a jellemzők száma. A képletben azonban mátrix jelenthet transzformációt is: ugyanaz a forma, eltérő értelmezéssel. A tenzor a gépi tanulásban gyakran egyszerűen többtengelyű tömb.
+  example: |-
+    Három lakásról felírod az alapterületet és a szobaszámot: a tábla \(3\times2\). Egy lakás jellemzővektora lehet \((52,2)\).
+- id: skalaris-szorzat
+  term: Skaláris szorzat
+  forms: [belső szorzat, belső szorzata, skalárszorzat, skalárszorzata, skaláris szorzatot, skaláris szorzata]
+  subs: [E3.2, E3.5, E3.8, E4.5, E4.9, E5.3, E5.7, E6.3, E6.5, G7.3]
+  short: |-
+    Páronként összeszorzod a két vektor elemeit, majd összeadod a kapott szorzatokat.
+  explain: |-
+    Az eredmény egyetlen szám. Jóslásnál a bemeneteket súlyozza, geometriában pedig megmutatja, mennyire mutatnak azonos irányba a vektorok. A nulla skalárszorzat nem nulla vektoroknál merőlegességet jelent.
+  example: |-
+    \((2,3)\) és \((4,1)\) skalárszorzata \(2\cdot4+3\cdot1=11\). Ha 2 alma és 3 körte darabára 4 és 1 egység, a kosár 11 egység.
+- id: matrixszorzat
+  term: Mátrixszorzás
+  forms: [mátrixszorzat, mátrixszorzást, mátrixszorzással, mátrixok szorzása]
+  subs: [E3.2, E3.5, E3.8, E3.9, E5.7, E5.8, E6.1, E6.3, E6.5, G7.1, G7.2, G7.3, G7.7]
+  short: |-
+    Az eredmény egy celláját az első mátrix megfelelő sorának és a második mátrix megfelelő oszlopának skalárszorzata adja.
+  explain: |-
+    A két belső méretnek egyeznie kell: \((m\times k)(k\times n)\) eredménye \(m\times n\). Általában a sorrend felcserélése más eredményt ad, vagy nem is megengedett. Az elemenkénti szorzás ettől különbözik.
+  example: |-
+    Ha az első mátrix első sora \((1,2)\), a második második oszlopa \((1,3)\), az eredmény első sorának második eleme \(1\cdot 1+2\cdot3=7\). A másik három cellát ugyanígy kapod meg.
+- id: transzponalt
+  term: Transzponált
+  forms: [transzponálás, transzponáltja, transzponálva]
+  subs: [E3.2, E3.5, E3.9, E5.7, E5.8, E6.1, E6.3, E6.5, G7.3]
+  short: |-
+    A transzponálás felcseréli a mátrix sorait és oszlopait.
+  explain: |-
+    Ami az eredetiben az \(i\). sor \(j\). oszlopában van, az a transzponáltban a \(j\). sor \(i\). oszlopába kerül. Ez alakváltás, nem inverz.
+  example: |-
+    A \((2,5,8)\) sorvektor transzponáltja egy háromsoros oszlop, felül 2, aztán 5, alul 8.
+- id: inverz
+  term: Inverz mátrix
+  forms: [inverz, inverze, invertálható, inverzét, egységmátrix, determináns]
+  subs: [E3.2, E3.5, E5.4, E5.6, E5.8, E6.2, E6.6, G7.3]
+  short: |-
+    Az inverz visszafordítja a mátrix által leírt transzformációt.
+  explain: |-
+    Egy négyzetes \(A\) mátrix inverze olyan \(A^{-1}\), hogy \(AA^{-1}=A^{-1}A=I\). Itt \(I\) az egységmátrix, amely nem változtat a vektoron. Ha a transzformáció két különböző bemenetből ugyanazt az eredményt adja, nem fordítható egyértelműen vissza. Négyzetes mátrixnál a nem nulla determináns jelzi az invertálhatóságot.
+  example: |-
+    Ha az egyik koordinátát kétszerezed, a másikat háromszorozod, visszafelé felezel és harmadolsz. Ha a második koordinátát mindig nullára állítod, az eredeti értéke elveszett.
+- id: rang
+  term: Rang és lineáris függetlenség
+  forms: [rang, rangja, teljes oszloprang, teljes oszloprangú, lineáris függetlenség, lineárisan független, ranghiány, ranghiányos, szinguláris]
+  subs: [E3.2, E3.5, E5.2, E5.7, E5.8, E6.1, E6.2, E6.3, E6.5, G7.3]
+  short: |-
+    A rang megadja, hány egymásból elő nem állítható irány van a mátrix oszlopai között.
+  explain: |-
+    Egy oszlophalmaz független, ha egyetlen oszlop sem rakható ki a többiek súlyozott összegéből. Teljes oszloprangnál mindegyik új irányt ad. A legkisebb négyzeteknél ilyenkor egyetlen súlyvektor ad minimális hibát; függő oszlopoknál több súly adhat azonos jóslatot.
+  example: |-
+    A centiméterben és méterben mért magasság két oszlop, de ugyanaz az információ: az egyik a másik százszorosa. Belőlük nem határozható meg két külön hatás egyetlen regresszióban.
+- id: vektornorma
+  term: Norma és távolság
+  forms: [norma, normája, távolság, távolságot, euklideszi távolság]
+  subs: [E3.2, E3.7, E4.5, E4.6, E4.7, E4.8, E5.3, E5.5, E5.7, E5.8, E6.2, E6.7, G4.2]
+  short: |-
+    A norma a vektor nagyságát, két vektor különbségének normája a köztük lévő távolságot méri.
+  explain: |-
+    A szokásos euklideszi mérés a Pitagorasz-tétel több dimenzióban. Más norma más geometriát ad: a Manhattan-távolság például koordinátánkénti lépéshosszakat ad össze. A mértékegység befolyásolja, melyik oszlop dominál.
+  example: |-
+    \((3,4)\) euklideszi normája 5, az abszolút koordináták összege 7. Az első a légvonalban mért út, a második az egymásra merőleges utcákon bejárt út hossza.
+- id: minimum
+  term: Lokális és globális minimum
+  forms: [minimum, minimuma, minimumot, lokális minimum, globális minimum, minimumpont, optimum, optimumot]
+  subs: [E3.2, E3.3, E3.5, E3.7, E4.6, E5.1, E5.2, E5.3, E5.4, E5.5, E5.6, E5.7, E5.8, E5.9]
+  short: |-
+    A lokális minimum a környékén a legjobb; a globális az összes megengedett jelölt között.
+  explain: |-
+    A minimumpont a bemenet vagy paraméter, a minimumérték a függvény ott kapott értéke. Lehet több globális minimumpont azonos értékkel. Megengedett tartomány szélén is lehet minimum, nem csak ott, ahol a derivált eltűnik.
+  example: |-
+    \(f(x)=x^2\) minimumértéke 0, egyedül \(x=0\)-nál. \(g(x,y)=x^2\) minimumértéke szintén 0, de minden \((0,y)\) pont minimumpont.
+- id: konvex
+  term: Konvexitás
+  forms: [konvex, konvexitás, szigorúan konvex, szigorú konvexitás]
+  subs: [E3.2, E3.3, E3.5, E3.6, E3.7, E4.5, E5.1, E5.2, E5.4, E5.7, E5.8]
+  short: |-
+    A konvex függvény grafikonja két pontja között nem emelkedik a pontokat összekötő húr fölé.
+  explain: |-
+    Konvex tartományban egy konvex függvény minden lokális minimuma globális. Egy lapos szakasz megengedett, ezért nem biztos az egyediség. Szigorú konvexitás esetén, ha a minimum létezik, legfeljebb egy helyen lehet.
+  example: |-
+    Az \(x^2\) grafikonján egyetlen mélypont van. Az állandó nulla függvény is konvex, mégis minden pont minimumpont.
+- id: derivalt
+  term: Derivált
+  forms: [deriváltja, deriváltat, deriváltak, parciális derivált, differenciálás]
+  subs: [E3.3, E3.5, E3.6, E3.9, E5.1, E5.2, E5.3, E5.4, E5.5, E5.6, E5.8, E5.9]
+  short: |-
+    A derivált megmutatja, milyen gyorsan és merre változik a függvény egy adott helyen.
+  explain: |-
+    A derivált a grafikon érintőjének meredeksége. Parciális deriváláskor egy bemenetet változtatsz és a többit rögzíted. A nulla derivált azt jelzi, hogy ott vízszintes az érintő; önmagában még nem bizonyít minimumot.
+  example: |-
+    \(f(x)=x^2\) deriváltja \(2x\). \(x=-1\)-nél −2, vagyis jobbra haladva éppen csökken a függvény; \(x=1\)-nél emelkedik.
+- id: gradiens
+  term: Gradiens és Hesse-mátrix
+  forms: [gradiens, gradienst, gradiensvektor, Hesse-mátrix, Hess-mátrix, görbület]
+  subs: [E3.3, E3.5, E3.6, E3.8, E3.9, E5.1, E5.2, E5.3, E5.4, E5.5, E5.6, E5.7, E5.8, E5.9, G7.6]
+  short: |-
+    A gradiens az első deriváltak vektora, a Hesse-mátrix a második deriváltak táblája.
+  explain: |-
+    A gradiens a legmeredekebb helyi növekedés irányát adja az euklideszi geometriában. A második deriváltakból azt látod, hogyan változik a meredekség. Ez segít eldönteni, hogy egy vízszintes helyen tál, tető vagy nyereg van-e.
+  example: |-
+    \(f(x,y)=x^2+4y^2\) az origóban lapos érintőt ad, de \(y\) irányban gyorsabban emelkedik: a két második derivált 2 és 8.
+- id: ortogonalis
+  term: Merőlegesség és vetület
+  forms: [ortogonális, merőleges, vetület, vetítés, projekció, ortonormált]
+  subs: [E3.5, E4.7, E5.2, E5.7, E5.8, E6.3, E6.4, E6.5, E6.7, G4.2]
+  short: |-
+    Merőleges irányok skalárszorzata nulla; a vetület azt mondja meg, mennyi marad egy kijelölt irányban vagy térben.
+  explain: |-
+    Gondolj árnyékra: ha a vektort egy egyenesre vetíted, az arra merőleges eltérést dobod el. Ez magyarázza, miért lesz a legkisebb négyzetes illesztés maradéka merőleges a modell által előállítható jóslatok terére.
+  example: |-
+    A \((3,2)\) pont vízszintes tengelyre vett vetülete \((3,0)\). A megmaradó hiba \((0,2)\), merőleges a tengelyre.
+- id: polinom
+  term: Hatvány és polinom
+  forms: [hatvány, polinom, polinomiális, fokszám, polinomfokszám, négyzetgyök]
+  subs: [E3.4, E3.7, E4.2, E5.1, E5.8]
+  short: |-
+    A polinom hatványok súlyozott összege, például egy konstans, egy elsőfokú és egy négyzetes tag összege.
+  explain: |-
+    A kitevő mondja meg, hányszor szorzod meg a változót önmagával. A fokszám a legnagyobb nem nulla együtthatójú kitevő. A négyzetgyök azt a nemnegatív számot adja, amelynek a négyzete az adott érték.
+  example: |-
+    \(2x^2+x+3\) másodfokú polinom. \(x=2\)-nél \(2\cdot 4+2+3=13\). A \(2x^2\) tag miatt a grafikon nem egyenes.
+- id: exponencialis
+  term: Exponenciális függvény és logaritmus
+  forms: [exponenciális, exponenciálisan, logaritmus, logaritmusa, természetes logaritmus]
+  subs: [E3.6, E3.8, E3.9, E4.5, E4.8, E5.9, E6.2, E6.6, G1.6, G3.5]
+  short: |-
+    Az exponenciális függvénynél a bemenet a kitevő; a logaritmus megmondja, melyik kitevő adja az értéket.
+  explain: |-
+    Azonos bemeneti lépés az exponenciális függvénynél azonos szorzót jelent. A természetes logaritmus az \(e^x\) fordítottja. Valós számok között a logaritmus bemenete pozitív, ezért a nulla külön kezelést igényel.
+  example: |-
+    \(2^3=8\), ezért \(\log_2(8)=3\). A 2, 4, 8, 16 sorban a kitevő egyesével nő, az érték mindig duplázódik.
+- id: atlag
+  term: Átlag és súlyozott átlag
+  forms: [átlag, átlaga, átlagot, várható érték, átlagveszteség, súlyozott átlag]
+  subs: [E3.2, E3.4, E4.3, E4.4, E4.6, E4.8, E5.9, E6.1, E6.2, E6.3, G1.5, G1.6, G3.2, G4.3, G4.4, G7.3, G7.4]
+  short: |-
+    Az átlag egyetlen értékben összegzi a megfigyeléseket; súlyozásnál nem mindegyik számít ugyanannyit.
+  explain: |-
+    A számtani átlagnál összeadod az értékeket, és elosztod a darabszámmal. Súlyozott átlagnál előbb minden értéket megszorzol a hozzá tartozó súllyal, majd a súlyok összegével osztasz. Egy ritka kiugrás az átlagot erősen eltolhatja.
+  example: |-
+    Ha az egyik futás 2 óráig 10 egység/óra, a másik 1 óráig 40 egység/óra sebességű, az összátlag \((2\cdot10+1\cdot40)/3=20\), nem 25.
+- id: szoras
+  term: Variancia és szórás
+  forms: [variancia, varianciája, varianciát, szórás, szórást, szórása]
+  subs: [E3.4, E4.2, E4.7, E4.8, E5.9, E6.1, E6.2, E6.3, E6.4, E6.6, G1.5, G4.2, G4.3, G7.3]
+  short: |-
+    A variancia az átlagtól vett négyzetes eltéréseket foglalja össze; négyzetgyöke a szórás.
+  explain: |-
+    Két adatsornak lehet azonos átlaga, de eltérő szórása. A szórás mértékegysége az eredeti adat egysége; a varianciáé annak négyzete. Egy teljes adatsor leírásakor \(n\)-nel oszthatsz; a sokasági variancia szokásos korrigált mintabecslésében \(n-1\)-gyel osztunk.
+  example: |-
+    A 3 és 7 átlaga 5. Ha ezt a két számot teljes adatsorként kezeled, a variancia \((4+4)/2=4\), a szórás 2.
+- id: standardizalas
+  term: Standardizálás
+  forms: [standardizálás, standardizált, standardizáljuk, normálás, központosítás, centrálás]
+  subs: [E3.4, E3.7, E4.5, E4.6, E4.7, E4.8, E6.1, E6.3, E6.4, E6.5, G4.2, G7.5, G7.8]
+  short: |-
+    A szokásos z-standardizálás kivonja az átlagot, majd eloszt a szórással.
+  explain: |-
+    Az érték így azt mutatja, hány szórással van az átlagtól. A központosítás csak a kivonás. Gépi tanulásnál az átlagot és szórást a tanítóhalmazról számolod, és ugyanazt alkalmazod a teszthalmazon. A z-standardizálás nem teszi az eloszlást normálissá.
+  example: |-
+    60 pontos átlag és 10 pontos szórás mellett a 75 pont \((75-60)/10=1{,}5\), vagyis másfél szórással van az átlag felett.
+- id: valoszinuseg
+  term: Valószínűség és feltételes valószínűség
+  forms: [valószínűség, valószínűsége, feltételes valószínűség, posterior, prior, feltételesen független]
+  subs: [E2.6, E3.6, E3.8, E4.4, E4.8, E4.9, E5.9, E6.2, E6.6, G1.5, G2.4]
+  short: |-
+    A feltételes valószínűség egy már ismert feltételnek megfelelő esetek közül számolja a minket érdeklőket.
+  explain: |-
+    \(P(A\mid B)\) kérdése: a \(B\) eseteken belül milyen gyakori \(A\)? A fordított \(P(B\mid A)\) más alaphalmazt használ, ezért általában eltér. A Bayes-szabály a két irány közti átszámítást adja meg az alapesélyek ismeretében.
+  example: |-
+    A beteg emberek 90%-a pozitív tesztet adhat, de ettől a pozitív tesztek 90%-a még nem feltétlenül beteg. Ehhez a betegség gyakoriságát és a téves pozitívak számát is tudni kell.
+- id: eloszlas
+  term: Eloszlás és sűrűség
+  forms: [eloszlás, eloszlása, eloszlást, sűrűség, sűrűségfüggvény, normális eloszlás, haranggörbe]
+  subs: [E3.1, E4.2, E4.4, E4.8, E5.9, E6.1, E6.2, E6.6, G3.5, G4.1, G4.3]
+  short: |-
+    Az eloszlás megmutatja, hol és milyen gyakran fordulnak elő az értékek.
+  explain: |-
+    Diszkrét esetben egy értékhez rendelhetsz valószínűséget. Folytonos esetben a görbe alatti terület ad valószínűséget egy tartományra; a görbe magassága nem egyetlen pont valószínűsége. A normális eloszlás szimmetrikus haranggörbe, helyét az átlag, szélességét a szórás adja.
+  example: |-
+    A testmagasságnál jó kérdés, hogy hány százalék esik 165 és 175 cm közé. A folytonos modellben az, hogy pontosan 170 cm, nulla valószínűségű esemény.
+- id: korrelacio
+  term: Kovariancia és korreláció
+  forms: [kovariancia, kovarianciája, korreláció, korrelál, korrelált, korrelációs mátrix]
+  subs: [E3.1, E3.2, E3.4, E4.6, E4.7, E4.8, E6.1, E6.2, E6.3, E6.4, E6.5, E6.6, G4.2, G4.3, G6.5]
+  short: |-
+    A kovariancia az együtt mozgás irányát jelzi; a Pearson-korreláció ezt a két szórással skálázza.
+  explain: |-
+    Pozitív értéknél tipikusan egyszerre vannak az átlaguk fölött vagy alatt, negatívnál inkább ellentétesen. A Pearson-korreláció −1 és 1 közé esik, ha mindkét szórás pozitív. A nulla érték nem zárja ki a nemlineáris kapcsolatot, a nagy érték pedig nem bizonyít ok-okozatot.
+  example: |-
+    Az \(x=-2,-1,0,1,2\) értékek mellett \(y=x^2\) teljesen meghatározott, mégis nulla a korreláció. A bal és jobb oldal ellentétes hozzájárulásai kiegyenlítik egymást.
+- id: sajatirany
+  term: Sajátvektor és sajátérték
+  forms: [sajátvektor, sajátvektora, sajátérték, sajátértéke, sajátértékek]
+  subs: [E4.7, E5.1, E5.7, E6.1, E6.2, E6.3, E6.4, E6.5, E6.7, G4.2, G7.3]
+  short: |-
+    A sajátvektor olyan nem nulla irány, amelyet a mátrix ugyanazon egyenesben hagy; a sajátérték a szorzója.
+  explain: |-
+    A \(Av=\lambda v\) képlet szerint a transzformáció az irányt legfeljebb megfordítja és a hosszt módosítja. A kovarianciamátrix egységnyi hosszúságú sajátvektorai megadják a főirányokat; a hozzájuk tartozó sajátérték az adott főirányra vetített adatok varianciája.
+  example: |-
+    Ha egy transzformáció vízszintesen kétszerez és függőlegesen háromszoroz, a két koordinátatengely sajátirány, 2 és 3 sajátértékkel.
+- id: felugyelt
+  term: Felügyelt és nem felügyelt tanulás
+  forms: [felügyelt tanulás, nem felügyelt tanulás, címke, címkék, klaszter]
+  subs: [E3.1, E3.6, E3.8, E4.1, E4.5, E4.6, E4.8, E4.9, E6.6, G7.5]
+  short: |-
+    Felügyelt tanulásnál a tanító példák mellé ismert választ is adunk; nem felügyelt feladatnál mintázatot keresünk ilyen válasz nélkül.
+  explain: |-
+    A címke lehet kategória, a cél lehet folytonos szám is. Klaszterezésnél ehelyett az adatok hasonlósága alapján képzünk csoportokat. A modell kimenetét attól függően ellenőrizzük, mi volt a cél.
+  example: |-
+    Ha korábbi lakások eladási árait ismered, taníthatsz árbecslőt. Ha csak jellemzőket ismersz, hasonló lakásokat csoportosíthatsz, de ebből önmagában nincs igazolt árbecslés.
+- id: altalanositas
+  term: Általánosítás és túltanulás
+  forms: [általánosítás, általánosít, túlillesztés, túltanulás, alultanulás, validáció, validációs, adatszivárgás]
+  subs: [E3.1, E3.4, E3.7, E4.1, E4.2, E4.3, E4.6, E4.9, G4.3, G7.5, G7.8]
+  short: |-
+    Az általánosítás azt mutatja, hogyan teljesít a modell azokon az eseteken, amelyeket tanításkor nem ismert.
+  explain: |-
+    Ha a tanítóhiba kicsi, de új adaton nagy, a modell a véletlen részleteket is megtanulhatta. Az elkülönített validáció segít beállítani, a teszt a végső teljesítményt méri. Ha a tesztből is információ kerül a tanításba, a mérés túl optimista lesz.
+  example: |-
+    Egy lakásfotó-osztályozó minden tanítópéldát felismerhet a fotós vízjeléről. Új fotóstól érkező, eltérő vízjeles képeken ettől még nem fogja felismerni a szobákat.
+- id: dontesi-kuszob
+  term: Döntési küszöb és téves riasztás
+  forms: [küszöb, küszöbérték, döntési küszöb, téves riasztás, téves pozitív, precizitás, felidézés]
+  subs: [E2.6, E3.6, E4.4, E4.5, E4.8, E6.6, G2.6]
+  short: |-
+    A küszöb határozza meg, mely pontszámokhoz tartozik pozitív döntés vagy riasztás.
+  explain: |-
+    Ha a küszöböt lejjebb viszed, legalább annyi esetet jelölsz meg. Találhatsz több valódi pozitívat, de több téves riasztás is megjelenhet. A felidézés a tényleges pozitívakra, a precizitás a pozitívnak mondott esetekre vetít.
+  example: |-
+    Egy ellenőrzés 10 ügyet jelöl, közülük 8 valódi; a valóságban 20 ilyen ügy van. A precizitás \(8/10=80\%\), a felidézés \(8/20=40\%\).
+- id: reteg-es-aktivacio
+  term: Réteg és aktiváció
+  forms: [réteg, rétegek, aktiváció, aktivációs függvény, neuron, sigmoid, szigmoid]
+  subs: [E3.6, E3.8, E3.9, G7.1, G7.6, G7.7]
+  short: |-
+    A réteg egy köztes műveletsor; az aktiváció a súlyozott bemenetet új értékké alakítja.
+  explain: |-
+    Egy tipikus réteg előbb súlyozott összegeket számol, majd nemlineáris függvényt alkalmaz. Két egymás utáni affin réteg aktiváció nélkül megint csak egy affin transzformáció. A nemlineáris lépés teszi lehetővé az összetett döntési határokat.
+  example: |-
+    A ReLU negatív bemenetet nullára állít, pozitív bemenetet meghagy. −3-ból 0, 4-ből 4 lesz, így a grafikon megtörik nullánál.
+- id: lancszabaly
+  term: Láncszabály
+  forms: [láncszabállyal, láncszabályt, összetett függvény]
+  subs: [E3.8, E3.9, E5.4, E5.8, G7.6, G7.7]
+  short: |-
+    Egymásba ágyazott műveleteknél összeszorozzuk a helyi változási arányokat.
+  explain: |-
+    Ha az első művelet kimenete a második bemenete, egy apró bemeneti változás hatása mindkét műveleten átmegy. Több párhuzamos út esetén az adott bemenet hatását az utak hozzájárulásából összegezzük.
+  example: |-
+    \(u=2x\), \(y=u^2\). \(x=3\)-nál \(u=6\), ezért \(dy/dx=2u\cdot2=24\). Ugyanezt kapod, ha a \(y=4x^2\) alakot közvetlenül deriválod.
+- id: iteracio
+  term: Iteráció, konvergencia és lépéshossz
+  forms: [iteráció, iterációban, iteratív, konvergencia, konvergál, lépéshossz, lépésköz]
+  subs: [E3.3, E3.9, E4.6, E5.3, E5.4, E5.5, E5.6, E5.7, E5.8, E5.9, E6.4, G7.6]
+  short: |-
+    Iterációban megismételsz egy lépést; konvergenciánál az egymás utáni értékek egy határhoz közelítenek.
+  explain: |-
+    Optimalizálásnál az új közelítésből indul a következő lépés. Az irány megmondja, merre menj, a lépéshossz megmondja, milyen messzire. Attól, hogy a lépések kicsik lettek, még nem biztos, hogy megtaláltad a globális optimumot.
+  example: |-
+    Ha minden körben megfelezed az 1-et, az első értékek 1, 0,5, 0,25 és 0,125. A sorozat nullához közelít, anélkül, hogy bármelyik véges lépésben pontosan 0 lenne.
+- id: megengedett-tartomany
+  term: Megengedett tartomány és aktív feltétel
+  forms: [megengedett tartomány, megengedett halmaz, aktív feltétel, aktív korlát, egyenlőtlenségi korlát, kötöttség]
+  subs: [E4.5, E5.1, E5.2, E5.5, E5.8]
+  short: |-
+    A feltételek szűkítik a választható pontokat; az aktív egyenlőtlenség éppen egyenlőségként teljesül.
+  explain: |-
+    Egy feladat két része a cél és a megengedett megoldások halmaza. A feltételek nélküli optimum nem feltétlenül választható. A megengedett tartomány határán az aktív feltétel megakadályozhatja a további javító lépést.
+  example: |-
+    A \((x-3)^2\) minimuma feltétel nélkül \(x=3\). Ha \(x\leq2\), akkor \(x=2\) a legjobb megengedett pont; ott a korlát aktív.
+- id: kozelites
+  term: Helyi közelítés
+  forms: [helyi közelítés, Taylor, Taylor-sor, Taylor-közelítés, lokális modell, másodrendű modell]
+  subs: [E3.3, E3.9, E5.1, E5.4, E5.5, E5.6, E5.8]
+  short: |-
+    Egy bonyolult függvényt a közelben egy egyszerűbb egyenessel vagy görbével helyettesítünk.
+  explain: |-
+    Az elsőrendű közelítés a meredekséget, a másodrendű a görbületet is megtartja a kiindulási pontban. Távolabb a közelítés romolhat. Ezért érdemes ellenőrizni, hogy a jósolt javulás valóban megtörtént-e.
+  example: |-
+    A \(x^2\) grafikonja \(x=2\) közelében kb. \(4+4(x-2)\). A 2,1 helyen a közelítés 4,4, a pontos érték 4,41.
+- id: regularizacio
+  term: Regularizáció
+  forms: [regularizációt, regularizációs, büntetőtag, büntetőtagot, súlybüntetés]
+  subs: [E3.7, E4.2, E4.3, E4.5, E4.9, E5.8, E6.6, G7.5, G7.6]
+  short: |-
+    A tanításhoz plusz korlátot vagy büntetést adunk, hogy a modell kevésbé függjön a tanítóadat véletlen részleteitől.
+  explain: |-
+    A veszteség mellé kerülhet például a súlyok négyzetösszege. A büntetés erősségét az adatokon kell ellenőrizni: a túl gyenge kevés, a túl erős már valódi összefüggéseket is elsimíthat.
+  example: |-
+    Két modell ugyanannyira illeszkedik, de az egyik nagyon nagy pozitív és negatív súlyokat használ, a másik kicsiket. A szokásos L2-büntetés a kisebb súlyú modellt részesíti előnyben.
+- id: tavolsag-es-hasonlosag
+  term: Hasonlóság és beágyazás
+  forms: [hasonlóság, hasonlóságot, beágyazás, reprezentáció, látens tér, látens faktor]
+  subs: [E4.5, E4.6, E4.7, E4.9, E6.3, E6.4, E6.5, E6.7, G4.2, G7.6]
+  short: |-
+    A beágyazás számszerű koordinátákra fordít valamit, hogy a kapcsolatait távolsággal vagy iránnyal mérhessük.
+  explain: |-
+    Nem mindegy, mit tekintesz hasonlónak, és hogyan mérsz. Egy kis dimenziójú kép könnyen áttekinthető, de torzíthat távolságokat. A látens faktor olyan köztes jellemző, amelyet a modell a megfigyelt adatokból vezet le, nem közvetlenül mér.
+  example: |-
+    Két film közel kerülhet egymáshoz, ha gyakran ugyanazok kedvelik őket, még akkor is, ha a műfaji címkéjük eltér.
+- id: parhuzamossag
+  term: Párhuzamosság és adatfolyam
+  forms: [párhuzamosítás, párhuzamosan, adatfolyam, dataflow, munkafolyamat, függőségi gráf]
+  subs: [E4.10, G1.2, G1.5, G4.1, G7.1, G7.2, G7.3, G7.6, G7.7, G7.8]
+  short: |-
+    A független részfeladatok egyszerre futhatnak; a függő műveletnek meg kell várnia a szükséges bemenetet.
+  explain: |-
+    Egy adatfolyam-ábrán a műveletek csomópontok, az élek a továbbadott adatok. A párhuzamos végrehajtás nem automatikusan gyorsabb: a felosztás, másolás és egyesítés is időbe kerül.
+  example: |-
+    Két ember külön dobozokat számolhat egyszerre. Az összesítés csak akkor készülhet el, ha mindkét részszám megérkezett.
+- id: virtualizacio
+  term: Virtualizáció és izoláció
+  forms: [virtualizáció, virtualizációt, izoláció, virtuális gép, konténer, hipervizor]
+  subs: [E1.2, E2.6, G1.1, G1.2, G1.3, G1.4, G2.1, G2.2, G2.7, G7.1]
+  short: |-
+    Egy fizikai gép erőforrásait több elkülönített környezet használhatja.
+  explain: |-
+    A virtuális gépnek saját vendég operációs rendszere van. A konténer általában megosztja a gazdagép rendszermagját, miközben az alkalmazások környezetét elkülöníti. Az izoláció mértéke a megvalósítástól is függ.
+  example: |-
+    Ugyanazon a fizikai szerveren az egyik virtuális gépen Linux, a másikon Windows futhat. Két Linux-konténernek lehet más könyvtárverziója ugyanazon rendszermagon.
+- id: skalazas
+  term: Kapacitás, skálázás és rugalmasság
+  forms: [kapacitás, skálázás, skálázhatóság, rugalmasság, erőforrás, árképzés]
+  subs: [G1.1, G1.2, G1.3, G1.4, G1.5, G1.7, G2.1, G2.2, G2.3, G2.6, G4.1]
+  short: |-
+    A kapacitás azt mutatja, mekkora terhet bír a rendszer; skálázással ezt változtatod meg.
+  explain: |-
+    Függőlegesen egy gépet erősítesz, vízszintesen több példányt adsz hozzá. A rugalmasság a kapacitás terheléshez igazításáról szól, lefelé is. A szolgáltatás teljesítménye nem biztos, hogy nő, ha egy megosztott függőség marad a szűk keresztmetszet.
+  example: |-
+    Vizsgajelentkezéskor négy webkiszolgálóval kezdesz az egy helyett, utána visszaállsz. Ha mindegyik ugyanazt a túlterhelt adatbázist használja, a négy gép sem oldja meg önmagában a gondot.
+- id: rendelkezesreallas
+  term: Rendelkezésre állás és hibafüggetlenség
+  forms: [rendelkezésre állás, rendelkezésre állási, megbízhatóság, redundancia, tartalék]
+  subs: [E1.1, G1.2, G1.5, G1.6, G2.4, G2.5, G2.6]
+  short: |-
+    A rendelkezésre állás azt méri, mennyi ideig használható a rendszer; a tartalék csak akkor segít, ha nem ugyanaz a hiba állítja le.
+  explain: |-
+    Saját mérési időablakhoz és szabályhoz kell kötni az arányt. A megbízhatóság inkább arra kérdez rá, hogy egy időtartamot megszakítás nélkül kibír-e a rendszer. Két példány közös függősége miatt nem feltételezhető automatikusan független meghibásodás.
+  example: |-
+    Ha egy 100 perces időablakból 1 perc a kiesés, az arány 99%. Két gép egyetlen közös tápegységgel egy áramhibánál egyszerre eshet ki.
+- id: mentes-visszaallitas
+  term: Mentés és helyreállítás
+  forms: [mentés, mentést, biztonsági mentés, helyreállítás, helyreállítási, pillanatkép]
+  subs: [E2.6, G1.5, G2.4, G2.5, G2.6, G2.7, G7.8]
+  short: |-
+    A mentés egy korábbi állapotot őriz; a helyreállítás azt teszteli, valóban visszakapható-e az adat és a működés.
+  explain: |-
+    Egy második élő másolat nem feltétlenül mentés: ugyanazt a hibás törlést is átveheti. Külön kérdés, hogy mennyi friss adat veszhet el, és mennyi ideig állhat a szolgáltatás.
+  example: |-
+    10:00-kor készült a legutóbbi mentés, 10:15-kor jön a kiesés. Azóta legfeljebb 15 percnyi írás hiányozhat a mentésben. Ha 10:45-kor indul újra a rendszer, a kiesés 30 perc volt.
+- id: koltsegtipus
+  term: Beruházási és működési költség
+  forms: [beruházás, beruházási költség, működési költség, teljes birtoklási költség, használatarányos]
+  subs: [G1.3, G1.4, G1.7, G2.1, G2.3, G2.5]
+  short: |-
+    A beruházás tartós eszközt teremt vagy szerez be; a működési költség a használat közben merül fel.
+  explain: |-
+    Az összehasonlításhoz azonos feladatot és időszakot nézz. A beszerzésen túl számolhat a karbantartás, áram, személyzet, adatforgalom és lecserélés is. Egy rendszeres, fix díj is lehet működési költség.
+  example: |-
+    A szerver vételára egyszeri beruházás; az áram és a felügyelet visszatérő költség. A felhőnél egyes díjak használatarányosak, mások előfizetésesek.
+- id: szegmentalas
+  term: Hálózati szegmentálás és határ
+  forms: [szegmentálás, szegmentáció, alhálózat, hálózati határ, tűzfal]
+  subs: [E1.2, E1.4, E1.6, G1.2, G2.2, G2.7]
+  short: |-
+    A hálózatot részekre osztjuk, és külön meghatározzuk, mely részek között mehet forgalom.
+  explain: |-
+    A részekre osztás önmagában nem szabály. A hozzáférési szabály mondja meg, melyik irányban, melyik célhoz és milyen szolgáltatáshoz lehet kapcsolódni. A cél a szükséges forgalom meghagyása és a többi letiltása.
+  example: |-
+    A vendég wifiről lehessen elérni az internetet, de a belső iratkezelő hálózatot ne.
+- id: metrika
+  term: Mérőszám, napló és riasztás
+  forms: [mérőszám, metrika, metrikák, monitorozás, riasztás, telemetria]
+  subs: [E2.5, E2.6, E2.7, G1.6, G2.6, G4.4, G4.5]
+  short: |-
+    A mérőszám egy időben követhető érték; a riasztás egy feltétel teljesülésekor jelzés.
+  explain: |-
+    A mérőszám mutathat átlagot, arányt vagy percentilist. A napló megőrzi az egyedi eseményeket; a nyomkövetés összekapcsolhatja egy kérés lépéseit. A riasztás akkor hasznos, ha megnevezi, mi történt és ki tud intézkedni.
+  example: |-
+    Ha a 95. percentilis 200-ról 350 milliszekundumra nő, most nagyjából az új 350-es határig fér bele a kérések 95%-a. Ebből még nem tudod, hogy ugyanaz a kéréstípus lassult-e: lehet, hogy több lett az eleve lassú kérés.
+- id: adatskala
+  term: Nominális, ordinális és mennyiségi adat
+  forms: [nominális, ordinális, kvantitatív, kategorikus, intervallumskála, arányskála]
+  subs: [E3.1, E3.4, E4.6, E6.1, G3.1, G3.2, G3.3, G3.4, G3.5, G3.7, G4.3, G7.4, G7.5]
+  short: |-
+    A kategória megnevez, a rendezett kategória sorrendet is ad, a mennyiség számszerű különbséget fejez ki.
+  explain: |-
+    A póló színénél nincs természetes sorrend, a méretnél van, de S és M közt nincs rögzített számszerű távolság. Mennyiségnél ilyen távolság megadható; az arányskálán a nulla jelentése miatt arányokról is lehet beszélni.
+  example: |-
+    A település neve kategória, az elégedettség 1–5 fokozata rendezett kategória, a megtett kilométer arányskálán mért mennyiség.
+- id: vizualis-kodolas
+  term: Vizuális jel és csatorna
+  forms: [vizuális csatorna, vizuális kódolás, csatorna, jelölés, színskála]
+  subs: [G3.1, G3.2, G3.3, G3.4, G3.5, G3.6, G3.7, G4.1, G4.4, G4.5, G4.6, G7.4]
+  short: |-
+    A jel az ábrán látható elem; a csatorna a tulajdonsága, amely adatot kódol.
+  explain: |-
+    Egy pont a jel, az x- és y-pozíció vagy a színe a csatorna. A pontos összehasonlítást általában közös tengelyen a pozíció segíti. Rendezetlen kategóriáknál eltérő árnyalatok működhetnek, mennyiséghez viszont olvasható sorrend kell.
+  example: |-
+    Egy ár–alapterület pontdiagramon minden pont egy lakás, helye két mennyiséget, színe a kerületet jelölheti.
+- id: graf
+  term: Gráf és fa
+  forms: [gráf, gráfot, gráfok, csomópont, csomópontok, élek, fagráf]
+  subs: [E3.9, E4.10, G1.2, G3.5, G3.6, G4.6, G7.7, G7.8]
+  short: |-
+    A gráf kapcsolatok hálózata; a fa összefüggő és nincs benne kör.
+  explain: |-
+    A csomópont lehet személy, feladat vagy eszköz; az él a kapcsolat. A csomópontok helyzete önmagában nem feltétlenül adat. Egy gyökeres fa jól mutatja a hierarchiát, de többes tagság ábrázolásához általában gráf kell.
+  example: |-
+    Egy szervezeti ábrán mindenkinek egy közvetlen vezetője van a gyökér kivételével; az emberek barátságai viszont köröket is alkothatnak.
+- id: aggregalas
+  term: Összesítés és csoportosítás
+  forms: [összesítés, összesítjük, aggregálás, aggregáció, csoportosítás, binning, hisztogram]
+  subs: [E4.4, E4.10, G3.2, G3.3, G3.5, G3.7, G4.1, G4.3, G4.4, G4.6, G7.4, G7.7]
+  short: |-
+    Az egyedi adatokból egy csoportot jellemző értéket, például darabszámot vagy átlagot készítünk.
+  explain: |-
+    Először meghatározod, mely rekordok tartoznak össze, aztán kiválasztod a csoporton belüli műveletet. Kevesebb adat lesz a képernyőn, de az egyedi minták eltűnhetnek. Egy hisztogram a számértékeket intervallumonként csoportosítja.
+  example: |-
+    Az összes rendelésből naponkénti darabszámot rajzolsz. A hétfői 100 rendelés egyetlen pont, abból már nem látni, melyik órában érkeztek.
+- id: feltaro-elemzes
+  term: Feltáró adatelemzés
+  forms: [feltáró adatelemzés, kiugró érték, kiugró pont, hiányzó érték, szélsőértékek]
+  subs: [E4.2, E4.8, G3.2, G3.3, G3.4, G4.1, G4.3, G4.5, G4.6, G7.4, G7.8]
+  short: |-
+    Ábrákkal és egyszerű mérésekkel először megismered az adatot, mielőtt következtetést vagy modellt építesz rá.
+  explain: |-
+    Megnézed az eloszlást, a hiányokat, a kapcsolatokat és a gyanús eseteket. Kiugró érték lehet valódi esemény, adatbeviteli hiba vagy másik csoport – ezt vizsgáld meg, ne töröld automatikusan.
+  example: |-
+    A 250 éves életkor gyanús rekord. Egy 105 éves ember ritka, de reális. Ugyanaz a jelzés két eltérő vizsgálatot indíthat.
+- id: koherencia
+  term: Koherencia és összehasonlíthatóság
+  forms: [koherens, koherencia, konzisztens, konzisztencia, összehasonlíthatóság]
+  subs: [G3.1, G3.4, G3.7, G4.4, G4.5, G4.6, G6.1, G6.4]
+  short: |-
+    Az elemek ugyanazt az értelmezést követik, és az összehasonlítható dolgokat azonos szabály szerint mutatják.
+  explain: |-
+    A koherencia az összkép egysége. Egy dashboardon ne változzon meg magyarázat nélkül ugyanannak a színnek, mértékegységnek vagy számlálási szabálynak a jelentése. Az azonos kinézet önmagában kevés, ha a háttérben a mutatók más alapsokaságra vonatkoznak.
+  example: |-
+    Ha a narancs az egyik grafikonon a 2025-ös adatokat jelenti, egy mellette lévő grafikonon ne jelentsen ugyanaz a narancs hibát. Két százalék mellett add meg, minek a százalékai.
+- id: szemelyes-adat
+  term: Személyes adat és azonosíthatóság
+  forms: [személyes adat, személyes adatok, személyes adatot, azonosítható, azonosíthatóság, érintett, adatalany]
+  subs: [G5.1, G5.2, G5.3, G5.4, G5.5, G5.6, G5.7, G5.8, G6.2, G6.3, G6.4, G6.5, G6.6]
+  short: |-
+    Személyes az az információ, amely azonosított vagy azonosítható természetes személyre vonatkozik.
+  explain: |-
+    Nem csak a név számít: több ártalmatlannak tűnő adat együtt is utalhat egy emberre. Az azonosíthatóság megítélésénél az észszerűen igénybe vehető eszközöket kell figyelembe venni.
+  example: |-
+    Egy kicsi csapatnál a munkakör és a műszak együtt megnevezés nélkül is jelezheti, kiről szól a bejegyzés.
+- id: alnevesites
+  term: Álnevesítés és anonimizálás
+  forms: [álnevesítés, álnevesített, anonimizálás, anonimizált, anonim]
+  subs: [E1.1, G5.1, G5.2, G5.4, G5.6, G6.3, G6.4, G6.5, G6.6]
+  short: |-
+    Az álnevesített adat visszaköthető kiegészítő információval; az anonim adatból észszerűen nem azonosítható az érintett.
+  explain: |-
+    A név cseréje azonosítóra fontos védelem lehet, de ebből még nem következik az anonimitás. A kiegészítő kulcs, összekapcsolható adatok és környezet is számít. Az anonim eredmény megítélése mindig körülményfüggő.
+  example: |-
+    Ha a hallgató nevét kód helyettesíti, de külön táblában megvan a név–kód kapcsolat, ez nem anonim adatállomány.
+- id: adatkezelesi-szerep
+  term: Adatkezelő és adatfeldolgozó
+  forms: [adatkezelő, adatkezelők, adatfeldolgozó, adatfeldolgozók, adatfeldolgozót]
+  subs: [G5.3, G5.4, G5.5, G5.6, G5.7, G6.3, G6.5, G6.6]
+  short: |-
+    Az adatkezelő meghatározza a célt és a lényeges eszközöket; az adatfeldolgozó az ő nevében dolgozik.
+  explain: |-
+    A szerepet ügyenként kell megvizsgálni. Ugyanaz a cég egy szolgáltatásnál adatfeldolgozó lehet, egy másik tevékenységénél a saját céljai miatt adatkezelő. A puszta szerződéses címke nem dönt.
+  example: |-
+    Ha az egyetem dönt arról, hogy ki milyen hallgatói adatot kezel, és egy szolgáltató az utasítására tárolja az adatot, e tevékenységben az egyetem adatkezelő, a szolgáltató adatfeldolgozó.
+- id: adatkezelesi-cel
+  term: Cél, jogalap és adattakarékosság
+  forms: [jogalap, jogalapot, célhoz kötöttség, adattakarékosság, célhoz kötött]
+  subs: [G5.1, G5.3, G5.4, G5.5, G5.8, G6.1, G6.2, G6.3, G6.4, G6.5, G6.6]
+  short: |-
+    Külön kérdés, miért van szükség az adatra, mi teszi jogszerűvé a kezelést, és melyik adat tényleg szükséges.
+  explain: |-
+    A cél határozza meg, mire akarod használni az adatot. A jogalapot nem lehet egyszerűen tetszés szerint választani; a körülményekhez és a célhoz kell illeszkednie. Az adattakarékosság szerint csak a szükséges adatot gyűjtöd.
+  example: |-
+    Postázáshoz kellhet a cím, de a cipőméret nem. Attól, hogy a címet jogszerűen megkaptad a csomaghoz, még nem használhatod automatikusan bármilyen más célra.
+- id: incidens
+  term: Adatvédelmi incidens és érintetti kockázat
+  forms: [adatvédelmi incidens, incidens, adatvédelmi incidensnek, bejelentés]
+  subs: [E1.1, E1.2, E2.5, E2.6, E2.8, G2.4, G5.5, G5.6, G5.7, G6.6]
+  short: |-
+    Adatvédelmi incidensnél személyes adatok biztonsága sérül; az intézkedést az érintettekre gyakorolt hatás is meghatározza.
+  explain: |-
+    Nem csak nyilvánosságra kerülés számít: jogosulatlan módosítás és elvesztés is lehet incidens. Külön kell megállapítani, kell-e a hatóságot és az érintetteket tájékoztatni. A kárenyhítés és dokumentálás ettől külön feladat.
+  example: |-
+    Az ösztöndíjasok névsora véletlenül rossz címzettnek megy. Meg kell állítani a további terjedést, tisztázni az adatok körét és megítélni az érintettek kockázatát.
+- id: etikai-kerdes
+  term: Etikai és jogi megfelelés
+  forms: [etika, etikai, méltányosság, diszkrimináció, igazságosság]
+  subs: [G5.1, G5.4, G6.1, G6.2, G6.3, G6.4, G6.5, G6.6]
+  short: |-
+    A jogi kérdés az, mi megengedett vagy kötelező; az etikai kérdés az, kinek milyen következményt igazolunk.
+  explain: |-
+    Érdemes megnézni, kik viselik az esetleges hátrányt, ki vitathatja a döntést, és van-e kevésbé beavatkozó megoldás. Az etikai vizsgálat nem helyettesíti a jogi feltételeket, hanem más szempontokat is láthatóvá tesz.
+  example: |-
+    Egy döntéstámogató rendszer összességében pontos lehet, miközben egy csoportnál aránytalanul gyakran jelez tévesen. Az átlagpontosság ezt elfedheti.
+- id: metaadat
+  term: Metaadat és elektronikus nyom
+  forms: [metaadat, metaadatok, forgalmi adat, forgalmi adatok, cookie, süti]
+  subs: [E2.5, G3.2, G5.2, G5.8, G6.3, G6.5, G6.6, G7.4]
+  short: |-
+    A metaadat más adatot, eseményt vagy kommunikációt ír le; a tartalom nélkül is sokat elárulhat.
+  explain: |-
+    Ide tartozhat az időpont, időtartam, hely, résztvevők vagy az állomány eredete. A metaadat és a tartalom megkülönböztetése nem jelenti, hogy az egyik biztosan személytelen vagy ártalmatlan.
+  example: |-
+    Egy hívás tartalma nem ismert, de a hívott szám és a hívások időpontjai ettől még utalhatnak rendszeres kapcsolatra.
+- id: konyvtar-es-kornyezet
+  term: Könyvtár, keretrendszer és futtatókörnyezet
+  forms: [könyvtár, könyvtárat, keretrendszer, futtatókörnyezet, futtatókörnyezetek, kernel]
+  subs: [G4.6, G7.1, G7.2, G7.3, G7.4, G7.5, G7.6, G7.7, G7.8]
+  short: |-
+    A könyvtár kész műveleteket ad, a keretrendszer a feladat szerkezetét is vezeti, a futtatókörnyezet végrehajtja a programot.
+  explain: |-
+    A szerepek néha átfednek. A „kernel” ebben a témában lehet gyorsítón futó számítási rutin vagy Jupyterben egy kódot futtató folyamat. A rendszermag és az SVM magfüggvénye más fogalom.
+  example: |-
+    NumPy-függvényt a saját kódodból hívsz. Egy tanítókeretrendszer a tanítási ciklust is kezelheti. Jupyterben a Python-kernel futtatja a cellák kódját.
+- id: tomb-alak
+  term: Tömbalak és elemenkénti művelet
+  forms: [tömb, tömböt, alak, shape, broadcasting, vektorizálás, elemenkénti]
+  subs: [E3.5, E3.8, E3.9, G7.1, G7.2, G7.3, G7.4, G7.6, G7.7]
+  short: |-
+    A tömb alakja tengelyenként megadja a méretet; elemenkénti műveletnél az egymásnak megfelelő cellákat kapcsolod össze.
+  explain: |-
+    A \((2,3)\) alak két sort és három oszlopot jelent. A NumPy broadcasting szabályai szerint a rövidebb alakot balról egyesekkel egészíti ki; minden tengelynél a méreteknek egyezniük kell, vagy az egyik legyen 1. Ez más szabály, mint a mátrixszorzásé.
+  example: |-
+    Egy két sorból és három oszlopból álló tömbhöz hozzáadhatsz egy háromelemű sort: mindkét sor ugyanazt a három eltolást kapja.
+- id: modellezesi-lanc
+  term: Modellfolyamat és reprodukálhatóság
+  forms: [pipeline, reprodukálhatóság, reprodukálható, adat-előkészítés, data leakage]
+  subs: [E3.4, E4.1, E4.2, G4.3, G4.6, G7.3, G7.4, G7.5, G7.6, G7.7, G7.8]
+  short: |-
+    A feldolgozás lépéseit és a környezetet úgy rögzítjük, hogy ugyanazt az elemzést később újra lefuttathassuk.
+  explain: |-
+    Érdemes megőrizni az adatverziót, a lépések sorrendjét, a beállításokat, a csomagok verzióját és a véletlengenerátor beállítását. Gépi tanulásnál az előkészítés tanult adatait csak a tanító részből szabad meghatározni.
+  example: |-
+    Egy pipeline előbb a tanító adatokból kiszámolja a pótláshoz szükséges mediánt, majd megtanulja a modellt. Új adatokon mindkét lépés a már megtanult beállításokkal fut.
+- id: kartekony-program
+  term: Kártékony program és tünet
+  forms: [kártékony program, kártevő, kártevőt, rosszindulatú program]
+  subs: [E1.2, E1.3, E1.4, E2.6, G2.4, G2.7]
+  short: |-
+    A kártékony program a gép vagy az adatok jogosulatlan használatára szolgál; a tünet csak egy megfigyelhető jel.
+  explain: |-
+    Az észlelt tünetből nem dönthető el automatikusan, milyen kategóriájú vagy egyáltalán kártékony program okozta. Védekezésnél előbb el kell különíteni az érintett rendszert, megőrizni a vizsgálathoz szükséges adatokat és tisztázni az esemény körét.
+  example: |-
+    A megmagyarázhatatlan lassulás lehet hibás frissítés vagy biztonsági probléma. A kapacitásjel, a frissítések ideje és a napló együtt segíthet tisztázni a helyzetet.
+- id: margo
+  term: Döntési határ és margó
+  forms: [döntési határ, margó, margója, maximális margó, lágy margó, kemény margó]
+  subs: [E3.6, E4.4, E4.5, E6.6]
+  short: |-
+    A döntési határ elválasztja a besorolásokat; a margó azt a sávot jelöli, amelynek szélességét a modell figyelembe veszi.
+  explain: |-
+    Nem kell minden pontnak pontosan a sáv szélén lennie. Kemény margónál az adatoknak a saját oldalukon a sávon kívül vagy a szélén kell lenniük. Lágy margónál büntetéssel megengedett a sávba esés, sőt a téves oldal is.
+  example: |-
+    Ha a határ a 0, a margószélek −1 és 1, akkor a pozitív osztály 0,4 helyen lévő pontja jó oldalon van, mégis a sáv belsejébe esik.
+- id: median-percentilis
+  term: Medián és percentilis
+  forms: [medián, mediánt, percentilis, kvartilis, kvantilis, interkvartilis terjedelem]
+  subs: [E4.8, E6.1, G1.6, G2.6, G3.2, G3.5, G4.3, G4.4, G7.4, G7.8]
+  short: |-
+    A percentilis megadja egy rendezett adatsor egy helyét; a medián nagyjából két azonos méretű részre osztja a sort.
+  explain: |-
+    Az 50. percentilis a medián. A 95. percentilis a felső tartományt jellemzi: a mérések nagyjából 95%-a eddig az értékig esik. Kis mintán a pontos eredmény függhet attól, hogyan interpolál a használt eljárás.
+  example: |-
+    Az 1, 2, 3, 4, 100 sor mediánja 3, átlaga 22. Egyetlen rendkívül nagy érték elmozdítja az átlagot, de itt nem mozdítja el a mediánt.
+- id: modell-torzitas
+  term: Torzítás és variancia a tanult modellnél
+  forms: [nagy torzítás, nagy variancia, magas torzítás, magas variancia, bias–variance]
+  subs: [E3.7, E4.2, E4.3, G7.5]
+  short: |-
+    A torzítás azt méri, mennyire téved rendszeresen a modell; a variancia azt, mennyire változik másik tanítómintán.
+  explain: |-
+    Képzeld el, hogy ugyanazt a módszert sok, hasonlóan gyűjtött mintán tanítod újra. Nagy torzításnál az átlagos jóslat távol van a célértéktől. Nagy varianciánál a különböző mintákon kapott jóslatok nagyon eltérnek egymástól. Ez nem ugyanaz a variancia, mint egy nyers adatoszlop szóródása.
+  example: |-
+    Egy egyenes a valóban U alakú kapcsolatot minden mintán elsimítja. Egy nagyon hajlékony görbe viszont másként kanyarodhat attól függően, melyik néhány zajos pont került a mintába.
+- id: dontesi-dashboard
+  term: Dashboard és mutatószám
+  forms: [dashboard, dashboardot, műszerfal, KPI, mutatószám, mutató]
+  subs: [G2.6, G3.4, G4.4, G4.5, G4.6]
+  short: A műszerfal egy visszatérő döntéshez szükséges mutatókat és az eltérések összefüggéseit teszi egy helyre.
+  explain: Az érték mellé kell időszak, mértékegység és összehasonlítási alap. Egyetlen nagy szám nem mutatja, hogy időben romlott-e, és melyik csoport érintett. Ha a néző magyarázatot keres, adj elérhető bontást.
+  example: A havi 3% hibaarány mellé tedd oda az előző hónapot és a régiónkénti bontást. Lehet, hogy az átlag nem mozdult, csak az egyik régió romlása és a másik javulása elfedte egymást.
+- id: vizualis-tortenet
+  term: Adattörténet és állítás
+  forms: [storytelling, történet, narratíva, üzenet, kiemelés]
+  subs: [G3.3, G3.4, G3.7, G4.4, G4.5, G4.6]
+  short: Egy adattörténet kérdést tesz fel, megmutatja a bizonyítékot, és elmondja, mi következik belőle.
+  explain: Az állítás akkor hasznos, ha a néző vissza tudja ellenőrizni az ábrán. Egy kiemelés vezeti a figyelmet, de nem rejtheti el az eltérő adatokat, a bizonytalanságot vagy a mérés korlátait.
+  example: A „Kedden késett a legtöbb rendelés” állítás mellé mutasd meg a többi napot is, és azt, hogy darabszámról vagy a rendelések arányáról beszélsz.
+- id: elektronikus-alairas
+  term: Elektronikus aláírás
+  forms: [elektronikus aláírást, elektronikus aláírással, minősített elektronikus aláírás]
+  subs: [E2.2, E2.3, E2.8]
+  short: Az elektronikus aláírás tág fogalom. A digitális aláírás egy kriptográfiai megoldás, amellyel ilyen aláírás is készülhet.
+  explain: Az elektronikus formában történő aláírás jogi kategóriáinál számít, hogyan kapcsolódik az aláíróhoz és a dokumentumhoz, illetve teljesülnek-e a választott szint feltételei. Egy digitális aláírás technikai ellenőrzése önmagában nem dönti el, melyik jogi kategóriába esik.
+  example: A dokumentumra beírt név és egy minősített elektronikus aláíró szolgáltatással készített aláírás technikai és jogi bizonyító értéke eltérhet.

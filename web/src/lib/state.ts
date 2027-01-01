@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { content } from "./content";
 import { dayKey } from "./util";
+import { validTimes, type PomodoroTimes } from "./pomodoro-settings";
 
 /*
  * A tárolt alak a korábbi oldal bővítése: ugyanaz a kulcs, ugyanazok a mezők, így a régi haladás és a
@@ -53,7 +54,7 @@ export type State = {
   days: Record<string, { fresh: number; review: number }>;
   games: Record<string, GameState>;
   focus: Record<string, { rounds: number; min: number }>; // befejezett pomodorók naponta
-  settings: { view: View; deck: "base" | "all"; pomodoro: 25 | 50; chime: boolean };
+  settings: { view: View; deck: "base" | "all"; pomodoro: 25 | 50; pomodoroCustom?: PomodoroTimes; chime: boolean };
   lastLesson?: string;
 };
 
@@ -64,6 +65,7 @@ const byId = (x: unknown) => new Map<string, Loose>((Array.isArray(x) ? x : []).
 
 function normalize(p: Loose): State {
   const saved = byId(p.topics);
+  const settings = obj(p.settings);
   return {
     ...p, // ismeretlen mezőt nem dobunk el
     schemaVersion: 1,
@@ -91,7 +93,11 @@ function normalize(p: Loose): State {
     days: obj(p.days),
     games: obj(p.games),
     focus: obj(p.focus),
-    settings: { view: "both", deck: "base", pomodoro: 25, chime: true, ...obj(p.settings) },
+    settings: {
+      view: "both", deck: "base", chime: true, ...settings,
+      pomodoro: settings.pomodoro === 50 ? 50 : 25,
+      pomodoroCustom: validTimes(settings.pomodoroCustom) ? settings.pomodoroCustom : undefined,
+    },
   };
 }
 

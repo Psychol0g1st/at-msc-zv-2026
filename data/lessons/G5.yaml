@@ -271,7 +271,7 @@ subtopics:
       **Az adatkezelő további teendői**
 
       - elszámoltathatóság és **beépített, alapértelmezett adatvédelem** (privacy by design and by default): már a tervezéskor, és alapbeállításként csak a szükséges adat;
-      - **adatkezelési nyilvántartás** (30. cikk); 250 főnél kisebb cégnek csak akkor nem kötelező, ha a kezelés nem kockázatos, csak alkalmi, és nem érint különleges vagy bűnügyi adatot (az EU 2026 decemberében elfogadott egy módosítást, amely a határt 1000 főre emeli, de ez december végén még nem volt kihirdetve);
+      - **adatkezelési nyilvántartás** (30. cikk). A 250 főnél kevesebbet foglalkoztató szervezetek mentessége nem vonatkozik az olyan adatkezelésre, amely valószínűsíthetően kockázattal jár az érintettek jogaira és szabadságaira, nem alkalmi, vagy különleges, illetve büntetőjogi adatot érint;
       - a kockázattal arányos **biztonság** (32. cikk), incidensek kezelése, együttműködés a hatósággal;
       - **DPIA** (adatvédelmi hatásvizsgálat, 35. cikk), ha a kezelés valószínűleg magas kockázatú; ha a kockázat az intézkedések után is magas, előzetes konzultáció a hatósággal (36. cikk);
       - **DPO** (adatvédelmi tisztviselő): kötelező közhatalmi szervnél, és ha a fő tevékenység nagymértékű rendszeres megfigyelés vagy különleges, bűnügyi adatok nagymértékű kezelése. Független, feladatai miatt nem bocsátható el, a felső vezetésnek felel.

@@ -234,9 +234,9 @@ cards:
     front: |-
       Mik a támasztóvektorok egy SVM-ben, és mi a szerepük?
     back: |-
-      A döntési határhoz **legközelebbi**, a margón (lágy margónál azon belül vagy rossz oldalon) lévő pontok. **Egyedül ezek határozzák meg** a hipersíkot.
+      Azok a tanítópontok, amelyeknek **nem nulla a duális súlyuk** (\(\alpha_i > 0\)). Az előrejelzésben csak ezek a pontok szerepelnek.
     explain: |-
-      A többi pont a jó oldalon, a margón kívül van, a duális súlya (\(\alpha_i\)) nulla, ezért elhagyásuk nem változtat a megoldáson. Az SVM a lehető legszélesebb sávot keresi, és ezt a sáv szélén álló pontok rögzítik.
+      Kemény margónál a támasztóvektorok a margó két szélén fekszenek. Lágy margónál a sáv belsejében, sőt a döntési határ rossz oldalán is lehetnek.
 
   - id: e4-023
     sub: E4.5
