@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BookOpen, Search } from "lucide-react";
 import { cardsBySub, content, EXAM, subById, TYPE_LABEL, type Card, type CardType } from "../lib/content";
 import { planToday, topicsIn } from "../lib/progress";
+import { CopyMarkdown } from "../CopyMarkdown";
+import { cardMarkdown, markdown } from "../lib/markdown";
 import { go, href, useRoute } from "../lib/router";
 import { fmtWait, inDeck, isDue, newQuota, preview, rate, recallAt, type Grade } from "../lib/srs";
 import { getState, subState, update, useStore, type State } from "../lib/state";
@@ -57,6 +59,13 @@ function Filters({ sub, topic, type, set }: { sub: string; topic: string; type: 
   );
 }
 
+function CardCopy({ card }: { card: Card }) {
+  return <div className="mt-4 flex flex-wrap gap-2">
+    <CopyMarkdown label="Válasz másolása" getText={() => cardMarkdown(card, false)} />
+    <CopyMarkdown label="Teljes kártya másolása" getText={() => cardMarkdown(card, true)} />
+  </div>;
+}
+
 function CardView({ card, mode, onNext }: { card: Card; mode: Mode; onNext: () => void }) {
   const [shown, setShown] = useState(false);
   const cs = getState().cardStates[card.id];
@@ -67,7 +76,7 @@ function CardView({ card, mode, onNext }: { card: Card; mode: Mode; onNext: () =
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
-      if (e.code === "Space" && !shown) { e.preventDefault(); setShown(true); }
+      if (e.code === "Space" && !shown && !el.closest("button, a, summary")) { e.preventDefault(); setShown(true); }
       else if (shown && /^[1-4]$/.test(e.key)) grade(+e.key as Grade);
     };
     addEventListener("keydown", onKey);
@@ -84,6 +93,7 @@ function CardView({ card, mode, onNext }: { card: Card; mode: Mode; onNext: () =
         </div>
         <div className="min-h-56 px-5 py-7 sm:px-8 sm:py-9">
           <Rich quiet={!shown} html={card.front} className="text-xl font-semibold leading-snug" />
+          {!shown && <CopyMarkdown label="Kérdés másolása" getText={() => markdown(card.front)} className="mt-4" />}
           {shown && (
             <div aria-live="polite" className="mt-7 border-t border-line pt-7">
               <Rich html={card.back} className="text-lg" />
@@ -94,6 +104,7 @@ function CardView({ card, mode, onNext }: { card: Card; mode: Mode; onNext: () =
                   <Rich html={card.example} className="mt-1" />
                 </div>
               )}
+              <CardCopy card={card} />
               <a href={href(`lecke/${card.sub}`)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"><BookOpen size={16} /> Lecke megnyitása</a>
             </div>
           )}
@@ -132,7 +143,10 @@ function Browse({ pool }: { pool: Card[] }) {
         <Search size={17} className="absolute left-3 top-3 text-muted" />
         <input type="search" className="field w-full pl-9" placeholder="Keresés a kártyákban" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
-      <p className="mt-3 text-sm text-muted">{hits.length} kártya</p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <p className="text-sm text-muted">{hits.length} kártya</p>
+        {hits.length > 0 && <CopyMarkdown label="Listázott kártyák másolása" getText={() => ["# Tanulókártyák", ...hits.map((c, i) => `## ${i + 1}. kártya (${c.sub})\n\n${cardMarkdown(c, true)}`)].join("\n\n")} />}
+      </div>
       {groups.map((g) => (
         <section key={g} className="mt-8">
           <h2 className="font-serif text-lg font-semibold"><a className="hover:text-accent" href={href(`lecke/${g}`)}>{g} <Rich inline html={subById.get(g)?.titleH ?? ""} /></a></h2>
@@ -148,6 +162,7 @@ function Browse({ pool }: { pool: Card[] }) {
                     <Rich html={c.back} />
                     {c.explain && <Rich html={c.explain} className="mt-3 border-l-2 border-accent pl-4 text-muted" />}
                     {c.example && <Rich html={c.example} className="mt-3" />}
+                    <CardCopy card={c} />
                   </div>
                 </details>
               </li>

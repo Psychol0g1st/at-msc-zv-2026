@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { getState, update } from "./state";
 import { dayKey, fmtClock } from "./util";
+import { presetTimes, validMinutes, type PomodoroTimes } from "./pomodoro-settings";
 
 /*
  * A futó óra külön kulcsban van, így túléli az újratöltést, minden lapon ugyanaz, és nem kerül a kimentett haladásba.
@@ -8,13 +9,10 @@ import { dayKey, fmtClock } from "./util";
  */
 const KEY = "zv_pomodoro";
 const MIN = 60_000;
-export const LENGTHS = [25, 50] as const;
-const REST: Record<number, number> = { 25: 5, 50: 10 };
-const LONG_REST = 20;
-const LONG_AFTER = 100; // ennyi perc tanulásonként jár a hosszú szünet
+export const timesFor = (settings: ReturnType<typeof getState>["settings"]) => settings.pomodoroCustom ?? presetTimes(settings.pomodoro);
 
 /** Fut: end számít. Áll: end null, left a hátralévő idő. Lejárt: end null, left 0, at a lejárat ideje. */
-export type Pomodoro = { phase: "focus" | "rest"; min: number; end: number | null; left: number; rest: number; at?: number };
+export type Pomodoro = { phase: "focus" | "rest"; min: number; end: number | null; left: number; rest: number; at?: number; longRest?: number; longAfter?: number };
 type Snapshot = { timer: Pomodoro | null; sec: number };
 
 let canSave = true;
@@ -98,7 +96,11 @@ function tick() {
   if (t.phase === "focus") {
     const day = dayKey(t.end);
     const before = getState().focus[day]?.min ?? 0;
-    if (Math.floor((before + t.min) / LONG_AFTER) > Math.floor(before / LONG_AFTER)) rest = LONG_REST;
+    const defaults = presetTimes(25);
+    const after = validMinutes(t.longAfter) ? t.longAfter : defaults.longAfter;
+    if (Math.floor((before + t.min) / after) > Math.floor(before / after)) {
+      rest = validMinutes(t.longRest) ? t.longRest : defaults.longRest;
+    }
     set({ ...t, end: null, left: 0, rest, at: t.end });
     update((d) => {
       const f = (d.focus[day] ??= { rounds: 0, min: 0 });
@@ -130,16 +132,16 @@ function chime() {
   } catch { /* hang nélkül is működik */ }
 }
 
-function start(phase: Pomodoro["phase"], min: number, rest: number) {
+function start(phase: Pomodoro["phase"], min: number, rest: number, times?: PomodoroTimes) {
   try {
     audio ??= new AudioContext(); // kattintásra kell létrejönnie, különben a böngésző némítja
     void audio.resume();
   } catch { /* hang nélkül is működik */ }
-  set({ phase, min, rest, left: min * MIN, end: Date.now() + min * MIN });
+  set({ phase, min, rest, left: min * MIN, end: Date.now() + min * MIN, longRest: times?.longRest, longAfter: times?.longAfter });
 }
 export function startFocus() {
-  const min = getState().settings.pomodoro;
-  start("focus", min, REST[min] ?? 5);
+  const times = timesFor(getState().settings);
+  start("focus", times.focus, times.rest, times);
 }
 export const startRest = () => start("rest", snap.timer?.rest ?? 5, 0);
 export const stop = () => set(null);

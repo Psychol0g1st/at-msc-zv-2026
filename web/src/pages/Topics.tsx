@@ -1,6 +1,9 @@
 import { Layers, Mic } from "lucide-react";
 import { cardsBySub, cardsByTopic, content, topicById } from "../lib/content";
 import { counts } from "../lib/progress";
+import { CopyMarkdown } from "../CopyMarkdown";
+import { Foundations } from "../Foundations";
+import { lessonMarkdown, markdown } from "../lib/markdown";
 import { href } from "../lib/router";
 import { subState, topicState, update, useStore } from "../lib/state";
 import { fmtDate } from "../lib/util";
@@ -62,7 +65,10 @@ export function TopicPage({ id }: { id: string }) {
         <a className="btn btn-main" href={href(`lecke/${(t.subs.find((x) => subState(s, x.id).status === "unseen") ?? t.subs[0]).id}`)}>Leckék megkezdése</a>
         <a className="btn" href={href(`kartyak?tetel=${t.id}`)}><Layers size={17} /> Kártyák ({cardsByTopic.get(t.id)?.length ?? 0})</a>
         <a className="btn" href={href(`felelet/${t.id}`)}><Mic size={17} /> Próbafelelet</a>
+        <CopyMarkdown label="A tétel leckéinek másolása" getText={() => [`# ${t.id} ${markdown(t.shortTitleH)}`, markdown(t.bigPicture), ...t.subs.filter((x) => x.lesson).map((x) => lessonMarkdown(x, true))].filter(Boolean).join("\n\n")} />
       </div>
+
+      <Foundations key={t.id} ids={t.subs.map((sub) => sub.id)} />
 
       <Section title="Altételek">
         <ol className="border-t border-line">
@@ -100,6 +106,7 @@ export function TopicPage({ id }: { id: string }) {
                 );
               })}
             </ol>
+            <CopyMarkdown label="Vázlat másolása" getText={() => [`# ${t.id} ${markdown(t.shortTitleH)} – feleletvázlat`, t.outline.map((o, i) => `${i + 1}. (${String(o.min).replace(".", ",")} perc) ${markdown(o.say)}`).join("\n")].join("\n\n")} className="mt-4" />
           </details>
         </Section>
       )}

@@ -1,4 +1,5 @@
 import raw from "../generated/content.json";
+import type { SketchDiagram } from "../visuals/Sketch";
 
 export type Question = { level: 1 | 2 | 3; q: string; a: string };
 export type Quiz = { q: string; options: string[]; correct: number; why: string };
@@ -18,6 +19,9 @@ export type Lesson = {
 /** A H végű mezők HTML-ek, bennük megjelölt rövidítésekkel. Az abbr a content.abbr sorszámait sorolja. */
 export type Sub = { id: string; title: string; titleH: string; source: string | null; lesson: Lesson | null; abbr: number[] };
 export type Abbr = { term: string; full: string; hu: string; note: string; noteH: string; subs: string[]; in?: string[] };
+export type Foundation = { id: string; term: string; forms: string[]; short: string; explain: string; example: string; subs: string[] };
+export type VisualView = "fit" | "rank" | "matrix" | "correlation" | "normal" | "baseline" | "sigmoid" | "margin";
+export type Visualization = { id: string; subs: string[] } & (SketchDiagram | { view: VisualView; title: string; lead: string; takeaway: string });
 export type Topic = {
   id: string;
   part: string;
@@ -58,6 +62,8 @@ type Content = {
   matrices: Matrix[];
   plan: PlanDay[];
   abbr: Abbr[];
+  foundations: Foundation[];
+  visuals: Visualization[];
 };
 export const content = raw as unknown as Content;
 

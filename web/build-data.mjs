@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import YAML from "yaml";
 import { esc, marker, unknown } from "./abbr.mjs";
+import { foundationMarker } from "./foundations.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -56,6 +57,39 @@ function walk(x, places, found, skip = []) {
 const label = (s, places) => walk(esc(s), places); // címek: sima szövegből jelölt HTML
 
 const base = json("data/topics.json");
+const subIds = new Set(base.topics.flatMap((t) => t.subtopics.map((s) => s.id)));
+const foundationRows = yaml("data/foundations.yaml");
+const visuals = yaml("data/visualizations.yaml");
+const validText = (x) => typeof x === "string" && x.trim().length > 0;
+function checkMapping(rows, name) {
+  const ids = new Set();
+  const covered = new Set();
+  if (!Array.isArray(rows) || !rows.length) throw Error(`${name}: hiányzó adatok`);
+  for (const x of rows) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x.id ?? "") || ids.has(x.id)) throw Error(`${name}: hibás vagy ismételt azonosító: ${x.id}`);
+    ids.add(x.id);
+    if (!Array.isArray(x.subs) || !x.subs.length || new Set(x.subs).size !== x.subs.length || x.subs.some((s) => !subIds.has(s))) throw Error(`${name} / ${x.id}: hiányzó, ismételt vagy ismeretlen altétel`);
+    x.subs.forEach((s) => covered.add(s));
+  }
+  if (covered.size !== subIds.size) throw Error(`${name}: altétel kapcsolódó elem nélkül: ${[...subIds].filter((s) => !covered.has(s)).join(", ")}`);
+}
+checkMapping(foundationRows, "Alapok");
+checkMapping(visuals, "Ábrák");
+for (const x of foundationRows) {
+  if (![x.term, x.short, x.explain, x.example].every(validText) || !(x.forms ?? []).every(validText)) throw Error(`Alapok / ${x.id}: hiányos fogalom`);
+}
+const textNodes = (xs, min, max) => Array.isArray(xs) && xs.length >= min && xs.length <= max && xs.every((n) => validText(n.label) && validText(n.note));
+for (const v of visuals) {
+  const hasBody = v.view ? ["fit", "rank", "matrix", "correlation", "normal", "baseline", "sigmoid", "margin"].includes(v.view) && !v.kind : (
+    v.kind === "flow" ? textNodes(v.nodes, 3, 5) :
+    v.kind === "branch" ? textNodes(v.nodes, 1, 1) && textNodes(v.branches, 2, 3) :
+    v.kind === "bars" ? Array.isArray(v.bars) && v.bars.length >= 2 && v.bars.every((b) => validText(b.label) && Number.isFinite(b.value)) :
+    v.kind === "timeline" && textNodes(v.marks, 2, 5) && Array.isArray(v.domain) && v.domain.length === 2 && v.domain.every(Number.isFinite) && v.domain[0] < v.domain[1] && v.marks.every((m, i) => Number.isFinite(m.at) && m.at >= v.domain[0] && m.at <= v.domain[1] && (!i || m.at > v.marks[i - 1].at))
+  );
+  if (!hasBody || ![v.title, v.lead, v.takeaway].every(validText)) throw Error(`Ábrák / ${v.id}: hibás vagy hiányos ábra`);
+}
+const foundations = foundationRows.map((x) => ({ ...x, forms: x.forms ?? [], explain: B(x.explain), example: B(x.example) }));
+const markFoundation = foundationMarker(foundations);
 const sourcePath = "data/source/aldine.json";
 const source = !isPublic && existsSync(join(root, sourcePath)) ? json(sourcePath) : null;
 const missing = [];
@@ -91,7 +125,7 @@ const topics = base.topics.map((t) => {
     shortTitleH: label(t.shortTitle, at),
     titleH: label(t.title, at),
     plannedDay: t.plannedDay,
-    bigPicture: walk(B(L?.big_picture), at),
+    bigPicture: markFoundation(walk(B(L?.big_picture), at), t.subtopics.map((s) => s.id)),
     outline: (L?.oral_outline ?? []).map((o) => ({ min: o.min, say: walk(I(o.say), at) })),
     glossary: walk(src?.glossary ?? [], at),
     subs: t.subtopics.map((s) => {
@@ -99,12 +133,19 @@ const topics = base.topics.map((t) => {
       const places = [s.id, t.id];
       const found = new Set();
       const html = src?.subtopics?.[s.id]?.html;
+      const lesson = lessons.has(s.id) ? walk(lessonOut(lessons.get(s.id)), places, found, ["related"]) : null;
+      if (lesson) {
+        const f = (h) => markFoundation(h, [s.id]);
+        lesson.plain = f(lesson.plain);
+        lesson.example.body = f(lesson.example.body);
+        lesson.terms = lesson.terms.map((t) => ({ term: f(t.term), meaning: f(t.meaning) }));
+      }
       return {
         id: s.id,
         title,
         titleH: label(title, places),
-        source: html ? walk(html, places, found) : null,
-        lesson: lessons.has(s.id) ? walk(lessonOut(lessons.get(s.id)), places, found, ["related"]) : null,
+        source: html ? markFoundation(walk(html, places, found), [s.id]) : null,
+        lesson,
         abbr: [...found].sort((a, b) => String(abbrs[a].term).localeCompare(String(abbrs[b].term), "hu")),
       };
     }),
@@ -156,6 +197,8 @@ const content = {
   matrices,
   plan,
   abbr,
+  foundations,
+  visuals,
 };
 mkdirSync(join(here, "src/generated"), { recursive: true });
 writeFileSync(join(here, "src/generated/content.json"), JSON.stringify(content));
@@ -172,6 +215,7 @@ const lessonCount = topics.flatMap((t) => t.subs).filter((s) => s.lesson).length
 console.log(`${topics.length} tétel, ${lessonCount} lecke, ${cards.length} kártya, ${games.sort.length + games.order.length} kérdéses játék, Aldine-szöveg: ${source ? "igen" : "nem"}`);
 const left = [...unknown(allHtml, ignore)].sort((a, b) => b[1] - a[1]);
 console.log(`${abbrs.length} rövidítés, ${seen.reduce((a, b) => a + b, 0)} előfordulás megjelölve`);
+console.log(`${foundations.length} választható alapfogalom, ${visuals.length} tanulási ábra`);
 for (const [i, n] of seen.entries()) if (!n && !isPublic) console.log(`  nem fordul elő: ${abbrs[i].term} (${abbrs[i].full})`);
 for (const [k, n] of unresolved) console.log(`  nincs ide illő jelentés: ${k} (${n})`);
 if (left.length) console.log(`  magyarázat nélkül: ${left.map(([k, n]) => `${k} (${n})`).join(", ")}`);

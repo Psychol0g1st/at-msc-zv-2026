@@ -30,7 +30,7 @@ cards:
     Mi a két legfontosabb változás a pandas 3.0-ban?
   back: |-
     1. **Copy-on-Write kötelező**: a származtatott tábla módosítása nem írja át az eredetit.
-    2. Az alapértelmezett szövegtípus a dedikált **`str`**, PyArrow-háttérrel.
+    2. Az alapértelmezett szövegtípus a dedikált **`str`**. Ha a PyArrow telepítve van, a pandas azzal tárolja.
   explain: |-
     A Copy-on-Write kiszámíthatóvá teszi, mit módosítasz: nem kell találgatni, hogy nézetet vagy másolatot kaptál. A PyArrow-háttér akkor él, ha a PyArrow telepítve van. A verzió 2026. január 21-én jelent meg.
   example: |-

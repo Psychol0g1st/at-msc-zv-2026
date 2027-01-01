@@ -35,7 +35,7 @@ const EXTRA: NavItem[] = [
 ];
 
 function screen(parts: string[]) {
-  const [page = "", id = ""] = parts;
+  const [page = "", id = "", detail] = parts;
   switch (page) {
     case "tetelek": return <Topics />;
     case "tetel": return <TopicPage key={id} id={id} />;
@@ -44,7 +44,7 @@ function screen(parts: string[]) {
     case "felelet": return <Oral preset={id} />;
     case "jatekok": return <Games key={id} id={id} />;
     case "osszehasonlitas": return <Compare />;
-    case "fogalmak": return <Glossary only={id === "roviditesek"} />;
+    case "fogalmak": return <Glossary only={id === "roviditesek"} foundations={id === "alapok"} selected={id === "alapok" ? detail : undefined} />;
     case "terv": return <Plan />;
     case "beallitasok":
     case "tobb": return <More links={EXTRA.slice(0, 4)} />;

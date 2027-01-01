@@ -820,7 +820,7 @@ subtopics:
 
       A **GDPR** ((EU) 2016/679) a személyes adatokat védi. Biztonsági szempontból fontos: az integritás és bizalmasság elve, a **beépített adatvédelem** (25. cikk), az **adatkezelés biztonsága** (32. cikk: álnevesítés, titkosítás, ellenálló képesség, helyreállítás, rendszeres tesztelés), az incidens bejelentése a hatóságnak 72 órán belül, magas kockázatnál az érintettek értesítése. A bírság legfeljebb 20 millió euró vagy a forgalom 4%-a. Ez a legmagasabb sáv; magának a 25–34. cikk szerinti biztonsági és bejelentési kötelezettségeknek a megsértésére az alacsonyabb, 10 millió euró vagy 2% a plafon. Vállalkozásnál a két érték közül a magasabb a felső határ.
 
-      A **NIS2** ((EU) 2022/2555) az **alapvető** és **fontos** szervezetek (energia, közlekedés, egészségügy, digitális infrastruktúra, közigazgatás, gyártás stb.) kiberbiztonságát szabályozza. Kötelez kockázatkezelési intézkedésekre (incidenskezelés, üzletmenet-folytonosság, ellátási lánc, kriptográfia, MFA, hozzáférés-szabályozás, oktatás), 24 órás, 72 órás és egy hónapos jelentésre; a vezetés személyesen felel, és képzésen kell részt vennie. A bírságplafon alapvető szervezetnél legalább 10 millió euró vagy a forgalom 2%-a, fontosnál legalább 7 millió euró vagy 1,4%-a. A „legalább” a plafonra vonatkozik: a tagállam ennél alacsonyabb felső határt nem szabhat.
+      A **NIS2** ((EU) 2022/2555) az **alapvető** és **fontos** szervezetek (energia, közlekedés, egészségügy, digitális infrastruktúra, közigazgatás, gyártás stb.) kiberbiztonságát szabályozza. Kötelez kockázatkezelési intézkedésekre (incidenskezelés, üzletmenet-folytonosság, ellátási lánc, kriptográfia, MFA, hozzáférés-szabályozás, oktatás), 24 órás, 72 órás és egy hónapos jelentésre; a vezetés személyesen felel, és képzésen kell részt vennie. A 21. vagy a 23. cikk szerinti kötelezettségek megsértésénél az irányelv a bírság felső határához ad minimumot: alapvető szervezetnél a 10 millió euró és a 2%, fontosnál a 7 millió euró és az 1,4% közül a magasabb értéket. A százalék az előző pénzügyi év globális éves árbevételére vonatkozik (34. cikk).
 
       A magyar átültetés a **2024. évi LXIX. törvény** Magyarország kiberbiztonságáról (2025. január 1-jétől): regisztráció, biztonsági osztályba sorolás, kiberbiztonsági audit, incidensjelentés a nemzeti kiberbiztonsági incidenskezelő központnak (NBSZ NKI). Felügyelet: SZTFH, egyes ágazatokban más hatóság (például MNB).
 
@@ -870,7 +870,7 @@ subtopics:
       - |-
         A NIS2 az alapvető és fontos szervezetekre kockázatkezelési és 24 órás, 72 órás, egy hónapos jelentési kötelezettséget ír elő, és a vezetés személyesen felel.
       - |-
-        A NIS2 bírságplafonja alapvető szervezetnél legalább 10 millió euró vagy a forgalom 2%-a, fontosnál legalább 7 millió euró vagy 1,4%-a.
+        A NIS2 a bírságplafon minimumaként alapvető szervezetnél a 10 millió euró és a 2%, fontosnál a 7 millió euró és az 1,4% közül a magasabbat írja elő.
       - |-
         A magyar átültetés a 2024. évi LXIX. törvény Magyarország kiberbiztonságáról, 2025. január 1-jétől hatályos.
       - |-
@@ -881,7 +881,7 @@ subtopics:
       - wrong: |-
           A NIS2 bírsága legalább 10 millió euró.
         right: |-
-          Nem a kiszabott bírság alsó határa. A tagállamnak a bírság *felső határát* kell legalább 10 millió euróban vagy a forgalom 2%-ában megállapítania (alapvető szervezetnél).
+          A tagállam a bírság *felső határát* alapvető szervezetnél nem állapíthatja meg a 10 millió euró és a 2% közül a magasabb értéknél kisebb összegben. Ettől még egy konkrét ügyben lehet alacsonyabb a kiszabott bírság.
       - wrong: |-
           Az ISO 27002 szerint tanúsíttatjuk a céget.
         right: |-

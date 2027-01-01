@@ -185,7 +185,7 @@ cards:
   back: |-
     Az **AS**-től **TGT**-t és munkamenetkulcsot; a TGT-vel a **TGS**-től **szolgáltatásjegyet**; ezt időbélyeges **hitelesítővel** mutatja be a fájlszervernek.
   explain: |-
-    Az AS válaszát a jelszóból képzett kulccsal lehet kibontani, így a jelszó nem megy át. A TGT kb. 8–10 óráig újra használható, ez adja az egyszeri bejelentkezést.
+    Jelszavas belépésnél a kliens a jelszóból képzett kulccsal csak a neki szánt munkamenetkulcsot bontja ki. A TGT-t a TGS kulcsa védi; a kliens változtatás nélkül továbbadja, és lejáratig több szolgáltatáshoz is felhasználhatja.
 - id: e2-020
   sub: E2.4
   type: compare
@@ -417,9 +417,9 @@ cards:
   front: |-
     Mekkora a NIS2 bírságplafonja legalább az alapvető és a fontos szervezeteknél?
   back: |-
-    **Alapvető:** legalább **10 millió euró vagy a forgalom 2%-a**. **Fontos:** legalább **7 millió euró vagy 1,4%**.
+    Az előírt plafon alsó határa **alapvető** szervezetnél a 10 millió euró és a 2%, **fontosnál** a 7 millió euró és az 1,4% közül a magasabb.
   explain: |-
-    A tagállam a bírság felső határát nem húzhatja ezek alá; a két érték közül a magasabb számít. Ez nem a kiszabott bírság minimuma.
+    A százalék az előző pénzügyi év globális éves árbevételére vonatkozik. A 34. cikk (4)–(5) a bírság felső határához ad minimumot, nem az egyedi bírsághoz.
   example: |-
     800 millió euró forgalmú alapvető szervezetnél 2% = 16 millió, tehát a plafon legalább 16 millió euró.
 - id: e2-035
